@@ -2188,6 +2188,39 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "anthroposophy-hawaii",
+      "name": "Anthroposophy Hawaii",
+      "url": "https://www.youtube.com/channel/UCN48Yd0aIMlzRGqmmDObdpg",
+      "channel_id": "UCN48Yd0aIMlzRGqmmDObdpg",
+      "language": null,
+      "category": "other",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "cedarwood-waldorf-school",
+      "name": "Cedarwood Waldorf School",
+      "url": "https://www.youtube.com/channel/UC5jkUUJmz6rifS2oX423wUQ",
+      "channel_id": "UC5jkUUJmz6rifS2oX423wUQ",
+      "language": null,
+      "category": "waldorf",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "hong-kong-anthroposophy",
+      "name": "Hong Kong Anthroposophy",
+      "url": "https://www.youtube.com/channel/UCe7C8oi2WV5JW1q7RztdMfg",
+      "channel_id": "UCe7C8oi2WV5JW1q7RztdMfg",
+      "language": null,
+      "category": "other",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
