@@ -27,7 +27,9 @@ function h2Ico(name, size) {
   return '<svg class="ico" viewBox="0 0 24 24" width="' + (size || 16) + '" height="' + (size || 16) + '" aria-hidden="true">' + H2_ICON[name] + '</svg>';
 }
 function h2Head(title, link, onclick, href) {
-  return '<div class="h2-head"><h2>' + esc(title) + '</h2>'
+  // the heading itself opens the section too (owner, 2026-11-29: "make the section clickable")
+  var h = onclick ? '<a class="h2-title-link" href="' + escUrl(href || '#') + '" onclick="' + onclick + ';return false;">' + esc(title) + '</a>' : esc(title);
+  return '<div class="h2-head"><h2>' + h + '</h2>'
     + (link ? '<a class="h2-link" href="' + escUrl(href || '#') + '" onclick="' + onclick + ';return false;">' + esc(link) + ' ' + h2Ico('arrow', 15) + '</a>' : '') + '</div>';
 }
 function h2Day(iso) { return localDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase(); }
@@ -193,7 +195,7 @@ function h2Skeleton() {
     + '<section class="h2-sec h2-two"><div id="h2-news-col" hidden>' + h2Head(t('home.news_heading', 'News'), t('home2.all_news', 'All news'), 'showSec(\'events\')', '/events') + '<div class="h2-card h2-list" id="h2-news"></div></div>'
     + '<div>' + h2Head(t('home2.newsletter', 'The newsletter'), t('home2.archive', 'Archive'), 'showSec(\'blog\')', '/blog') + '<div class="h2-card h2-nl" id="h2-nl"><div id="h2-nl-issue"></div></div></div></section>'
     + '<section class="h2-sec h2-two"><div id="h2-jobs-col" hidden>' + h2Head(t('home.jobs_heading', 'Jobs'), t('home2.all_jobs', 'All jobs'), 'showCategory(\'Jobs & Volunteering\')', '/category/jobs-volunteering') + '<div class="h2-card h2-list" id="h2-jobs"></div></div>'
-    + '<div>' + h2Head(t('home2.take_part', 'Take part')) + '<div class="h2-card h2-take">'
+    + '<div>' + h2Head(t('home2.take_part', 'Take part'), '', 'handleChat()', '/chat') + '<div class="h2-card h2-take">'
     + takeRow('events', t('home2.post_event', 'Post an event'), t('home2.post_event_sub', 'Free, and seen by readers worldwide'), 'showEventForm()')
     + takeRow('place', t('home2.add_place', 'Add a place'), t('home2.add_place_sub', 'A school, farm or community'), 'showSubmitForm()')
     + takeRow('pen', t('home2.write', 'Write an article'), t('home2.write_sub', 'A reflection, report or question'), 'showSec(\'blog\')')

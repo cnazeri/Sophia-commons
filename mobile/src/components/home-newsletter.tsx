@@ -67,7 +67,7 @@ export function NewsletterSection({ digest }: { digest: Digest | null }) {
   const open = () => digest && router.push({ pathname: '/article/[id]', params: { id: digest.id } });
   return (
     <Section>
-      <SectionHead title={t('home2.newsletter', 'The newsletter')} />
+      <SectionHead title={t('home2.newsletter', 'The newsletter')} onPress={digest ? open : undefined} />
       <View style={[styles.card, { backgroundColor: c.elevated, borderColor: c.border }]}>
         {digest ? (
           <Pressable onPress={open} accessibilityRole="link" accessibilityLabel={digest.title + '. ' + t('home2.read_issue', "Read this week's issue")}

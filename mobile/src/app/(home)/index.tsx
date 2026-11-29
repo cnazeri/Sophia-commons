@@ -111,7 +111,7 @@ export default function Home() {
 
       {news.length ? (
         <Section>
-          <SectionHead title={t('app.news', 'News')} />
+          <SectionHead title={t('app.news', 'News')} onPress={() => router.push('/events')} />
           {/* One card around the list, as the website's .h2-list; the last row's line is tucked under the edge */}
           <View style={[styles.list, { backgroundColor: c.elevated, borderColor: c.border }]}>
             <View style={{ marginBottom: -1 }}>{news.map((n) => <NewsCard key={n.id} a={n} />)}</View>

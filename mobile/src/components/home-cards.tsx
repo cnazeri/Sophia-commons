@@ -200,7 +200,7 @@ export function TakePartSection() {
   const c = useTheme();
   return (
     <Section>
-      <SectionHead title={t('home2.take_part', 'Take part')} />
+      <SectionHead title={t('home2.take_part', 'Take part')} onPress={() => router.push('/chat')} />
       <View style={[styles.take, { backgroundColor: c.elevated, borderColor: c.border }]}>
         {TAKE_PART.map((x, i) => {
           const title = t(...x.title), sub = t(...x.sub);

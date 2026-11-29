@@ -24,7 +24,14 @@ export function SectionHead({ title, link, onPress }: { title: string; link?: st
   const c = useTheme();
   return (
     <View style={styles.head}>
-      <Text style={[styles.headTitle, { color: c.text, fontFamily: headingFont(title) }]} accessibilityRole="header">{title}</Text>
+      {/* The heading opens its section too, as on the website (owner, 2026-11-29) */}
+      {onPress ? (
+        <Pressable onPress={onPress} hitSlop={10} accessibilityRole="link" style={({ pressed }) => [{ flexShrink: 1, minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.7 : 1 }]}>
+          <Text style={[styles.headTitle, { color: c.text, fontFamily: headingFont(title) }]} accessibilityRole="header">{title}</Text>
+        </Pressable>
+      ) : (
+        <Text style={[styles.headTitle, { color: c.text, fontFamily: headingFont(title) }]} accessibilityRole="header">{title}</Text>
+      )}
       {link && onPress ? (
         <Pressable onPress={onPress} hitSlop={10} accessibilityRole="link" style={styles.headLink}>
           <Text style={[styles.linkText, { color: c.goldText }]}>{link}</Text>
