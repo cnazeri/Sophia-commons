@@ -18,7 +18,7 @@ export default function EventsScreen() {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<EventFilter>('all');
   const [refreshing, setRefreshing] = useState(false);
-  const [view, setView] = useState<'calendar' | 'list'>('calendar');
+  const [view, setView] = useState<'calendar' | 'list'>('list');
   const listRef = useRef<SectionList<EventRow, { title: string; key: string; data: EventRow[] }>>(null);
 
   const load = () => fetchUpcoming()
@@ -46,7 +46,7 @@ export default function EventsScreen() {
       <Wordmark post />
       <H1>{t('app.events_title', 'Events')}</H1>
       <Chips<'calendar' | 'list'> value={view} onChange={setView} items={[
-        { key: 'calendar', label: t('app.view_calendar', 'Calendar') }, { key: 'list', label: t('app.view_list', 'List') }]} />
+        { key: 'list', label: t('app.view_list', 'List') }, { key: 'calendar', label: t('app.view_calendar', 'Calendar') }]} />
       <Chips<EventFilter> value={filter} onChange={setFilter} items={[
         { key: 'all', label: t('app.filter_all', 'All') },
         { key: 'online', label: t('event_detail.online', 'Online') },

@@ -75,10 +75,24 @@ try {
     check(await page.evaluate(() => { const c = document.getElementById('moon-canvas'); if (!c) return false; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0) return true; return false; }), `${vp.name}: moon is drawn`);
     await go('/account');
     check(/Change password/.test(await page.locator('#acc-root').textContent()), `${vp.name}: account settings page works`);
+    // Living profiles (2026-11-30): a member writes one, it waits for review, and the public cannot see it yet
+    await go('/memorial');
+    await page.click('#lp-cta-box .lp-primary');
+    await page.fill('#lp-name', 'Smoke Test Member');
+    await page.fill('#lp-bio', 'A throwaway profile written by the signed-in smoke test.');
+    await page.check('#lp-consent');
+    await page.click('#lp-form button[type=submit]');
+    await page.waitForTimeout(2500);
+    const mine = await (await fetch(SB + '/rest/v1/member_profiles?select=status,full_name&user_id=eq.' + uid, { headers: H })).json();
+    check(mine.length === 1 && mine[0].status === 'pending', `${vp.name}: own living profile saved as pending (${JSON.stringify(mine)})`);
+    check(/waiting for review/.test(await page.locator('#lp-cta-box').textContent()), `${vp.name}: profile page says it is waiting for review`);
+    check(!(await page.locator('#living-profiles .living-card').filter({ hasText: 'Smoke Test Member' }).count()), `${vp.name}: pending profile is not shown publicly`);
+    await fetch(SB + '/rest/v1/member_profiles?user_id=eq.' + uid, { method: 'DELETE', headers: H });
     check(errors.length === 0, `${vp.name}: no JavaScript errors while signed in${errors.length ? ' (' + errors.slice(0, 2).join(' | ') + ')' : ''}`);
     await ctx.close();
   }
 } finally {
+  if (uid) await fetch(SB + '/rest/v1/member_profiles?user_id=eq.' + uid, { method: 'DELETE', headers: H });
   if (uid) await fetch(SB + '/auth/v1/admin/users/' + uid, { method: 'DELETE', headers: H });
   await browser.close();
   if (server) server.close();

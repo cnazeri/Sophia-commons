@@ -2055,7 +2055,11 @@ footer {
 .mc-grid .mc-d.other { color: var(--text-muted); opacity: .35; }
 
 /* A last box alone on its row fills the row instead of leaving a gap (owner, 2026-11-09) */
+#dir-catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
 #dir-catgrid > .dir-card:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+/* Phones: one category per row, so names are not squeezed into narrow columns (owner, 2026-11-30) */
+@media (max-width: 900px) and (min-width: 641px) { #dir-catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #dir-catgrid > .dir-card:last-child:nth-child(3n+1) { grid-column: auto; } #dir-catgrid > .dir-card:last-child:nth-child(2n+1) { grid-column: 1 / -1; } }
+@media (max-width: 640px) { #dir-catgrid { grid-template-columns: minmax(0, 1fr); } #dir-catgrid > .dir-card:last-child { grid-column: auto; } }
 
 /* ── SEMINARS & RETREATS LIST ── */
 .seminars-grid {
@@ -5325,3 +5329,59 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 .h2-title-link:focus-visible { outline: 3px solid var(--focus-ring, var(--gold)); outline-offset: 3px; }
 /* 44px tap area on the heading links without moving the layout */
 .h2-title-link { display: inline-block; padding: 10px 0; margin: -10px 0; }
+
+/* Events list in the redesigned look (owner, 2026-11-30): titles as on the Home cards (Nunito Sans, bold),
+   the date number in the heading font, pictures without a frame. Phones get the list only; the month
+   calendar sits behind "Show the calendar". */
+.evinfo h5 { font-family: 'Nunito Sans', sans-serif; font-weight: 800; font-size: 16px; line-height: 1.3; }
+.evinfo .etag { font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.evinfo .emeta { font-size: 14px; color: var(--text-secondary); line-height: 1.45; }
+.evdate .dy { font-family: var(--h2-head); }
+.evthumb { border: 0; width: 88px; height: 66px; border-radius: 10px; background: var(--surface); }
+#event-list .evrow { gap: 14px; padding: 12px 0; }
+.cal-toggle { display: none; }
+@media (max-width: 768px) {
+  .evthumb { width: 76px; height: 58px; }
+  #center .evinfo h5, #center .evinfo h5 a { font-size: 17px; line-height: 1.3; }
+  #sec-events .calendar-full { display: none; }
+  #sec-events.cal-open .calendar-full { display: block; }
+  .cal-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin: 0 0 12px; border-radius: 99px;
+    border: 1px solid var(--gold); background: transparent; color: var(--gold-text); font: 700 15px 'Nunito Sans', sans-serif; cursor: pointer; }
+  #sec-events.cal-open .cal-toggle { background: var(--gold-light); }
+}
+.mem-group-h { font-family: var(--h2-head); font-size: 22px; font-weight: 700; color: var(--text-primary); margin: 8px 0 6px; }
+
+/* Living profiles on the Profiles page (profiles.js; owner, 2026-11-30) */
+#living-profiles { margin-bottom: 28px; }
+.lp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lp-grid { grid-template-columns: minmax(0, 1fr); } }
+.living-card { text-align: center; padding: 20px 16px; }
+.lp-avatar { width: 90px; height: 90px; border-radius: 50%; background: var(--surface); margin: 0 auto 12px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font: 700 32px var(--h2-head); color: var(--gold-text); }
+.lp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lp-name { font-family: 'Nunito Sans', sans-serif; font-weight: 800; font-size: 17px; margin: 0 0 4px; color: var(--text-primary); }
+.lp-role { font-size: 14px; font-weight: 700; color: var(--gold-text); margin-bottom: 4px; }
+.lp-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.lp-bio { font-size: 14px; color: var(--text-secondary); line-height: 1.55; white-space: pre-line; text-align: left; }
+.lp-site { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--gold-text); }
+.lp-empty { color: var(--text-secondary); font-size: 15px; }
+.lp-cta, .lp-form { background: var(--h2-card); border: 1px solid var(--h2-line); border-radius: 14px; padding: 18px 20px; margin-top: 14px; }
+.lp-cta p { margin: 0 0 12px; color: var(--text-secondary); }
+.lp-status { font-weight: 700; color: var(--text-primary) !important; }
+.lp-form { display: grid; gap: 12px; max-width: 640px; }
+.lp-field { display: grid; gap: 4px; font-size: 14px; font-weight: 700; color: var(--text-secondary); }
+.lp-field input, .lp-field select, .lp-field textarea { font: 400 16px 'Nunito Sans', sans-serif; padding: 10px 12px; border: 1.5px solid var(--border);
+  border-radius: 10px; background: var(--bg); color: var(--text-primary); min-height: 44px; }
+.lp-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text-secondary); }
+.lp-consent input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+.lp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-btn { min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--gold); background: transparent; color: var(--gold-text);
+  font: 700 15px 'Nunito Sans', sans-serif; cursor: pointer; }
+.lp-primary { background: var(--gold); color: var(--on-gold, #1e1810); }
+.lp-danger { border-color: var(--rose, #b5524a); color: var(--rose, #b5524a); }
+.lp-err { color: var(--rose, #b5524a); font-size: 14px; margin: 0; min-height: 1em; }
+
+/* Directory on phones: the search and Near me bar from Home, at the top (owner, 2026-11-30) */
+.dir-topbar { display: none; }
+@media (max-width: 768px) { .dir-topbar { display: block; margin: 4px 0 20px; } }

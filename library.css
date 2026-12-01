@@ -4,12 +4,15 @@
 .lib-skip:focus { left: 12px; top: 12px; background: var(--elevated); padding: 8px 12px; z-index: 10; }
 .lib-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
-.lib-home { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-size: 22px;
-  font-weight: 600; color: var(--text-primary); text-decoration: none; }
-.lib-top nav a { color: var(--gold-text); margin-left: 14px; text-decoration: none; font-size: 14px; }
+/* Header matches the redesigned site (owner, 2026-11-27): logo mark + wordmark in the logo font, headings in Baar Zeitgeist */
+.lib-home { display: flex; align-items: center; gap: 12px; font-family: 'Sophia Commons Display', 'Cormorant Garamond', Georgia, serif; font-size: 24px; letter-spacing: .02em; line-height: 1;
+  font-weight: 400; color: var(--text-primary); text-decoration: none; }
+.lib-top nav a { color: var(--gold-text); margin-left: 16px; text-decoration: none; font-size: 15px;
+  font-family: 'Sophia Commons Display', 'Nunito Sans', sans-serif; letter-spacing: .06em; }
 .lib-top nav a:hover { text-decoration: underline; }
 .lib-main { max-width: 920px; margin: 0 auto; padding: 24px 20px 48px; }
-.lib-main h1 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; margin: 8px 0 8px; line-height: 1.15; }
+.lib-mark { height: 44px; width: auto; display: block; flex-shrink: 0; }
+.lib-main h1 { font-family: var(--h2-head, 'Baar Zeitgeist', Lora, Georgia, serif); font-size: 40px; font-weight: 400; margin: 8px 0 8px; line-height: 1.15; }
 .lib-intro { color: var(--text-secondary); max-width: 720px; }
 .lib-main a { color: var(--gold-text); }
 .lib-search { display: grid; grid-template-columns: 1fr 180px 120px 100px auto; gap: 10px; align-items: end;
@@ -22,7 +25,7 @@
   color: var(--text-secondary); cursor: pointer; }
 .lib-status { color: var(--text-muted); font-size: 14px; margin: 8px 0 12px; }
 .lib-today { margin: 8px 0 24px; padding: 12px 16px; background: var(--gold-light); border-radius: 10px; }
-.lib-today h2, #lib-results h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; margin: 4px 0 8px; }
+.lib-today h2, #lib-results h2 { font-family: var(--h2-head, 'Baar Zeitgeist', Lora, Georgia, serif); font-size: 24px; font-weight: 400; margin: 4px 0 8px; }
 .lib-group { margin: 22px 0; }
 .lib-row { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
 .lib-row:last-child { border-bottom: 0; }
@@ -42,4 +45,15 @@
   .lib-q { grid-column: 1 / -1; }
   .lib-main h1 { font-size: 32px; }
   .lib-top nav a { margin: 0 12px 0 0; }
+}
+/* Phones (owner, 2026-11-30): the header as on the rest of the site (logo only, no link row) and the site's bottom bar */
+#dock a.on { color: var(--gold-text); background: rgba(201,160,53,.16); box-shadow: inset 0 0 0 1px rgba(201,160,53,.28); }
+.lib-top nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 768px) {
+  .lib-top { position: sticky; top: 0; z-index: 900; padding: 8px 16px; min-height: 58px; background: var(--bg); }
+  .lib-top nav { display: none; }
+  .lib-mark { height: 34px; }
+  .lib-home { font-size: 20px; gap: 8px; }
+  .lib-main h1 { font-size: 32px; }
+  .lib-foot { padding-bottom: 110px; }
 }

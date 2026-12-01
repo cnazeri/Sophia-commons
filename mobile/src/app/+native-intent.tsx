@@ -1,12 +1,19 @@
 // Translates sophiacommons.org links into app pages, so a tapped website link opens the right screen:
 //   /event/<id>   -> Events page      /listing/<id or slug> -> Directory page
 //   /article/<id> -> news article     /classified/<id>      -> job page
-//   anything else -> the path as given
+//   an app page (/events, /directory, /saved, ...) -> as given
+//   any other website page (/category/..., /memorial, /library) -> the matching tab, else Home,
+//   so a link never lands on the "Unmatched route" screen
 const MAP: [RegExp, string][] = [
   [/^\/event\/([^/?#]+)/, '/events/'],
   [/^\/listing\/([^/?#]+)/, '/directory/'],
   [/^\/article\/([^/?#]+)/, '/article/'],
   [/^\/classified\/([^/?#]+)/, '/jobs/'],
+];
+const APP_ROOTS = /^\/(events|directory|saved|chat|article|community|day|jobs|media|post|admin)(\/|$|\?)/;
+const SITE_TABS: [RegExp, string][] = [
+  [/^\/(category|region|map)(\/|$)/, '/directory'],
+  [/^\/(calendar|news)(\/|$)/, '/events'],
 ];
 
 export function redirectSystemPath({ path }: { path: string; initial: boolean }): string {
@@ -19,7 +26,9 @@ export function redirectSystemPath({ path }: { path: string; initial: boolean })
       const m = p.match(re);
       if (m) return to + m[1];
     }
-    return p;
+    if (p === '/' || APP_ROOTS.test(p)) return p;
+    for (const [re, to] of SITE_TABS) if (re.test(p)) return to;
+    return '/';
   } catch {
     return '/';
   }

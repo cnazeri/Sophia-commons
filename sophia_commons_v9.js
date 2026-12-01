@@ -1890,7 +1890,7 @@ function _getSecMeta() {
     directory: { title: t('meta.directory_title', "Global Directory | Sophia Commons"), desc: t('meta.directory_desc', 'Interactive map and directory of 430+ anthroposophical organizations across 30+ countries worldwide.') },
     books:     { title: t('meta.books_title', 'Resources | Sophia Commons'), desc: t('meta.books_desc', 'Rudolf Steiner catalog and the top 50 anthroposophical books.') },
     podcasts:  { title: t('meta.podcasts_title', 'Social Media | Sophia Commons'), desc: t('meta.podcasts_desc', 'Anthroposophical podcasts, YouTube channels, archives and media.') },
-    memorial:  { title: t('meta.memorial_title', "In Memoriam | Sophia Commons"), desc: t('meta.memorial_desc', 'Honoring members of the anthroposophical community who have crossed the threshold.') },
+    memorial:  { title: t('meta.memorial_title', "Profiles | Sophia Commons"), desc: t('meta.memorial_desc', 'Honoring members of the anthroposophical community who have crossed the threshold.') },
     marketplace: { title: t('meta.marketplace_title', "Marketplace | Sophia Commons"), desc: t('meta.marketplace_desc', 'Buy, sell, share and swap within the anthroposophical community: books, crafts, biodynamic goods and more.') },
     chat:      { title: t('meta.chat_title', 'Community Chat | Sophia Commons'), desc: t('meta.chat_desc', 'Live conversation rooms for members of the anthroposophical community.') },
     about:     { title: 'About | Sophia Commons', desc: 'Sophia Commons is a free, community-maintained directory for the anthroposophical world.' },
@@ -2025,6 +2025,13 @@ function toggleMobileMenu() {
   _setMobileMenu(!(lb && lb.classList.contains('mobile-open')));
 }
 function closeMobileMenu() { _setMobileMenu(false); }
+// "More" in the bottom bar of the separate pages (/library) comes here as /?menu=1 and opens the menu (owner, 2026-11-30)
+var _openMenuOnLoad = /[?&]menu=1(&|$)/.test(location.search);   // read now: the router may tidy the URL before load
+window.addEventListener('load', function() {
+  if (!_openMenuOnLoad) return;
+  if (/[?&]menu=1/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  if (window.innerWidth <= 768) setTimeout(function() { _setMobileMenu(true); }, 300);   // after the first page has drawn
+});
 // Outside links and email open elsewhere, so close the phone menu behind them
 document.addEventListener('click', function(e) {
   if (e.target.closest && e.target.closest('#leftbar a[target="_blank"], #leftbar a[href^="mailto:"]')) closeMobileMenu();
@@ -2372,6 +2379,7 @@ function applySignedInState() {
   if (typeof organizerAuthChanged === 'function') organizerAuthChanged();
   if (typeof claimAuthChanged === 'function') claimAuthChanged();
   if (typeof savedAuthChanged === 'function') savedAuthChanged();
+  if (typeof profilesAuthChanged === 'function') profilesAuthChanged();
 }
 
 async function doSignOut() {
@@ -2387,6 +2395,7 @@ async function doSignOut() {
   var me = document.getElementById('myevents-link'); if (me) me.style.display = 'none';
   var ac = document.getElementById('account-link'); if (ac) ac.style.display = 'none';
   if (typeof savedAuthChanged === 'function') savedAuthChanged();
+  if (typeof profilesAuthChanged === 'function') profilesAuthChanged();
   showSec('home');
 }
 
@@ -4321,7 +4330,7 @@ async function loadDirectoryFromSupabase() {
     }
 
     let html = '<div id="tag-filter-bar"></div>';
-    html += '<div class="catgrid" style="grid-template-columns:repeat(3,1fr);margin-top:16px;" id="dir-catgrid">';
+    html += '<div class="catgrid" id="dir-catgrid">';   // columns in the CSS: 3 on desktop, 1 on phones (owner, 2026-11-30)
     DIR_CARDS.forEach(function (c, i) {
       var r = results[i];
       if (r.error || !r.count) return;
@@ -5075,7 +5084,8 @@ function _evRowHtml(ev, seriesInfo) {
   var html = '<div class="evrow reveal">';
   html += '<div class="evdate' + (isToday ? ' today' : '') + '"><div class="mo">' + localDate(ev.date, { month: 'short' }) + '</div><div class="dy">' + d.getDate() + '</div></div>';
   if (ev.img && ev.img.src) {
-    html += '<img class="evthumb" src="' + escUrl(_imgSized(ev.img.src, 160)) + '" alt="" loading="lazy" title="' + esc(ev.img.credit || '') + '">';
+    // a picture that fails to load is removed, not left as an empty box (owner, 2026-11-30)
+    html += '<img class="evthumb" src="' + escUrl(_imgSized(ev.img.src, 240)) + '" alt="" loading="lazy" title="' + esc(ev.img.credit || '') + '" onerror="this.remove()">';
   }
   html += '<div class="evinfo"><div class="etag">' + esc(cat.charAt(0).toUpperCase() + cat.slice(1)) + (seriesInfo ? ' &middot; ' + esc(t('events.series', 'series')) : '') + '</div>';
   html += '<h5>' + (ev.id ? '<a href="/event/' + esc(ev.id) + '" onclick="showDetail(\'event\',\'' + escJs(ev.id) + '\');return false;">' + esc(title) + '</a>' : esc(title)) + _evLangTag(ev) + '</h5>';
@@ -5086,6 +5096,16 @@ function _evRowHtml(ev, seriesInfo) {
     html += '<div class="emeta">' + esc(t('events.series_later', 'Later sessions')) + ': ' + seriesInfo.later.map(function(x) { return esc(localDate(x.date, { month: 'short', day: 'numeric' })); }).join(', ') + '</div>';
   }
   return html + '</div>' + (ev.id && typeof scHeart === 'function' ? scHeart('event', ev.id) : '') + '</div>';
+}
+
+// Phones show the events as a list; the month calendar opens with this button (owner, 2026-11-30)
+function toggleEvCalendar() {
+  var sec = document.getElementById('sec-events'), btn = document.getElementById('cal-toggle');
+  if (!sec || !btn) return;
+  var open = sec.classList.toggle('cal-open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? t('events.hide_calendar', 'Hide the calendar') : t('events.show_calendar', 'Show the calendar');
+  if (open) { var c = document.getElementById('cal-full'); if (c) c.classList.add('visible'); }
 }
 
 // ── Events near me: same lookups as the directory's find-near-me ──
@@ -6133,6 +6153,7 @@ function adminSwitchTab(tab) {
   else if (tab === 'events') loadAdminEvents();
   else if (tab === 'jobs') loadAdminJobs();
   else if (tab === 'memorials') loadAdminMemorials();
+  else if (tab === 'liveprofiles' && typeof loadAdminLivingProfiles === 'function') loadAdminLivingProfiles();
   else if (tab === 'newsletter') loadNewsletterSubscriberCount();
   else if (tab === 'reports') loadAdminReports('pending');
   else if (tab === 'traffic') refreshDashboard();
@@ -6740,7 +6761,7 @@ async function loadAdminMemorials() {
         + (submitDate ? '<span style="font-size:11px;color:var(--text-muted);white-space:nowrap;">' + submitDate + '</span>' : '')
         + '</div>'
         + '<div class="admin-meta" style="margin-top:6px;">'
-        + '<span style="background:var(--gold-light);color:var(--gold-text);padding:2px 8px;border-radius:50px;font-size:10px;font-weight:700;">Section: In Memoriam</span>'
+        + '<span style="background:var(--gold-light);color:var(--gold-text);padding:2px 8px;border-radius:50px;font-size:10px;font-weight:700;">Section: Profiles (passed)</span>'
         + (d.years ? '<span><strong>' + t('admin.years_label') + '</strong> ' + adminEsc(d.years) + '</span>' : '')
         + (d.location ? '<span><strong>' + t('admin.location_label') + '</strong> ' + adminEsc(d.location) + '</span>' : '')
         + (d.contact_email ? '<span><strong>' + t('admin.email_label') + '</strong> ' + adminEsc(d.contact_email) + '</span>' : '')
@@ -6816,6 +6837,7 @@ var ADMIN_PENDING = [
   { tab: 'events',    table: 'events',            q: function (x) { return x.eq('needs_review', true).neq('status', 'cancelled'); } },
   { tab: 'jobs',      table: 'listings',          q: function (x) { return x.eq('status', 'draft').eq('category_id', 11); } },
   { tab: 'memorials', table: 'memorials_pending', q: function (x) { return x.eq('status', 'pending'); } },
+  { tab: 'liveprofiles', table: 'member_profiles', q: function (x) { return x.eq('status', 'pending'); } },
   { tab: 'reports',   table: 'reports',           q: function (x) { return x.eq('status', 'pending'); } },
   { tab: 'claims',    table: 'listing_claims',    q: function (x) { return x.eq('status', 'pending'); } },
   { tab: 'digest',    table: 'news',              q: function (x) { return x.eq('status', 'pending').contains('tags', ['weekly-digest']); } },
@@ -6864,8 +6886,7 @@ function highlightAdminTab(tabName, count) {
 }
 
 // ── Outreach queue (Admin > Outreach) ──
-// Never sends: "Open in Gmail" opens a compose window in the owner's personal account.
-var OUTREACH_GMAIL = 'cameron.nazeri@gmail.com';
+// "Open in Gmail" opens a compose window in the signed-in admin's own Google account.
 var _outreachRows = [];
 
 async function loadAdminOutreach() {
@@ -6879,14 +6900,16 @@ async function loadAdminOutreach() {
   var r = await q.limit(500);
   if (r.error) { el.innerHTML = '<div class="admin-empty">Could not load: ' + esc(r.error.message) + '</div>'; return; }
   _outreachRows = r.data || [];
+  var tot = await _sb.from('outreach_queue').select('id', { count: 'exact', head: true }).eq('status', status);
+  var total = Math.max((tot && tot.count) || 0, _outreachRows.length);
   if (!_outreachRows.length) { el.innerHTML = '<div class="admin-empty">Nothing ' + esc(status) + '.</div>'; return; }
   var when = function (iso) { return new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
   var lim = { cap: 99, bulk: 85, sent: 0 };
   try { lim = await _emailLimits(); } catch (e) {}
-  el.innerHTML = '<div class="adm-note">' + _outreachRows.length + ' ' + esc(status) + ' \u00b7 Emails sent today: ' + lim.sent + ' of ' + lim.cap + '. Newsletters and invites stop at ' + lim.bulk + ' a day; the rest waits for the next day.</div>'
-    + (status === 'queued' ? _outreachBulkHtml(_outreachRows.length) : '')
+  el.innerHTML = '<div class="adm-note">' + total + ' ' + esc(status) + (total > _outreachRows.length ? ' (showing the first ' + _outreachRows.length + ')' : '') + ' \u00b7 Emails sent today: ' + lim.sent + ' of ' + lim.cap + '. Newsletters and invites stop at ' + lim.bulk + ' a day; the rest waits for the next day.</div>'
+    + (status === 'queued' ? _outreachBulkHtml(total) : '')
     + _outreachRows.map(function (o, i) {
-    var gmail = 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(OUTREACH_GMAIL) + '&view=cm&fs=1&to=' + encodeURIComponent(o.to_email)
+    var gmail = 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(((window._supabaseUser || {}).email) || '0') + '&view=cm&fs=1&to=' + encodeURIComponent(o.to_email)
       + '&su=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.body);
     var acts;
     if (o.status === 'queued') {
@@ -6948,15 +6971,25 @@ async function scheduleAllOutreach() {
   var start = (document.getElementById('ob-start') || {}).value, per = parseInt((document.getElementById('ob-perday') || {}).value, 10) || 50;
   var weekdays = (document.getElementById('ob-weekdays') || {}).checked, st = document.getElementById('ob-status');
   if (!start || !_outreachRows.length) return;
-  if (!confirm('Approve all ' + _outreachRows.length + ' queued emails to send from hello@sophiacommons.org, ' + per + ' a day from ' + start + '?')) return;
+  // The list shows 500 at most: fetch every queued id so "all" really means all (owner, 2026-11-30: 207 were left behind)
+  var ids = [], from = 0;
+  while (true) {
+    var pg = await _sb.from('outreach_queue').select('id').eq('status', 'queued').order('created_at', { ascending: true }).range(from, from + 999);
+    if (pg.error) { scNotify('Could not load the queue: ' + pg.error.message); return; }
+    ids = ids.concat((pg.data || []).map(function (x) { return x.id; }));
+    if (!pg.data || pg.data.length < 1000) break;
+    from += 1000;
+  }
+  if (!ids.length) return;
+  if (!confirm('Approve all ' + ids.length + ' queued emails to send from hello@sophiacommons.org, ' + per + ' a day from ' + start + '?')) return;
   var day = new Date(start + 'T00:00:00'), done = 0, slot = 0, gap = Math.floor(6 * 60 / per);   // minutes between emails in the 10:00 to 16:00 window
-  for (var i = 0; i < _outreachRows.length; i++) {
+  for (var i = 0; i < ids.length; i++) {
     while (weekdays && (day.getDay() === 0 || day.getDay() === 6)) day = new Date(day.getTime() + 864e5);
     var at = new Date(day.getTime()); at.setHours(10, 0, 0, 0); at = new Date(at.getTime() + slot * gap * 6e4);
     var r = await _sb.from('outreach_queue').update({ status: 'scheduled', send_at: at.toISOString(), approved_at: new Date().toISOString(), last_error: null })
-      .eq('id', _outreachRows[i].id).eq('status', 'queued');
+      .eq('id', ids[i]).eq('status', 'queued');
     if (!r.error) done++;
-    if (st) st.textContent = 'Scheduled ' + done + ' of ' + _outreachRows.length + '...';
+    if (st) st.textContent = 'Scheduled ' + done + ' of ' + ids.length + '... (keep this page open)';
     if (++slot >= per) { slot = 0; day = new Date(day.getTime() + 864e5); }
   }
   scNotify('Scheduled ' + done + ' emails.');
@@ -10499,8 +10532,9 @@ document.addEventListener('DOMContentLoaded', renderHeroDate);
 window.addEventListener('i18n-ready', renderHeroDate);   // i18n.js fires this after each language loads
 
 // Home's search box uses the site search (the same one as the menu's search field)
-function heroSearch() {
-  var v = (document.getElementById('hero-search') || {}).value || '';
+// inputId: Home's box by default, or the Directory page's own bar on phones ('dir-top-search', owner 2026-11-30)
+function heroSearch(inputId) {
+  var v = (document.getElementById(inputId || 'hero-search') || {}).value || '';
   var inp = document.getElementById('searchinput');
   if (!inp || !v.trim()) return;
   inp.value = v.trim();
@@ -10508,8 +10542,8 @@ function heroSearch() {
 }
 
 // Near me: open the Directory and center its map on the visitor (the browser asks first; nothing is stored)
-function heroNear() {
-  var st = document.getElementById('hh-near-status');
+function heroNear(statusId) {
+  var st = document.getElementById(statusId || 'hh-near-status');
   if (!navigator.geolocation) { if (st) st.textContent = t('dir.geo_unsupported', 'Your browser cannot share its location. Type a town instead.'); return; }
   if (st) st.textContent = t('dir.geo_asking', 'Asking your browser for your location...');
   navigator.geolocation.getCurrentPosition(function (pos) {

@@ -26,7 +26,7 @@ export function kindDefs(): KindDef[] {
       table: 'events', q: (x) => x.eq('needs_review', true).neq('status', 'cancelled') },
     { kind: 'jobs', inApp: true, icon: 'briefcase', title: t('app.admin_k_jobs', 'Jobs'),
       table: 'listings', q: (x) => x.eq('status', 'draft').eq('category_id', 11) },
-    { kind: 'memorials', inApp: true, icon: 'memorial', title: t('app.admin_k_memorials', 'Memorials'),
+    { kind: 'memorials', inApp: true, icon: 'memorial', title: t('app.admin_k_memorials', 'Profiles'),
       table: 'memorials_pending', q: (x) => x.eq('status', 'pending') },
     { kind: 'reports', inApp: true, icon: 'flag', title: t('app.admin_k_reports', 'Reports'),
       table: 'reports', q: (x) => x.eq('status', 'pending') },

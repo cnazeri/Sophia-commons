@@ -54,7 +54,7 @@ const SECTIONS = [
   ['blog', 'Blog', 'Articles and reflections from the anthroposophical community.'],
   ['resources', 'Resources', 'Rudolf Steiner\'s works by GA number and the top 50 anthroposophical books, with free online texts.'],
   ['podcasts', 'Social Media', 'Anthroposophical YouTube channels, podcasts and media, refreshed daily.'],
-  ['memorial', 'In Memoriam', 'Remembering members of the anthroposophical community.'],
+  ['memorial', 'Profiles', 'Profiles of people in anthroposophy and The Christian Community, living and passed.'],
   ['eldercare', 'Eldercare', 'Anthroposophical eldercare, senior living and nursing care.'],
   ['about', 'About', 'Sophia Commons is a free directory and resource hub for the anthroposophical community.'],
 ];
