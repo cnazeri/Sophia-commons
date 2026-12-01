@@ -93,11 +93,47 @@ try {
     check(/waiting for review/.test(await page.locator('#lp-cta-box').textContent()), `${vp.name}: profile page says it is waiting for review`);
     check(!(await page.locator('#living-profiles .living-card').filter({ hasText: 'Smoke Test Member' }).count()), `${vp.name}: pending profile is not shown publicly`);
     await fetch(SB + '/rest/v1/member_profiles?user_id=eq.' + uid, { method: 'DELETE', headers: H });
+    // Submit a Listing (2026-11-30): members only; saved with the account and its email, no email box
+    await go('/');
+    await page.evaluate(() => showSubmitForm());
+    check(await page.locator('#submit-overlay').isVisible() && !(await page.locator('#sl-email').count()), `${vp.name}: listing form opens for a member, without an email box`);
+    await page.fill('#sl-name', 'Smoke Test Listing ' + vp.name);
+    await page.selectOption('#sl-cat', { index: 2 });
+    await page.setInputFiles('#sl-img', { name: 'logo.png', mimeType: 'image/png',
+      buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64') });
+    await page.click('#submit-box .btn-primary');
+    await page.waitForTimeout(4000);
+    const lp = await (await fetch(SB + '/rest/v1/listings_pending?select=id,contact_email,photo_url,source&submitted_by=eq.' + uid, { headers: H })).json();
+    check(lp.length === 1 && lp[0].contact_email === email && lp[0].source === 'web' && (lp[0].photo_url || '').includes('/post-images/' + uid + '/listing-'),
+      `${vp.name}: listing saved with the member's account, email and picture`);
+    for (const x of lp) if (x.photo_url) await fetch(SB + '/storage/v1/object/post-images/' + x.photo_url.split('/post-images/')[1], { method: 'DELETE', headers: H });
+    await fetch(SB + '/rest/v1/listings_pending?submitted_by=eq.' + uid, { method: 'DELETE', headers: H });
+    // Board post with a picture (2026-11-30): uploaded to the member's own folder, shown on the post and in the list
+    await go('/chat');
+    await page.evaluate(() => boardNew());
+    await page.fill('#bd-title', 'Smoke test picture post');
+    await page.fill('#bd-body', 'A throwaway post written by the signed-in smoke test.');
+    await page.setInputFiles('#bd-img', { name: 'pic.png', mimeType: 'image/png',
+      buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64') });
+    check(await page.locator('#bd-img-prev img').count() === 1, `${vp.name}: board form previews the chosen picture`);
+    await page.click('#bd-post-btn');
+    await page.waitForTimeout(4000);
+    const bp = await (await fetch(SB + '/rest/v1/board_posts?select=id,image_url&user_id=eq.' + uid, { headers: H })).json();
+    const pic = (bp[0] || {}).image_url || '';
+    check(bp.length === 1 && pic.includes('/post-images/' + uid + '/board-') && (await fetch(pic)).ok, `${vp.name}: board picture uploaded to the member's own folder`);
+    check(await page.locator('.bd-post .bd-post-pic img').count() === 1, `${vp.name}: board post shows its picture`);
+    const foreign = await page.evaluate(async () => (await _sb.from('board_posts').insert({ topic: 'general', title: 'Smoke foreign picture', body: 'x',
+      image_url: 'https://bnrvgitzbpocratvszgk.supabase.co/storage/v1/object/public/post-images/00000000-0000-0000-0000-000000000000/x.jpg' })).error ? 'refused' : 'saved');
+    check(foreign === 'refused', `${vp.name}: a picture from someone else's folder is refused (${foreign})`);
+    if (pic) await fetch(SB + '/storage/v1/object/post-images/' + pic.split('/post-images/')[1], { method: 'DELETE', headers: H });
+    await fetch(SB + '/rest/v1/board_posts?user_id=eq.' + uid, { method: 'DELETE', headers: H });
     check(errors.length === 0, `${vp.name}: no JavaScript errors while signed in${errors.length ? ' (' + errors.slice(0, 2).join(' | ') + ')' : ''}`);
     await ctx.close();
   }
 } finally {
   if (uid) await fetch(SB + '/rest/v1/member_profiles?user_id=eq.' + uid, { method: 'DELETE', headers: H });
+  if (uid) await fetch(SB + '/rest/v1/board_posts?user_id=eq.' + uid, { method: 'DELETE', headers: H });
+  if (uid) await fetch(SB + '/rest/v1/listings_pending?submitted_by=eq.' + uid, { method: 'DELETE', headers: H });
   if (uid) await fetch(SB + '/auth/v1/admin/users/' + uid, { method: 'DELETE', headers: H });
   await browser.close();
   if (server) server.close();

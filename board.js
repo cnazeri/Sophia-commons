@@ -75,6 +75,7 @@ function _bdCard(p) {
   return '<article class="bd-card" tabindex="0" onclick="boardOpen(\'' + escJs(p.id) + '\')" onkeydown="if(event.key===\'Enter\')boardOpen(\'' + escJs(p.id) + '\')">'
     + '<div class="bd-meta"><span class="bd-topic">' + esc(_bdTopicName(p.topic)) + '</span>' + esc(p.username) + ' &middot; ' + esc(_bdAgo(p.created_at)) + '</div>'
     + '<h3>' + esc(p.title) + '</h3><p class="bd-excerpt">' + esc(p.body) + '</p>'
+    + (p.image_url ? '<img class="bd-card-pic" src="' + escUrl(_imgSized(p.image_url, 720)) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
     + '<div class="bd-count">' + _bdIcon() + esc(p.comment_count === 1 ? _bdT('one_comment', '1 comment') : _bdT('n_comments', '{n} comments').replace('{n}', p.comment_count)) + '</div></article>';
 }
 function _bdIcon() { return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'; }
@@ -87,7 +88,7 @@ async function _bdDrawList() {
     + (_bd.topic !== 'all' ? '<p class="bd-archive-link"><a href="#" onclick="boardArchive();return false;">' + esc(_bdT('earlier', 'Earlier chat in this topic')) + ' &rarr;</a></p>' : '');
   try {
     var blocked = await _bdLoadBlocked();
-    var q = _sb.from('board_posts').select('id, user_id, username, topic, title, body, comment_count, last_activity, created_at')
+    var q = _sb.from('board_posts').select('id, user_id, username, topic, title, body, comment_count, last_activity, created_at, image_url')
       .order('last_activity', { ascending: false }).limit(BOARD_PAGE);
     if (_bd.topic !== 'all') q = q.eq('topic', _bd.topic);
     var r = await q;
@@ -111,6 +112,8 @@ function _bdDrawNew() {
         return '<option value="' + esc(x[0]) + '"' + (x[0] === topic ? ' selected' : '') + '>' + esc(_bdTopicName(x[0])) + '</option>'; }).join('') + '</select>'
     + '<label for="bd-title">' + esc(_bdT('post_title', 'Title')) + '</label><input id="bd-title" maxlength="' + BOARD_TITLE_MAX + '" placeholder="' + esc(_bdT('title_ph', 'What is it about?')) + '">'
     + '<label for="bd-body">' + esc(_bdT('post_body', 'Your post')) + '</label><textarea id="bd-body" rows="8" maxlength="' + BOARD_BODY_MAX + '" placeholder="' + esc(_bdT('body_ph', 'Write your question, idea or news...')) + '"></textarea>'
+    + '<label for="bd-img">' + esc(_bdT('img_label', 'Picture (optional)')) + '</label>'
+    + '<input type="file" id="bd-img" accept="image/jpeg,image/png,image/webp" onchange="boardPreviewImage(this)"><div id="bd-img-prev" class="bd-img-prev"></div>'
     + '<p class="bd-note">' + esc(_bdT('rules', 'Be kind. Posts appear right away; members can report anything that breaks the community guidelines.')) + '</p>'
     + '<p id="bd-form-msg" class="bd-msg" role="status"></p>'
     + '<button type="button" class="bd-btn gold" id="bd-post-btn" onclick="boardSubmitPost()">' + esc(_bdT('post_btn', 'Post')) + '</button></div>';
@@ -140,7 +143,9 @@ async function _bdDrawPost(id) {
     var comments = (both[1].data || []).filter(function (c) { return !blocked.has(c.user_id); });
     root.innerHTML = '<p class="bd-back"><a href="#" onclick="boardBack();return false;">&larr; ' + esc(_bdT('back', 'Back to the board')) + '</a></p>'
       + '<article class="bd-post"><div class="bd-meta"><span class="bd-topic">' + esc(_bdTopicName(p.topic)) + '</span>' + esc(p.username) + ' &middot; ' + esc(_bdAgo(p.created_at)) + '</div>'
-      + '<h2>' + esc(p.title) + '</h2><div class="bd-body">' + esc(p.body) + '</div>' + _bdActions('post', p) + '</article>'
+      + '<h2>' + esc(p.title) + '</h2><div class="bd-body">' + esc(p.body) + '</div>'
+      + (p.image_url ? '<a class="bd-post-pic" href="' + escUrl(p.image_url) + '" target="_blank" rel="noopener"><img src="' + escUrl(_imgSized(p.image_url, 1200)) + '" alt="' + esc(_bdT('img_alt', 'Picture with the post')) + '" loading="lazy" onerror="this.parentNode.remove()"></a>' : '')
+      + _bdActions('post', p) + '</article>'
       + '<h3 class="bd-ch">' + esc(_bdT('comments', 'Comments')) + ' <span>' + comments.length + '</span></h3>'
       + '<div class="bd-comments">' + (comments.length ? comments.map(function (c) {
           return '<div class="bd-comment"><div class="bd-av" aria-hidden="true">' + esc((c.username || '?').charAt(0).toUpperCase()) + '</div><div>'
@@ -197,8 +202,14 @@ async function boardSubmitPost() {
   if (title.length < 3) return _bdSay('bd-form-msg', _bdT('title_short', 'Please give your post a title (at least 3 letters).'));
   if (!body) return _bdSay('bd-form-msg', _bdT('body_empty', 'Please write something in your post.'));
   var btn = document.getElementById('bd-post-btn'); btn.disabled = true;
+  var fileEl = document.getElementById('bd-img'), file = fileEl && fileEl.files && fileEl.files[0], imageUrl = null;
+  if (file) {
+    _bdSay('bd-form-msg', _bdT('img_uploading', 'Uploading the picture...'));
+    try { imageUrl = await _bdUploadImage(file); }
+    catch (e) { btn.disabled = false; return _bdSay('bd-form-msg', _bdT('img_error', 'The picture could not be uploaded. Use a JPG, PNG or WebP under 5 MB, or post without it.')); }
+  }
   try {
-    var r = await _sb.from('board_posts').insert({ topic: topic, title: title.slice(0, BOARD_TITLE_MAX), body: body.slice(0, BOARD_BODY_MAX) }).select('id').single();
+    var r = await _sb.from('board_posts').insert({ topic: topic, title: title.slice(0, BOARD_TITLE_MAX), body: body.slice(0, BOARD_BODY_MAX), image_url: imageUrl }).select('id').single();
     if (r.error) throw r.error;
     _bd.topic = topic;
     boardOpen(r.data.id);
@@ -206,6 +217,20 @@ async function boardSubmitPost() {
     btn.disabled = false;
     _bdSay('bd-form-msg', _bdT('post_error', 'Your post could not be saved. Please try again.'));
   }
+}
+
+// A picture on a post (owner, 2026-11-30): scUploadImage (sophia_commons_v9.js) shrinks it and saves it in the
+// member's own post-images folder; the database checks the address too
+async function _bdUploadImage(file) { return scUploadImage(file, 'board'); }
+function boardPreviewImage(input) {
+  var box = document.getElementById('bd-img-prev'), f = input.files && input.files[0];
+  if (!box) return;
+  if (box.dataset.url) { URL.revokeObjectURL(box.dataset.url); delete box.dataset.url; }
+  box.innerHTML = '';
+  if (!f) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { input.value = ''; _bdSay('bd-form-msg', _bdT('img_error', 'The picture could not be uploaded. Use a JPG, PNG or WebP under 5 MB, or post without it.')); return; }
+  var url = URL.createObjectURL(f); box.dataset.url = url;
+  box.innerHTML = '<img src="' + url + '" alt=""><button type="button" class="bd-btn" onclick="var i=document.getElementById(\'bd-img\');i.value=\'\';boardPreviewImage(i)">' + esc(_bdT('img_remove', 'Remove picture')) + '</button>';
 }
 
 async function boardSubmitComment(postId) {

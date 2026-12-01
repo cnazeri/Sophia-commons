@@ -2219,6 +2219,7 @@ document.addEventListener('DOMContentLoaded', function() {
 var _modalReturnFocus = null;
 function openModal() {
   _modalReturnFocus = document.activeElement;
+  _authShowForm();
   document.getElementById('modal-overlay').classList.add('open');
   setTimeout(() => document.getElementById('login-email').focus(), 80);
 }
@@ -2302,6 +2303,8 @@ function toggleAuthMode(e) {
     document.getElementById('toggle-signup').style.display = 'none';
     document.getElementById('toggle-signin').style.display = 'inline';
     document.getElementById('modal-nl-note').style.display = 'flex';
+    document.getElementById('pass-hint').hidden = false;
+    document.getElementById('login-pass').setAttribute('autocomplete', 'new-password');
   } else {
     authMode = 'signin';
     document.getElementById('modal-title').textContent = t('modal.title_signin');
@@ -2310,7 +2313,44 @@ function toggleAuthMode(e) {
     document.getElementById('toggle-signup').style.display = 'inline';
     document.getElementById('toggle-signin').style.display = 'none';
     document.getElementById('modal-nl-note').style.display = 'none';
+    document.getElementById('pass-hint').hidden = true;
+    document.getElementById('login-pass').setAttribute('autocomplete', 'current-password');
   }
+}
+function togglePassShow() {
+  var i = document.getElementById('login-pass'), b = document.getElementById('pass-show'), show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  b.textContent = show ? t('auth.hide', 'Hide') : t('auth.show', 'Show');
+  b.setAttribute('aria-pressed', show ? 'true' : 'false');
+}
+function _authShowForm() {
+  var sent = document.getElementById('auth-sent'), wrap = document.getElementById('auth-form-wrap');
+  if (sent) sent.hidden = true;
+  if (wrap) wrap.hidden = false;
+}
+var _authSentTo = '';
+function _authShowSent(email) {
+  _authSentTo = email;
+  document.getElementById('auth-sent-text').textContent = t('auth.sent_text', 'We sent a link to {email}. Click it and you are signed in. Your account is ready right after.').replace('{email}', email);
+  document.getElementById('auth-form-wrap').hidden = true;
+  document.getElementById('auth-sent').hidden = false;
+  document.getElementById('modal-title').textContent = t('auth.almost', 'Almost there');
+  document.getElementById('modal-desc').textContent = '';
+}
+async function authResend() {
+  var b = document.getElementById('auth-resend');
+  if (!_authSentTo || !sbReady()) return;
+  b.disabled = true;
+  var r = await _sb.auth.resend({ type: 'signup', email: _authSentTo, options: { emailRedirectTo: 'https://sophiacommons.org/' } });
+  b.textContent = r.error ? t('auth.resend_wait', 'Please wait a minute, then try again.') : t('auth.resent', 'Sent again. Check your inbox.');
+  setTimeout(function () { b.disabled = false; b.textContent = t('auth.resend', 'Send the email again'); }, 60000);
+}
+function authBackToForm(e) {
+  if (e) e.preventDefault();
+  _authShowForm();
+  document.getElementById('modal-title').textContent = t('modal.title_signup');
+  document.getElementById('modal-desc').textContent = t('modal.desc_signup');
+  document.getElementById('login-email').focus();
 }
 
 async function doSignIn() {
@@ -2350,17 +2390,30 @@ async function doSignIn() {
   btn.textContent = authMode === 'signin' ? t('modal.btn_signin') : t('modal.btn_signup');
 
   if (result.error) {
-    errEl.textContent = /not confirmed/i.test(result.error.message)
-      ? t('auth.not_confirmed', 'Please confirm your email first. Check your inbox for the link we sent.')
-      : result.error.message;
+    var m = result.error.message || '';
+    if (/not confirmed/i.test(m)) { _authShowSent(email); return; }   // signed up earlier, link not clicked yet: offer to resend
+    if (/already registered|already exists/i.test(m)) {
+      if (authMode === 'signup') toggleAuthMode();
+      errEl.textContent = t('auth.already', 'There is already an account with this email. Sign in with your password, or use Forgot password.');
+    } else if (/invalid login credentials/i.test(m)) {
+      errEl.textContent = t('auth.wrong_pass', 'That email and password do not match. Try again, or use Forgot password.');
+    } else errEl.textContent = m;
     errEl.style.display = 'block';
     return;
   }
 
   // Email confirmation is on: sign-up returns no session until the link in the email is clicked.
+  // An address that already has an account also comes back with no session and no identities.
   if (authMode === 'signup' && !result.data.session) {
-    errEl.textContent = t('auth.check_email', 'Account created. Check your email and click the confirmation link, then sign in.');
-    errEl.style.display = 'block';
+    var ids = result.data.user && result.data.user.identities;
+    if (ids && !ids.length) {
+      toggleAuthMode();
+      errEl.textContent = t('auth.already', 'There is already an account with this email. Sign in with your password, or use Forgot password.');
+      errEl.style.display = 'block';
+      return;
+    }
+    document.getElementById('login-pass').value = '';
+    _authShowSent(email);
     return;
   }
 
@@ -2389,6 +2442,7 @@ function applySignedInState() {
   if (typeof claimAuthChanged === 'function') claimAuthChanged();
   if (typeof savedAuthChanged === 'function') savedAuthChanged();
   if (typeof profilesAuthChanged === 'function') profilesAuthChanged();
+  _resumeAfterSignIn();
 }
 
 async function doSignOut() {
@@ -3676,10 +3730,69 @@ function renderMarkers(filter) {
 function filterMap() { renderMarkers(document.getElementById('map-filter').value); }
 
 // ── SUBMIT LISTING ──
+// Adding a listing needs an account (owner, 2026-11-30): signed-out visitors get the sign-up form first, and the
+// listing form opens once they are signed in (also after confirming their email, via a note kept for a day)
+var SC_AFTER_SIGNIN = 'sc_after_signin';
 function showSubmitForm() {
+  if (!signedIn || !window._supabaseUser) {
+    try { localStorage.setItem(SC_AFTER_SIGNIN, JSON.stringify({ what: 'listing', at: Date.now() })); } catch (e) {}
+    if (authMode === 'signin') toggleAuthMode();
+    openModal();
+    var d = document.getElementById('modal-desc');
+    if (d) d.textContent = t('submit.account_first', 'Create a free account first (or sign in). Your listing form opens right after.');
+    return;
+  }
+  var who = document.getElementById('sl-who');
+  if (who) who.textContent = t('submit.contact_note', 'We will contact you at {email} if we have a question. It is not shown publicly.').replace('{email}', window._supabaseUser.email || '');
   document.getElementById('submit-overlay').style.display = 'flex';
   setTimeout(() => document.getElementById('sl-name').focus(), 80);
 }
+// After sign-in: open what the visitor was about to do before they had an account
+function _resumeAfterSignIn() {
+  var raw = null;
+  try { raw = localStorage.getItem(SC_AFTER_SIGNIN); localStorage.removeItem(SC_AFTER_SIGNIN); } catch (e) { return; }
+  if (!raw) return;
+  try { var x = JSON.parse(raw); if (x && x.what === 'listing' && Date.now() - x.at < 864e5) setTimeout(showSubmitForm, 300); } catch (e) {}
+}
+function slPreviewImage(input) {
+  var box = document.getElementById('sl-img-prev'), f = input.files && input.files[0];
+  if (!box) return;
+  if (box.dataset.url) { URL.revokeObjectURL(box.dataset.url); delete box.dataset.url; }
+  box.innerHTML = '';
+  if (!f) return;
+  if (!scImageOk(f)) { input.value = ''; _formMsg('sl-err', t('submit.img_error', 'Use a JPG, PNG or WebP picture under 5 MB, or leave it out.')); return; }
+  var url = URL.createObjectURL(f); box.dataset.url = url;
+  box.innerHTML = '<img src="' + url + '" alt=""><button type="button" class="bd-btn" onclick="var i=document.getElementById(\'sl-img\');i.value=\'\';slPreviewImage(i)">' + esc(t('submit.img_remove', 'Remove picture')) + '</button>';
+}
+// A member's picture (board posts, listings; owner 2026-11-30): shrunk in the browser to at most 1600 px and saved as
+// JPEG in the member's own post-images folder (the bucket allows only that folder, jpg/png/webp, 5 MB). Returns its address.
+var SC_IMG_PX = 1600, SC_IMG_MAX = 5 * 1024 * 1024;
+function _scShrink(file) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var k = Math.min(1, SC_IMG_PX / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('unreadable')); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('not a picture')); };
+    img.src = url;
+  });
+}
+function scImageOk(file) { return !!file && /^image\/(jpeg|png|webp)$/.test(file.type) && file.size <= 4 * SC_IMG_MAX; }
+async function scUploadImage(file, prefix) {
+  var u = window._supabaseUser;
+  if (!u || !scImageOk(file)) throw new Error('bad file');
+  var blob = await _scShrink(file);
+  if (blob.size > SC_IMG_MAX) throw new Error('too big');
+  var path = u.id + '/' + prefix + '-' + Date.now() + '.jpg';
+  var up = await _sb.storage.from('post-images').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+  if (up.error) throw up.error;
+  return _sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
+}
+
 // Choosing "Event" in the listing form's category list opens the event form instead (owner, 2026-11-01)
 document.addEventListener('change', function (e) {
   if (!e.target || e.target.id !== 'sl-cat' || e.target.value !== '__event') return;
@@ -3715,8 +3828,9 @@ async function submitListing(btn) {
   if (rawUrl && !url) { _formMsg('sl-err', 'Please enter a valid website address (for example https://example.org).'); return; }
   const loc = document.getElementById('sl-loc').value.trim() || null;
   const description = document.getElementById('sl-desc').value.trim() || null;
-  const contact_email = document.getElementById('sl-email').value.trim() || null;
-  if (contact_email && !_isEmail(contact_email)) { _formMsg('sl-err', 'Please enter a valid email address.'); return; }
+  if (!signedIn || !window._supabaseUser) { document.getElementById('submit-overlay').style.display = 'none'; showSubmitForm(); return; }
+  const contact_email = window._supabaseUser.email || null;
+  const imgEl = document.getElementById('sl-img'), imgFile = imgEl && imgEl.files && imgEl.files[0];
   if (!sbReady()) { _formMsg('sl-err', 'We could not reach the server. Please check your connection and try again.'); return; }
 
   if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
@@ -3724,14 +3838,20 @@ async function submitListing(btn) {
     // Submissions go to the moderation queue. (The previous "auto-approve" insert into
     // directory_entries never succeeded: it omitted the required user_id, and anonymous
     // visitors cannot insert there, so every submission was silently lost.)
+    var photo_url = null;
+    if (imgFile) {
+      try { photo_url = await scUploadImage(imgFile, 'listing'); }
+      catch (e) { _formMsg('sl-err', t('submit.img_error', 'Use a JPG, PNG or WebP picture under 5 MB, or leave it out.')); return; }
+    }
     var res = await _sb.from('listings_pending').insert({
       name: name, url: url, category: cat, location: loc,
-      description: description, contact_email: contact_email,
-      status: 'pending'
+      description: description, contact_email: contact_email, photo_url: photo_url,
+      status: 'pending', source: 'web'
     });
     if (res.error) throw res.error;
     document.getElementById('sl-ok').style.display = 'block';
-    ['sl-name','sl-url','sl-loc','sl-desc','sl-email'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = ''; });
+    ['sl-name','sl-url','sl-loc','sl-desc','sl-img'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = ''; });
+    var prev = document.getElementById('sl-img'); if (prev) slPreviewImage(prev);
     setTimeout(() => { document.getElementById('submit-overlay').style.display = 'none'; document.getElementById('sl-ok').style.display = 'none'; }, 2800);
   } catch(e) {
     console.warn('Listing submit failed:', e);

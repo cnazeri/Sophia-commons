@@ -1,7 +1,9 @@
-// Suggest a place for the directory. No account needed; it goes to the owner's review queue (Admin > Pending Listings).
+// Suggest a place for the directory. Members only (owner, 2026-11-30: create an account, then the listing); it goes to
+// the owner's review queue (Admin > Pending Listings) with the member's account email for questions.
 import { router } from 'expo-router';
 import { useState } from 'react';
 
+import { AuthForm } from '@/components/auth-form';
 import { Button } from '@/components/button';
 import { Chips } from '@/components/chips';
 import { Field, FormMessage, Label } from '@/components/form';
@@ -11,10 +13,10 @@ import { useAuth } from '@/lib/auth';
 import { CATEGORIES } from '@/lib/directory';
 import type { Picked } from '@/lib/images';
 import { t } from '@/lib/i18n';
-import { isEmail, postPlace, webUrl } from '@/lib/post';
+import { postPlace, webUrl } from '@/lib/post';
 
 export default function PostPlace() {
-  const [f, setF] = useState({ name: '', category: '', url: '', location: '', description: '', email: '' });
+  const [f, setF] = useState({ name: '', category: '', url: '', location: '', description: '' });
   const [err, setErr] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -23,6 +25,15 @@ export default function PostPlace() {
   const [img, setImg] = useState<Picked | null>(null);
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
 
+  if (!session) {
+    return (
+      <Screen title={t('app.post_place', 'Suggest a place')} underHeader>
+        <Body muted>{t('app.place_account_first', 'Create a free account first (or sign in). The form for your place opens right after. It is the same account as on sophiacommons.org.')}</Body>
+        <AuthForm chatIntro={false} initialMode="signup" />
+      </Screen>
+    );
+  }
+
   const send = async () => {
     const url = webUrl(f.url);
     const e: Record<string, string> = {};
@@ -30,13 +41,13 @@ export default function PostPlace() {
     if (!f.category) e.category = t('app.err_category', 'Please choose a category.');
     if (url === null) e.url = t('app.err_url', 'Please enter a web address, for example example.org');
     if (!f.location.trim()) e.location = t('app.err_location', 'Please give the city, state and country.');
-    if (f.email && !isEmail(f.email.trim())) e.email = t('app.err_email', 'Please enter a valid email address.');
     setErr(e);
     if (Object.keys(e).length) { setMsg({ text: t('app.err_check', 'Please check the fields marked in red.'), error: true }); return; }
     setBusy(true); setMsg(null);
     try {
       const label = CATEGORIES.find((x) => x.key === f.category)?.label || f.category;
-      await postPlace({ ...f, name: f.name.trim(), category: label, url: url || '', location: f.location.trim(), email: f.email.trim() }, img, session);
+      if (!session) return;
+      await postPlace({ ...f, name: f.name.trim(), category: label, url: url || '', location: f.location.trim(), email: session.user.email || '' }, img, session);
       setDone(true);
       setMsg({ text: t('app.place_sent', 'Thank you. We will check the place and add it to the directory, usually within a few days.') });
     } catch (x) {
@@ -56,12 +67,8 @@ export default function PostPlace() {
         autoCapitalize="none" autoCorrect={false} keyboardType="url" maxLength={500} />
       <Field label={t('app.f_description', 'Description')} value={f.description} onChange={set('description')} multiline maxLength={5000}
         hint={t('app.f_description_hint', 'What it is and what it offers, in a few sentences.')} />
-      {session
-        ? <ImageField label={t('app.img_place', 'Photo (optional)')} hint={t('app.img_place_hint', 'A photo of the place, or its logo.')} value={img} onChange={setImg} />
-        : <Body muted>{t('app.img_place_signin', 'Signed-in members can add a photo too.')}</Body>}
-      <Field label={t('app.f_your_email', 'Your email (optional)')} value={f.email} onChange={set('email')} error={err.email}
-        hint={t('app.f_your_email_hint', 'Only so we can ask you a question. It is not shown.')}
-        autoCapitalize="none" autoCorrect={false} keyboardType="email-address" maxLength={254} />
+      <ImageField label={t('app.img_place', 'Photo (optional)')} hint={t('app.img_place_hint', 'A photo of the place, or its logo.')} value={img} onChange={setImg} />
+      <Body muted>{t('app.place_contact_note', 'We will contact you at {email} if we have a question. It is not shown publicly.', { email: session.user.email || '' })}</Body>
       {msg ? <FormMessage text={msg.text} error={msg.error} /> : null}
       {done
         ? <Button label={t('app.done', 'Done')} onPress={() => router.back()} />

@@ -1,6 +1,7 @@
 // Board > a post: the full post, its comments oldest first, and a comment box at the bottom (kept above the keyboard).
 // Report and Block on other members' posts and comments, Delete (after asking) on your own; admins may delete any.
 // New comments and deletions show at once and roll back with a message when the database refuses them.
+import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -18,6 +19,7 @@ import {
   LIMITS, timeAgo, topicLabel,
 } from '@/lib/board';
 import { hasBlockedWords, useBlocked } from '@/lib/chat';
+import { sizedImage } from '@/lib/events';
 import { headingFont } from '@/lib/heading-font';
 import { localDate, localTime, t } from '@/lib/i18n';
 
@@ -123,6 +125,8 @@ export default function PostScreen() {
         <ItemOptions item={postItem} session={session} onDelete={remove} />
       </View>
       <Text style={[styles.body, { color: c.text }]} selectable>{post.body}</Text>
+      {post.image_url ? <Image source={{ uri: sizedImage(post.image_url, 1200) || post.image_url }} style={[styles.pic, { backgroundColor: c.surface }]}
+        contentFit="contain" transition={150} accessibilityLabel={t('board.img_alt', 'Picture with the post')} /> : null}
       <Text style={[styles.section, { color: c.textSecondary }]}>{commentCount(post.comment_count)}</Text>
     </View>
   );
@@ -177,6 +181,7 @@ const styles = StyleSheet.create({
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   meta: { fontFamily: Fonts.body, fontSize: 13 },
   body: { fontFamily: Fonts.body, fontSize: 16, lineHeight: 24 },
+  pic: { width: '100%', aspectRatio: 4 / 3, borderRadius: Radius.md },
   section: { fontFamily: Fonts.bodyBold, fontSize: 14, marginTop: Spacing.sm },
   empty: { paddingVertical: Spacing.md },
   comment: { borderWidth: 1, borderRadius: Radius.lg, padding: Spacing.md, gap: 4 },

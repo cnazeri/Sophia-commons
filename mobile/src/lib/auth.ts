@@ -36,14 +36,30 @@ export async function signIn(email: string, password: string): Promise<void> {
   track('signed_in');
 }
 
-/** Returns true when the member must confirm their email before signing in (email confirmation is on). */
-export async function signUp(email: string, password: string, newsletter: boolean): Promise<boolean> {
+/**
+ * 'confirm': the account is made and a confirmation link was emailed (email confirmation is on, owner 2026-11-30).
+ * 'exists': that address already has an account (Supabase answers like a new sign-up but with no identities).
+ * 'done': signed in straight away.
+ */
+export type SignUpResult = 'confirm' | 'exists' | 'done';
+export async function signUp(email: string, password: string, newsletter: boolean): Promise<SignUpResult> {
   const { data, error } = await supabase.auth.signUp({
     email: clean(email), password, options: { emailRedirectTo: SITE + '/', data: { newsletter } },
   });
-  if (error) throw error;
+  if (error) {
+    if (/already registered|already exists/i.test(error.message)) return 'exists';
+    throw error;
+  }
+  if (data.session) { track('signed_up'); return 'done'; }
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return 'exists';
   track('signed_up');
-  return !data.session;
+  return 'confirm';
+}
+
+/** Sends the confirmation email again */
+export async function resendConfirmation(email: string): Promise<void> {
+  const { error } = await supabase.auth.resend({ type: 'signup', email: clean(email), options: { emailRedirectTo: SITE + '/' } });
+  if (error) throw error;
 }
 
 export async function resetPassword(email: string): Promise<void> {

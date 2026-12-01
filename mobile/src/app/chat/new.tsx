@@ -1,4 +1,4 @@
-// Board > New post: pick a topic, write a title and the post, then Post. It appears on the board right away
+// Board > New post: pick a topic, write a title and the post, add a picture if they like, then Post. It appears on the board right away
 // (members report, block, admins remove) and opens once it is posted.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import { StyleSheet, Text } from 'react-native';
 import { TopicChips } from '@/components/board';
 import { Button } from '@/components/button';
 import { Field, FormMessage, Label } from '@/components/form';
+import { ImageField } from '@/components/image-field';
 import { Body, Screen } from '@/components/ui';
 import { Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -14,6 +15,7 @@ import { useAuth } from '@/lib/auth';
 import { createPost, LIMITS, postProblem, topicOf } from '@/lib/board';
 import { hasBlockedWords } from '@/lib/chat';
 import { t } from '@/lib/i18n';
+import { type Picked, uploadPostImage } from '@/lib/images';
 
 export default function NewPost() {
   const c = useTheme();
@@ -25,6 +27,7 @@ export default function NewPost() {
   const [error, setError] = useState('');
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [img, setImg] = useState<Picked | null>(null);
 
   if (!session) return <Screen underHeader><Body muted>{t('board.sign_in_first', 'Please sign in to post to the board.')}</Body></Screen>;
 
@@ -40,8 +43,12 @@ export default function NewPost() {
       return;
     }
     setBusy(true); setError('');
+    let imageUrl: string | null = null;
+    if (img) {
+      try { imageUrl = await uploadPostImage(img, session); } catch (e) { setError((e as Error).message); setBusy(false); return; }
+    }
     try {
-      const p = await createPost(topic, title, body);
+      const p = await createPost(topic, title, body, imageUrl);
       router.replace({ pathname: '/chat/post/[id]', params: { id: p.id } });
     } catch {
       setError(t('board.err_post', 'Your post was not saved. Check your connection and try again.'));
@@ -59,6 +66,7 @@ export default function NewPost() {
       <Field label={t('board.body', 'Post')} value={body} onChange={setBody} maxLength={LIMITS.bodyMax} multiline error={bodyErr}
         placeholder={t('board.body_ph', 'Share a question, an idea, a study group or news with the community.')} />
       <Text style={[styles.count, { color: c.textMuted }]}>{body.trim().length} / {LIMITS.bodyMax}</Text>
+      <ImageField label={t('board.img_label', 'Picture (optional)')} hint={t('board.img_hint', 'A photo, a flyer or anything that goes with your post.')} value={img} onChange={setImg} />
       <FormMessage text={error} error />
       <Button label={busy ? t('board.posting', 'Posting...') : t('board.post_btn', 'Post')} onPress={submit} disabled={busy} />
       <Body muted style={styles.note}>{t('board.public_note', 'Signed-in members can read your post and comment on it. Your profile name is shown.')}</Body>

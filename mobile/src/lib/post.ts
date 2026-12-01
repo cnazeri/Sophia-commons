@@ -1,5 +1,5 @@
 // Posting from the app. Each kind goes where the website sends it, under the same review rules:
-//   place      -> listings_pending   (no account; the owner approves in Admin > Pending Listings)
+//   place      -> listings_pending   (members only since 2026-11-30; the owner approves in Admin > Pending Listings)
 //   event      -> event-save function (account; listed at once, the owner reviews it in Admin > Events)
 //   job        -> listings, category 11 (account; saved as 'draft' by the database until the owner approves it)
 //   community  -> blog_posts         (account; 'pending' until the owner publishes it in Admin > Blog)
@@ -25,8 +25,8 @@ export function webUrl(v: string): string | null {
 }
 
 export type PlaceIn = { name: string; category: string; url: string; location: string; description: string; email: string };
-export async function postPlace(p: PlaceIn, img?: Picked | null, s?: Session | null): Promise<void> {
-  const photo = img && s ? await uploadPostImage(img, s) : null;
+export async function postPlace(p: PlaceIn, img: Picked | null, s: Session): Promise<void> {
+  const photo = img ? await uploadPostImage(img, s) : null;
   const { error } = await supabase.from('listings_pending').insert({
     name: p.name.slice(0, 200), category: p.category, url: p.url || null, location: p.location.slice(0, 200) || null,
     description: p.description.slice(0, 5000) || null, contact_email: p.email || null, status: 'pending', source: 'app', photo_url: photo,

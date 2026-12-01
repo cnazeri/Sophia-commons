@@ -225,7 +225,7 @@
 <link rel="preload" href="/fonts/nunitosans-pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-tQKr51.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/lora-0QIvMX1D_JOuMwr7I_FMl_E.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorantgaramond-co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/sophia_commons_v9.css?v=1.135.2">
+<link rel="stylesheet" href="/sophia_commons_v9.css?v=1.136.0">
 </head>
 <body>
 <a href="#center" class="skip-link">Skip to main content</a>
@@ -236,17 +236,28 @@
     <button id="modal-close" aria-label="Close" data-i18n-aria="modal.close_aria" onclick="closeModal()">×</button>
     <h2 id="modal-title" data-i18n="modal.title_signin">Sign in</h2>
     <p id="modal-desc" data-i18n="modal.desc_signin">Access community chat and member features.</p>
+    <!-- After sign-up: the "check your inbox" step (owner, 2026-11-30: make sign-up smoother) -->
+    <div id="auth-sent" class="auth-sent" role="status" hidden>
+      <p class="auth-sent-h" data-i18n="auth.sent_title">Check your inbox</p>
+      <p id="auth-sent-text"></p>
+      <p class="auth-sent-small" data-i18n="auth.sent_spam">Nothing after a few minutes? Look in Spam or Promotions.</p>
+      <button type="button" class="btn-primary" id="auth-resend" onclick="authResend()" data-i18n="auth.resend">Send the email again</button>
+      <p class="auth-sent-small"><a href="#" onclick="authBackToForm(event)" data-i18n="auth.wrong_address">Wrong address? Go back</a></p>
+    </div>
+    <div id="auth-form-wrap">
     <div id="auth-error" style="display:none;color:#c0392b;font-size:12px;margin-bottom:8px;padding:6px 10px;background:#fdf0ef;border:1px solid #f5c6cb;"></div>
     <label for="login-email" data-i18n="modal.email_label">Email address</label>
-    <input type="email" id="login-email" placeholder="you@example.com" data-i18n-placeholder="modal.email_placeholder" onkeydown="if(event.key==='Enter')doSignIn()">
+    <input type="email" id="login-email" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="modal.email_placeholder" onkeydown="if(event.key==='Enter')doSignIn()">
     <label for="login-pass" data-i18n="modal.password_label">Password</label>
-    <input type="password" id="login-pass" placeholder="••••••••" data-i18n-placeholder="modal.password_placeholder" onkeydown="if(event.key==='Enter')doSignIn()">
+    <div class="pass-wrap"><input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" data-i18n-placeholder="modal.password_placeholder" onkeydown="if(event.key==='Enter')doSignIn()"><button type="button" class="pass-show" id="pass-show" onclick="togglePassShow()" aria-pressed="false" data-i18n="auth.show">Show</button></div>
+    <p id="pass-hint" class="pass-hint" hidden data-i18n="auth.pass_hint">At least 6 characters.</p>
     <label id="modal-nl-note" class="modal-nl-note" style="display:none;"><input type="checkbox" id="signup-newsletter"> <span data-i18n="modal.newsletter_opt_in">Send me the weekly Sophia Commons digest by email. You can unsubscribe from any issue.</span></label>
     <button class="btn-primary" id="auth-btn" data-i18n="modal.btn_signin" onclick="doSignIn()">Sign in</button>
     <div id="modal-foot">
       <span id="toggle-signup"><span data-i18n="modal.no_account">No account?</span> <a href="#" onclick="toggleAuthMode(event)" data-i18n="modal.create_free">Create one free</a></span>
       <span id="toggle-signin" style="display:none;"><span data-i18n="modal.have_account">Have an account?</span> <a href="#" onclick="toggleAuthMode(event)" data-i18n="modal.sign_in_link">Sign in</a></span>
        &nbsp;·&nbsp; <a href="#" onclick="doPasswordReset(event)" data-i18n="modal.forgot_password">Forgot password?</a>
+    </div>
     </div>
   </div>
 </div>
@@ -287,8 +298,10 @@
     <input type="text" id="sl-loc" placeholder="e.g. Fair Oaks, CA" data-i18n-placeholder="submit.location_placeholder">
     <label for="sl-desc" data-i18n="submit.desc_label">Short description</label>
     <textarea id="sl-desc" rows="3" placeholder="Describe this organization in 1-2 sentences…" data-i18n-placeholder="submit.desc_placeholder"></textarea>
-    <label for="sl-email" data-i18n="submit.email_label">Your email (for follow-up)</label>
-    <input type="email" id="sl-email" placeholder="you@example.com" data-i18n-placeholder="submit.email_placeholder">
+    <label for="sl-img" data-i18n="submit.img_label">Photo or logo (optional)</label>
+    <input type="file" id="sl-img" accept="image/jpeg,image/png,image/webp" onchange="slPreviewImage(this)">
+    <div id="sl-img-prev" class="bd-img-prev"></div>
+    <p id="sl-who" class="sl-who"></p>
     <div id="sl-err" role="alert" style="display:none;font-size:13px;font-weight:600;margin:8px 0;"></div>
     <button class="btn-primary" onclick="submitListing(this)" data-i18n="submit.btn">Submit for Review</button>
     <div id="sl-ok" role="status" style="display:none;text-align:center;font-size:13px;color:var(--verified);font-weight:600;margin-top:12px;">✓ Submitted! We'll review and add it within 48 hours.</div>
@@ -2277,29 +2290,29 @@
     </div>
   </div>
   <div class="ftbot">
-    <span>© 2026 Sophia Commons &nbsp;·&nbsp; v1.135.2</span>
+    <span>© 2026 Sophia Commons &nbsp;·&nbsp; v1.136.0</span>
     <span><a href="/privacy" onclick="showSec('privacy');return false;" data-i18n="footer.privacy">privacy</a><a href="/terms" onclick="showSec('terms');return false;" data-i18n="footer.terms">terms</a><a href="mailto:hello@sophiacommons.org" data-i18n="footer.contact">contact</a></span>
   </div>
 </footer>
 
 <!-- Scripts are deferred: they download while the page paints and run in this order before DOMContentLoaded -->
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
-<script defer src="/sb-init.js?v=1.135.2"></script>
-<script defer src="/i18n.js?v=1.135.2"></script>
-<script defer src="/sophia_commons_v9.js?v=1.135.2"></script>
-<script defer src="/blog.js?v=1.135.2"></script>
-<script defer src="/claims.js?v=1.135.2"></script>
-<script defer src="/events_organizer.js?v=1.135.2"></script>
-<script defer src="/advent.js?v=1.135.2"></script>
-<script defer src="/account.js?v=1.135.2"></script>
-<script defer src="/saved.js?v=1.135.2"></script>
-<script defer src="/home2.js?v=1.135.2"></script>
-<script defer src="/admin2.js?v=1.135.2"></script>
-<script defer src="/about2.js?v=1.135.2"></script>
-<script defer src="/board.js?v=1.135.2"></script>
-<script defer src="/resources2.js?v=1.135.2"></script>
-<script defer src="/social2.js?v=1.135.2"></script>
-<script defer src="/profiles.js?v=1.135.2"></script>
+<script defer src="/sb-init.js?v=1.136.0"></script>
+<script defer src="/i18n.js?v=1.136.0"></script>
+<script defer src="/sophia_commons_v9.js?v=1.136.0"></script>
+<script defer src="/blog.js?v=1.136.0"></script>
+<script defer src="/claims.js?v=1.136.0"></script>
+<script defer src="/events_organizer.js?v=1.136.0"></script>
+<script defer src="/advent.js?v=1.136.0"></script>
+<script defer src="/account.js?v=1.136.0"></script>
+<script defer src="/saved.js?v=1.136.0"></script>
+<script defer src="/home2.js?v=1.136.0"></script>
+<script defer src="/admin2.js?v=1.136.0"></script>
+<script defer src="/about2.js?v=1.136.0"></script>
+<script defer src="/board.js?v=1.136.0"></script>
+<script defer src="/resources2.js?v=1.136.0"></script>
+<script defer src="/social2.js?v=1.136.0"></script>
+<script defer src="/profiles.js?v=1.136.0"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {

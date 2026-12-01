@@ -1,6 +1,7 @@
 // Pieces of the Community board (2026-11-27): the topic chips, a post card for the list, and the options menu
 // (Report and Block for other members' items, Delete for your own; admins may delete any).
 import type { Session } from '@supabase/supabase-js';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -12,6 +13,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { confirmAsk } from '@/lib/admin';
 import { type BoardPost, commentCount, timeAgo, TOPICS, topicLabel } from '@/lib/board';
 import { blockMember } from '@/lib/chat';
+import { sizedImage } from '@/lib/events';
 import { t } from '@/lib/i18n';
 import { isAdmin } from '@/lib/post';
 import { reportItem } from '@/lib/report';
@@ -42,6 +44,8 @@ export function PostCard({ p }: { p: BoardPost }) {
       <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{p.title}</Text>
       <Text style={[styles.meta, { color: c.textMuted }]} numberOfLines={1}>{(p.username || 'member') + ' · ' + when}</Text>
       <Text style={[styles.body, { color: c.textSecondary }]} numberOfLines={3}>{p.body}</Text>
+      {p.image_url ? <Image source={{ uri: sizedImage(p.image_url, 720) || p.image_url }} style={[styles.pic, { backgroundColor: c.surface }]}
+        contentFit="cover" transition={150} accessible={false} /> : null}
       <View style={styles.count}>
         <Icon name="chat" size={15} color={c.goldText} />
         <Text style={[styles.countText, { color: c.goldText }]}>{commentCount(p.comment_count)}</Text>
@@ -116,6 +120,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: Fonts.bodyBold, fontSize: 17, lineHeight: 23 },
   meta: { fontFamily: Fonts.body, fontSize: 13 },
   body: { fontFamily: Fonts.body, fontSize: 15, lineHeight: 22 },
+  pic: { width: '100%', aspectRatio: 16 / 9, borderRadius: Radius.md, marginTop: 4 },
   count: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
   countText: { fontFamily: Fonts.bodyBold, fontSize: 13.5 },
   opt: { minHeight: 32, paddingHorizontal: 12, borderWidth: 1, borderRadius: Radius.pill, justifyContent: 'center' },

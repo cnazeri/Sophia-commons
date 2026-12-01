@@ -8,7 +8,7 @@ import { supabase } from '@/lib/supabase';
 export type Topic = { slug: string; key: string; label: string };
 export type BoardPost = {
   id: string; user_id: string; username: string; topic: string; title: string; body: string;
-  comment_count: number; last_activity: string; created_at: string;
+  comment_count: number; last_activity: string; created_at: string; image_url?: string | null;
 };
 export type BoardComment = { id: string; post_id: string; user_id: string; username: string; body: string; created_at: string };
 
@@ -33,7 +33,7 @@ export const topicLabel = (slug: string) => {
   return x ? t('board.topic_' + x.key, x.label) : slug;
 };
 
-const POST_COLS = 'id,user_id,username,topic,title,body,comment_count,last_activity,created_at';
+const POST_COLS = 'id,user_id,username,topic,title,body,comment_count,last_activity,created_at,image_url';
 const COMMENT_COLS = 'id,post_id,user_id,username,body,created_at';
 
 export async function fetchPosts(topic?: string, limit = 50): Promise<BoardPost[]> {
@@ -58,9 +58,10 @@ export async function fetchComments(postId: string, limit = 500): Promise<BoardC
   return (data || []) as BoardComment[];
 }
 
-export async function createPost(topic: string, title: string, body: string): Promise<BoardPost> {
+/** `imageUrl`: a picture already uploaded to the member's own post-images folder (lib/images uploadPostImage) */
+export async function createPost(topic: string, title: string, body: string, imageUrl?: string | null): Promise<BoardPost> {
   const { data, error } = await supabase.from('board_posts')
-    .insert({ topic, title: title.trim(), body: body.trim() }).select(POST_COLS).single();
+    .insert({ topic, title: title.trim(), body: body.trim(), image_url: imageUrl || null }).select(POST_COLS).single();
   if (error) throw new Error(error.message);
   return data as BoardPost;
 }
