@@ -46,6 +46,7 @@ export function AuthForm({ chatIntro = true, initialMode = 'signin' }: { chatInt
     } catch (e) {
       const m = (e as Error).message || '';
       if (/not confirmed/i.test(m)) { setSentTo(email.trim()); setResent(''); }
+      else if (/error sending/i.test(m)) setMsg({ text: t('auth.send_failed', 'We could not send the confirmation email right now. Please try again in a few minutes, or write to hello@sophiacommons.org.'), error: true });
       else if (/invalid login credentials/i.test(m)) setMsg({ text: t('auth.wrong_pass', 'That email and password do not match. Try again, or use Forgot password.'), error: true });
       else setMsg({ text: m, error: true });
     } finally {

@@ -1915,5 +1915,6 @@
   "auth.resend_wait": "Please wait a minute, then try again.",
   "auth.resent": "Sent again. Check your inbox.",
   "auth.already": "There is already an account with this email. Sign in with your password, or use Forgot password.",
-  "auth.wrong_pass": "That email and password do not match. Try again, or use Forgot password."
+  "auth.wrong_pass": "That email and password do not match. Try again, or use Forgot password.",
+  "auth.send_failed": "We could not send the confirmation email right now. Please try again in a few minutes, or write to hello@sophiacommons.org."
 }

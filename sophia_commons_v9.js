@@ -2395,6 +2395,8 @@ async function doSignIn() {
     if (/already registered|already exists/i.test(m)) {
       if (authMode === 'signup') toggleAuthMode();
       errEl.textContent = t('auth.already', 'There is already an account with this email. Sign in with your password, or use Forgot password.');
+    } else if (/sending (confirmation|magic link|recovery)? ?email|error sending/i.test(m)) {
+      errEl.textContent = t('auth.send_failed', 'We could not send the confirmation email right now. Please try again in a few minutes, or write to hello@sophiacommons.org.');
     } else if (/invalid login credentials/i.test(m)) {
       errEl.textContent = t('auth.wrong_pass', 'That email and password do not match. Try again, or use Forgot password.');
     } else errEl.textContent = m;

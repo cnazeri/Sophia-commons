@@ -1976,5 +1976,6 @@
   "auth.resend_wait": "Bitte eine Minute warten und dann erneut versuchen.",
   "auth.resent": "Erneut gesendet. Schauen Sie in Ihr Postfach.",
   "auth.already": "Für diese E-Mail gibt es schon ein Konto. Melden Sie sich mit Ihrem Passwort an oder nutzen Sie Passwort vergessen.",
-  "auth.wrong_pass": "E-Mail und Passwort passen nicht zusammen. Versuchen Sie es erneut oder nutzen Sie Passwort vergessen."
+  "auth.wrong_pass": "E-Mail und Passwort passen nicht zusammen. Versuchen Sie es erneut oder nutzen Sie Passwort vergessen.",
+  "auth.send_failed": "Die Bestätigungs-E-Mail konnte gerade nicht gesendet werden. Bitte versuchen Sie es in ein paar Minuten erneut oder schreiben Sie an hello@sophiacommons.org."
 }
