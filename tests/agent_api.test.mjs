@@ -372,3 +372,38 @@ test('app answers never carry affiliate tags (Claude directory: no sponsored con
   assert.equal(buy, 'https://www.amazon.com/dp/0880103855');
   assert.ok(!JSON.stringify(r.result).includes('sophiacom-20'));
 });
+
+test('ChatGPT: no anthroposophic medicine listings in any directory tool (app review, 2026-12-01)', async () => {
+  const chat = { src: 'chatgpt', loadJson: async () => null }, claude = { src: 'claude', loadJson: async () => null };
+  const msg = method => ({ jsonrpc: '2.0', id: 1, method, params: {} });
+  // Tool schemas and instructions
+  const chatTools = (await handleMessage(msg('tools/list'), {}, null, chat)).result.tools;
+  for (const t of chatTools) {
+    const cat = t.inputSchema.properties.category;
+    if (cat) { assert.ok(!cat.enum.includes('medicine'), t.name); assert.doesNotMatch(cat.description, /medicine/i); }
+    assert.doesNotMatch(t.description, /clinic|medicine/i, t.name);
+  }
+  assert.doesNotMatch((await handleMessage(msg('initialize'), {}, null, chat)).result.instructions, /clinics,/);
+  const claudeTools = (await handleMessage(msg('tools/list'), {}, null, claude)).result.tools;
+  assert.ok(claudeTools.find(t => t.name === 'search_directory').inputSchema.properties.category.enum.includes('medicine'));
+  // Every directory query leaves medicine out; asking for it is a tool error
+  const seen = [];
+  const rest = async (_db, q) => { seen.push(q); return []; };
+  await call('search_directory', { query: 'clinic' }, rest, chat);
+  await call('find_nearby', { latitude: 47.5, longitude: 7.6 }, rest, chat);
+  await call('get_listing', { id: '11111111-2222-3333-4444-555555555555' }, rest, chat);
+  assert.ok(seen.length >= 3 && seen.every(q => q.includes('category=not.in.(medicine)')), seen.join('\n'));
+  // Health places filed under other categories are left out too, also when a category is asked for
+  seen.length = 0;
+  await call('search_directory', { category: 'biodynamic' }, rest, chat);
+  assert.ok(seen[0].includes('&id=not.in.(d4913084-39f0-4276-bc79-bb488bed361b,'), seen[0]);
+  for (const name of ['search_directory', 'find_nearby']) {
+    const r = await call(name, { category: 'medicine', latitude: 47.5, longitude: 7.6 }, rest, chat);
+    assert.equal(r.result.isError, true);
+    assert.match(r.result.content[0].text, /not available/);
+  }
+  // Other assistants unchanged
+  seen.length = 0;
+  await call('search_directory', { category: 'medicine' }, rest, claude);
+  assert.ok(seen[0].includes('category=eq.medicine'));
+});

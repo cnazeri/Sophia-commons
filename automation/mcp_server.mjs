@@ -7,7 +7,7 @@ import { SITE, kmBetween, listingPath } from './seo_html.mjs';
 import { categoryLabel } from './agent_data.mjs';
 import { WIDGET_HTML } from './widget_html.mjs';
 
-export const SERVER_VERSION = '1.3.0';
+export const SERVER_VERSION = '1.3.1';
 
 // ── In-chat results (MCP App, owner 2026-11-27): one widget shows every tool's result as a map and cards in
 //    Claude and ChatGPT. Built from automation/widget/results.html. Change the version in the URI whenever the
@@ -30,6 +30,32 @@ const CATEGORY_HELP = 'waldorf = Waldorf/Steiner schools and kindergartens; biod
   + 'camphill = Camphill communities; community = other intentional communities; eurythmy = eurythmy and the arts; medicine = anthroposophic medicine; '
   + 'societies = Anthroposophical Society branches and study groups; eldercare = care homes; online = online resources; social_media = groups and channels; science = Goethean science';
 
+// ── Health listings (owner, 2026-12-01): the ChatGPT app review asked us to remove location-based searches for
+//    anthroposophic medicine practitioners and clinics. For ChatGPT (?src=chatgpt) the medicine category is left out
+//    of every directory tool, its schemas and the instructions; other assistants are unchanged. ──
+export const HEALTH_CATEGORIES = ['medicine'];
+// Health listings filed under other categories (owner, 2026-12-01): a fasting clinic and a health practice listed as
+// biodynamic, and the anthroposophic medicine group under social media. Eldercare stays (owner's decision).
+export const HEALTH_LISTING_IDS = [
+  'd4913084-39f0-4276-bc79-bb488bed361b',   // Klinik Buchinger Wilhelmi GmbH (biodynamic)
+  '2e621ee6-5d99-44d9-a98d-8bee183327fa',   // Natural Health Partners (biodynamic)
+  '164bd495-75a9-492e-911d-b257bde2c789',   // Anthroposophic Medicine (Facebook) (social_media)
+];
+export const hidesHealth = src => src === 'chatgpt';
+const categoriesFor = src => (hidesHealth(src) ? CATEGORY_CODES.filter(c => !HEALTH_CATEGORIES.includes(c)) : CATEGORY_CODES);
+const categoryHelpFor = src => (hidesHealth(src) ? CATEGORY_HELP.replace(' medicine = anthroposophic medicine;', '') : CATEGORY_HELP);
+const healthFilter = ctx => (hidesHealth(ctx?.src)
+  ? `&category=not.in.(${HEALTH_CATEGORIES.join(',')})&id=not.in.(${HEALTH_LISTING_IDS.join(',')})` : '');
+function categoryFilter(category, ctx) {
+  if (!category) return healthFilter(ctx);
+  const allowed = categoriesFor(ctx?.src);
+  if (!allowed.includes(category)) {
+    if (CATEGORY_CODES.includes(category)) throw new ToolError(`The "${category}" category is not available here. Use one of: ${allowed.join(', ')}.`);
+    throw new ToolError(`Unknown category "${category}". Use one of: ${allowed.join(', ')}.`);
+  }
+  return `&category=eq.${category}` + (hidesHealth(ctx?.src) ? `&id=not.in.(${HEALTH_LISTING_IDS.join(',')})` : '');
+}
+
 const LISTING_COLS = 'id,slug,organization_name,description,category,address,city,region,country,website_url,latitude,longitude,is_verified,updated_at';
 const EVENT_COLS = 'id,title,title_en,lang,description,start_date,end_date,is_all_day,location_name,city,region,country,is_online,online_url,organizer_name,organizer_url,ticket_url,is_free,event_type,status';
 
@@ -42,6 +68,9 @@ const INSTRUCTIONS = 'Sophia Commons (sophiacommons.org) is a free directory of 
   + 'Each place and event has a save link: opening it saves the item to the user\'s free Sophia Commons account (they sign in on the site). Events also have an add_to_calendar link. '
   + 'Countries are stored as USA and UK for the United States and United Kingdom. '
   + 'Always give the user the Sophia Commons page (url) for each result, and the read or listen link for Steiner\'s works.';
+const instructionsFor = src => (hidesHealth(src)
+  ? INSTRUCTIONS.replace(' clinics,', '') + ' The directory here does not include anthroposophic medicine practitioners or clinics.'
+  : INSTRUCTIONS);
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const limitProp = (def, max) => ({ type: 'integer', minimum: 1, maximum: max, default: def, description: `How many results to return (default ${def}, max ${max})` });
@@ -83,7 +112,8 @@ export const TOOLS = [
   {
     name: 'find_steiner_works', title: "Find Rudolf Steiner's works",
     description: "Find Rudolf Steiner's books, lectures and free audio recordings by topic, title, GA (Collected Works) number or year. "
-      + 'Returns links to read them on rsarchive.org, listen on rudolfsteineraudio.com, buy them, and the Sophia Commons books page. Texts are not included.',
+      + 'Returns titles, dates and places, with links to read the free texts on rsarchive.org, listen to free recordings on '
+      + "rudolfsteineraudio.com, and each book's publisher page. Read-only; the lecture texts themselves are not included.",
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Topic or title words, e.g. "karma", "bees", "Philosophy of Freedom", "Christmas"' },
       ga: { type: 'string', description: 'GA / CW volume number, e.g. "4", "233", "277d"' },
@@ -132,6 +162,17 @@ export const TOOLS = [
     _meta: toolMeta('Finding upcoming events...', 'Upcoming events'),
   },
 ];
+
+// The tool list one assistant sees: for ChatGPT, without the health category
+export function toolsFor(src) {
+  if (!hidesHealth(src)) return TOOLS;
+  const cat = { type: 'string', enum: categoriesFor(src), description: categoryHelpFor(src) };
+  return TOOLS.map(t => {
+    if (!t.inputSchema.properties.category) return t;
+    return { ...t, description: t.description.replace(' clinics,', ''),
+      inputSchema: { ...t.inputSchema, properties: { ...t.inputSchema.properties, category: cat } } };
+  });
+}
 
 // ── Input cleaning ──
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -190,13 +231,10 @@ function eventOut(ev) {
 }
 
 // ── Tools ──
-async function searchDirectory(db, rest, a) {
+async function searchDirectory(db, rest, a, ctx) {
   const limit = intIn(a.limit, 20, 1, 50);
-  let q = `directory_entries?select=${LISTING_COLS}&status=eq.approved&order=is_verified.desc,organization_name.asc&limit=${limit}`;
-  if (a.category) {
-    if (!CATEGORY_CODES.includes(a.category)) throw new ToolError(`Unknown category "${a.category}". Use one of: ${CATEGORY_CODES.join(', ')}.`);
-    q += `&category=eq.${a.category}`;
-  }
+  let q = `directory_entries?select=${LISTING_COLS}&status=eq.approved&order=is_verified.desc,organization_name.asc&limit=${limit}`
+    + categoryFilter(a.category, ctx);
   const country = countryCode(a.country), city = clean(a.city, 60), words = clean(a.query);
   if (country) q += `&country=ilike.${enc(country)}`;
   if (city) q += `&or=(city.ilike.*${enc(city)}*,location.ilike.*${enc(city)}*)`;
@@ -207,17 +245,13 @@ async function searchDirectory(db, rest, a) {
   return { count: rows.length, results: rows.map(e => listingOut(e)) };
 }
 
-async function findNearby(db, rest, a) {
+async function findNearby(db, rest, a, ctx) {
   const lat = Number(a.latitude), lng = Number(a.longitude);
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) throw new ToolError('latitude and longitude must be valid coordinates.');
   const radius = Math.min(500, Math.max(1, Number(a.radius_km) || 50)), limit = intIn(a.limit, 15, 1, 50);
   const dLat = radius / 111, dLng = radius / (111 * Math.max(0.1, Math.cos(lat * Math.PI / 180)));
   let q = `directory_entries?select=${LISTING_COLS}&status=eq.approved&latitude=gte.${lat - dLat}&latitude=lte.${lat + dLat}`
-    + `&longitude=gte.${lng - dLng}&longitude=lte.${lng + dLng}&limit=1000`;
-  if (a.category) {
-    if (!CATEGORY_CODES.includes(a.category)) throw new ToolError(`Unknown category "${a.category}". Use one of: ${CATEGORY_CODES.join(', ')}.`);
-    q += `&category=eq.${a.category}`;
-  }
+    + `&longitude=gte.${lng - dLng}&longitude=lte.${lng + dLng}&limit=1000` + categoryFilter(a.category, ctx);
   const here = { latitude: lat, longitude: lng };
   const rows = (await rest(db, q))
     .map(e => ({ e, km: kmBetween(here, { latitude: Number(e.latitude), longitude: Number(e.longitude) }) }))
@@ -225,10 +259,10 @@ async function findNearby(db, rest, a) {
   return { count: rows.length, radius_km: radius, results: rows.map(x => ({ ...listingOut(x.e), distance_km: Math.round(x.km * 10) / 10 })) };
 }
 
-async function getListing(db, rest, a) {
+async function getListing(db, rest, a, ctx) {
   const id = String(a.id || '').trim();
   if (!UUID.test(id)) throw new ToolError('id must be a listing id (UUID) from search_directory or find_nearby.');
-  const [e] = await rest(db, `directory_entries?select=${LISTING_COLS},tags,photo_url,facebook_url&status=eq.approved&id=eq.${id}`);
+  const [e] = await rest(db, `directory_entries?select=${LISTING_COLS},tags,photo_url,facebook_url&status=eq.approved&id=eq.${id}${healthFilter(ctx)}`);
   if (!e) throw new ToolError('No listing with that id.');
   return { ...listingOut(e, true), tags: e.tags || [], facebook: httpUrl(e.facebook_url), photo: httpUrl(e.photo_url) };
 }
@@ -465,11 +499,11 @@ export async function handleMessage(msg, db, rest, ctx = NO_FILES) {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'sophia-commons', title: 'Sophia Commons', version: SERVER_VERSION, websiteUrl: SITE },
-        instructions: INSTRUCTIONS,
+        instructions: instructionsFor(ctx.src),
       } };
     }
     case 'ping': return { jsonrpc: '2.0', id, result: {} };
-    case 'tools/list': return { jsonrpc: '2.0', id, result: { tools: TOOLS } };
+    case 'tools/list': return { jsonrpc: '2.0', id, result: { tools: toolsFor(ctx.src) } };
     case 'tools/call': {
       const handler = HANDLERS[params.name];
       if (!handler) return rpcError(id, -32602, `Unknown tool: ${params.name}`);

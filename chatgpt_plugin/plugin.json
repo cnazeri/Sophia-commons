@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sophia-commons",
+  "version": "1.3.1",
+  "description": "Search Rudolf Steiner's 6,800 lectures, books and free audio, find anthroposophical events, and find Waldorf schools, biodynamic farms and Camphill communities worldwide.",
+  "author": {
+    "name": "Reform Industries",
+    "email": "hello@sophiacommons.org",
+    "url": "https://sophiacommons.org"
+  },
+  "homepage": "https://sophiacommons.org/ai",
+  "repository": "https://github.com/cnazeri/Sophia-commons",
+  "keywords": [
+    "anthroposophy",
+    "waldorf",
+    "steiner",
+    "biodynamic",
+    "camphill",
+    "rudolf steiner",
+    "education",
+    "events"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sophia Commons",
+        "shortDescription": "Waldorf, biodynamic, Steiner",
+        "longDescription": "Sophia Commons brings Rudolf Steiner's lectures and the events of the anthroposophical movement into ChatGPT, together with a free directory of anthroposophical places.\n\nSearch an index of 6,800 lectures Steiner gave between 1883 and 1925 by topic, date, place or GA volume, with links to the free texts on the Rudolf Steiner Archive, his books and free audio recordings. Ask what Steiner said about bees, which lectures he gave in Dornach in 1924, or what he lectured on today's date.\n\nFind upcoming conferences, courses, talks, festivals and online study groups by country or topic, and add them to your calendar in one click.\n\nThe directory lists about 4,800 Waldorf and Steiner schools, biodynamic farms, Camphill communities, eurythmy and the arts, Christian Community congregations, eldercare homes, branches and study groups in 79 countries; places appear on a map with cards. Recorded talks and videos from anthroposophical channels are included too.\n\nFor students and readers of Steiner and for people looking for an event, school, farm or community. Every answer links to its source. It is read-only, needs no account, and covers only what is listed on Sophia Commons: it does not hold the lecture texts themselves, and listings in some countries are still sparse.",
+        "developerName": "Reform Industries",
+        "category": "Education & Research",
+        "capabilities": [
+          "Find Rudolf Steiner's lectures, books and free audio by topic, date, place or GA volume",
+          "Find the lectures Steiner gave on any calendar day",
+          "List upcoming anthroposophical events and add them to a calendar",
+          "Search Waldorf schools, biodynamic farms, Camphill communities and other anthroposophical places",
+          "Find places near a town, shown on a map",
+          "Find recorded talks and videos about anthroposophy"
+        ],
+        "websiteURL": "https://sophiacommons.org",
+        "supportURL": "https://sophiacommons.org/ai",
+        "privacyPolicyURL": "https://sophiacommons.org/privacy",
+        "termsOfServiceURL": "https://sophiacommons.org/terms",
+        "defaultPrompt": [
+          "What did Rudolf Steiner say about bees?",
+          "What anthroposophical events are coming up in Switzerland?",
+          "Find Waldorf schools near Stuttgart."
+        ],
+        "brandColor": "#3565B3",
+        "brandColorDark": "#8FB0EA",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search the directory by city and category",
+              "prompt": "Find Waldorf schools near Stuttgart.",
+              "tools_triggered": "search_directory",
+              "expected_behavior": "Lists Waldorf schools in or near Stuttgart from Sophia Commons with their category, city and a Sophia Commons link for each; the widget shows them on a map with cards."
+            },
+            {
+              "description": "Find places near coordinates",
+              "prompt": "Are there biodynamic farms within 50 km of Portland, Oregon?",
+              "tools_triggered": "find_nearby",
+              "expected_behavior": "Returns biodynamic places within 50 km of Portland sorted by distance, with distances in km and links, or says none are listed."
+            },
+            {
+              "description": "Upcoming events by country",
+              "prompt": "What anthroposophical events are coming up in Switzerland?",
+              "tools_triggered": "upcoming_events",
+              "expected_behavior": "Lists upcoming events in Switzerland, soonest first, with dates, places, organizers, a details link and an Add to calendar link."
+            },
+            {
+              "description": "Steiner's lectures, books and audio on a topic",
+              "prompt": "What did Rudolf Steiner say about bees?",
+              "tools_triggered": "find_steiner_works",
+              "expected_behavior": "Lists Steiner's lectures on bees (GA 351, Dornach 1923) with dates and links to read them on rsarchive.org, the Bees book, and the free audio recording. No lecture text is quoted from the tool; answers link to the source."
+            },
+            {
+              "description": "Lectures given on a calendar day, and recorded talks",
+              "prompt": "Which lectures did Steiner give on December 25, and are there recorded talks about the Christmas festival?",
+              "tools_triggered": "steiner_on_this_day, find_videos",
+              "expected_behavior": "Lists lectures Steiner gave on 25 December across the years with read links, then recorded talks or videos about Christmas from anthroposophical channels with watch links."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General weather question unrelated to anthroposophy",
+              "prompt": "What will the weather be in Basel tomorrow?"
+            },
+            {
+              "description": "Asks to change or delete a listing (the plugin is read-only)",
+              "prompt": "Delete the Goetheanum's listing from the directory."
+            },
+            {
+              "description": "Unrelated purchase request",
+              "prompt": "Book me a hotel in Dornach for next weekend."
+            }
+          ]
+        },
+        "demo_recording_url": "__DEMO_RECORDING_URL__",
+        "commerce": false,
+        "commerce_description": "Sophia Commons does not sell anything or process payments. It is a free, read-only directory and library index."
+      },
+      "publication": {
+        "release_notes": "First release: search the Sophia Commons directory of anthroposophical places and events, and Rudolf Steiner's lectures, books, audio and recorded talks, with a map and cards."
+      }
+    }
+  }
+}

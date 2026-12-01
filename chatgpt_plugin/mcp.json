@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sophia-commons": {
+      "type": "streamable-http",
+      "url": "https://sophiacommons.org/mcp?src=chatgpt",
+      "extensions": { "com.openai": { "auth": { "type": "none" } } }
+    }
+  }
+}
