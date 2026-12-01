@@ -73,10 +73,12 @@ async function showDetail(type, id, skipPush) {
     if (type === 'directory') {
       // Opened by its readable address (/listing/waldorf-school-of-lexington) or by its id (owner, 2026-11-05)
       var byId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+      // Every column except email and phone: those come one listing at a time from listing_contact() (2026-12-01)
       var { data, error } = await _sb.from('directory_entries')
-        .select('*').eq(byId ? 'id' : 'slug', id).single();
+        .select('id, slug, organization_name, description, category, website_url, location, country, tags, is_verified, status, created_at, updated_at, address, latitude, longitude, city, region, badges, claimed_by, photo_url, photo_credit, facebook_url, user_id').eq(byId ? 'id' : 'slug', id).single();
       if (error || !data) { container.innerHTML = renderNotFound(); return; }
       container.innerHTML = renderDirectoryDetail(data);
+      _loadContactButtons(data.id);
       var lpath = _listingPath(data);
       if (location.pathname === '/listing/' + id && location.pathname !== lpath) {
         history.replaceState({ type: 'detail', detailType: 'directory', detailId: data.id }, '', lpath + location.search);
@@ -167,8 +169,7 @@ function renderDirectoryDetail(d) {
 
   var actions = '';
   if (d.website_url) actions += '<a class="btn-primary-detail" href="' + escUrl(d.website_url) + '" target="_blank">' + t('detail.visit_website') + ' &#8599;</a>';
-  if (d.email) actions += '<a class="btn-secondary-detail" href="mailto:' + esc(d.email) + '">' + t('detail.contact') + ' &#9993;</a>';
-  if (d.phone) actions += '<a class="btn-secondary-detail" href="tel:' + esc(d.phone) + '">' + t('detail.call') + ' &#9742;</a>';
+  actions += '<span id="contact-actions"></span>';   // "Show email" / "Show phone", filled by _loadContactButtons
   // Set by the link checks when the site failed three checks in a row (2026-11-10)
   if (d.website_url && (d.badges || []).indexOf('website_down') !== -1)
     actions += '<p class="detail-note">' + esc(t('dir.website_down', 'This website did not respond to our recent checks. It may have moved or closed.')) + '</p>';
@@ -193,8 +194,7 @@ function renderDirectoryDetail(d) {
     + (d.address ? '<p><strong>' + t('detail.address') + ':</strong> ' + esc(d.address) + '</p>' : '')
     + (d.location ? '<p><strong>' + t('detail.location') + ':</strong> ' + esc(d.location) + '</p>' : '')
     + (d.country ? '<p><strong>' + t('detail.country') + ':</strong> ' + esc(d.country) + '</p>' : '')
-    + (d.phone ? '<p><strong>' + t('detail.phone') + ':</strong> <a href="tel:' + esc(d.phone) + '">' + esc(d.phone) + '</a></p>' : '')
-    + (d.email ? '<p><strong>' + t('detail.email') + ':</strong> <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a></p>' : '')
+    + '<div id="contact-facts"></div>'
     + (d.website_url ? '<p><strong>' + t('detail.website') + ':</strong> <a href="' + escUrl(d.website_url) + '" target="_blank">' + esc(d.website_url.replace('https://','').replace('http://','')) + '</a></p>' : '')
     + (d.facebook_url ? '<p><strong>Facebook:</strong> <a href="' + escUrl(d.facebook_url) + '" target="_blank" rel="noopener">' + esc(d.facebook_url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '')
     + '<p><strong>' + t('detail.status') + ':</strong> ' + (d.is_verified ? '<span style="color:var(--sage);font-weight:700;">&#10003; ' + t('detail.verified') + '</span>' : t('detail.listed')) + '</p>'
@@ -871,9 +871,37 @@ function _injectDirectorySEO(d) {
       'addressLocality': d.location || '',
       'addressCountry': d.country || ''
     } : undefined,
-    'telephone': d.phone || undefined,
-    'email': d.email || undefined
   });
+}
+
+// Contact details on a listing page (owner, 2026-12-01): the page asks only whether the listing has an email or phone,
+// shows "Show email" / "Show phone", and fetches that one listing's details when tapped. Nothing is in the page text
+// until then, and the database gives them out one listing at a time (listing_contact), never in bulk.
+async function _loadContactButtons(id) {
+  var box = document.getElementById('contact-actions');
+  if (!box || !sbReady()) return;
+  try {
+    var r = await _sb.rpc('listing_contact_flags', { p_id: id });
+    var f = (r.data || [])[0];
+    if (!f || (!f.has_email && !f.has_phone)) return;
+    box.innerHTML = (f.has_email ? '<button type="button" class="btn-secondary-detail" onclick="_showContact(\'' + escJs(id) + '\',\'email\',this)">' + esc(t('detail.show_email', 'Show email')) + ' &#9993;</button>' : '')
+      + (f.has_phone ? '<button type="button" class="btn-secondary-detail" onclick="_showContact(\'' + escJs(id) + '\',\'phone\',this)">' + esc(t('detail.show_phone', 'Show phone')) + ' &#9742;</button>' : '');
+  } catch (e) { /* no buttons */ }
+}
+var _contactCache = {};
+async function _showContact(id, kind, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    var c = _contactCache[id];
+    if (!c) { var r = await _sb.rpc('listing_contact', { p_id: id }); c = _contactCache[id] = (r.data || [])[0] || {}; }
+    var v = c[kind];
+    if (!v) { if (btn) btn.remove(); return; }
+    var href = kind === 'email' ? 'mailto:' + v : 'tel:' + v.replace(/[^\d+]/g, '');
+    var link = '<a class="btn-secondary-detail" href="' + esc(href) + '">' + esc(v) + '</a>';
+    if (btn) btn.outerHTML = link;
+    var facts = document.getElementById('contact-facts');
+    if (facts) facts.insertAdjacentHTML('beforeend', '<p><strong>' + t(kind === 'email' ? 'detail.email' : 'detail.phone') + ':</strong> <a href="' + esc(href) + '">' + esc(v) + '</a></p>');
+  } catch (e) { if (btn) btn.disabled = false; }
 }
 
 function _injectEventSEO(ev) {
@@ -1187,9 +1215,9 @@ async function loadCategoryPage(catKey, dirCat, opts) {
   if (sbReady() && dirCat) {
     try {
       dirEntries = await _sbAllRows(function() {
-        var q0 = _sb.from('directory_entries')
-          .select('id, organization_name, description, website_url, location, country, is_verified, address, phone, email, tags, category, city, latitude, longitude, badges, photo_url')
-          .eq('status', 'approved');
+        // directory_cards: approved listings, description cut to 240 characters, no contact details (2026-12-01)
+        var q0 = _sb.from('directory_cards')
+          .select('id, slug, organization_name, location, country, is_verified, tags, category, city, latitude, longitude, badges, photo_url, website_url');
         q0 = Array.isArray(dirCat) ? q0.in('category', dirCat) : q0.eq('category', dirCat);
         return q0.order('is_verified', { ascending: false }).order('organization_name').order('id');
       });
@@ -1200,7 +1228,9 @@ async function loadCategoryPage(catKey, dirCat, opts) {
   if (catKey === 'groups & circles') html += await _firstClassBlock();
 
   // Highlighted listings (badges contains 'featured') get a box at the top of their category
-  html += _highlightBlock(dirEntries.filter(function(d) { return (d.badges || []).indexOf('featured') !== -1; }));
+  var _feat = dirEntries.filter(function(d) { return (d.badges || []).indexOf('featured') !== -1; });
+  if (_feat.length) await _fillCatDescs(_feat);   // the list loads without descriptions; the few highlighted ones need theirs
+  html += _highlightBlock(_feat);
 
   if (dirEntries.length > 0) {
     html += _dirListShell(dirEntries, opts.q || '');
@@ -1450,6 +1480,22 @@ function _catShowMore() {
   var f = document.getElementById('cat-filter');
   _applyCatFilter(f ? f.value : '', true);
 }
+// Category lists load without descriptions (a Waldorf page was 2 MB); the short descriptions of the rows on screen
+// are fetched afterwards, 20 or so at a time, and kept on the entries (2026-12-01)
+async function _fillCatDescs(list) {
+  var need = list.filter(function(d) { return d.description === undefined; });
+  if (!need.length || !sbReady()) return;
+  try {
+    var r = await _sb.from('directory_cards').select('id, description').in('id', need.map(function(d) { return d.id; }));
+    var by = {}; (r.data || []).forEach(function(x) { by[x.id] = x.description || ''; });
+    need.forEach(function(d) {
+      d.description = by[d.id] || '';
+      var el = document.querySelector('[data-desc-id="' + d.id + '"]');
+      if (!el) return;
+      if (d.description) el.textContent = d.description.substring(0, 170) + (d.description.length > 170 ? '...' : ''); else el.remove();
+    });
+  } catch (e) { /* rows stay without a description */ }
+}
 function _applyCatFilter(q, more) {
   var entries = window._catEntries || [];
   var box = document.getElementById('cat-entries');
@@ -1512,9 +1558,11 @@ function _applyCatFilter(q, more) {
       + '<div class="dir-row-main">' + v
       + '<a class="ltitle" href="/listing/' + esc(d.id) + '" onclick="showDetail(\'directory\',\'' + escJs(d.id) + '\');return false;">' + esc(d.organization_name) + '</a>'
       + (loc ? '<span class="lmeta">' + esc(loc) + '</span>' : '') + '</div>'
-      + (d.description ? '<div class="dir-row-desc">' + esc(d.description.substring(0, 170)) + (d.description.length > 170 ? '...' : '') + '</div>' : '')
+      + (d.description === undefined ? '<div class="dir-row-desc" data-desc-id="' + esc(d.id) + '"></div>'
+        : d.description ? '<div class="dir-row-desc">' + esc(d.description.substring(0, 170)) + (d.description.length > 170 ? '...' : '') + '</div>' : '')
       + '</div></div>';
   });
+  _fillCatDescs(list);
   if (total > list.length) {
     var next = Math.min(CAT_PAGE, total - list.length);
     html += '<button type="button" class="ev-more more-toggle cat-more" onclick="_catShowMore()">'

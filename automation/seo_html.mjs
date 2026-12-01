@@ -23,8 +23,9 @@ export const CATEGORIES = [
   ['online-resources', 'Online Resources', ['online'], 'Websites, archives, publishers, podcasts and online courses for the anthroposophical community.'],
 ];
 
-// Columns a listing page needs (public, anon-readable; email deliberately left out of static HTML)
-export const LISTING_COLUMNS = 'id,slug,organization_name,description,category,address,city,region,location,country,website_url,facebook_url,phone,tags,photo_url,latitude,longitude,is_verified,updated_at';
+// Columns a listing page needs (public, anon-readable). Email stays out of static HTML; the phone is added for the
+// one listing shown, from listing_contact() (bulk reads of email and phone are being closed, 2026-12-01)
+export const LISTING_COLUMNS = 'id,slug,organization_name,description,category,address,city,region,location,country,website_url,facebook_url,tags,photo_url,latitude,longitude,is_verified,updated_at';
 
 export function place(e) { return [e.city || e.location, e.country].filter(Boolean).join(', '); }
 

@@ -21,7 +21,8 @@ export type Listing = {
   is_verified?: boolean | null;
 };
 
-const FIELDS = 'id,slug,organization_name,category,description,city,region,country,location,address,latitude,longitude,photo_url,website_url,email,phone,is_verified';
+// No email or phone in lists: those come one listing at a time from listing_contact() (2026-12-01, against scraping)
+const FIELDS = 'id,slug,organization_name,category,description,city,region,country,location,address,latitude,longitude,photo_url,website_url,is_verified';
 
 // Categories shown as chips (keys match the website's directory categories)
 export const CATEGORIES = [
@@ -69,7 +70,12 @@ export async function fetchListing(id: string): Promise<Listing | null> {
   const byId = /^[0-9a-f-]{36}$/i.test(id);
   const { data, error } = await supabase.from('directory_entries').select(FIELDS).eq(byId ? 'id' : 'slug', id).maybeSingle();
   if (error) throw new Error(error.message);
-  return data as Listing | null;
+  if (!data) return null;
+  const l = data as Listing;
+  // This one listing's email and phone, for the Call and Email buttons
+  const c = await supabase.rpc('listing_contact', { p_id: l.id });
+  const row = (c.data as { email: string | null; phone: string | null }[] | null)?.[0];
+  return row ? { ...l, email: row.email, phone: row.phone } : l;
 }
 
 export function listingPlace(l: Listing) {

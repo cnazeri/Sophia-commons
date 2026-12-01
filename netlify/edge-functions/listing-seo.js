@@ -37,6 +37,14 @@ export default async (request, context) => {
     if (byId && entry && entry.slug) {
       return new Response(null, { status: 301, headers: { Location: listingPath(entry) + reqUrl.search, 'Cache-Control': 'public, max-age=86400' } });
     }
+    if (entry) {
+      // The phone of this one listing (for the page and its LocalBusiness data); never in bulk
+      const r = await fetch(db.url + '/rest/v1/rpc/listing_contact', { method: 'POST',
+        headers: { apikey: db.key, Authorization: 'Bearer ' + db.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_id: entry.id }) }).catch(() => null);
+      const c = r && r.ok ? (await r.json().catch(() => []))[0] : null;
+      if (c && c.phone) entry.phone = c.phone;
+    }
     const id = entry ? entry.id : '';
     const shell = await context.next();
     if (shell.status !== 200 || !(shell.headers.get('content-type') || '').includes('text/html')) return shell;

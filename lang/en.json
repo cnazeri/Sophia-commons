@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.137.0",
+  "footer.version": "v1.138.0",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
   "footer.contact": "contact",
@@ -1589,5 +1589,7 @@
   "auth.resent": "Sent again. Check your inbox.",
   "auth.already": "There is already an account with this email. Sign in with your password, or use Forgot password.",
   "auth.wrong_pass": "That email and password do not match. Try again, or use Forgot password.",
-  "auth.send_failed": "We could not send the confirmation email right now. Please try again in a few minutes, or write to hello@sophiacommons.org."
+  "auth.send_failed": "We could not send the confirmation email right now. Please try again in a few minutes, or write to hello@sophiacommons.org.",
+  "detail.show_email": "Show email",
+  "detail.show_phone": "Show phone"
 }
