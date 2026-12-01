@@ -1955,5 +1955,7 @@
   "app.fav_channels_talks": "De tus canales favoritos",
   "app.media_newest_all": "Lo más nuevo de todos los canales",
   "saved.save": "Guardar",
-  "saved.unsave": "Quitar de guardados"
+  "saved.unsave": "Quitar de guardados",
+  "app.locating": "Buscando su ubicación...",
+  "app.near_me_showing": "Los lugares más cercanos a usted. Escriba arriba para buscar."
 }

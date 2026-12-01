@@ -1955,5 +1955,7 @@
   "app.fav_channels_talks": "Aus Ihren Lieblingskanälen",
   "app.media_newest_all": "Neueste aus allen Kanälen",
   "saved.save": "Merken",
-  "saved.unsave": "Nicht mehr merken"
+  "saved.unsave": "Nicht mehr merken",
+  "app.locating": "Ihr Standort wird ermittelt...",
+  "app.near_me_showing": "Die Orte in Ihrer Nähe. Oben tippen, um stattdessen zu suchen."
 }

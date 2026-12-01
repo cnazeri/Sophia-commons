@@ -52,7 +52,7 @@ export async function searchListings(q: string, category: string | null, limit =
 // Listings around a point, nearest first (a box of about 150 km, then exact distance)
 export async function nearListings(lat: number, lng: number, category: string | null, limit = 60): Promise<(Listing & { km: number })[]> {
   const dLat = 1.4, dLng = 1.4 / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
-  let query = supabase.from('directory_entries').select(FIELDS).eq('status', 'approved').neq('category', 'social_media')
+  let query = supabase.from('directory_entries').select(FIELDS).eq('status', 'approved').not('category', 'in', '(social_media,online)')
     .gte('latitude', lat - dLat).lte('latitude', lat + dLat).gte('longitude', lng - dLng).lte('longitude', lng + dLng);
   if (category) query = query.eq('category', category);
   const { data, error } = await query.limit(1000);

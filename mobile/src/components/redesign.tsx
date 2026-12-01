@@ -64,11 +64,24 @@ export function CategoryTiles({ count = 8, selected, onPick }: { count?: number;
           <Pressable key={x.key} onPress={() => onPick(x.key)} accessibilityRole="button" accessibilityState={{ selected: on }}
             style={({ pressed }) => [styles.tile, { backgroundColor: c.elevated, borderColor: on ? c.gold : c.border, opacity: pressed ? 0.85 : 1 }]}>
             <View style={[styles.tileIcon, { backgroundColor: GOLD_TINT }]}><Icon name={x.icon} size={21} color={c.goldText} /></View>
-            <Text style={[styles.tileLabel, { color: c.text }]} numberOfLines={2}>{t('app.cat_tile_' + x.key, x.label)}</Text>
+            <TileLabel text={t('app.cat_tile_' + x.key, x.label)} color={c.text} />
           </Pressable>
         );
       })}
     </View>
+  );
+}
+
+// Long single words ("Anthroposophic", "Anthroposophische") broke before their last letter on narrow phones.
+// Measure the label's width and shrink the font until the longest word fits on one line (14px down to 11px).
+const CHAR_EM = 0.62;   // average Nunito Sans Bold letter width, as a share of the font size
+function TileLabel({ text, color }: { text: string; color: string }) {
+  const [width, setWidth] = useState(0);
+  const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
+  const size = width ? Math.max(11, Math.min(14, Math.floor(width / (longest * CHAR_EM)))) : 14;
+  return (
+    <Text onLayout={(e) => setWidth(e.nativeEvent.layout.width)} numberOfLines={2}
+      style={[styles.tileLabel, { color, fontSize: size, lineHeight: Math.round(size * 1.3) }]}>{text}</Text>
   );
 }
 

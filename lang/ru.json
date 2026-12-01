@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.1",
+  "footer.version": "v1.135.2",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -971,7 +971,7 @@
   "dir.near_need": "Сначала введите город или индекс.",
   "dir.near_looking": "Ищем {place}...",
   "dir.near_notfound": "Не удалось найти \"{place}\". Попробуйте название города или индекс со страной.",
-  "dir.near_error": "Поиск мест сейчас недоступен. Попробуйте ещё раз.",
+  "dir.near_error": "Не удалось загрузить места поблизости. Попробуйте ещё раз чуть позже.",
   "dir.geo_unsupported": "Ваш браузер не может передать местоположение. Введите город.",
   "dir.geo_asking": "Запрашиваем местоположение у браузера...",
   "dir.your_location": "вашего местоположения",
@@ -1622,5 +1622,8 @@
   "profiles.f_photo_up": "Ваше фото (по желанию, JPG или PNG)",
   "profiles.uploading": "Загружаем ваше фото...",
   "profiles.e_photo_up": "Не удалось загрузить фото. Попробуйте JPG или PNG до 5 МБ.",
-  "app.your_time": "Ваше время"
+  "app.your_time": "Ваше время",
+  "dir.near_loading": "Ищем места рядом с вами...",
+  "dir.near_title": "Места рядом с вами",
+  "dir.near_none": "В радиусе около 150 км пока нет записей. Уменьшите масштаб карты или ищите по городу."
 }

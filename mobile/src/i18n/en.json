@@ -1894,5 +1894,7 @@
   "app.fav_channels_talks": "From your favorite channels",
   "app.media_newest_all": "Newest from all channels",
   "saved.save": "Save",
-  "saved.unsave": "Remove from saved"
+  "saved.unsave": "Remove from saved",
+  "app.locating": "Finding your location...",
+  "app.near_me_showing": "Showing the places nearest to you. Type above to search instead."
 }

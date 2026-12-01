@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.1",
+  "footer.version": "v1.135.2",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -971,7 +971,7 @@
   "dir.near_need": "Escribe primero una ciudad o un código postal.",
   "dir.near_looking": "Buscando {place}...",
   "dir.near_notfound": "No se encontró \"{place}\". Prueba con el nombre de una ciudad o un código postal con el país.",
-  "dir.near_error": "La búsqueda de lugares no está disponible ahora. Inténtalo de nuevo.",
+  "dir.near_error": "No se pudieron cargar los lugares cercanos. Inténtelo de nuevo en un momento.",
   "dir.geo_unsupported": "Tu navegador no puede compartir la ubicación. Escribe una ciudad.",
   "dir.geo_asking": "Pidiendo tu ubicación al navegador...",
   "dir.your_location": "tu ubicación",
@@ -1622,5 +1622,8 @@
   "profiles.f_photo_up": "Tu foto (opcional, JPG o PNG)",
   "profiles.uploading": "Subiendo tu foto...",
   "profiles.e_photo_up": "No se pudo subir la foto. Prueba con un JPG o PNG de menos de 5 MB.",
-  "app.your_time": "Tu hora"
+  "app.your_time": "Tu hora",
+  "dir.near_loading": "Buscando lugares cerca de usted...",
+  "dir.near_title": "Lugares cerca de usted",
+  "dir.near_none": "Todavía no hay entradas a unos 150 km. Aleje el mapa o busque por ciudad."
 }

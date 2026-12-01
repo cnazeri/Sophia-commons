@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.1",
+  "footer.version": "v1.135.2",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
   "footer.contact": "contact",
@@ -1561,5 +1561,9 @@
   "profiles.f_photo_up": "Your photo (optional, JPG or PNG)",
   "profiles.uploading": "Uploading your photo...",
   "profiles.e_photo_up": "Could not upload the photo. Try a JPG or PNG under 5 MB.",
-  "app.your_time": "Your time"
+  "app.your_time": "Your time",
+  "dir.near_loading": "Finding places near you...",
+  "dir.near_title": "Places near you",
+  "dir.near_none": "No listings within about 150 km yet. Zoom out on the map below, or search by town.",
+  "dir.near_error": "Could not load nearby places. Try again in a moment."
 }

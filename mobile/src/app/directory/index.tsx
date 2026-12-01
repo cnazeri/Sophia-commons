@@ -43,19 +43,30 @@ export default function DirectoryScreen() {
   useEffect(() => { trackSearch('directory', q); }, [q]);
 
   // Location is asked for only when "Near me" is tapped, and never stored
+  // Every tap looks up the location again (it used to switch Near me off when it was already on, which looked
+  // like nothing happened, owner 2026-11-30). Typing a search shows search results instead.
+  const locating = useRef(false);
   const findNear = async () => {
-    if (near) { setNear(null); return; }
-    setLocMsg('');
-    const perm = await Location.requestForegroundPermissionsAsync();
-    if (!perm.granted) { setLocMsg(t('app.location_denied', 'Location is off for Sophia Commons. You can still search by town.')); return; }
-    // A fresh position first (the last known one can be hours old); fall back to it after 8 seconds
-    const fresh = Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null);
-    const timeout = new Promise<null>((r) => setTimeout(() => r(null), 8000));
-    const pos = (await Promise.race([fresh, timeout])) || (await Location.getLastKnownPositionAsync());
-    if (!pos) { setLocMsg(t('app.location_unavailable', 'Your location is not available right now. You can still search by town.')); return; }
-    setQ(''); setRows(null);
-    setNear({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-    track('near_me');
+    if (locating.current) return;
+    locating.current = true;
+    setLocMsg(t('app.locating', 'Finding your location...'));
+    try {
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted) { setLocMsg(t('app.location_denied', 'Location is off for Sophia Commons. You can still search by town.')); return; }
+      // A fresh position first (the last known one can be hours old); fall back to it after 8 seconds
+      const fresh = Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null);
+      const timeout = new Promise<null>((r) => setTimeout(() => r(null), 8000));
+      const pos = (await Promise.race([fresh, timeout])) || (await Location.getLastKnownPositionAsync().catch(() => null));
+      if (!pos) { setLocMsg(t('app.location_unavailable', 'Your location is not available right now. You can still search by town.')); return; }
+      setLocMsg('');
+      setQ(''); setRows(null); setView('list');
+      setNear({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      track('near_me');
+    } catch {
+      setLocMsg(t('app.location_unavailable', 'Your location is not available right now. You can still search by town.'));
+    } finally {
+      locating.current = false;
+    }
   };
 
   // A new link from Home while this tab is already open: take its category or search word (React's pattern for
@@ -67,13 +78,13 @@ export default function DirectoryScreen() {
     if (params.q) setQ(params.q);
   }
   // Near me from Home asks for the location once (after the screen is up, never during a render)
-  const asked = useRef(false);
+  // Home sends a new value with each tap, so a second tap from Home looks up the location again
+  const asked = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (params.near !== '1' || asked.current) return;
-    asked.current = true;
+    if (!params.near || asked.current === params.near) return;
+    asked.current = params.near;
     const timer = setTimeout(() => { findNear(); }, 0);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.near]);
 
   return (
@@ -96,13 +107,13 @@ export default function DirectoryScreen() {
                   style={[styles.search, { color: c.text }]} />
               </View>
               <Pressable onPress={findNear} accessibilityRole="button" accessibilityState={{ selected: !!near }}
-                accessibilityLabel={near ? t('app.near_me_on', 'Showing places near you (tap to search instead)') : t('app.near_me', 'Near me')}
+                accessibilityLabel={t('app.near_me', 'Near me')}
                 style={({ pressed }) => [styles.nearBtn, { backgroundColor: near ? c.gold : c.elevated, borderColor: near ? c.gold : c.border, opacity: pressed ? 0.85 : 1 }]}>
                 <Icon name="pin" size={18} color={near ? c.onGold : c.goldText} />
                 <Text style={[styles.nearText, { color: near ? c.onGold : c.text }]}>{t('app.near_me', 'Near me')}</Text>
               </Pressable>
             </View>
-            {near ? <Body muted>{t('app.near_me_on', 'Showing places near you (tap to search instead)')}</Body> : null}
+            {near && !q ? <Body muted>{t('app.near_me_showing', 'Showing the places nearest to you. Type above to search instead.')}</Body> : null}
             {locMsg ? <Body muted>{locMsg}</Body> : null}
             <CategoryTiles selected={cat} onPick={(k) => setCat(cat === k ? 'all' : k)} />
             {cat !== 'all' ? <Chips value={cat} onChange={setCat} items={[{ key: 'all', label: t('app.filter_all', 'All categories') }, ...CATEGORIES.filter((x) => x.key === cat || x.key === 'online').map((x) => ({ key: x.key, label: t('app.cat_' + x.key, x.label) }))]} /> : null}

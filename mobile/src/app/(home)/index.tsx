@@ -88,7 +88,7 @@ export default function Home() {
           placeholder={t('app.home_search', 'Search schools, farms, events, articles')} placeholderTextColor={c.textMuted}
           accessibilityLabel={t('app.home_search', 'Search schools, farms, events, articles')} style={[styles.searchInput, { color: c.text }]} />
       </View>
-      <Pressable onPress={() => router.push({ pathname: '/directory', params: { near: '1' } })} accessibilityRole="button"
+      <Pressable onPress={() => router.push({ pathname: '/directory', params: { near: String(Date.now()) } })} accessibilityRole="button"
         style={({ pressed }) => [styles.near, { backgroundColor: c.gold, opacity: pressed ? 0.88 : 1 }]}>
         <Icon name="pin" size={18} color={c.onGold} />
         <Text style={[styles.nearText, { color: c.onGold }]}>{t('app.near_me', 'Near me')}</Text>

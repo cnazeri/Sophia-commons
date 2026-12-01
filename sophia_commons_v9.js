@@ -10557,17 +10557,57 @@ function heroNear(statusId) {
   navigator.geolocation.getCurrentPosition(function (pos) {
     if (st) st.textContent = '';
     showSec('directory');
+    var lat = pos.coords.latitude, lng = pos.coords.longitude;
+    // Moving the map alone looked like nothing happened when it was already there (owner, 2026-11-30):
+    // list the nearest places at the top of the Directory too, and bring that list into view
+    _renderNearList(lat, lng);
     var tries = 0;
     (function center() {
       if (typeof map !== 'undefined' && map && map.setCenter) {
-        map.setCenter({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        map.setCenter({ lat: lat, lng: lng });
         map.setZoom(8);
-        var el = document.getElementById('dir-map'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (tries++ < 40) setTimeout(center, 250);
     })();
   }, function () {
     if (st) st.textContent = t('dir.geo_denied', 'Location was not shared. Type a town or postcode instead.');
   }, { timeout: 10000, maximumAge: 600000 });
+}
+
+// Nearest approved listings within about 150 km (a box around the point, then sorted by distance), as the app does
+async function _renderNearList(lat, lng) {
+  var box = document.getElementById('dir-near');
+  if (!box) return;
+  box.hidden = false;
+  box.innerHTML = '<p class="hh-status">' + esc(t('dir.near_loading', 'Finding places near you...')) + '</p>';
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!sbReady()) { box.innerHTML = ''; return; }
+  var dLat = 1.4, dLng = 1.4 / Math.max(0.2, Math.cos(lat * Math.PI / 180));
+  try {
+    var r = await _sb.from('directory_entries').select('id, slug, organization_name, category, city, country, latitude, longitude')
+      .eq('status', 'approved').not('category', 'in', '(social_media,online)')
+      .gte('latitude', lat - dLat).lte('latitude', lat + dLat).gte('longitude', lng - dLng).lte('longitude', lng + dLng).limit(1000);
+    if (r.error) throw r.error;
+    var rad = Math.PI / 180;
+    var rows = (r.data || []).map(function (d) {
+      var a = Math.pow(Math.sin((d.latitude - lat) * rad / 2), 2) + Math.cos(lat * rad) * Math.cos(d.latitude * rad) * Math.pow(Math.sin((d.longitude - lng) * rad / 2), 2);
+      return { d: d, km: 12742 * Math.asin(Math.sqrt(a)) };
+    }).sort(function (a, b) { return a.km - b.km; }).slice(0, 12);
+    if (!rows.length) {
+      box.innerHTML = '<p class="hh-status">' + esc(t('dir.near_none', 'No listings within about 150 km yet. Zoom out on the map below, or search by town.')) + '</p>';
+      return;
+    }
+    box.innerHTML = '<h3 class="dir-near-h">' + esc(t('dir.near_title', 'Places near you')) + '</h3><ul class="dir-near-list">'
+      + rows.map(function (x) {
+        var d = x.d, place = [d.city, d.country].filter(Boolean).join(', ');
+        var dist = x.km < 1 ? '< 1 km' : Math.round(x.km) + ' km';
+        return '<li><a href="' + _listingPath(d) + '" onclick="showDetail(\'directory\',\'' + escJs(d.id) + '\');return false;">'
+          + '<span class="dn-name">' + esc(d.organization_name) + '</span>'
+          + '<span class="dn-meta">' + esc(_catLabel(d.category)) + (place ? ' · ' + esc(place) : '') + '</span></a>'
+          + '<span class="dn-km">' + dist + '</span></li>';
+      }).join('') + '</ul>';
+  } catch (e) {
+    box.innerHTML = '<p class="hh-status">' + esc(t('dir.near_error', 'Could not load nearby places. Try again in a moment.')) + '</p>';
+  }
 }
 
 // The header's search button: Home's search box (on phones the menu's search when Home is not open)

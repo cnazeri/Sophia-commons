@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "Abonnieren",
   "footer.newsletter_success": "Sie sind abonniert!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.1",
+  "footer.version": "v1.135.2",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Nutzungsbedingungen",
   "footer.contact": "Kontakt",
@@ -971,7 +971,7 @@
   "dir.near_need": "Bitte zuerst einen Ort oder eine PLZ eingeben.",
   "dir.near_looking": "Suche nach {place}...",
   "dir.near_notfound": "\"{place}\" wurde nicht gefunden. Versuchen Sie einen Ortsnamen oder eine PLZ mit Land.",
-  "dir.near_error": "Die Ortssuche ist gerade nicht verfügbar. Bitte später erneut versuchen.",
+  "dir.near_error": "Orte in der Nähe konnten nicht geladen werden. Bitte gleich noch einmal versuchen.",
   "dir.geo_unsupported": "Ihr Browser kann den Standort nicht teilen. Bitte einen Ort eingeben.",
   "dir.geo_asking": "Standort wird vom Browser abgefragt...",
   "dir.your_location": "Ihrem Standort",
@@ -1622,5 +1622,8 @@
   "profiles.f_photo_up": "Ihr Foto (freiwillig, JPG oder PNG)",
   "profiles.uploading": "Ihr Foto wird hochgeladen...",
   "profiles.e_photo_up": "Das Foto konnte nicht hochgeladen werden. Versuchen Sie ein JPG oder PNG unter 5 MB.",
-  "app.your_time": "Ihre Ortszeit"
+  "app.your_time": "Ihre Ortszeit",
+  "dir.near_loading": "Orte in Ihrer Nähe werden gesucht...",
+  "dir.near_title": "Orte in Ihrer Nähe",
+  "dir.near_none": "Noch keine Einträge im Umkreis von etwa 150 km. Zoomen Sie auf der Karte heraus oder suchen Sie nach einem Ort."
 }
