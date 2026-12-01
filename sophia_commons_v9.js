@@ -8091,6 +8091,7 @@ function _ownerVisitorId() {
 
   function trackView(page) {
     if (!sbReady() || _isOwnerBrowser() || isAdmin()) return;
+    if (_likelyBotBrowser()) return;
     _sb.from('page_views').insert({
       session_id: sessionId,
       visitor_id: visitorId || sessionId,
@@ -8187,6 +8188,20 @@ async function loadMonthlyStats() {
     }).join('') + '</tbody></table>' : '<div class="admin-empty">No page views yet.</div>';
 }
 
+// Automated traffic (owner, 2026-12-01): since 2026-11-18 a scraper loaded about 1,000 pages a day with a Chinese browser
+// language, desktop Chrome, no referrer and randomized screen sizes. The front door (netlify/edge-functions/bot-gate.js)
+// now asks that pattern to click Continue once (cookie sc_human); the tracker skips it unless that cookie is set, and the
+// traffic numbers leave out the rows it recorded before. Real visitors with that pattern who clicked Continue still count.
+function _likelyBotBrowser() {
+  if (/(^|;\s*)sc_human=1/.test(document.cookie) || signedIn || document.referrer) return false;
+  var ua = navigator.userAgent || '';
+  return /^zh/i.test(navigator.language || '') && /Chrome\//.test(ua) && !/Mobile|Android|Edg\/|OPR\//.test(ua);
+}
+function _likelyBotView(v) {
+  return !v.is_member && !v.referrer && /^zh/i.test(v.language || '') && v.device === 'Desktop' && v.browser === 'Chrome';
+}
+var _VIEW_FILTER_COLS = 'language, referrer, device, browser, is_member';
+
 // Daily visitors for the last 30 days: unique browsers (visitor_id, or the visit id for older rows) per local day
 async function loadDailyVisitors() {
   var cards = document.getElementById('daily-cards'), chart = document.getElementById('daily-chart');
@@ -8195,9 +8210,10 @@ async function loadDailyVisitors() {
   var rows;
   try {
     rows = await _fetchAllRows(function(from, to) {
-      return _sb.from('page_views').select('visitor_id, session_id, is_member, timestamp')
+      return _sb.from('page_views').select('visitor_id, session_id, timestamp, ' + _VIEW_FILTER_COLS)
         .gte('timestamp', since.toISOString()).order('timestamp', { ascending: true }).range(from, to);
     });
+    rows = rows.filter(function(v) { return !_likelyBotView(v); });
   } catch (e) { cards.innerHTML = '<div class="admin-empty">Could not load daily visitors.</div>'; return; }
   var days = [], byDay = {};
   for (var i = 0; i < 30; i++) {
@@ -8254,11 +8270,16 @@ async function refreshDashboard() {
     });
     var _own = _ownerVisitorId();
     if (_own) views = views.filter(function(v) { return v.visitor_id !== _own; });
+    var botViews = views.filter(_likelyBotView).length;
+    views = views.filter(function(v) { return !_likelyBotView(v); });
+    var botNote = document.getElementById('dash-bot-note');
+    if (botNote) botNote.textContent = botViews ? 'Left out ' + botViews.toLocaleString() + ' automated page views (a scraper with a Chinese browser setting, blocked since Dec 1, 2026).' : '';
     var prevViews = await _fetchAllRows(function(from, to) {
-      return _sb.from('page_views').select('session_id, page, timestamp')
+      return _sb.from('page_views').select('session_id, page, timestamp, ' + _VIEW_FILTER_COLS)
         .gte('timestamp', prevSinceISO).lt('timestamp', sinceISO)
         .order('timestamp', { ascending: true }).range(from, to);
     });
+    prevViews = prevViews.filter(function(v) { return !_likelyBotView(v); });
 
     var liveThreshold = new Date(Date.now() - 60000).toISOString();
     var { data: liveData } = await _sb
@@ -8360,7 +8381,13 @@ async function refreshDashboard() {
 
     // Countries (language as proxy)
     var langCounts = {};
-    views.forEach(function(v) { var l = v.country || v.language || 'Unknown'; langCounts[l] = (langCounts[l] || 0) + 1; });
+    // Browser language, shown by name ("Chinese (China)"); the site does not record where visitors are
+    var _ln = null; try { _ln = new Intl.DisplayNames(['en'], { type: 'language' }); } catch (e) {}
+    views.forEach(function(v) {
+      var code = v.language || '', l = 'Unknown';
+      if (code) { try { l = (_ln && _ln.of(code)) || code; } catch (e) { l = code; } }
+      langCounts[l] = (langCounts[l] || 0) + 1;
+    });
     fillDashTable('dash-countries', langCounts, 8);
 
   } catch (err) {
