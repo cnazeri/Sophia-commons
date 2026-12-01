@@ -745,7 +745,7 @@ sup { color: var(--verified); font-size: 10px; margin-left: 2px; }  /* pulse rem
   letter-spacing: 0.02em;
 }
 #modal-box input[type=email],
-#modal-box input[type=password] {
+#modal-box input[type=password], #modal-box #login-pass {
   width: 100%; padding: 10px 14px;
   border: 1.5px solid var(--border);
   border-radius: 8px;
