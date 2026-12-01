@@ -360,7 +360,7 @@
   "memorial.search_placeholder": "Buscar por nombre...",
   "memorial.search_btn": "Buscar",
   "memorial.all_btn": "Todos",
-  "memorial.showing_count": "Mostrando {count} memoriales",
+  "memorial.showing_count": "Mostrando {count} personas",
   "memorial.community_tributes": "Tributos de la Comunidad",
   "chat.heading": "Tablón de la comunidad",
   "chat.gate_desc": "Unete a conversaciones con antroposofos de todo el mundo en 9 salas temáticas. Se requiere membresia gratuita.",
@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.0",
+  "footer.version": "v1.135.1",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -1617,5 +1617,9 @@
   "profiles.sent_on": "Enviado",
   "profiles.c_anthro": "Antroposofía",
   "profiles.c_cc": "La Comunidad de Cristianos",
-  "profiles.c_both": "Antroposofía y la Comunidad de Cristianos"
+  "profiles.c_both": "Antroposofía y la Comunidad de Cristianos",
+  "dir.cat_eldercare": "Cuidado de mayores",
+  "profiles.f_photo_up": "Tu foto (opcional, JPG o PNG)",
+  "profiles.uploading": "Subiendo tu foto...",
+  "profiles.e_photo_up": "No se pudo subir la foto. Prueba con un JPG o PNG de menos de 5 MB."
 }

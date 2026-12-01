@@ -5385,3 +5385,5 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 /* Directory on phones: the search and Near me bar from Home, at the top (owner, 2026-11-30) */
 .dir-topbar { display: none; }
 @media (max-width: 768px) { .dir-topbar { display: block; margin: 4px 0 20px; } }
+.lp-photo-now { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.lp-field input[type=file] { min-height: 0; padding: 8px; font-size: 15px; }

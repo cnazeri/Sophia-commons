@@ -152,7 +152,7 @@ function renderDirectoryDetail(d) {
   var badges = '';
   if (d.is_verified) badges += '<span class="detail-badge verified">' + t('detail.verified') + '</span>';
   if ((d.badges || []).indexOf('featured') !== -1) badges += '<span class="detail-badge highlight">' + esc(t('dir.highlighted', 'Highlighted')) + '</span>';
-  if (d.category) badges += '<span class="detail-badge category">' + esc(d.category) + '</span>';
+  if (d.category) badges += '<span class="detail-badge category">' + esc(_catLabel(d.category)) + '</span>';
 
   var meta = '';
   if (d.location) meta += '<span>&#128205; ' + esc(d.location) + '</span>';
@@ -189,7 +189,7 @@ function renderDirectoryDetail(d) {
     + '<div class="detail-actions">' + actions + '</div>'
     + '</div>'
     + '<div class="detail-sidebar"><h4>' + t('detail.quick_facts') + '</h4>'
-    + '<p><strong>' + t('detail.category') + ':</strong> ' + esc(d.category || t('common.general')) + '</p>'
+    + '<p><strong>' + t('detail.category') + ':</strong> ' + esc(d.category ? _catLabel(d.category) : t('common.general')) + '</p>'
     + (d.address ? '<p><strong>' + t('detail.address') + ':</strong> ' + esc(d.address) + '</p>' : '')
     + (d.location ? '<p><strong>' + t('detail.location') + ':</strong> ' + esc(d.location) + '</p>' : '')
     + (d.country ? '<p><strong>' + t('detail.country') + ':</strong> ' + esc(d.country) + '</p>' : '')
@@ -811,7 +811,7 @@ function renderNewsDetail(n) {
 function renderStaticDetail(d) {
   var badges = '';
   if (d.verified) badges += '<span class="detail-badge verified">' + t('detail.verified') + '</span>';
-  if (d.category) badges += '<span class="detail-badge category">' + esc(d.category) + '</span>';
+  if (d.category) badges += '<span class="detail-badge category">' + esc(_catLabel(d.category)) + '</span>';
 
   var meta = '';
   if (d.location) meta += '<span>&#128205; ' + esc(d.location) + '</span>';
@@ -942,7 +942,7 @@ async function loadRelatedDirectory(category, excludeId) {
     if (!data || data.length === 0) return;
     var el = document.getElementById('related-listings');
     if (!el) return;
-    el.innerHTML = '<h4 style="font-family:Lora,serif;font-size:14px;font-weight:700;margin-bottom:12px;">' + t('detail.related_in').replace('{category}', esc(category)) + '</h4>'
+    el.innerHTML = '<h4 style="font-family:Lora,serif;font-size:14px;font-weight:700;margin-bottom:12px;">' + t('detail.related_in').replace('{category}', esc(_catLabel(category))) + '</h4>'
       + '<div class="detail-related">'
       + data.map(function(r) {
         return '<div class="detail-related-card" onclick="showDetail(\'directory\',\'' + r.id + '\')">'
@@ -1530,10 +1530,19 @@ function _applyCatFilter(q, more) {
   }, 400);
 }
 
+// A listing's category as people read it, in the page's language (owner, 2026-11-30: listing pages showed
+// the database names "CHRISTIAN_COMMUNITY" and "Category: medicine")
 function _catLabel(slug) {
-  var m = { waldorf: 'Waldorf & Education', biodynamic: 'Biodynamic Agriculture', eurythmy: 'Arts & Eurythmy', medicine: 'Anthroposophic Medicine',
-    camphill: 'Camphill', community: 'Community', eldercare: 'Eldercare', online: 'Online Resources', social_media: 'Social Media', societies: 'Societies & Branches' };
-  return m[slug] || slug;
+  var m = { waldorf: ['catmeta.waldorf_name', 'Waldorf & Education'], biodynamic: ['catmeta.biodynamic_name', 'Biodynamic Agriculture'],
+    eurythmy: ['catmeta.arts_name', 'Arts & Eurythmy'], medicine: ['catmeta.medicine_name', 'Anthroposophic Medicine'],
+    camphill: ['catmeta.camphill_name', 'Camphill'], community: ['catmeta.camphill_name', 'Community'], eldercare: ['dir.cat_eldercare', 'Eldercare'],
+    online: ['catmeta.online_name', 'Online Resources'], social_media: ['catmeta.social_media_name', 'Social Media'],
+    societies: ['catmeta.societies_name', 'Societies & Branches'], christian_community: ['catmeta.the_christian_community_name', 'The Christian Community'],
+    science: ['catmeta.science___technology_name', 'Science & Technology'], esoteric: ['catmeta.esoteric_name', 'Esoteric Studies'] };
+  var s = String(slug || '');
+  if (m[s]) return t(m[s][0], m[s][1]);
+  s = s.replace(/_/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 // ── REGION & VERIFIED PAGES (sidebar "region" and "status" links used to run a text search) ──
@@ -6108,15 +6117,14 @@ document.addEventListener('click', function(e) {
 //  ADMIN PANEL
 // ══════════════════════════════════════════
 
-var ADMIN_EMAILS = ['cameron.nazeri@gmail.com', 'cameron@sophiacommons.org', 'admin@sophiacommons.org'];
-
-// Admin = app_metadata.role "admin" (the rule the database enforces), or a listed, confirmed address.
+// Admin = app_metadata.role "admin", the same rule the database enforces (public.is_admin()). No email
+// addresses in this public file (owner, 2026-11-30). To make someone an admin, set the role on their account:
+//   update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where id = '<user id>';
 // This only decides what the UI shows; the database policies are what actually protect data.
 function isAdmin() {
   var u = window._supabaseUser;
   if (!signedIn || !u) return false;
-  if (u.app_metadata && u.app_metadata.role === 'admin') return true;
-  return !!(u.email && u.email_confirmed_at && ADMIN_EMAILS.indexOf(u.email.toLowerCase()) !== -1);
+  return !!(u.app_metadata && u.app_metadata.role === 'admin');
 }
 
 // Header button: "Sign Up" for visitors, "+ post a listing" once signed in

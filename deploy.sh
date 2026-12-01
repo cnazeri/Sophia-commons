@@ -24,7 +24,7 @@ cp lang/*.json _deploy/lang/
 mkdir -p _deploy/fonts && cp fonts/*.woff2 _deploy/fonts/
 mkdir -p _deploy/img && cp -R img/. _deploy/img/
 # Proof of domain ownership for the official MCP Registry (public key only; private key stays in ~/.config/sophia-commons)
-mkdir -p _deploy/.well-known && cp .well-known/mcp-registry-auth .well-known/assetlinks.json _deploy/.well-known/   # assetlinks.json links the Android app (owner, 2026-11-21)
+mkdir -p _deploy/.well-known && cp .well-known/mcp-registry-auth .well-known/assetlinks.json .well-known/openai-apps-challenge _deploy/.well-known/   # assetlinks.json links the Android app (owner, 2026-11-21); openai-apps-challenge verifies the domain for the ChatGPT plugin (2026-11-30)
 
 echo "→ Prerendering static pages and sitemap (falls back to the plain app if Supabase is unreachable)"
 if ! node automation/prerender.mjs _deploy; then
@@ -39,6 +39,10 @@ if grep -rIl -E 'sb_secret_|service_role|sbp_[0-9a-f]{20}|re_[A-Za-z0-9]{20}|RES
   exit 1
 fi
 
+echo "→ Checking that pages load the site stylesheet with a version (it is cached for a year)"
+for f in _deploy/*.html; do
+  if grep -q 'href="/sophia_commons_v9.css"' "$f"; then echo "  ! $f loads /sophia_commons_v9.css without ?v=, so visitors may see an old copy" >&2; fi
+done
 echo "→ Checking the JavaScript parses"
 node --check _deploy/sophia_commons_v9.js
 node --check _deploy/i18n.js

@@ -360,7 +360,7 @@
   "memorial.search_placeholder": "Поиск по имени...",
   "memorial.search_btn": "Найти",
   "memorial.all_btn": "Все",
-  "memorial.showing_count": "Показано {count} мемориалов",
+  "memorial.showing_count": "Показано людей: {count}",
   "memorial.community_tributes": "Памятные записи сообщества",
   "chat.heading": "Доска сообщества",
   "chat.gate_desc": "Присоединяйтесь к беседам с антропософами со всего мира в 9 тематических комнатах. Требуется бесплатная регистрация.",
@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.0",
+  "footer.version": "v1.135.1",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -1617,5 +1617,9 @@
   "profiles.sent_on": "Отправлено",
   "profiles.c_anthro": "Антропософия",
   "profiles.c_cc": "Христианская община",
-  "profiles.c_both": "Антропософия и Христианская община"
+  "profiles.c_both": "Антропософия и Христианская община",
+  "dir.cat_eldercare": "Уход за пожилыми",
+  "profiles.f_photo_up": "Ваше фото (по желанию, JPG или PNG)",
+  "profiles.uploading": "Загружаем ваше фото...",
+  "profiles.e_photo_up": "Не удалось загрузить фото. Попробуйте JPG или PNG до 5 МБ."
 }

@@ -362,7 +362,7 @@
   "memorial.search_placeholder": "Search by name...",
   "memorial.search_btn": "Search",
   "memorial.all_btn": "All",
-  "memorial.showing_count": "Showing {count} memorials",
+  "memorial.showing_count": "Showing {count} people",
   "memorial.community_tributes": "Community Tributes",
   "chat.heading": "Community Board",
   "chat.gate_desc": "Join conversations with anthroposophists worldwide across 9 topic rooms. Free membership required.",
@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.135.0",
+  "footer.version": "v1.135.1",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
   "footer.contact": "contact",
@@ -1556,5 +1556,9 @@
   "profiles.sent_on": "Sent",
   "profiles.c_anthro": "Anthroposophy",
   "profiles.c_cc": "The Christian Community",
-  "profiles.c_both": "Anthroposophy and The Christian Community"
+  "profiles.c_both": "Anthroposophy and The Christian Community",
+  "dir.cat_eldercare": "Eldercare",
+  "profiles.f_photo_up": "Your photo (optional, JPG or PNG)",
+  "profiles.uploading": "Uploading your photo...",
+  "profiles.e_photo_up": "Could not upload the photo. Try a JPG or PNG under 5 MB."
 }

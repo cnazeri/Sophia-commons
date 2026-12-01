@@ -7,26 +7,26 @@
 <meta name="robots" content="noindex, nofollow">
 <title>AI app usage | Sophia Commons Admin</title>
 <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="stylesheet" href="/sophia_commons_v9.css">
-<link rel="stylesheet" href="/library.css?v=1">
+<link rel="stylesheet" href="/sophia_commons_v9.css?v=1.135.1">
+<link rel="stylesheet" href="/library.css?v=5">
 <style>
   .ai-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 24px; }
   .ai-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-  .ai-card b { display: block; font-size: 28px; font-family: 'Cormorant Garamond', serif; }
+  .ai-card b { display: block; font-size: 28px; font-family: var(--h2-head, 'Baar Zeitgeist', Lora, Georgia, serif); font-weight: 400; }
   .ai-card span { font-size: 13px; color: var(--text-muted); }
   .ai-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 24px; }
   .ai-table th, .ai-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
   .ai-table th { color: var(--text-muted); font-weight: 600; }
   .ai-table td.n { text-align: right; white-space: nowrap; }
   .ai-args { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-word; }
-  #ai-main h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; }
+  #ai-main h2 { font-family: var(--h2-head, 'Baar Zeitgeist', Lora, Georgia, serif); font-size: 24px; font-weight: 400; }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script defer src="/ai_stats.js?v=1"></script>
 </head>
 <body class="lib-page">
 <header class="lib-top">
-  <a class="lib-home" href="/"><img src="/logo.svg" alt="" width="34" height="34"> Sophia Commons</a>
+  <a class="lib-home" href="/"><img class="lib-mark" src="/img/logo-mark-112.webp" alt="" width="73" height="112"><span class="lib-name">Sophia Commons</span></a>
   <nav aria-label="Admin"><a href="/admin">Admin</a> <a href="/library">Library</a></nav>
 </header>
 <main class="lib-main" id="ai-main">

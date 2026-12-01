@@ -60,7 +60,9 @@ function _mpFormHtml(p) {
     + '<label class="lp-field" for="lp-community"><span>' + esc(t('profiles.f_community', 'Your connection')) + '</span><select id="lp-community">' + comm + '</select></label>'
     + _mpField('lp-location', t('profiles.f_location', 'Where you live (town, country)'), p.location, { max: 120 })
     + _mpField('lp-bio', t('profiles.f_bio', 'About you * (20 to 2000 characters)'), p.bio, { max: 2000, required: true, area: true })
-    + _mpField('lp-photo', t('profiles.f_photo', 'Photo link (https://..., optional)'), p.photo_url, { max: 500, type: 'url', ph: 'https://' })
+    + '<div class="lp-field"><span>' + esc(t('profiles.f_photo_up', 'Your photo (optional, JPG or PNG)')) + '</span>'
+    + (_mpHttps(p.photo_url) ? '<img class="lp-photo-now" src="' + escUrl(p.photo_url) + '" alt="" width="64" height="64">' : '')
+    + '<input type="file" id="lp-photo-file" accept="image/jpeg,image/png,image/webp" aria-label="' + esc(t('profiles.f_photo_up', 'Your photo (optional, JPG or PNG)')) + '"></div>'
     + _mpField('lp-website', t('profiles.f_website', 'Your website (optional)'), p.website, { max: 300, type: 'url', ph: 'https://' })
     + '<label class="lp-consent"><input type="checkbox" id="lp-consent" required> <span>' + esc(t('profiles.f_consent', 'I am this person, and I agree that this profile is shown publicly on Sophia Commons.')) + '</span></label>'
     + '<div class="lp-actions"><button type="submit" class="lp-btn lp-primary">' + esc(t('profiles.f_send', 'Send for review')) + '</button>'
@@ -93,6 +95,8 @@ async function renderLivingProfiles() {
     + (list.length ? '<div class="catgrid lp-grid">' + list.map(_mpCard).join('') + '</div>'
       : '<p class="lp-empty">' + esc(t('profiles.none_yet', 'No living profiles yet. Be the first to add yours.')) + '</p>')
     + '<div id="lp-cta-box">' + _mpCtaHtml() + '</div>';
+  var cnt = document.getElementById('memorial-count');
+  if (cnt) cnt.textContent = t('memorial.showing_count', 'Showing {count} people').replace('{count}', document.querySelectorAll('#sec-memorial .memorial-card').length);
 }
 
 function _mpRedrawCta() { var b = document.getElementById('lp-cta-box'); if (b) b.innerHTML = _mpCtaHtml(); }
@@ -113,20 +117,52 @@ async function saveMyProfile(e) {
   if (!uid) { openModal(); return; }
   var row = {
     user_id: uid, full_name: _mpVal('lp-name'), role: _mpVal('lp-role') || null, community: _mpVal('lp-community') || 'anthroposophy',
-    location: _mpVal('lp-location') || null, bio: _mpVal('lp-bio'), photo_url: _mpVal('lp-photo') || null, website: _mpVal('lp-website') || null,
+    location: _mpVal('lp-location') || null, bio: _mpVal('lp-bio'), photo_url: (_mpMine && _mpMine.photo_url) || null, website: _mpVal('lp-website') || null,
     status: 'pending'
   };
   if (row.full_name.length < 2) return say(t('profiles.e_name', 'Please enter your full name.'));
   if (row.bio.length < 20) return say(t('profiles.e_bio', 'Please write at least 20 characters about yourself.'));
-  if (row.photo_url && !/^https:\/\//i.test(row.photo_url)) return say(t('profiles.e_photo', 'The photo link must start with https://'));
   if (row.website && !/^https?:\/\//i.test(row.website)) return say(t('profiles.e_site', 'The website must start with http:// or https://'));
   if (!(document.getElementById('lp-consent') || {}).checked) return say(t('profiles.e_consent', 'Please tick the box to agree.'));
+  var file = ((document.getElementById('lp-photo-file') || {}).files || [])[0];
+  if (file) {
+    say(t('profiles.uploading', 'Uploading your photo...'));
+    try { row.photo_url = await _mpUploadPhoto(file, uid); }
+    catch (ex) { return say(t('profiles.e_photo_up', 'Could not upload the photo. Try a JPG or PNG under 5 MB.') + ' (' + ex.message + ')'); }
+    say('');
+  }
   var r = _mpMine ? await _sb.from('member_profiles').update(row).eq('id', _mpMine.id)
                   : await _sb.from('member_profiles').insert(row);
   if (r.error) return say(t('profiles.e_save', 'Could not save your profile. Please try again.') + ' (' + r.error.message + ')');
   _mpFormOpen = false;
   scNotify(t('profiles.sent', 'Thank you. Your profile is waiting for review.'));
   renderLivingProfiles();
+}
+
+// Shrinks the photo to 800 px (a portrait needs no more) and stores it in the member's own folder of the
+// post-images bucket (backend/migrations/RUN_THIS_2026-11-22_post_images.sql: own folder only, jpg/png/webp, 5 MB)
+var MP_PHOTO_PX = 800;
+function _mpShrink(file) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var s = Math.min(1, MP_PHOTO_PX / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('could not read the picture')); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('not a picture')); };
+    img.src = url;
+  });
+}
+async function _mpUploadPhoto(file, uid) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('JPG, PNG or WebP only');
+  var blob = await _mpShrink(file);
+  var path = uid + '/profile-' + Date.now() + '.jpg';
+  var up = await _sb.storage.from('post-images').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+  if (up.error) throw new Error(up.error.message);
+  return _sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
 }
 
 async function deleteMyProfile() {

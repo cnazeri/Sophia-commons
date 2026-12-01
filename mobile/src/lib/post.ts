@@ -10,14 +10,10 @@ import { type Picked, dataUrl, uploadPostImage } from '@/lib/images';
 import { supabase } from '@/lib/supabase';
 
 const JOBS_CAT_ID = 11;
-// The editor, as the website decides it (isAdmin in sophia_commons_v9.js): the admin role, or one of the admin emails
-// once confirmed. The database's row security admits the same accounts.
-const ADMIN_EMAILS = ['cameron.nazeri@gmail.com', 'cameron@sophiacommons.org', 'admin@sophiacommons.org'];
+// The editor, as the website and the database decide it: the account's admin role (public.is_admin()).
+// No email addresses here: the app ships to every phone (owner, 2026-11-30).
 export function isAdmin(s: Session | null): boolean {
-  const u = s?.user;
-  if (!u) return false;
-  if (u.app_metadata?.role === 'admin') return true;
-  return !!(u.email && u.email_confirmed_at && ADMIN_EMAILS.includes(u.email.toLowerCase()));
+  return s?.user?.app_metadata?.role === 'admin';
 }
 export const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 // "example.org" -> "https://example.org"; empty stays empty; anything else that is not a web address -> null

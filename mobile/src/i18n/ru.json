@@ -360,7 +360,7 @@
   "memorial.search_placeholder": "Поиск по имени...",
   "memorial.search_btn": "Найти",
   "memorial.all_btn": "Все",
-  "memorial.showing_count": "Показано {count} мемориалов",
+  "memorial.showing_count": "Показано людей: {count}",
   "memorial.community_tributes": "Памятные записи сообщества",
   "chat.heading": "Чат сообщества",
   "chat.gate_desc": "Присоединяйтесь к беседам с антропософами со всего мира в 9 тематических комнатах. Требуется бесплатная регистрация.",
