@@ -241,7 +241,7 @@ CREATE POLICY "newsletter: public insert"
 
 -- ── 12. Make your account an admin by role (what RLS checks), then sign out and back in ──
 UPDATE auth.users SET raw_app_meta_data = COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'
-WHERE email IN ('cameron.nazeri@gmail.com');
+WHERE id = '<your user id>';   -- already applied; the address was removed from this public file (2026-11-30)
 
 COMMIT;
 

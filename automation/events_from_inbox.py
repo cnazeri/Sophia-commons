@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from events_from_feeds import ADMIN_EMAILS, event_type, load_env, norm, plain
+from events_from_feeds import admin_owner, event_type, load_env, norm, plain
 
 MODEL = os.environ.get('INBOX_MODEL', 'claude-haiku-5-5')
 MAX_TEXT = 15000      # characters of each email sent to Claude
@@ -151,7 +151,7 @@ def supabase():
     key = os.environ.get('SUPABASE_SERVICE_ROLE_KEY') or os.environ['SUPABASE_SERVICE_KEY']
     H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
     users = requests.get(url + '/auth/v1/admin/users', headers=H, params={'per_page': 200}, timeout=20).json().get('users', [])
-    owner = next((u['id'] for u in users if (u.get('email') or '').lower() in ADMIN_EMAILS and u.get('email_confirmed_at')), None)
+    owner = admin_owner(users)
     if not owner:
         sys.exit('no confirmed admin account to own the events')
     return url, H, owner

@@ -8,6 +8,7 @@ import { Fonts, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { type EventRow } from '@/lib/events';
 import { localDate, t } from '@/lib/i18n';
+import { headingFont } from '@/lib/heading-font';
 
 export const KIND_COLORS = { in: '#C9A035', on: '#2A5DB0', fest: '#3F7539' } as const;
 const dayKey = (d: Date) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -38,7 +39,7 @@ export function MonthCalendar({ events, onPick }: { events: EventRow[]; onPick: 
         <Pressable onPress={() => step(-1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('app.prev_month', 'Previous month')} style={[styles.nav, { borderColor: c.border }]}>
           <Icon name="back" size={17} color={c.text} />
         </Pressable>
-        <Text style={[styles.month, { color: c.text }]} accessibilityRole="header">{localDate(month.toISOString(), { month: 'long', year: 'numeric' })}</Text>
+        <Text style={[styles.month, { color: c.text, fontFamily: headingFont(localDate(month.toISOString(), { month: 'long', year: 'numeric' })) }]} accessibilityRole="header">{localDate(month.toISOString(), { month: 'long', year: 'numeric' })}</Text>
         <Pressable onPress={() => step(1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('app.next_month', 'Next month')} style={[styles.nav, { borderColor: c.border }]}>
           <Icon name="arrow" size={17} color={c.text} />
         </Pressable>

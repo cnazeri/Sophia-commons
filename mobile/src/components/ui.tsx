@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Fonts, MaxContentWidth, Radius, Spacing, isIOS } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { headingFont } from '@/lib/heading-font';
 import { t } from '@/lib/i18n';
 
 // Page with the wordmark on top, scrolling content, centered on tablets
@@ -49,13 +50,20 @@ export function Wordmark({ post = false }: { post?: boolean }) {
   );
 }
 
+// Headings in Baar Zeitgeist, as on the website (owner, 2026-11-30: "the font is still in the old style");
+// headingFont keeps Lora for Russian and for any character the font lacks
+function plainText(children: ReactNode): string {
+  if (typeof children === 'string' || typeof children === 'number') return String(children);
+  if (Array.isArray(children)) return children.map(plainText).join('');
+  return '';
+}
 export function H1(p: TextProps) {
   const c = useTheme();
-  return <Text {...p} accessibilityRole="header" style={[styles.h1, { color: c.text }, p.style]} />;
+  return <Text {...p} accessibilityRole="header" style={[styles.h1, { color: c.text, fontFamily: headingFont(plainText(p.children)) }, p.style]} />;
 }
 export function H2(p: TextProps) {
   const c = useTheme();
-  return <Text {...p} accessibilityRole="header" style={[styles.h2, { color: c.text }, p.style]} />;
+  return <Text {...p} accessibilityRole="header" style={[styles.h2, { color: c.text, fontFamily: headingFont(plainText(p.children)) }, p.style]} />;
 }
 export function Body(p: TextProps & { muted?: boolean }) {
   const c = useTheme();

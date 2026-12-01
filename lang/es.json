@@ -1621,5 +1621,6 @@
   "dir.cat_eldercare": "Cuidado de mayores",
   "profiles.f_photo_up": "Tu foto (opcional, JPG o PNG)",
   "profiles.uploading": "Subiendo tu foto...",
-  "profiles.e_photo_up": "No se pudo subir la foto. Prueba con un JPG o PNG de menos de 5 MB."
+  "profiles.e_photo_up": "No se pudo subir la foto. Prueba con un JPG o PNG de menos de 5 MB.",
+  "app.your_time": "Tu hora"
 }

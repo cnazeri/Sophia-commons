@@ -1621,5 +1621,6 @@
   "dir.cat_eldercare": "Altenpflege",
   "profiles.f_photo_up": "Ihr Foto (freiwillig, JPG oder PNG)",
   "profiles.uploading": "Ihr Foto wird hochgeladen...",
-  "profiles.e_photo_up": "Das Foto konnte nicht hochgeladen werden. Versuchen Sie ein JPG oder PNG unter 5 MB."
+  "profiles.e_photo_up": "Das Foto konnte nicht hochgeladen werden. Versuchen Sie ein JPG oder PNG unter 5 MB.",
+  "app.your_time": "Ihre Ortszeit"
 }

@@ -16,6 +16,7 @@ import { type EventRow } from '@/lib/events';
 import { localDate, localTime, t } from '@/lib/i18n';
 import { maybeAskForReview } from '@/lib/review';
 import { PEOPLE_MAX, type SignupResult, type Spots, fetchSpots, isEmail, sendSignup, signupClosesAt, signupOpen, signupQuestions } from '@/lib/signup';
+import { headingFont } from '@/lib/heading-font';
 
 const DANGER = '#B3261E';
 
@@ -57,7 +58,7 @@ export function EventSignup({ e }: { e: EventRow }) {
   return (
     <Card style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
       <View style={styles.pad}>
-        <Text style={[styles.h, { color: c.text }]}>{t('signup.heading', 'Sign up for this event')}</Text>
+        <Text style={[styles.h, { color: c.text, fontFamily: headingFont(t('signup.heading', 'Sign up for this event')) }]}>{t('signup.heading', 'Sign up for this event')}</Text>
         {open && e.signup_close_hours != null ? (
           <Text style={[styles.small, { color: c.textMuted }]}>
             {t('signup.closes_on', 'Sign-ups close {date}').replace('{date}', localDate(new Date(signupClosesAt(e)).toISOString(), { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + localTime(new Date(signupClosesAt(e)).toISOString()))}

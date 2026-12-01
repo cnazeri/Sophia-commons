@@ -1621,5 +1621,6 @@
   "dir.cat_eldercare": "Уход за пожилыми",
   "profiles.f_photo_up": "Ваше фото (по желанию, JPG или PNG)",
   "profiles.uploading": "Загружаем ваше фото...",
-  "profiles.e_photo_up": "Не удалось загрузить фото. Попробуйте JPG или PNG до 5 МБ."
+  "profiles.e_photo_up": "Не удалось загрузить фото. Попробуйте JPG или PNG до 5 МБ.",
+  "app.your_time": "Ваше время"
 }

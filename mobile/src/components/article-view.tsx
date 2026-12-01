@@ -16,6 +16,7 @@ import { type Article, fetchArticle, paragraphs } from '@/lib/news';
 import { useSaved } from '@/lib/saved';
 import { SITE } from '@/lib/supabase';
 import { shareItem } from '@/lib/share';
+import { headingFont } from '@/lib/heading-font';
 
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 
@@ -51,7 +52,7 @@ export function ArticleView() {
         <Kicker>{localDate(shown.published_at, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</Kicker>
         <BookmarkButton article={shown} />
       </View>
-      <Text style={[styles.title, { color: c.text }]} selectable>{shown.title}</Text>
+      <Text style={[styles.title, { color: c.text, fontFamily: headingFont(shown.title || '') }]} selectable>{shown.title}</Text>
       {shown.source_url ? (
         <Pressable onPress={openSource} accessibilityRole="link" hitSlop={6}
           accessibilityLabel={t('app.read_source', 'Original source') + ': ' + (shown.source_name || hostOf(shown.source_url))}

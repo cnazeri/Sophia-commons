@@ -11,6 +11,7 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/lib/i18n';
 import { type MediaItem, PODCASTS, fetchBlogs, fetchVideos, videoItem } from '@/lib/media';
+import { headingFont } from '@/lib/heading-font';
 
 export default function MediaHub() {
   const c = useTheme();
@@ -45,7 +46,7 @@ export default function MediaHub() {
       ))}
       {latest ? (
         <>
-          <Text style={[styles.h, { color: c.text }]}>{t('app.media_newest', 'Newest talk')}</Text>
+          <Text style={[styles.h, { color: c.text, fontFamily: headingFont(t('app.media_newest', 'Newest talk')) }]}>{t('app.media_newest', 'Newest talk')}</Text>
           <MediaCard m={latest} wide />
         </>
       ) : null}

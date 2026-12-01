@@ -1560,5 +1560,6 @@
   "dir.cat_eldercare": "Eldercare",
   "profiles.f_photo_up": "Your photo (optional, JPG or PNG)",
   "profiles.uploading": "Uploading your photo...",
-  "profiles.e_photo_up": "Could not upload the photo. Try a JPG or PNG under 5 MB."
+  "profiles.e_photo_up": "Could not upload the photo. Try a JPG or PNG under 5 MB.",
+  "app.your_time": "Your time"
 }

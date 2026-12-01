@@ -15,6 +15,7 @@ import { fetchJob, type Job, jobPlace } from '@/lib/jobs';
 import { paragraphs } from '@/lib/news';
 import { SITE } from '@/lib/supabase';
 import { shareItem } from '@/lib/share';
+import { headingFont } from '@/lib/heading-font';
 
 export default function JobScreen() {
   const c = useTheme();
@@ -45,7 +46,7 @@ export default function JobScreen() {
         <View style={{ flex: 1 }}><Kicker>{[jobPlace(j), localDate(j.created_at, { month: 'long', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' · ')}</Kicker></View>
         <BookmarkButton job={j} />
       </View>
-      <Text style={[styles.title, { color: c.text }]} selectable>{j.title}</Text>
+      <Text style={[styles.title, { color: c.text, fontFamily: headingFont(j.title || '') }]} selectable>{j.title}</Text>
       <View style={styles.actions}>
         {j.website_url ? <Button label={t('app.job_apply', 'Details and how to apply')} onPress={() => WebBrowser.openBrowserAsync(String(j.website_url))} /> : null}
         {j.contact_email ? <Button kind="secondary" label={t('app.email', 'Email') + ': ' + j.contact_email} onPress={() => Linking.openURL('mailto:' + j.contact_email)} /> : null}

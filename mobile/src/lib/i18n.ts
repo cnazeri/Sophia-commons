@@ -33,6 +33,18 @@ export function t(key: string, fallback?: string, vars?: Record<string, string |
 export function localDate(iso: string, opts: Intl.DateTimeFormatOptions): string {
   try { return new Date(iso).toLocaleDateString(current, opts); } catch { return iso.slice(0, 10); }
 }
+// The phone's own time zone at that moment, short ("PST", "GMT+1"), so people know a time is theirs (owner, 2026-11-30).
+// Uses the event's date, so summer and winter time come out right. Empty if the phone cannot say.
+export function localZone(iso: string): string {
+  try {
+    const parts = new Intl.DateTimeFormat(current, { timeZoneName: 'short' }).formatToParts(new Date(iso));
+    return parts.find((x) => x.type === 'timeZoneName')?.value || '';
+  } catch { return ''; }
+}
+
+// "10:45 AM" never breaks between the time and AM/PM (owner, 2026-11-30): any space inside becomes a no-break space
 export function localTime(iso: string, timeZone?: string): string {
-  try { return new Date(iso).toLocaleTimeString(current, { hour: 'numeric', minute: '2-digit', timeZone }); } catch { return ''; }
+  try {
+    return new Date(iso).toLocaleTimeString(current, { hour: 'numeric', minute: '2-digit', timeZone }).replace(/[\s ]+/g, ' ');
+  } catch { return ''; }
 }

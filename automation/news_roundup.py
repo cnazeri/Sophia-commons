@@ -20,7 +20,6 @@ from news_checks import same_story
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; SophiaCommonsBot/1.0; +https://sophiacommons.org)'}
 MAX_AGE_DAYS = 21
-ADMIN_EMAILS = ['cameron.nazeri@gmail.com', 'cameron@sophiacommons.org', 'admin@sophiacommons.org']
 ATOM = '{http://www.w3.org/2005/Atom}'
 
 # Google News searches (kind "gnews" in news_sources.json) bring in recent press coverage, since the
@@ -133,7 +132,8 @@ def main():
     H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
     rest = url.rstrip('/') + '/rest/v1/'
     users = requests.get(url.rstrip('/') + '/auth/v1/admin/users', headers=H, params={'per_page': 200}, timeout=20).json().get('users', [])
-    owner = next((u['id'] for u in users if (u.get('email') or '').lower() in ADMIN_EMAILS and u.get('email_confirmed_at')), None)
+    # the admin account owns what this imports: the admin role, as the site and database decide it (no addresses here)
+    owner = next((u['id'] for u in users if (u.get('app_metadata') or {}).get('role') == 'admin' and u.get('email_confirmed_at')), None)
     if not owner:
         sys.exit('no confirmed admin account to own the drafts')
     cutoff = datetime.now(timezone.utc) - timedelta(days=args.days)

@@ -22,6 +22,7 @@ import { localDate, localTime, t } from '@/lib/i18n';
 import { reportItem } from '@/lib/report';
 import { SITE } from '@/lib/supabase';
 import { shareItem } from '@/lib/share';
+import { headingFont } from '@/lib/heading-font';
 
 export default function EventDetail() {
   const c = useTheme();
@@ -63,7 +64,7 @@ export default function EventDetail() {
       <Card style={styles.facts}>
         <View style={[styles.tile, { borderColor: c.border }]}>
           <Text style={[styles.tileMon, { color: c.goldText }]}>{localDate(e.start_date, { month: 'short' }).toUpperCase()}</Text>
-          <Text style={[styles.tileDay, { color: c.text }]}>{localDate(e.start_date, { day: 'numeric' })}</Text>
+          <Text style={[styles.tileDay, { color: c.text, fontFamily: Fonts.display }]}>{localDate(e.start_date, { day: 'numeric' })}</Text>
           <Text style={[styles.tileMon, { color: c.goldText }]}>{localDate(e.start_date, { weekday: 'short' }).toUpperCase()}</Text>
         </View>
         <View style={{ flex: 1, gap: 4 }}>
@@ -101,7 +102,7 @@ export default function EventDetail() {
 
       {eventDescription(e) ? (
         <Card>
-          <Text style={[styles.h, { color: c.text }]}>{t('event_detail.about', 'About this event')}</Text>
+          <Text style={[styles.h, { color: c.text, fontFamily: headingFont(t('event_detail.about', 'About this event')) }]}>{t('event_detail.about', 'About this event')}</Text>
           <Body selectable>{eventDescription(e)}</Body>
         </Card>
       ) : null}

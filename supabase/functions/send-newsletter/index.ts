@@ -39,7 +39,6 @@ function same(a: string, b: string) {
   return d === 0;
 }
 
-const ADMIN_EMAILS = ["cameron.nazeri@gmail.com", "cameron@sophiacommons.org", "admin@sophiacommons.org"];  // keep in sync with sophia_commons_v9.js; prefer app_metadata.role
 const CONTINUE_FROM_UTC = 14;   // a digest spread over days continues from 14:00 UTC (7 am Pacific, 10 am Eastern)
 const BATCH_SIZE = 100;   // Resend batch endpoint maximum
 const BATCH_DELAY_MS = 600;  // stay under 2 requests/second

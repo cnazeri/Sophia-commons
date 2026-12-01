@@ -9,6 +9,7 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Counts, KindDef } from '@/lib/admin';
 import { t } from '@/lib/i18n';
+import { headingFont } from '@/lib/heading-font';
 
 type TileProps = { def: KindDef; count: number | null | undefined; onPress: () => void };
 
@@ -57,7 +58,7 @@ export function AllCaughtUp() {
     <Card style={styles.caught}>
       <View style={[styles.bigIcon, { backgroundColor: GOLD_TINT }]}><Icon name="star" size={24} color={c.goldText} /></View>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[styles.caughtTitle, { color: c.text }]} accessibilityRole="header">{t('app.admin_caught_up', 'All caught up')}</Text>
+        <Text style={[styles.caughtTitle, { color: c.text, fontFamily: headingFont(t('app.admin_caught_up', 'All caught up')) }]} accessibilityRole="header">{t('app.admin_caught_up', 'All caught up')}</Text>
         <Text style={[styles.caughtText, { color: c.textSecondary }]}>{t('app.admin_caught_up_desc', 'Nothing is waiting for you. New posts will show here.')}</Text>
       </View>
     </Card>

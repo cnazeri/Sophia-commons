@@ -26,12 +26,17 @@ import requests
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; SophiaCommonsBot/1.0; +https://sophiacommons.org)'}
-ADMIN_EMAILS = ['cameron.nazeri@gmail.com', 'cameron@sophiacommons.org', 'admin@sophiacommons.org']
 DAYS_AHEAD = 365   # a full year (owner, 2026-10-31: far-off workshops were missing)
 # Routine listings that are not events (a farm stand, weekly after-school clubs)
 SKIP = re.compile(r'produce stand|farm stand|after.school|craft clubs?\b|office hours|closed\b', re.I)
 TYPE_WORDS = [('conference', r'\bconference|symposium|congress\b'), ('festival', r"festival|fest\b|fair\b|bazaar|market|michaelmas|martinmas|lantern|advent|christmas|easter|st\.? john'?s (tide|day|festival)"),
               ('retreat', r'retreat'), ('study_group', r'study|reading group|lecture series|gospel|seminar'), ('workshop', r'workshop|class|course|training|painting|eurythmy|singing|choir')]
+
+
+def admin_owner(users: list) -> str | None:
+    """The account that owns imported events: the confirmed account with the admin role, as the site and the
+    database decide it (no email addresses in this public repo, owner 2026-11-30)."""
+    return next((u['id'] for u in users if (u.get('app_metadata') or {}).get('role') == 'admin' and u.get('email_confirmed_at')), None)
 
 
 def load_env():
@@ -162,7 +167,7 @@ def main():
     key = os.environ.get('SUPABASE_SERVICE_ROLE_KEY') or os.environ['SUPABASE_SERVICE_KEY']
     H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
     users = requests.get(url + '/auth/v1/admin/users', headers=H, params={'per_page': 200}, timeout=20).json().get('users', [])
-    owner = next((u['id'] for u in users if (u.get('email') or '').lower() in ADMIN_EMAILS and u.get('email_confirmed_at')), None)
+    owner = admin_owner(users)
     if not owner:
         sys.exit('no confirmed admin account to own the events')
 

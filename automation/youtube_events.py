@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 import requests
 
-from events_from_feeds import ADMIN_EMAILS, load_env, norm, plain
+from events_from_feeds import admin_owner, load_env, norm, plain
 
 API = 'https://www.googleapis.com/youtube/v3/'
 RECENT = 10   # latest uploads checked per channel
@@ -69,7 +69,7 @@ def main():
     skey = os.environ.get('SUPABASE_SERVICE_ROLE_KEY') or os.environ['SUPABASE_SERVICE_KEY']
     H = {'apikey': skey, 'Authorization': 'Bearer ' + skey, 'Content-Type': 'application/json'}
     users = requests.get(url + '/auth/v1/admin/users', headers=H, params={'per_page': 200}, timeout=20).json().get('users', [])
-    owner = next((u['id'] for u in users if (u.get('email') or '').lower() in ADMIN_EMAILS and u.get('email_confirmed_at')), None)
+    owner = admin_owner(users)
     if not owner:
         sys.exit('no confirmed admin account to own the events')
     channels = requests.get(url + '/rest/v1/youtube_channels', headers=H, timeout=20,

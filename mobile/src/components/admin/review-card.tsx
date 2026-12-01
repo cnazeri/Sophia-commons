@@ -11,6 +11,7 @@ import { Icon } from '@/components/icon';
 import { Card, Kicker } from '@/components/ui';
 import { Fonts, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { headingFont } from '@/lib/heading-font';
 
 export type Field = { label: string; value?: string | null; url?: string | null };
 export type Action = { label: string; kind: 'primary' | 'secondary' | 'danger'; onPress: () => void };
@@ -26,7 +27,7 @@ export function ReviewCard({ kicker, title, pills, fields, image, imageLabel, bo
   return (
     <Card style={styles.card}>
       {kicker ? <Kicker>{kicker}</Kicker> : null}
-      <Text style={[styles.title, { color: c.text }]} accessibilityRole="header">{title}</Text>
+      <Text style={[styles.title, { color: c.text, fontFamily: headingFont(title || '') }]} accessibilityRole="header">{title}</Text>
       {pills?.length ? <View style={styles.pills}>{pills.map((p) => <Pill key={p} label={p} />)}</View> : null}
       {shown.length ? (
         <View style={styles.fields}>
