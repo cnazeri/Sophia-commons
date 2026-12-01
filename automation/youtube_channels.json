@@ -2221,6 +2221,28 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "rudolf-steiner-topic-2",
+      "name": "Rudolf Steiner - Topic",
+      "url": "https://www.youtube.com/channel/UCpESTWv3IiF_Pt9YlLa7MlA",
+      "channel_id": "UCpESTWv3IiF_Pt9YlLa7MlA",
+      "language": null,
+      "category": "steiner-lectures",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "soci-t-anthroposophique-en-france",
+      "name": "Société anthroposophique en France",
+      "url": "https://www.youtube.com/channel/UCPYhApOKRCTCrRyIxrWOPlw",
+      "channel_id": "UCPYhApOKRCTCrRyIxrWOPlw",
+      "language": null,
+      "category": "other",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
