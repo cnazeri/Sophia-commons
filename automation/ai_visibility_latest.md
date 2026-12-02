@@ -1,4 +1,4 @@
-## AI visibility 2026-11-01
+## AI visibility 2026-12-02
 
 Sophia Commons was cited or named in **1 of 15** answers and appeared in the search results for **1 of 15** questions (claude-sonnet-5-5 with web search).
 
@@ -20,4 +20,4 @@ Sophia Commons was cited or named in **1 of 15** answers and appeared in the sea
 | Waldorf kindergartens in Germany | no | no |
 | Anthroposophical eldercare or retirement communities | yes | yes |
 
-Sites cited most instead: en.wikipedia.org (4), anthroposophie.ch (2), de.wikipedia.org (2), anthroposophy.org (2), anthroposophy.ca (2), anthroposophynyc.org (2), waldorf-100.org (1), waldorfeducation.org (1), ashwoodwaldorf.org (1), freunde-waldorf.de (1)
+Sites cited most instead: en.wikipedia.org (7), waldorfeducation.org (2), anthroposophie.ch (2), portlandwaldorf.org (2), de.wikipedia.org (2), anthroposophy.org (2), anthroposophicpsychology.org (2), waldorf-100.org (1), steinerskolen.no (1), cedarwoodschool.org (1)
