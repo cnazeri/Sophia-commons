@@ -28,7 +28,7 @@ export default function PostScreen() {
     { href: '/post/event', icon: 'event', title: t('app.post_event', 'Share an event'),
       desc: t('app.post_event_desc', 'A talk, course, festival, study group or conference, in person or online. It goes on the calendar right away.'), account: true },
     { href: '/post/place', icon: 'place', title: t('app.post_place', 'Suggest a place'),
-      desc: t('app.post_place_desc', 'A school, farm, group, clinic or initiative missing from the directory. We check it before it appears.'), account: false },
+      desc: t('app.post_place_desc', 'A school, farm, group, clinic or initiative missing from the directory. We check it before it appears.'), account: true },
     { href: '/post/job', icon: 'work', title: t('app.post_job', 'Post a job'),
       desc: t('app.post_job_desc', 'A job, training place or volunteer role. It appears after a quick review.'), account: true },
     { href: '/post/community', icon: 'edit-note', title: t('app.post_community', 'Write a community post'),

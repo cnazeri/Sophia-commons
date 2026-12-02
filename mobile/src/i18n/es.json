@@ -1977,5 +1977,7 @@
   "auth.resent": "Enviado de nuevo. Revise su correo.",
   "auth.already": "Ya existe una cuenta con este correo. Inicie sesión con su contraseña o use ¿Olvidó su contraseña?",
   "auth.wrong_pass": "El correo y la contraseña no coinciden. Inténtelo de nuevo o use ¿Olvidó su contraseña?",
-  "auth.send_failed": "No pudimos enviar el correo de confirmación en este momento. Inténtelo de nuevo en unos minutos o escriba a hello@sophiacommons.org."
+  "auth.send_failed": "No pudimos enviar el correo de confirmación en este momento. Inténtelo de nuevo en unos minutos o escriba a hello@sophiacommons.org.",
+  "app.version": "Versión",
+  "home2.all_places": "Todos los lugares"
 }

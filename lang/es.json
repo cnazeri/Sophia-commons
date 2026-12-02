@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.138.0",
+  "footer.version": "v1.138.1",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -1651,5 +1651,6 @@
   "auth.wrong_pass": "El correo y la contraseña no coinciden. Inténtelo de nuevo o use ¿Olvidó su contraseña?",
   "auth.send_failed": "No pudimos enviar el correo de confirmación en este momento. Inténtelo de nuevo en unos minutos o escriba a hello@sophiacommons.org.",
   "detail.show_email": "Mostrar correo",
-  "detail.show_phone": "Mostrar teléfono"
+  "detail.show_phone": "Mostrar teléfono",
+  "home2.all_places": "Todos los lugares"
 }

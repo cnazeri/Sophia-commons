@@ -71,12 +71,12 @@ export function CardRow({ children }: { children: ReactNode }) {
   );
 }
 
-/** New in the directory: listings added this week that have a picture */
+/** New in the directory: the three newest listings with a picture; the link counts this week's, or says All places */
 export function NewPlacesSection({ data }: { data: NewPlaces }) {
   if (!data.places.length) return null;
   return (
     <Section>
-      <SectionHead title={t('home2.new_places', 'New in the directory')} link={t('home2.n_this_week', '{n} this week', { n: data.count })}
+      <SectionHead title={t('home2.new_places', 'New in the directory')} link={data.count ? t('home2.n_this_week', '{n} this week', { n: data.count }) : t('home2.all_places', 'All places')}
         onPress={() => router.push('/directory')} />
       <CardRow>
         {data.places.map((x) => {

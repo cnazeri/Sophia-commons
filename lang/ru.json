@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.138.0",
+  "footer.version": "v1.138.1",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -1651,5 +1651,6 @@
   "auth.wrong_pass": "Почта и пароль не совпадают. Попробуйте снова или воспользуйтесь Забыли пароль.",
   "auth.send_failed": "Сейчас не удалось отправить письмо с подтверждением. Попробуйте через несколько минут или напишите на hello@sophiacommons.org.",
   "detail.show_email": "Показать почту",
-  "detail.show_phone": "Показать телефон"
+  "detail.show_phone": "Показать телефон",
+  "home2.all_places": "Все места"
 }

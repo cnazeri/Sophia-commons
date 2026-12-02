@@ -14,15 +14,18 @@ const REMEMBER_DAYS = 7;
 export type NewPlace = { id: string; organization_name: string; location?: string | null; country?: string | null; photo_url: string };
 export type NewPlaces = { count: number; places: NewPlace[] };
 
-/** Approved listings added in the last 7 days that have a picture (logos, marked #contain, left out), as h2DrawNewPlaces.
- *  `count` is every new listing with a picture, logos included, as the website's heading. */
+/** The three newest approved listings with a picture (logos, marked #contain, left out), whenever they were added, so
+ *  the row is always full (owner, 2026-12-01), as h2DrawNewPlaces. `count` is every listing approved in the last 7 days. */
 export async function fetchNewPlaces(): Promise<NewPlaces> {
   const since = new Date(Date.now() - 7 * DAY_MS).toISOString();
-  const { data, error } = await supabase.from('directory_entries').select('id,organization_name,location,country,photo_url,created_at')
-    .eq('status', 'approved').not('photo_url', 'is', null).gte('created_at', since).order('created_at', { ascending: false }).limit(40);
-  if (error) throw new Error(error.message);
-  const rows = (data || []) as NewPlace[];
-  return { count: rows.length, places: rows.filter((x) => !/#contain$/.test(x.photo_url)).slice(0, NEW_PLACES_MAX) };
+  const [list, week] = await Promise.all([
+    supabase.from('directory_entries').select('id,organization_name,location,country,photo_url,created_at')
+      .eq('status', 'approved').not('photo_url', 'is', null).order('created_at', { ascending: false }).limit(40),
+    supabase.from('directory_entries').select('id', { count: 'exact', head: true }).eq('status', 'approved').gte('created_at', since),
+  ]);
+  if (list.error) throw new Error(list.error.message);
+  const rows = (list.data || []) as NewPlace[];
+  return { count: week.count || 0, places: rows.filter((x) => !/#contain$/.test(x.photo_url)).slice(0, NEW_PLACES_MAX) };
 }
 
 export type Digest = { id: string; title: string; excerpt?: string | null; published_at: string };

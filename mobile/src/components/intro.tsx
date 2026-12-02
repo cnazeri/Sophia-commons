@@ -3,6 +3,7 @@
 // rises, "Sophia Commons" and "Worldwide Anthroposophy" fade in, and after about two seconds it fades into the app.
 // A tap skips it. With Reduce Motion on, it shows the finished picture without movement and leaves sooner.
 // The app loads underneath while this plays.
+import * as Application from 'expo-application';
 import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, useColorScheme } from 'react-native';
@@ -11,6 +12,10 @@ import { Fonts } from '@/constants/theme';
 import { t } from '@/lib/i18n';
 
 const ICON = require('@/assets/images/splash-icon.png');
+// Version and build number at the bottom (owner, 2026-12-01), e.g. "Version 1.0.0 (11)"; empty in the web preview.
+const VERSION = Application.nativeApplicationVersion
+  ? `${Application.nativeApplicationVersion}${Application.nativeBuildVersion ? ` (${Application.nativeBuildVersion})` : ''}`
+  : '';
 
 export function Intro({ onDone }: { onDone: () => void }) {
   const dark = useColorScheme() === 'dark';
@@ -64,6 +69,13 @@ export function Intro({ onDone }: { onDone: () => void }) {
             {t('app.intro_tagline', 'Worldwide Anthroposophy')}
           </Text>
         </Animated.View>
+        {VERSION ? (
+          <Animated.View style={[styles.versionBox, { opacity: tagline }]}>
+            <Text style={[styles.version, { color: dark ? '#B9AE9C' : '#6B6052' }]} maxFontSizeMultiplier={1.3}>
+              {t('app.version', 'Version')} {VERSION}
+            </Text>
+          </Animated.View>
+        ) : null}
       </Pressable>
     </Animated.View>
   );
@@ -75,5 +87,7 @@ const styles = StyleSheet.create({
   icon: { width: 120, height: 120 },
   textBox: { marginTop: 18 },
   name: { fontFamily: Fonts.logo, fontSize: 34, letterSpacing: 0.5 },
+  versionBox: { position: 'absolute', bottom: 48, left: 0, right: 0, alignItems: 'center' },
+  version: { fontFamily: Fonts.body, fontSize: 13, letterSpacing: 0.3 },
   tagline: { fontFamily: Fonts.heading, fontStyle: 'italic', fontSize: 19, marginTop: 6, letterSpacing: 0.3 },
 });

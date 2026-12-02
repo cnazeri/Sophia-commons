@@ -234,15 +234,22 @@ function h2DrawCalendar() {
   if (typeof scHeartsRefresh === 'function') scHeartsRefresh();
 }
 
+// Always three cards (owner, 2026-12-01): the newest listings with a picture, whenever they were added, so the row
+// stays full in quiet weeks; the link counts this week's additions, or says "All places" when there were none
 async function h2DrawNewPlaces() {
   var since = new Date(Date.now() - 7 * 864e5).toISOString();
-  var r = await _sb.from('directory_entries').select('id, organization_name, location, country, category, photo_url, created_at')
-    .eq('status', 'approved').not('photo_url', 'is', null).gte('created_at', since).order('created_at', { ascending: false }).limit(40);
+  var res = await Promise.all([
+    _sb.from('directory_entries').select('id, organization_name, location, country, category, photo_url, created_at')
+      .eq('status', 'approved').not('photo_url', 'is', null).order('created_at', { ascending: false }).limit(40),
+    _sb.from('directory_entries').select('id', { count: 'exact', head: true }).eq('status', 'approved').gte('created_at', since)
+  ]);
+  var r = res[0];
   var rows = (r.data || []).filter(function (x) { return !/#contain$/.test(x.photo_url); });
   if (r.error || !rows.length) return;
-  var count = (r.data || []).length;
+  var count = res[1].count || 0;
   document.getElementById('h2-new-head').innerHTML = h2Head(t('home2.new_places', 'New in the directory'),
-    t('home2.n_this_week', '{n} this week').replace('{n}', count), 'showSec(\'directory\')', '/directory');
+    count ? t('home2.n_this_week', '{n} this week').replace('{n}', count) : t('home2.all_places', 'All places'),
+    'showSec(\'directory\')', '/directory');
   document.getElementById('h2-new').innerHTML = rows.slice(0, H2_NEW_MAX).map(function (x) {
     var href = '/listing/' + x.id, go = 'showDetail(\'directory\',\'' + escJs(x.id) + '\')';
     var place = [x.location, x.country].filter(Boolean).join(', ') || t('event_detail.online', 'Online');
