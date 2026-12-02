@@ -40,6 +40,30 @@
       "directory_entry_id": "25dbdaec-25cc-4d1d-8cd9-c944a04d16fc",
       "country": "USA",
       "lang": "en"
+    },
+    {
+      "name": "Amantolli Studio (workshops)",
+      "page": "https://www.amantolli.studio/services/group_art_therapy",
+      "timezone": "America/New_York",
+      "directory_entry_id": "b5832cb2-58c2-40ce-af9a-bb15bbcb7a2c",
+      "country": "USA",
+      "lang": "en"
+    },
+    {
+      "name": "Amantolli Studio (Holy Nights workshop)",
+      "page": "https://www.amantolli.studio/holy-nights-workshop",
+      "timezone": "America/New_York",
+      "directory_entry_id": "b5832cb2-58c2-40ce-af9a-bb15bbcb7a2c",
+      "country": "USA",
+      "lang": "en"
+    },
+    {
+      "name": "The Lukas Community",
+      "page": "https://www.lukascommunity.org/news-events",
+      "timezone": "America/New_York",
+      "directory_entry_id": "1eca1b85-b014-47c1-8ad2-d89b62c2840f",
+      "country": "USA",
+      "lang": "en"
     }
   ]
 }

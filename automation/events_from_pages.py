@@ -8,6 +8,7 @@ as PENDING: they appear in Admin > Events for the owner to approve and never go 
 already on the calendar (same title on the same day, or a close match) are skipped.
 
 Usage: python3 automation/events_from_pages.py --dry-run --force   (prints what it finds, writes nothing)
+       python3 automation/events_from_pages.py --dry-run --force --only lukas   (only sources whose name has the word)
        python3 automation/events_from_pages.py                     (daily workflow; does nothing except on Mondays)
 Env:   ANTHROPIC_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SERVICE_KEY).
 """
@@ -88,6 +89,9 @@ def main():
         return
     dry = '--dry-run' in sys.argv
     sources = json.load(open(os.path.join(HERE, 'event_pages.json')))['sources']
+    if '--only' in sys.argv:   # test one or a few sources: --only "Amantolli"
+        word = sys.argv[sys.argv.index('--only') + 1].lower()
+        sources = [s for s in sources if word in s['name'].lower()]
     url, H, owner = supabase()
     now = datetime.now(timezone.utc)
     have = requests.get(url + '/rest/v1/events', headers=H, timeout=30, params={
