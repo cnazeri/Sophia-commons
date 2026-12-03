@@ -12,6 +12,8 @@ the exact text ("post it").
   python3 automation/x_post.py draft --text "..."    # replace the sentences (hashtags and link are added)
   python3 automation/x_post.py events                # Monday post: this week's events + /events link
   python3 automation/x_post.py events --text "..."   # replace the sentences
+  python3 automation/x_post.py reel                  # X post from the newest Instagram Reel not yet on X
+  python3 automation/x_post.py reel --if-new --post-now   # scheduled run: Sun/Tue/Thu/Sat (owner, 2026-12-03)
   python3 automation/x_post.py show                  # print the current draft and its length
   python3 automation/x_post.py post --approved       # post via Composio, then fill the home page X card
                                                      # (X_LATEST_POST in sophia_commons_v9.js; deploy after)
@@ -156,7 +158,7 @@ def log_post(d):
         if cur and isinstance(cur, list) and cur[0].get('status') in ('posted', 'posting') and not d.get('posted_url'):
             print('(This post already went out; the Admin X posts tab keeps the sent version.)')
             return
-        row = {'id': d['news_id'], 'kind': 'events' if d['news_id'].startswith('events-') else 'newsletter',
+        row = {'id': d['news_id'], 'kind': d.get('kind') or ('events' if d['news_id'].startswith('events-') else 'newsletter'),
                'title': d.get('title'), 'post': d['post'], 'text': d.get('text'), 'length': d.get('length'),
                'status': 'posted' if d.get('posted_url') else 'draft', 'posted_url': d.get('posted_url'),
                'drafted_at': d.get('drafted_at') or datetime.now(timezone.utc).isoformat(), 'posted_at': d.get('posted_at')}
@@ -367,6 +369,92 @@ def cmd_post(a):
     print('The home page X card is filled in sophia_commons_v9.js: deploy a preview, then go live.')
 
 
+# ── X posts from the Instagram Reels (owner, 2026-12-03: "a tweet every other day, 4 per week, based on the
+# Instagram Reels"). Each scheduled run takes the newest Reel posted in the last 4 days that has not been on X yet
+# (x_posts id "reel-<instagram_posts id>") and posts it on its own. Nothing fresh: nothing is posted.
+REEL_DAYS = 4
+LINK_RX = re.compile(r'(?:https?://)?(?:www\.)?sophiacommons\.org(?:/[^\s)\]>"\']*)?', re.I)
+
+
+def reel_link(reel):
+    m = LINK_RX.search(reel.get('caption') or '')
+    if m:
+        u = m.group(0).rstrip('.,;:')
+        return u if u.lower().startswith('http') else 'https://' + u
+    return SITE + ('/events' if reel.get('kind') == 'events' else '')
+
+
+def reel_title(reel):
+    return re.sub(r'\s*\[[0-9a-f-]{36}\]', '', reel.get('title') or '').strip()   # spotlight ids live in the title
+
+
+def reel_sentences(reel):
+    title, caption = reel_title(reel), plain(reel.get('caption') or '')
+    caption = LINK_RX.sub('', caption)
+    first = clean(re.split(r'(?<=[.?!])\s', caption.strip(), maxsplit=1)[0]) if caption.strip() else title
+    fallback = first if len(first) <= SENTENCE_MAX else first[:SENTENCE_MAX - 3].rsplit(' ', 1)[0] + '...'
+    key = os.environ.get('ANTHROPIC_API_KEY')
+    if not key:
+        return fallback
+    prompt = (f"Sophia Commons is a free directory and events calendar for the anthroposophical community. This is the "
+              f"caption of today's Instagram Reel. Write the text of a post for X about the same thing: one or two short, "
+              f"warm, plain sentences, at most {SENTENCE_MAX} characters, with one concrete detail from the caption. "
+              f"No hashtags, no links, no emoji, no em or en dashes, no exclamation marks, no filler. Return only the "
+              f"post text.\n\nTITLE: {title}\n\nCAPTION:\n{caption[:4000]}")
+    try:
+        r = requests.post('https://api.anthropic.com/v1/messages', timeout=90,
+                          headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
+                          json={'model': MODEL, 'max_tokens': 800, 'messages': [{'role': 'user', 'content': prompt}]})
+        r.raise_for_status()
+        out = clean(''.join(b.get('text', '') for b in r.json().get('content', []) if b.get('type') == 'text')).strip('"')
+        return out if 20 <= len(out) <= SENTENCE_MAX + 40 else fallback
+    except (requests.RequestException, ValueError) as e:
+        print(f'Claude unavailable ({e}); using the caption.')
+        return fallback
+
+
+def cmd_reel(a):
+    url, H = supabase()
+    now = datetime.now(timezone.utc)
+    if a.if_new:
+        # One Reel post per scheduled day: the backup runs that day find it and stop
+        recent = requests.get(url + '/rest/v1/x_posts', headers=H, timeout=30, params={
+            'select': 'id,status', 'id': 'like.reel-*', 'drafted_at': 'gte.' + (now - timedelta(hours=20)).isoformat()}).json()
+        if recent:
+            print('A Reel post was already made today: ' + recent[0]['id'])
+            if a.post_now and recent[0]['status'] == 'draft':
+                auto_post(recent[0]['id'])
+            return
+    reels = requests.get(url + '/rest/v1/instagram_posts', headers=H, timeout=30, params={
+        'select': 'id,kind,title,caption,posted_url,posted_at', 'status': 'eq.posted',
+        'posted_at': 'gte.' + (now - timedelta(days=REEL_DAYS)).isoformat(), 'order': 'posted_at.desc', 'limit': '20'}).json()
+    done = {r['id'] for r in requests.get(url + '/rest/v1/x_posts', headers=H, timeout=30,
+                                          params={'select': 'id', 'id': 'like.reel-*'}).json()}
+    reel = next((r for r in reels if 'reel-' + r['id'] not in done), None)
+    if not reel:
+        print(f'No Instagram Reel from the last {REEL_DAYS} days that is not on X yet; nothing posted.'); return
+    text = clean(a.text) if a.text else reel_sentences(reel)
+    tags = pick_tags(reel_title(reel) + ' ' + (reel.get('caption') or ''))
+    link = reel_link(reel)
+    post, length = compose(text, tags, link)
+    while length > LIMIT and len(tags) > 1:
+        tags = tags[:-1]
+        post, length = compose(text, tags, link)
+    if length > LIMIT:
+        sys.exit(f'Too long ({length}); shorten it with --text.')
+    d = {'news_id': 'reel-' + reel['id'], 'kind': 'other', 'title': 'From the Reel: ' + reel_title(reel), 'text': text,
+         'tags': tags, 'link': link, 'post': post, 'length': length, 'drafted_at': now.isoformat()}
+    if a.preview:
+        show(d)
+        print('Preview only: no draft saved, nothing posted.')
+        return
+    save(d)
+    show(d)
+    if a.post_now:
+        auto_post(d['news_id']); return
+    print('Nothing was posted yet: post it from Admin > X posts.')
+
+
 def main():
     load_env()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -379,6 +467,9 @@ def main():
     p.add_argument('--next', action='store_true', help="next week's Monday instead of this week")
     p.add_argument('--if-new', action='store_true', help='automatic run: skip if this week is already drafted')
     p.add_argument('--post-now', action='store_true', help='post right after drafting (scheduled weekly run, owner rule 2026-11-20)')
+    p = sub.add_parser('reel'); p.add_argument('--text'); p.add_argument('--preview', action='store_true')
+    p.add_argument('--if-new', action='store_true', help='scheduled run: skip if a Reel post was already made today')
+    p.add_argument('--post-now', action='store_true', help='post right after drafting (owner rule 2026-12-03)')
     sub.add_parser('show')
     p = sub.add_parser('post'); p.add_argument('--id'); p.add_argument('--approved', action='store_true')
     a = ap.parse_args()
@@ -386,6 +477,8 @@ def main():
         cmd_draft(a)
     elif a.cmd == 'events':
         cmd_events(a)
+    elif a.cmd == 'reel':
+        cmd_reel(a)
     elif a.cmd == 'show':
         show(newest_draft())
     else:

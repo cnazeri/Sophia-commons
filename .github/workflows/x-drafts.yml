@@ -1,23 +1,21 @@
-name: Weekly X posts (Monday events, Friday newsletter)
+name: X posts from the Instagram Reels (Sun, Tue, Thu, Sat)
 
-# Owner, 2026-11-20: two X posts a week, and both go out on their own (rule changed the same day):
-# the newsletter post goes out with the newsletter, and the events post every Monday. Each one is also listed in
-# Admin > X posts. Posting goes through the website's x-post function, which holds the X keys.
-# - Monday morning: this week's events post.
-# - Friday: the newsletter post, once the issue has been sent (checked several times; posted once).
-# A late or repeated run is harmless: a post that already went out is never sent again.
+# Owner, 2026-12-03: "a tweet every other day, 4 per week, based on the Instagram Reels". This replaces the
+# Monday events and Friday newsletter X posts (rule of 2026-11-20); those Reels are picked up here like any other.
+# Each run takes the newest Instagram Reel from the last 4 days that has not been on X yet, writes a short post
+# from its caption, and posts it on its own through the website's x-post function (which holds the X keys).
+# Every post is listed in Admin > X posts. The backup runs find the day's post and stop, so a day never gets two.
 
 on:
   schedule:
-    - cron: "7 14,18,21 * * 1"      # Monday 6:07 am, backups 10:07 am and 1:07 pm Pacific (GitHub often starts late or skips; a repeat never posts twice)
-    - cron: "7 17,20,23 * * 5"      # Friday 9 am, noon, 3 pm Pacific
+    - cron: "7 17,20,23 * * 0,2,4,6"   # Sun, Tue, Thu, Sat 9:07 am Pacific, backups noon and 3 pm (GitHub often starts late or skips)
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  draft:
+  post:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,14 +24,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet requests
-      - name: Draft this week's X post
+      - name: Post today's X post from the newest Reel
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          if [ "$(date -u +%u)" = "1" ]; then
-            python3 automation/x_post.py events --if-new --post-now
-          else
-            python3 automation/x_post.py draft --if-new --post-now
-          fi
+        run: python3 automation/x_post.py reel --if-new --post-now
