@@ -9,7 +9,7 @@ var _savedKeys = null;   // Set of 'type:id' for the signed-in member, loaded on
 var SAVED_TYPES = ['event', 'directory', 'news', 'listing'];
 var SAVED_PATH = { directory: '/listing/', event: '/event/', news: '/article/', listing: '/classified/' };
 // One heart means "saved" everywhere: cards, detail pages, channels (owner, 2026-11-23). Members only.
-var SC_HEART_PATH = '<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/>';
+var SC_HEART_PATH = '<path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.5L12 16l-6.5 4.5V5A1.5 1.5 0 0 1 7 3.5z"/>';   // a bookmark since 2026-12-03 (owner: "instead of hearts, just use a bookmark icon")
 var SAVED_ICON = '<svg class="sc-heart-ico" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:5px">' + SC_HEART_PATH + '</svg>';
 
 function _savedUser() { return window._supabaseUser || null; }

@@ -4541,18 +4541,18 @@ a.adm-btn, a.adm-btn:visited { color: var(--text-primary); }
 .yt-fav { display: inline-flex; align-items: center; justify-content: center; vertical-align: -3px; margin-left: 6px;
   width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; color: var(--text-muted); }
 .yt-fav svg { fill: none; stroke: currentColor; stroke-width: 2; }
-.yt-fav:hover, .yt-fav:focus-visible { color: #C0392B; }
-.yt-fav.is-fav { color: #C0392B; }
+.yt-fav:hover, .yt-fav:focus-visible { color: var(--gold-text); }
+.yt-fav.is-fav { color: var(--gold-text); }
 .yt-fav.is-fav svg { fill: currentColor; }
 .yt-fav:disabled { opacity: .5; cursor: wait; }
-.yt-favs h4 { color: #C0392B; }
+.yt-favs h4 { color: var(--gold-text); }
 
 /* One heart for saved items (owner, 2026-11-23): on event and news cards, members only */
 .sc-heart { flex: 0 0 auto; align-self: center; margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--text-muted); }
 .sc-heart svg, .btn-save .sc-heart-ico { fill: none; stroke: currentColor; stroke-width: 2; }
-.sc-heart:hover, .sc-heart:focus-visible { color: #C0392B; background: rgba(192, 57, 43, .08); }
-.sc-heart.is-saved { color: #C0392B; }
+.sc-heart:hover, .sc-heart:focus-visible { color: var(--gold-text); background: var(--gold-light); }
+.sc-heart.is-saved { color: var(--gold-text); }
 .sc-heart.is-saved svg, .btn-save.is-saved .sc-heart-ico { fill: currentColor; }
 .sc-heart:disabled { opacity: .5; cursor: wait; }
 .lrow .sc-heart { width: 30px; height: 30px; }
