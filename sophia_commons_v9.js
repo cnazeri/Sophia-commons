@@ -195,7 +195,7 @@ function renderDirectoryDetail(d) {
     + (d.location ? '<p><strong>' + t('detail.location') + ':</strong> ' + esc(d.location) + '</p>' : '')
     + (d.country ? '<p><strong>' + t('detail.country') + ':</strong> ' + esc(d.country) + '</p>' : '')
     + '<div id="contact-facts"></div>'
-    + (d.website_url ? '<p><strong>' + t('detail.website') + ':</strong> <a href="' + escUrl(d.website_url) + '" target="_blank">' + esc(d.website_url.replace('https://','').replace('http://','')) + '</a></p>' : '')
+    + (d.website_url ? '<p><strong>' + t('detail.website') + ':</strong> <a style="overflow-wrap:anywhere" href="' + escUrl(d.website_url) + '" target="_blank">' + esc(d.website_url.replace('https://','').replace('http://','')) + '</a></p>' : '')
     + (d.facebook_url ? '<p><strong>Facebook:</strong> <a href="' + escUrl(d.facebook_url) + '" target="_blank" rel="noopener">' + esc(d.facebook_url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '')
     + '<p><strong>' + t('detail.status') + ':</strong> ' + (d.is_verified ? '<span style="color:var(--sage);font-weight:700;">&#10003; ' + t('detail.verified') + '</span>' : t('detail.listed')) + '</p>'
     + (d.updated_at ? '<p class="detail-updated"><strong>' + esc(t('detail.updated', 'Last updated')) + ':</strong> ' + esc(localDate(d.updated_at, { month: 'long', year: 'numeric' })) + '</p>' : '')
@@ -7146,7 +7146,7 @@ function _outreachBulkHtml(n) {
   var d = new Date(Date.now() + 864e5), p = function (x) { return (x < 10 ? '0' : '') + x; };
   return '<div class="adm-post outreach-bulk"><strong>Schedule all ' + n + ' queued</strong> '
     + '<label class="adm-post-meta">starting <input type="date" id="ob-start" value="' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '"></label> '
-    + '<label class="adm-post-meta"><select id="ob-perday">' + [10, 20, 30, 50, 75, 100].map(function (x) { return '<option' + (x === 50 ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select> a day</label> '
+    + '<label class="adm-post-meta"><select id="ob-perday">' + [10, 20, 30, 50, 70, 100].map(function (x) { return '<option' + (x === 70 ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select> a day</label> '
     + '<label class="adm-post-meta"><input type="checkbox" id="ob-weekdays" checked> weekdays only</label> '
     + '<button type="button" class="adm-btn" onclick="scheduleAllOutreach()">Approve and schedule all</button>'
     + '<div class="adm-post-meta" id="ob-status" role="status"></div></div>';
@@ -7166,7 +7166,7 @@ async function scheduleOutreach(i) {
 }
 
 async function scheduleAllOutreach() {
-  var start = (document.getElementById('ob-start') || {}).value, per = parseInt((document.getElementById('ob-perday') || {}).value, 10) || 50;
+  var start = (document.getElementById('ob-start') || {}).value, per = parseInt((document.getElementById('ob-perday') || {}).value, 10) || 70;   // 70 a day (owner, 2026-12-02: 50 was not enough)
   var weekdays = (document.getElementById('ob-weekdays') || {}).checked, st = document.getElementById('ob-status');
   if (!start || !_outreachRows.length) return;
   // The list shows 500 at most: fetch every queued id so "all" really means all (owner, 2026-11-30: 207 were left behind)
