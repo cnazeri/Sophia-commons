@@ -8707,6 +8707,7 @@ async function addAdminSubscribers() {
     status.textContent = parts.join(' ');
     box.value = '';
     loadAdminMembers();
+    if (typeof loadNewsletterSubscriberCount === 'function') loadNewsletterSubscriberCount();
   } catch (e) {
     status.textContent = 'Could not add: ' + e.message;
   } finally {
