@@ -6459,7 +6459,7 @@ async function loadAdminXPosts() {
     var posted = x.status === 'posted';
     return '<div class="adm-row xp-row' + (posted ? ' is-posted' : ' is-draft') + '"><div class="xp-main">'
       + '<div class="xp-meta"><span class="adm-tag xp-status">' + (posted ? 'Posted' : 'Draft: waiting for your OK') + '</span> '
-      + '<span class="adm-tag">' + (x.kind === 'events' ? 'Monday events' : x.kind === 'newsletter' ? 'Newsletter' : 'Other') + '</span> '
+      + '<span class="adm-tag">' + (String(x.id).indexOf('reel-') === 0 ? 'From a Reel' : x.kind === 'events' ? 'Monday events' : x.kind === 'newsletter' ? 'Newsletter' : 'Other') + '</span> '
       + '<span class="adm-note">' + esc(posted ? 'Posted ' + when(x.posted_at) : 'Drafted ' + when(x.drafted_at)) + (x.length ? ' &middot; ' + x.length + ' of 280 characters' : '') + '</span></div>'
       + (x.title ? '<div class="xp-title">' + esc(x.title) + '</div>' : '')
       + '<div class="xp-text">' + _linkify(esc(x.post)) + '</div>'
