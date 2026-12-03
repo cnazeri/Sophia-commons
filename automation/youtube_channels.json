@@ -2243,6 +2243,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "esoteric-blackboard",
+      "name": "Esoteric Blackboard",
+      "url": "https://www.youtube.com/channel/UCc9qgXxcNxA68g7YfIk9sHQ",
+      "channel_id": "UCc9qgXxcNxA68g7YfIk9sHQ",
+      "language": null,
+      "category": "steiner-lectures",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
