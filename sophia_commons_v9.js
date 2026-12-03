@@ -6366,6 +6366,7 @@ function adminSwitchTab(tab) {
   else if (tab === 'bookweek') loadAdminBookWeek();
   else if (tab === 'ytsugg') loadAdminYtSuggestions();
   else if (tab === 'xposts') loadAdminXPosts();
+  else if (tab === 'igposts') loadAdminIgPosts();
   else if (tab === 'redditpicks') loadAdminRedditPicks();
 }
 
@@ -6437,7 +6438,7 @@ async function adminPostToX(btn, id) {
     if (!r.ok || !out.url) throw new Error(out.error || ('HTTP ' + r.status));
     if (msg) msg.innerHTML = 'Posted. <a href="' + escUrl(out.url) + '" target="_blank" rel="noopener">View on X</a>';
     renderHomeX({ url: out.url, text: '', date: String(out.posted_at || '').slice(0, 10) });
-    setTimeout(loadAdminXPosts, 1500);
+    setTimeout(function () { loadAdminXPosts(); checkAdminPendingCounts(); }, 1500);
   } catch (e) {
     btn.disabled = false; delete btn.dataset.armed; btn.classList.remove('xp-armed'); btn.textContent = 'Post to X';
     if (msg) msg.textContent = 'Not posted: ' + e.message;
@@ -6466,6 +6467,36 @@ async function loadAdminXPosts() {
       + (x.status === 'draft' ? '<button type="button" class="adm-btn xp-post-btn" onclick="adminPostToX(this, \'' + escJs(x.id) + '\')">Post to X</button>' : '')
       + (x.status === 'posting' ? '<span class="adm-note">Posting...</span>' : '')
       + '<div class="adm-note xp-msg" role="status"></div>'
+      + '</div></div>';
+  }).join('');
+}
+
+// ── Admin: Instagram Reels (owner, 2026-12-03) ── rows written by automation/instagram_post.py,
+// ig_more_reels.py and ig_daily_reels.py into instagram_posts (admins read only). Nothing to approve here.
+async function loadAdminIgPosts() {
+  var box = document.getElementById('admin-igposts-list');
+  if (!box || !sbReady()) return;
+  box.innerHTML = '<div class="admin-empty">Loading...</div>';
+  var r = await _sb.from('instagram_posts').select('id, kind, title, caption, video_url, music, status, error, posted_url, drafted_at, posted_at')
+    .order('drafted_at', { ascending: false }).limit(60);
+  if (r.error) { box.innerHTML = '<div class="admin-empty">Could not load Reels: ' + esc(r.error.message) + '</div>'; return; }
+  var rows = r.data || [];
+  if (!rows.length) { box.innerHTML = '<div class="admin-empty">No Reels yet.</div>'; return; }
+  var when = function (d) { return d ? localDate(d, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; };
+  var kinds = { events: 'Monday events', newsletter: 'Newsletter', other: 'Other' };
+  var status = { posted: 'Posted', posting: 'Posting now', failed: 'Failed, will retry' };
+  box.innerHTML = rows.map(function (x) {
+    var cls = x.status === 'posted' ? ' is-posted' : x.status === 'failed' ? ' is-failed' : ' is-draft';
+    var caption = String(x.caption || '');
+    return '<div class="adm-row xp-row' + cls + '"><div class="xp-main">'
+      + '<div class="xp-meta"><span class="adm-tag xp-status">' + esc(status[x.status] || x.status) + '</span> '
+      + '<span class="adm-tag">' + esc(kinds[x.kind] || x.kind) + '</span> '
+      + '<span class="adm-note">' + esc(x.posted_at ? 'Posted ' + when(x.posted_at) : 'Made ' + when(x.drafted_at)) + (x.music ? ' &middot; Music: ' + esc(x.music.replace(/\.[a-z0-9]+$/i, '')) : '') + '</span></div>'
+      + (x.title ? '<div class="xp-title">' + esc(x.title) + '</div>' : '')
+      + (x.error && x.status !== 'posted' ? '<div class="adm-note">Error: ' + esc(x.error) + '</div>' : '')
+      + (caption ? '<details><summary class="adm-note">Caption</summary><div class="xp-text">' + _linkify(esc(caption)) + '</div></details>' : '')
+      + (x.posted_url ? '<a class="adm-btn" href="' + escUrl(x.posted_url) + '" target="_blank" rel="noopener">View on Instagram &#8599;</a>' : '')
+      + (x.video_url ? '<a class="adm-btn" href="' + escUrl(x.video_url) + '" target="_blank" rel="noopener">Watch the video</a>' : '')
       + '</div></div>';
   }).join('');
 }
@@ -7041,7 +7072,8 @@ var ADMIN_PENDING = [
   { tab: 'digest',    table: 'news',              q: function (x) { return x.eq('status', 'pending').contains('tags', ['weekly-digest']); } },
   { tab: 'newsq',     table: 'news',              q: function (x) { return x.eq('status', 'pending').contains('tags', ['roundup']); } },
   { tab: 'outreach',  table: 'outreach_queue',    q: function (x) { return x.eq('status', 'queued'); } },
-  { tab: 'ytsugg',    table: 'youtube_channels_pending', q: function (x) { return x.eq('status', 'pending'); } }
+  { tab: 'ytsugg',    table: 'youtube_channels_pending', q: function (x) { return x.eq('status', 'pending'); } },
+  { tab: 'xposts',    table: 'x_posts',           q: function (x) { return x.eq('status', 'draft').gte('drafted_at', new Date(Date.now() - 3 * 864e5).toISOString()); } }   // owner, 2026-12-03: a ready X post had no number; drafts older than 3 days are stale and not counted
 ];
 
 async function checkAdminPendingCounts() {

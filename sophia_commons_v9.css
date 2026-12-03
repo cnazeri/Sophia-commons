@@ -4463,6 +4463,7 @@ body.ev-focus #center { width: 100%; max-width: 1040px; margin: 0 auto; padding-
 .xp-row { display: block; padding-left: 14px; }
 .xp-row.is-draft { border-left: 4px solid var(--gold); }
 .xp-row.is-posted { border-left: 4px solid var(--sage, #5B7A5A); }
+.xp-row.is-failed { border-left: 4px solid var(--rose, #A4505A); }
 .xp-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
 .xp-row.is-draft .xp-status { background: var(--gold-light); color: var(--gold-text); }
 .xp-title { font-weight: 600; margin-bottom: 4px; }
