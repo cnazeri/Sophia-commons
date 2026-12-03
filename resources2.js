@@ -22,6 +22,7 @@ var RS_FIXED = { 'Sophia Commons Steiner Library': 'study', 'Index to the Comple
 function _rsKindOf(row) {
   var a = row.querySelector('.ltitle'), title = a ? a.textContent.trim() : '', d = row.querySelector('.res-desc');
   if (RS_FIXED[title]) return RS_FIXED[title];
+  if (a && a.getAttribute('href') === '/remedies') return 'study';   // its title is translated, so match the link
   var texts = [title, d ? d.textContent : ''];
   for (var j = 0; j < texts.length; j++)
     for (var i = 0; i < RS_KINDS.length - 1; i++) if (RS_KINDS[i][2].test(texts[j])) return RS_KINDS[i][0];
@@ -57,6 +58,7 @@ function _rsHead() {
     + stat('28', _rsT('stat_works', 'written works')) + stat(String(n), _rsT('stat_online', 'online resources')) + '</div></div>'
     + '<h2 class="rs-h2">' + esc(_rsT('start', 'Start here')) + '</h2><div class="rs-cards">'
     + card(svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'), _rsT('c_library', 'Steiner Library'), _rsT('c_library_t', 'Search 6,800 lectures by word, topic, year or GA volume.'), '', '/library')
+    + card(svg('<path d="M9 3.5h6M10 3.5v3.2L6.6 12.4A5 5 0 0 0 11 20h2a5 5 0 0 0 4.4-7.6L14 6.7V3.5"/><path d="M8 14h8"/>'), t('remedies.res_title', 'Anthroposophic remedies'), t('remedies.res_card', 'Search 149 Weleda and WALA remedies by name, maker or form.'), '', '/remedies')   // owner, 2026-12-02
     + card(svg('<path d="M4 6.5c3-1.3 5.7-1.3 8 .5 2.3-1.8 5-1.8 8-.5V19c-3-1.3-5.7-1.3-8 .5-2.3-1.8-5-1.8-8-.5z"/><path d="M12 7v12.5"/>'), _rsT('c_read', 'Read Steiner free'), _rsT('c_read_t', 'Books, lectures and articles in English at the Rudolf Steiner Archive.'), '', 'https://rsarchive.org/')
     + card(svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>'), _rsT('c_audio', 'Listen free'), _rsT('c_audio_t', '271 recordings of Steiner\'s books and lecture cycles.'), "rsJump('steiner-audio')")
     + card(svg('<path d="M12 3.5 14.4 9l5.6.4-4.3 3.6 1.4 5.5L12 15.5l-5.1 3 1.4-5.5L4 9.4 9.6 9z"/>'), _rsT('c_freedom', 'The Philosophy of Freedom'), _rsT('c_freedom_t', 'Every edition and translation, many free to download.'), "rsJump('philosophy-of-freedom')")

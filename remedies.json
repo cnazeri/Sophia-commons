@@ -1,0 +1,2547 @@
+[
+  {
+    "key": "wala-aconit-schmerzol",
+    "name": "Aconit Schmerzöl",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/aconit-schmerzoel",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-aconitum-china-comp",
+    "name": "Aconitum/China comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "suppositories"
+    ],
+    "packs": [
+      "10x 1 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/aconitum-china-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-amara-tropfen",
+    "name": "Amara-Tropfen",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "1.7 fl oz"
+    ],
+    "markets": [
+      "CH",
+      "AT",
+      "US"
+    ],
+    "source": "https://www.weleda.ch/produkt/weleda-amara-tropfen-gx0012",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-anis-pyrit-tabletten",
+    "name": "Anis-Pyrit Tabletten",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "80 St."
+    ],
+    "markets": [
+      "DE",
+      "AT"
+    ],
+    "source": "https://www.weleda.de/produkt/anis-pyrit-tabletten-gx802",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-apis-belladonna-globuli-velati",
+    "name": "Apis Belladonna Globuli velati",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/apis-belladonna-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-apis-regina-comp",
+    "name": "Apis regina comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/apis-regina-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-apis-arnica",
+    "name": "Apis/Arnica",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/apis-arnica-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-apis-belladonna-cum-mercurio",
+    "name": "Apis/Belladonna cum Mercurio",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/apis-belladonna-c-mercurio",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-archangelica-10-salbe",
+    "name": "Archangelica 10% Salbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1571897/archangelica-10-salbe.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-archangelica-comp",
+    "name": "Archangelica comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/archangelica-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-arnica-30c-tablets",
+    "name": "Arnica 30C Tablets",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "potencies": [
+      "30C"
+    ],
+    "packs": [
+      "125 tablets"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/arnica-30c-tablets-g302007",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-arnica-comp-formica-salbe",
+    "name": "Arnica comp./Formica Salbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "70 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/3141333/arnica-comp-formica.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-arnica-cooling-gel",
+    "name": "Arnica Cooling Gel",
+    "maker": "Weleda",
+    "forms": [
+      "gel"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/arnica-cooling-gel-g205028",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-arnica-e-floribus-w-5-oleum",
+    "name": "Arnica e floribus W 5%, Oleum",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/arnica-e-floribus-w-5-oleum-badezusatz-fluessig",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-arnica-e-planta-tota-d6",
+    "name": "Arnica e planta tota D6",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "potencies": [
+      "D6"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/arnica-d6-globuli-velati-streukuegelchen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-arnica-planta-tota",
+    "name": "Arnica, Planta tota",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "eye drops"
+    ],
+    "potencies": [
+      "D3",
+      "D6",
+      "D30",
+      "Rh D3"
+    ],
+    "packs": [
+      "50 ml",
+      "20 ml",
+      "10 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1572052/arnica-planta-tota-d3.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-arnica-gel",
+    "name": "Arnica-Gel",
+    "maker": "Weleda",
+    "forms": [
+      "gel"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/arnica-gel-weleda-gx0007",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-arnica-salbe",
+    "name": "Arnica-Salbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/arnica-salbe-weleda-gx0008",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-arnika-essenz",
+    "name": "Arnika Essenz",
+    "maker": "WALA",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/arnika-essenz-tinktur-zum-aeusserlichen-gebrauch",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-arnika-salbe",
+    "name": "Arnika Salbe",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/arnika-salbe-gegen-prellungen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-arnika-essenz",
+    "name": "Arnika-Essenz",
+    "maker": "Weleda",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "packs": [
+      "100 ml"
+    ],
+    "markets": [
+      "DE",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-arnika-essenz-gx0109",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-aufbaukalk-1",
+    "name": "Aufbaukalk 1",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)"
+    ],
+    "packs": [
+      "45 g"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-aufbaukalk-1-pulver-gx0043",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-aufbaukalk-2",
+    "name": "Aufbaukalk 2",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)"
+    ],
+    "packs": [
+      "45 g"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-aufbaukalk-2-pulver-gx0044",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-aurum-comp",
+    "name": "Aurum comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ointment"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/aurum-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-aurum-metallicum-praeparatum",
+    "name": "Aurum metallicum praeparatum",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D10",
+      "D12",
+      "D15",
+      "D30"
+    ],
+    "packs": [
+      "50 g",
+      "20 g",
+      "8 St"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/2591442/aurum-metallicum-praeparatum-d12.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-avena-comp",
+    "name": "Avena comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/avena-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-balsamischer-melissengeist",
+    "name": "Balsamischer Melissengeist",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "50 ml",
+      "1.7 fl oz"
+    ],
+    "markets": [
+      "DE",
+      "US"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-balsamischer-melissengeist-gx0033",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-belladonna-30c-tablets",
+    "name": "Belladonna 30C Tablets",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "potencies": [
+      "30C"
+    ],
+    "packs": [
+      "125 tablets"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/belladonna-30c-tablets-g302011",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-belladonna-comp-suppositorien",
+    "name": "Belladonna comp., Suppositorien",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/belladonna-comp-suppositorien",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-belladonna-rh-d6",
+    "name": "Belladonna Rh D6",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "Rh D6"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1629906/belladonna-rh-d6-dilution.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-bolus-eucalypti-comp",
+    "name": "Bolus Eucalypti comp.",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/13716527/bolus-eucalypti-comp.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-brandessenz",
+    "name": "Brandessenz",
+    "maker": "WALA",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/brandessenz-tinktur-zum-aeusserlichen-gebrauch",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-bronchi-plantago-globuli-velati",
+    "name": "Bronchi Plantago Globuli velati",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/bronchi-plantago-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-bronchialbalsam",
+    "name": "Bronchialbalsam",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-bronchialbalsam-gx0013",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-bryophyllum-argento-cultum",
+    "name": "Bryophyllum Argento cultum",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D2",
+      "D3",
+      "Rh D2",
+      "Rh D3"
+    ],
+    "packs": [
+      "50 ml",
+      "20 ml",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1571911/bryophyllum-argento-cultum-d2.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-bryophyllum-comp",
+    "name": "Bryophyllum comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/bryophyllum-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-calcea-wund-und-heilcreme",
+    "name": "Calcea Wund- und Heilcreme",
+    "maker": "WALA",
+    "forms": [
+      "cream"
+    ],
+    "packs": [
+      "10 g",
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/calcea-wund-und-heilcreme",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-calendula-wundsalbe",
+    "name": "Calendula Wundsalbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/calendula-wundsalbe-gx0025",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-calendula-essenz",
+    "name": "Calendula-Essenz",
+    "maker": "WALA",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "packs": [
+      "100 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/calendula-essenz",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-calendula-essenz",
+    "name": "Calendula-Essenz",
+    "maker": "Weleda",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "packs": [
+      "50 ml",
+      "100 ml"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-calendula-essenz-gx0024",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-calmedoron",
+    "name": "Calmedoron",
+    "maker": "Weleda",
+    "forms": [
+      "globuli",
+      "dilution (drops)"
+    ],
+    "packs": [
+      "10 g",
+      "50 ml"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/calmedoron-globuli-gx0039",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-cantharis-blasen-globuli-velati",
+    "name": "Cantharis Blasen Globuli velati",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/cantharis-blasen-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-carbo-betulae",
+    "name": "Carbo Betulae",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D6",
+      "D20"
+    ],
+    "packs": [
+      "8x1 ml",
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1620124/carbo-betulae-d20.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-cardiodoron",
+    "name": "Cardiodoron",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "tablets",
+      "ampoules"
+    ],
+    "packs": [
+      "50 ml",
+      "20 ml",
+      "100 St",
+      "250 St",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/content/rezeptpflichtige-arzneimittel/cardiodoron",
+    "source2": "https://www.shop-apotheke.com/arzneimittel/1441539/cardiodoron-dilution.htm",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-cartilago-comp",
+    "name": "Cartilago comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ointment"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/cartilago-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-carum-carvi-comp-sauglingszapfchen",
+    "name": "Carum carvi comp. Säuglingszäpfchen",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "packs": [
+      "10x 1 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/carum-carvi-comp-saeuglingszaepfchen",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-carum-carvi-kinderzapfchen",
+    "name": "Carum carvi Kinderzäpfchen",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "packs": [
+      "10x 1 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/carum-carvi-kinderzaepfchen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-chamomilla-cupro-culta-radix",
+    "name": "Chamomilla Cupro culta, Radix",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "D2",
+      "Rh D3"
+    ],
+    "packs": [
+      "50 ml",
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1613851/chamomilla-cupro-culta-radix-d2.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-chamomilla-e-radice-d6",
+    "name": "Chamomilla e radice D6",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "potencies": [
+      "D6"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/chamomilla-e-radice-d6-globuli-velati-baby",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-chelidonium-comp-augentropfen",
+    "name": "Chelidonium comp. Augentropfen",
+    "maker": "WALA",
+    "forms": [
+      "eye drops"
+    ],
+    "packs": [
+      "5 x 0,5 ml",
+      "30 x 0,5 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/chelidonium-comp-augentropfen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-chelidonium-rh-d4-augentropfen",
+    "name": "Chelidonium Rh D4 Augentropfen",
+    "maker": "Weleda",
+    "forms": [
+      "eye drops"
+    ],
+    "potencies": [
+      "Rh D4"
+    ],
+    "packs": [
+      "10 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/chelidonium-rh-d4-augentropfen-gx0021",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-choleodoron",
+    "name": "Choleodoron",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/choleodoron-tropfen-gx0037",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-cichorium-plumbo-cultum",
+    "name": "Cichorium Plumbo cultum",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "D3",
+      "Rh D3"
+    ],
+    "packs": [
+      "20 ml",
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1630387/cichorium-plumbo-cultum-rh-d3-dilution.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-combudoron",
+    "name": "Combudoron",
+    "maker": "Weleda",
+    "forms": [
+      "essence (for compresses)",
+      "gel",
+      "ointment"
+    ],
+    "packs": [
+      "50 ml",
+      "25 g"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH",
+      "UK"
+    ],
+    "source": "https://www.weleda.de/produkt/combudoron-fluessigkeit-gx0102",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-copper-ointment",
+    "name": "Copper Ointment",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/copper-ointment-for-muscular-pain--cramps-g205010",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-cuprum-metallicum-praeparatum",
+    "name": "Cuprum metallicum praeparatum",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D6",
+      "D30"
+    ],
+    "packs": [
+      "20 g",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1616068/cuprum-metallicum-praep-d6-trituration.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-cuprum-metallicum-praeparatum-0-4-salbe",
+    "name": "Cuprum metallicum praeparatum 0,4% Salbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/2050232/cuprum-metallicum-praeparatum-0-4-salbe.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-dermatodoron",
+    "name": "Dermatodoron",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ointment"
+    ],
+    "packs": [
+      "50 ml",
+      "25 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/dermatodoron-dilution-gx0104",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-digestodoron",
+    "name": "Digestodoron",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "tablets"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/digestodoron-tropfen-gx0055",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-echinacea-augentropfen",
+    "name": "Echinacea Augentropfen",
+    "maker": "WALA",
+    "forms": [
+      "eye drops"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/echinacea-augentropfen",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-echinacea-e-planta-tota",
+    "name": "Echinacea e planta tota",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/echinacea-e-planta-tota-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-echinacea-mund-und-rachenspray",
+    "name": "Echinacea Mund- und Rachenspray",
+    "maker": "WALA",
+    "forms": [
+      "mouth spray"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/echinacea-mund-und-rachenspray-halsschmerzen",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-echinacea-quarz-comp-augentropfen",
+    "name": "Echinacea Quarz comp. Augentropfen",
+    "maker": "WALA",
+    "forms": [
+      "eye drops"
+    ],
+    "packs": [
+      "5 x 0,5 ml",
+      "30 x 0,5 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/echinacea-quarz-comp-augentropfen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-echinadoron",
+    "name": "Echinadoron",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "30 St."
+    ],
+    "markets": [
+      "CH"
+    ],
+    "source": "https://www.weleda.ch/produkt/echinadoron-gx0044",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-equisetum-arvense-silicea-cultum",
+    "name": "Equisetum arvense Silicea cultum",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D2",
+      "Rh D3"
+    ],
+    "packs": [
+      "8 St",
+      "20 ml",
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1626150/equisetum-arvense-silic-cult-rh-d3-ampullen.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-erysidoron-1",
+    "name": "Erysidoron 1",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "20 ml",
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/arzneimittel/343616/erysidoron-1.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-erysidoron-2",
+    "name": "Erysidoron 2",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "100 St"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/764571/erysidoron-2-tabletten.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-eucalyptus-comp",
+    "name": "Eucalyptus comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/eucalyptus-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-euphrasia-augentropfen",
+    "name": "Euphrasia Augentropfen",
+    "maker": "WALA",
+    "forms": [
+      "eye drops"
+    ],
+    "packs": [
+      "5 x 0,5 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/euphrasia-augentropfen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-ferrum-metallicum-praeparatum",
+    "name": "Ferrum metallicum praeparatum",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D6",
+      "D8"
+    ],
+    "packs": [
+      "20 g",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1616192/ferrum-metallicum-praep-d6-trituration.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-fieber-und-zahnungszapfchen",
+    "name": "Fieber- und Zahnungszäpfchen",
+    "maker": "Weleda",
+    "forms": [
+      "suppositories"
+    ],
+    "packs": [
+      "10 St."
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-fieber--und-zahnungszaepfchen-gx0046",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-formica",
+    "name": "Formica",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D1",
+      "D3",
+      "D6",
+      "D30"
+    ],
+    "packs": [
+      "20 ml",
+      "50 ml",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/2593903/formica-d1.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-gelsemium-comp",
+    "name": "Gelsemium comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/gelsemium-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-gencydo",
+    "name": "Gencydo",
+    "maker": "Weleda",
+    "forms": [
+      "eye drops",
+      "ampoules",
+      "nasal spray"
+    ],
+    "potencies": [
+      "0,1%",
+      "1%",
+      "3%",
+      "5%"
+    ],
+    "packs": [
+      "10 ml",
+      "48x1 ml",
+      "8x1 ml",
+      "8 St",
+      "20 ml"
+    ],
+    "markets": [
+      "DE",
+      "CH"
+    ],
+    "source": "https://www.weleda.ch/produkt/gencydo-1-gx0019",
+    "source2": "https://www.shop-apotheke.com/homoeopathie/1572773/weleda-gencydo-0-1.htm",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-hamamelis-comp",
+    "name": "Hamamelis comp.",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/hamamelis-comp-gx0028",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-hamorrhoidalzapfchen",
+    "name": "Hämorrhoidalzäpfchen",
+    "maker": "Weleda",
+    "forms": [
+      "suppositories"
+    ],
+    "packs": [
+      "10 St."
+    ],
+    "markets": [
+      "DE",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-haemorrhoidalzaepfchen-gx0029",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-heilsalbe",
+    "name": "Heilsalbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-heilsalbe-gx0026",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-hepatodoron",
+    "name": "Hepatodoron",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "200 St.",
+      "200 tablets"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "US",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/hepatodoron---kautabletten-gx0105",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-heuschnupfenspray",
+    "name": "Heuschnupfenspray",
+    "maker": "Weleda",
+    "forms": [
+      "nasal spray"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-heuschnupfenspray-gx0009",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-hypericum-auro-cultum-herba",
+    "name": "Hypericum Auro cultum, Herba",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "D2",
+      "D3",
+      "Rh D3"
+    ],
+    "packs": [
+      "20 ml",
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/arzneimittel/1629869/hypericum-auro-cultum-rh-d3.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-infludo",
+    "name": "Infludo",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/infludo-mischung-gx0011",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-infludoron",
+    "name": "Infludoron",
+    "maker": "Weleda",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "10 g"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/infludoron-globuli-gx0108",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-kalium-aceticum-comp",
+    "name": "Kalium aceticum comp.",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D6"
+    ],
+    "packs": [
+      "8x1 ml",
+      "50 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1623364/kalium-acetic-comp-d6-ampullen.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-kampfer-johanniskrautol",
+    "name": "Kampfer Johanniskrautöl",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/kampfer-johanniskrautoel-oelige-einreibung",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-kephalodoron",
+    "name": "Kephalodoron",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "potencies": [
+      "0,1%",
+      "5%"
+    ],
+    "packs": [
+      "100 St",
+      "250 St"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/8525096/kephalodoron-0-1-tabletten.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-kupfer-salbe-rot",
+    "name": "Kupfer Salbe rot",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/kupfer-salbe-rot",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-lavandula-oleum-aethereum-10",
+    "name": "Lavandula, Oleum aethereum 10%",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/lavandula-oleum-aethereum-10-badezusatz-fluessig",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-lavendelol-10",
+    "name": "Lavendelöl 10%",
+    "maker": "Weleda",
+    "forms": [
+      "oil"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/weleda-lavendeloel-10-gx0200",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-levico",
+    "name": "Levico",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ampoules"
+    ],
+    "potencies": [
+      "D1",
+      "D3"
+    ],
+    "packs": [
+      "50 ml",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/7055352/levico-d1.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-levico-comp",
+    "name": "Levico comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/levico-comp-globuli-velati-erschoepfung",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-levisticum-rh-d3",
+    "name": "Levisticum Rh D3",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "Rh D3"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/levisticum-rh-d3-gx0108",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-majorana-vaginalgel",
+    "name": "Majorana Vaginalgel",
+    "maker": "WALA",
+    "forms": [
+      "gel"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/majorana-vaginalgel",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-malvenol",
+    "name": "Malvenöl",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "packs": [
+      "50 ml",
+      "100 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/malvenoel",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-melissa-cupro-culta",
+    "name": "Melissa Cupro culta",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "Rh D3"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1630105/melissa-cupro-culta-rh-d3.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-mercurialis-comp-suppositorien",
+    "name": "Mercurialis comp., Suppositorien",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/mercurialis-comp-suppositorien",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-mercurialis-perennis-20",
+    "name": "Mercurialis perennis 20%",
+    "maker": "Weleda",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "packs": [
+      "100 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/5386300/mercurialis-perennis-20.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-mercurialis-perennis-salbe",
+    "name": "Mercurialis perennis Salbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "AT"
+    ],
+    "source": "https://www.weleda.at/produkt/mercurialis-perennis-salbe-weleda-gx0137",
+    "source2": "https://www.shop-apotheke.com/homoeopathie/1572997/mercurialis-perennis-10-salbe.htm",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-mercurialis-salbe",
+    "name": "Mercurialis Salbe",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/mercurialis-salbe",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-meteoreisen-globuli-velati",
+    "name": "Meteoreisen Globuli velati",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/meteoreisen-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-mundbalsam",
+    "name": "Mundbalsam",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "10 g",
+      "30 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/mundbalsam",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-narben-gel",
+    "name": "Narben Gel",
+    "maker": "WALA",
+    "forms": [
+      "gel"
+    ],
+    "packs": [
+      "30 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/narben-gel",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-nasenbalsam",
+    "name": "Nasenbalsam",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "10 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/nasenbalsam",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-nausyn-tabletten",
+    "name": "Nausyn Tabletten",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "100 St."
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.weleda.de/produkt/nausyn-tabletten-gx0035",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-neurodoron-tabletten",
+    "name": "Neurodoron Tabletten",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/neurodoron-tabletten-gx0155",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-nicotiana-comp",
+    "name": "Nicotiana comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/nicotiana-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-oleum-aethereum-rosmarini-10",
+    "name": "Oleum aethereum Rosmarini 10%",
+    "maker": "Weleda",
+    "forms": [
+      "oil"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1615577/oleum-aeth-rosmarini-10.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-oxalis-comp",
+    "name": "Oxalis comp.",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ampoules"
+    ],
+    "packs": [
+      "8x1 ml",
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/arzneimittel/1624895/oxalis-comp.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-oxalis-e-planta-tota-w-10-oleum",
+    "name": "Oxalis e planta tota W 10%, Oleum",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/oxalis-e-planta-tota-w-10-oleum-badezusatz-fluessig",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-oxalis-folium-10-unguentum",
+    "name": "Oxalis, Folium 10% Unguentum",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1573063/oxalis-folium-10-unguentum.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-oxalis-folium-20",
+    "name": "Oxalis, Folium 20%",
+    "maker": "Weleda",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1573040/oxalis-folium-20.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-oxalis-essenz",
+    "name": "Oxalis-Essenz",
+    "maker": "WALA",
+    "forms": [
+      "essence (for compresses)"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/oxalis-essenz-tinktur-zum-aeusserlichen-gebrauch",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-passiflora-comp",
+    "name": "Passiflora comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/passiflora-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-passiflora-kinderzapfchen",
+    "name": "Passiflora Kinderzäpfchen",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "packs": [
+      "10x 1 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/passiflora-kinderzaepfchen-baby",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-passiflora-zapfchen",
+    "name": "Passiflora Zäpfchen",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/passiflora-zaepfchen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-pertudoron",
+    "name": "Pertudoron",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "CH"
+    ],
+    "source": "https://www.weleda.ch/produkt/pertudoron-gx0045",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-pertudoron-1",
+    "name": "Pertudoron 1",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/794419/pertudoron-1.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-pertudoron-2",
+    "name": "Pertudoron 2",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/794454/pertudoron-2.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-plantago-bronchialbalsam",
+    "name": "Plantago Bronchialbalsam",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/plantago-bronchialbalsam",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-primula-auro-culta",
+    "name": "Primula Auro culta",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "Rh D3"
+    ],
+    "packs": [
+      "20 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1629875/primula-auro-culta-rh-d3.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-prunus-spinosa-6x-oral-drops",
+    "name": "Prunus spinosa 6X Oral Drops",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "6X"
+    ],
+    "packs": [
+      "25 ml"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/prunus-spinosa-6x-oral-drops-g206037",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-prunus-spinosa-summitates",
+    "name": "Prunus spinosa, Summitates",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)",
+      "ampoules"
+    ],
+    "potencies": [
+      "Urtinktur",
+      "Rh D3"
+    ],
+    "packs": [
+      "50 ml",
+      "8x1 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1613992/prunus-spinosa-summitates-urtinktur.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-prunuseisen",
+    "name": "Prunuseisen",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/prunuseisen-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-pyrit-zinnober-tabletten",
+    "name": "Pyrit-Zinnober Tabletten",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "80 St."
+    ],
+    "markets": [
+      "DE",
+      "AT"
+    ],
+    "source": "https://www.weleda.de/produkt/pyrit---zinnober-tabletten-weleda-gx800",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-quarz",
+    "name": "Quarz",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/quarz-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-quercus-hamorrhoidalzapfchen",
+    "name": "Quercus Hämorrhoidalzäpfchen",
+    "maker": "WALA",
+    "forms": [
+      "suppositories"
+    ],
+    "packs": [
+      "10x 2 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/quercus-haemorrhoidalzaepfchen-gegen-haemorrhoiden",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-quercus-salbe",
+    "name": "Quercus Salbe",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/quercus-salbe",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-renodoron",
+    "name": "Renodoron",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "180 St"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/8525222/renodoron.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-rhus-tox-ointment",
+    "name": "Rhus Tox. Ointment",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/rhus-tox.-ointment-for-rheumatism-g205014",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-rhus-toxicodendron-salbe",
+    "name": "Rhus toxicodendron Salbe",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/rhus-toxicodendron-salbe-salbe",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-rosatum-heilsalbe",
+    "name": "Rosatum Heilsalbe",
+    "maker": "WALA",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "30 g",
+      "100 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/rosatum-heilsalbe",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-rosmarinus-oleum-aethereum-10",
+    "name": "Rosmarinus, Oleum aethereum 10%",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/rosmarinus-oleum-aethereum-10-badezusatz-fluessig",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-rosmarinus-prunus-comp-gelatum",
+    "name": "Rosmarinus/Prunus comp., Gelatum",
+    "maker": "WALA",
+    "forms": [
+      "gel"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/rosmarinus-prunus-compgelatum-gel",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-sambucus-comp",
+    "name": "Sambucus comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "packs": [
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/sambucus-comp-globuli-velati-hitzewallungen",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-scleron",
+    "name": "Scleron",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "packs": [
+      "180 St"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/8525245/scleron-tabletten.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-silica-30c-tablets",
+    "name": "Silica 30C Tablets",
+    "maker": "Weleda",
+    "forms": [
+      "tablets"
+    ],
+    "potencies": [
+      "30C"
+    ],
+    "packs": [
+      "125 tablets"
+    ],
+    "markets": [
+      "UK"
+    ],
+    "source": "https://www.weleda.co.uk/product/silica-30c-tablets-g302044",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-silicea-colloidalis-comp-hautgel",
+    "name": "Silicea colloidalis comp. Hautgel",
+    "maker": "WALA",
+    "forms": [
+      "gel"
+    ],
+    "packs": [
+      "30 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/silicea-colloidalis-comp-hautgel",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-silicea-comp",
+    "name": "Silicea comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/silicea-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-sinudoron",
+    "name": "Sinudoron",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "packs": [
+      "50 ml"
+    ],
+    "markets": [
+      "AT",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/sinudoron-tropfen-gx0179",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-solum-ol",
+    "name": "Solum Öl",
+    "maker": "WALA",
+    "forms": [
+      "oil"
+    ],
+    "packs": [
+      "50 ml",
+      "100 ml",
+      "500 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/solum-oel",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-stannum-metallicum-0-4-salbe",
+    "name": "Stannum metallicum 0,4% Salbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "25 g",
+      "70 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1573459/stannum-metallicum-0-4.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-stannum-metallicum-praeparatum",
+    "name": "Stannum metallicum praeparatum",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)",
+      "ampoules",
+      "eye drops"
+    ],
+    "potencies": [
+      "D8",
+      "D30"
+    ],
+    "packs": [
+      "8x1 ml",
+      "10 ml",
+      "20 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1626457/stannum-met-praeparat-d8-ampullen.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "weleda-taraxacum-stanno-cultum",
+    "name": "Taraxacum Stanno cultum",
+    "maker": "Weleda",
+    "forms": [
+      "dilution (drops)"
+    ],
+    "potencies": [
+      "D2",
+      "D3",
+      "Rh D3"
+    ],
+    "packs": [
+      "20 ml",
+      "50 ml"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.shop-apotheke.com/homoeopathie/1630447/taraxacum-stanno-cultum-rh-d3.htm",
+    "verified": "pharmacy"
+  },
+  {
+    "key": "wala-urtica-comp",
+    "name": "Urtica comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli",
+      "ampoules"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/urtica-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-valeriana-comp",
+    "name": "Valeriana comp.",
+    "maker": "WALA",
+    "forms": [
+      "globuli"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/valeriana-comp-globuli-velati",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-visiodoron-calendula-augentropfen",
+    "name": "Visiodoron Calendula Augentropfen",
+    "maker": "Weleda",
+    "forms": [
+      "eye drops"
+    ],
+    "packs": [
+      "10 ml"
+    ],
+    "markets": [
+      "AT",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/visiodoron-calendula-augentropfen-gx0027",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-visiodoron-euphrasia-augentropfen",
+    "name": "Visiodoron Euphrasia Augentropfen",
+    "maker": "Weleda",
+    "forms": [
+      "eye drops"
+    ],
+    "packs": [
+      "10 ml",
+      "10x0.4 ml"
+    ],
+    "markets": [
+      "DE",
+      "AT",
+      "CH"
+    ],
+    "source": "https://www.weleda.de/produkt/visiodoron-euphrasia-augentropfen-gx0107",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-visiodoron-euphrasia-comp-augensalbe",
+    "name": "Visiodoron Euphrasia comp. Augensalbe",
+    "maker": "Weleda",
+    "forms": [
+      "ointment"
+    ],
+    "packs": [
+      "5 g"
+    ],
+    "markets": [
+      "AT",
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.at/produkt/visiodoron-euphrasia-comp.-augensalbe-gx0022",
+    "verified": "maker"
+  },
+  {
+    "key": "weleda-wecesin",
+    "name": "Wecesin",
+    "maker": "Weleda",
+    "forms": [
+      "trituration (powder)"
+    ],
+    "packs": [
+      "50 g"
+    ],
+    "markets": [
+      "CH",
+      "DE"
+    ],
+    "source": "https://www.weleda.ch/produkt/wecesin-puder-gx0032",
+    "verified": "maker"
+  },
+  {
+    "key": "wala-wund-und-brandgel",
+    "name": "Wund- und Brandgel",
+    "maker": "WALA",
+    "forms": [
+      "gel"
+    ],
+    "packs": [
+      "30 g"
+    ],
+    "markets": [
+      "DE"
+    ],
+    "source": "https://www.walaarzneimittel.de/arzneimittel/wund-und-brandgel",
+    "verified": "maker"
+  }
+]

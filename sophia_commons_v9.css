@@ -5414,3 +5414,9 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 .auth-sent-h { font-family: var(--h2-head, inherit); font-size: 22px; margin: 0 0 8px; color: var(--text-primary); }
 .auth-sent p { margin: 0 0 10px; }
 .auth-sent-small { font-size: 13px; color: var(--text-secondary); }
+/* Anthroposophic Medicine category: card to the remedies list (owner, 2026-12-02); uses the Resources card style */
+.rem-cat-card { margin: 0 0 16px; }
+.rem-cat-card .rs-card { min-height: 44px; }
+.rem-cat-card .rs-ic { color: var(--gold-text); flex-shrink: 0; }
+/* Resources "Start here" has five cards since the remedies card (2026-12-02): one row of five on wide screens, not four plus one */
+@media (min-width: 1001px) { .rs-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

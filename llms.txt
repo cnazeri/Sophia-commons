@@ -13,6 +13,7 @@ The site is free to use. Listings can be suggested by anyone and are reviewed be
 - [Biodynamic agriculture](https://sophiacommons.org/category/biodynamic-agriculture): biodynamic farms, Demeter associations, training
 - [Arts and eurythmy](https://sophiacommons.org/category/arts-eurythmy): eurythmy schools and ensembles, speech, art therapy
 - [Anthroposophic medicine](https://sophiacommons.org/category/anthroposophic-medicine): clinics, practitioners, pharmacies, medical associations
+- [Anthroposophic remedies](https://sophiacommons.org/remedies): 149 Weleda and WALA remedies by name, maker and form, with strengths, pack sizes, countries and a link to each maker's page (names and forms only, no indications or doses)
 - [The Christian Community](https://sophiacommons.org/category/the-christian-community): congregations and centers of The Christian Community (Die Christengemeinschaft) worldwide, with addresses and a map
 - [Community and Camphill](https://sophiacommons.org/category/community-camphill): Camphill villages and intentional communities
 - [Eldercare](https://sophiacommons.org/eldercare): anthroposophical care homes and senior communities

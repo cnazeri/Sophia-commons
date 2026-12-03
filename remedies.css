@@ -1,0 +1,59 @@
+/* Anthroposophic remedies page (owner, 2026-12-02). Loaded after library.css, which gives the header, bottom bar,
+   footer and h1. Colours come from the tokens in sophia_commons_v9.css (no colours of its own). */
+.rem-nav a, #dock span { text-transform: capitalize; }
+.rem-note { margin: 12px 0 0; padding: 10px 14px; max-width: 720px; border-left: 3px solid var(--gold);
+  background: var(--gold-light); border-radius: 0 8px 8px 0; color: var(--text-primary); font-size: 15px; }
+
+.rem-search { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 200px) auto; gap: 6px 12px; align-items: end;
+  margin: 20px 0 12px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.rem-search label, .rem-makers legend { font-size: 13px; color: var(--text-secondary); padding: 0; }
+.rem-q { grid-column: 1; grid-row: 1; }
+.rem-search #rem-q { grid-column: 1; grid-row: 2; }
+.rem-makers { grid-column: 2; grid-row: 1 / span 2; border: 0; margin: 0; padding: 0; min-width: 0; }
+.rem-formsel { grid-column: 3; grid-row: 1; }
+.rem-search select { grid-column: 3; grid-row: 2; }
+.rem-clear { grid-column: 4; grid-row: 2; }
+.rem-search input, .rem-search select { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--elevated); color: var(--text-primary); width: 100%; min-width: 0; box-sizing: border-box; }
+.rem-seg { display: flex; margin-top: 4px; }
+.rem-seg button, .rem-clear { font: inherit; font-size: 15px; min-height: 44px; min-width: 44px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--elevated); color: var(--text-secondary); }
+.rem-seg button + button { border-left: 0; }
+.rem-seg button:first-child { border-radius: 8px 0 0 8px; }
+.rem-seg button:last-child { border-radius: 0 8px 8px 0; }
+.rem-seg button[aria-pressed="true"] { background: var(--gold-light); color: var(--text-primary); font-weight: 700; box-shadow: inset 0 -3px 0 var(--gold); }
+.rem-clear { border-radius: 8px; }
+.rem-clear[hidden] { display: none; }
+.rem-search input:focus-visible, .rem-search select:focus-visible, .rem-seg button:focus-visible, .rem-clear:focus-visible, .rem-link:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.rem-status { font-size: 15px; color: var(--text-secondary); }
+.rem-list { list-style: none; margin: 0; padding: 0; }
+.rem-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.rem-row:last-child { border-bottom: 0; }
+.rem-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rem-name { font-family: var(--h2-head, 'Baar Zeitgeist', Lora, Georgia, serif); font-size: 21px; color: var(--text-primary); overflow-wrap: anywhere; }
+.rem-maker { font-size: 12px; padding: 2px 9px; border-radius: 10px; background: var(--muted-bg); color: var(--text-secondary); white-space: nowrap; }
+.rem-line { font-size: 14px; color: var(--text-secondary); margin-top: 3px; overflow-wrap: anywhere; }
+.rem-k { color: var(--text-muted); }
+.rem-link { color: var(--gold-text); }
+.rem-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.rem-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rem-checked { margin: 20px 0 0; font-size: 14px; color: var(--text-muted); }
+.rem-app { margin: 28px 0 0; font-size: 14px; color: var(--text-muted); }
+.rem-app a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-secondary); }
+.rem-page .lib-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 720px) {
+  .rem-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .rem-q { grid-column: 1 / -1; grid-row: 1; }
+  .rem-search #rem-q { grid-column: 1 / -1; grid-row: 2; }
+  .rem-makers { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+  .rem-formsel { grid-column: 1 / -1; grid-row: 4; margin-top: 6px; }
+  .rem-search select { grid-column: 1; grid-row: 5; }
+  .rem-clear { grid-column: 2; grid-row: 5; }
+  .rem-seg button { flex: 1; }
+}
+/* The site stylesheet paints every <footer> dark brown; keep this one light so its muted text stays readable (AA) */
+.rem-page .lib-foot { background: var(--bg); color: var(--text-secondary); }
+.rem-page .lib-foot a { color: var(--gold-text); }

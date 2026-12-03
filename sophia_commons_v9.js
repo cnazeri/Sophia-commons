@@ -1168,6 +1168,24 @@ async function _firstClassBlock() {
     + '</div></div>';
 }
 
+// Anthroposophic Medicine category: card linking to /remedies (Weleda and WALA list, owner 2026-12-02).
+// The count comes from remedies.json, fetched only when this category opens; 149 if it cannot be read.
+var _remediesCount = 0;
+async function _remediesCard() {
+  if (!_remediesCount) {
+    try {
+      var r = await fetch('/remedies.json');
+      var list = r.ok ? await r.json() : null;
+      if (Array.isArray(list) && list.length) _remediesCount = list.length;
+    } catch (e) { console.warn('remedies count unavailable', e); }
+  }
+  var n = _remediesCount || 149;
+  var icon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6M10 3.5v3.2L6.6 12.4A5 5 0 0 0 11 20h2a5 5 0 0 0 4.4-7.6L14 6.7V3.5"/><path d="M8 14h8"/></svg>';
+  return '<div class="rem-cat-card"><a class="rs-card" href="/remedies">'
+    + '<span class="rs-ic" aria-hidden="true">' + icon + '</span><span><b>' + esc(t('remedies.cat_title', 'Browse {n} remedies from Weleda and WALA').replace('{n}', n)) + '</b>'
+    + '<span>' + esc(t('remedies.cat_text', "Names, forms and pack sizes from the makers' catalogs. No advice, just the list.")) + '</span></span></a></div>';
+}
+
 // PostgREST returns at most 1,000 rows per request, whatever .limit() asks for. Page until a
 // short page comes back. makeQuery() must build a fresh query with a stable order (end on id).
 async function _sbAllRows(makeQuery) {
@@ -1226,6 +1244,8 @@ async function loadCategoryPage(catKey, dirCat, opts) {
 
   // Groups: the School of Spiritual Science, First Class (blue card holders) gets its own section first
   if (catKey === 'groups & circles') html += await _firstClassBlock();
+  // Medicine: a card to the remedies list at the top (owner, 2026-12-02)
+  if (catKey === 'anthroposophic medicine') html += await _remediesCard();
 
   // Highlighted listings (badges contains 'featured') get a box at the top of their category
   var _feat = dirEntries.filter(function(d) { return (d.badges || []).indexOf('featured') !== -1; });

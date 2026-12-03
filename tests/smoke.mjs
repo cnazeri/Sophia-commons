@@ -105,6 +105,35 @@ try {
     await ctx.close();
   }
 
+  // Remedies page (owner, 2026-12-02): full list loads, accent-free search, filters, no sideways scroll at 375px
+  for (const vp of [{ name: 'desktop', width: 1366, height: 900 }, { name: '375px', width: 375, height: 812 }]) {
+    const ctx = await browser.newContext({ viewport: vp, serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(BASE + '/remedies.html', { waitUntil: 'networkidle' });
+    await page.waitForSelector('#rem-results .rem-row', { timeout: 8000 }).catch(() => {});
+    const all = await page.evaluate(() => document.querySelectorAll('#rem-results .rem-row').length);
+    await page.fill('#rem-q', 'SCHMERZOL');
+    const accent = await page.evaluate(() => [...document.querySelectorAll('#rem-results .rem-name')].map(e => e.textContent));
+    await page.fill('#rem-q', '');
+    await page.click('.rem-seg button[data-maker="WALA"]');
+    const wala = await page.evaluate(() => [...document.querySelectorAll('#rem-results .rem-maker')].every(e => e.textContent === 'WALA'));
+    await page.click('.rem-seg button[data-maker=""]');
+    await page.selectOption('#rem-form-sel', 'drops');
+    const drops = await page.evaluate(() => ({ n: document.querySelectorAll('#rem-results .rem-row').length,
+      label: !document.body.innerText.includes('dilution') }));
+    const links = await page.evaluate(() => [...document.querySelectorAll('#rem-results a')].every(a => a.target === '_blank' && /noopener/.test(a.rel)));
+    await page.click('#rem-clear');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(all === 149, `[${vp.name}] remedies: all 149 listed (${all})`);
+    check(accent.some(n => n.includes('Schmerzöl')), `[${vp.name}] remedies: accent- and case-insensitive search (${accent.join(', ')})`);
+    check(wala && drops.n > 0 && drops.label && links, `[${vp.name}] remedies: maker and form filters, "Drops" label, links open safely`);
+    check(overflow <= 0, `[${vp.name}] remedies: no horizontal scroll (${overflow}px)`);
+    check(errors.length === 0, `[${vp.name}] remedies: no JavaScript errors ${errors.slice(0, 2).join(' | ')}`);
+    await ctx.close();
+  }
+
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const page = await ctx.newPage();
 
