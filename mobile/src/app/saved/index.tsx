@@ -34,9 +34,9 @@ export default function SettingsScreen() {
   const n = Object.keys(saved.events).length + Object.keys(saved.listings).length + Object.keys(saved.news || {}).length;
 
   const rows: Row[] = [
-    { href: '/saved/list', icon: 'heart', title: t('app.saved_title', 'Saved'),
+    { href: '/saved/list', icon: 'bookmark', title: t('app.saved_title', 'Saved'),
       desc: n ? t('app.settings_saved_n', '{n} saved events, places and articles').replace('{n}', String(n))
-        : t('app.settings_saved_none', 'Events, places and articles you save with the heart') },
+        : t('app.settings_saved_none', 'Events, places and articles you save with the bookmark') },
     { href: '/saved/home', icon: 'home', title: t('app.home_page', 'Home page'),
       desc: t('app.settings_home_desc', 'Show or hide the festival card and the Calendar of the Soul') },
   ];

@@ -1,6 +1,6 @@
 // Directory: search by name, town or country, filter by category.
 import * as Location from 'expo-location';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -15,6 +15,7 @@ import { Body, H1, Wordmark } from '@/components/ui';
 import { Fonts, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { CATEGORIES, type Listing, nearListings, searchListings } from '@/lib/directory';
+import { REMEDIES } from '@/lib/remedies';
 import { track, trackSearch } from '@/lib/analytics';
 import { t } from '@/lib/i18n';
 
@@ -98,6 +99,7 @@ export default function DirectoryScreen() {
           <View style={styles.head}>
             <Wordmark post />
             <H1>{t('app.directory_title', 'Find anthroposophy near you')}</H1>
+            {cat === 'medicine' ? <RemediesCard /> : null}
             <View style={styles.searchRow}>
               <View style={[styles.searchBox, { backgroundColor: c.elevated, borderColor: c.border }]}>
                 <Icon name="search" size={18} color={c.goldText} />
@@ -130,6 +132,24 @@ export default function DirectoryScreen() {
   );
 }
 
+// Anthroposophic medicine opens with the Weleda and WALA remedies list (owner, 2026-12-02: an entrance, not a tab)
+function RemediesCard() {
+  const c = useTheme();
+  const title = t('remedies.cat_title', 'Browse {n} remedies from Weleda and WALA', { n: REMEDIES.length });
+  const text = t('remedies.cat_text', "Names, forms and pack sizes from the makers' catalogs. No advice, just the list.");
+  return (
+    <Pressable onPress={() => router.push('/directory/remedies')} accessibilityRole="link" accessibilityLabel={title + '. ' + text}
+      style={({ pressed }) => [styles.remCard, { backgroundColor: c.elevated, borderColor: c.gold, opacity: pressed ? 0.85 : 1 }]}>
+      <View style={[styles.remIcon, { backgroundColor: c.surface }]}><Icon name="medicine" size={24} color={c.goldText} /></View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[styles.remTitle, { color: c.text }]}>{title}</Text>
+        <Text style={[styles.remText, { color: c.textSecondary }]}>{text}</Text>
+      </View>
+      <Icon name="arrow" size={18} color={c.goldText} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   list: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.xxl, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
   head: { gap: Spacing.md, paddingBottom: Spacing.md },
@@ -139,4 +159,8 @@ const styles = StyleSheet.create({
   nearBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 14, borderWidth: 1, borderRadius: Radius.pill },
   nearText: { fontFamily: Fonts.bodyBold, fontSize: 15 },
   item: { paddingBottom: Spacing.sm },
+  remCard: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, padding: Spacing.md, borderWidth: 1, borderRadius: Radius.lg },
+  remIcon: { width: 44, height: 44, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  remTitle: { fontFamily: Fonts.bodyBold, fontSize: 16, lineHeight: 21 },
+  remText: { fontFamily: Fonts.body, fontSize: 14, lineHeight: 19 },
 });

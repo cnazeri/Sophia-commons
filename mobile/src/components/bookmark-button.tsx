@@ -1,4 +1,4 @@
-// The heart: saves an event, a place, a news article, a job, or a talk, blog or podcast to the member's account
+// The bookmark (a heart until 2026-12-03, owner: "just use a bookmark icon"): saves an event, a place, a news article, a job, or a talk, blog or podcast to the member's account
 // (owner, 2026-11-23: one heart means "saved" everywhere, and saving is for signed-in members only, so the heart
 // is not shown to visitors who are signed out). Saved items appear in Settings > Saved and open offline.
 // Saving an event also sets its reminders; removing it cancels them.
@@ -25,7 +25,6 @@ type Props =
   | (Omit<None, 'media'> & { media: MediaItem })
   | (Omit<None, 'job'> & { job: Job });
 
-const HEART = '#C0392B';
 
 export function BookmarkButton(p: Props) {
   const c = useTheme();
@@ -64,7 +63,7 @@ export function BookmarkButton(p: Props) {
     <Pressable onPress={press} hitSlop={10} disabled={busy} style={({ pressed }) => [styles.btn, { opacity: pressed || busy ? 0.6 : 1 }]}
       accessibilityRole="button" accessibilityState={{ selected: on, busy }}
       accessibilityLabel={(on ? t('saved.unsave', 'Remove from saved') : t('saved.save', 'Save')) + ': ' + name}>
-      <MaterialIcons name={on ? 'favorite' : 'favorite-border'} size={24} color={on ? HEART : c.textMuted} />
+      <MaterialIcons name={on ? 'bookmark' : 'bookmark-border'} size={24} color={on ? c.goldText : c.textMuted} />
     </Pressable>
   );
 }

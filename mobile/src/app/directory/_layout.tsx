@@ -12,6 +12,7 @@ export default function DirectoryLayout() {
     }}>
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="[id]" options={{ title: '', headerBackTitle: '' }} />
+      <Stack.Screen name="remedies" options={{ title: '', headerBackTitle: '' }} />
     </Stack>
   );
 }

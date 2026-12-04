@@ -41,7 +41,7 @@ export default function SavedScreen() {
   if (!session) {
     return (
       <Screen title={t('app.saved_title', 'Saved')} underHeader>
-        <Body muted>{t('app.saved_sign_in', 'Sign in to save events, places, articles and talks with the heart. Your saved list is the same in the app and on sophiacommons.org.')}</Body>
+        <Body muted>{t('app.saved_sign_in', 'Sign in to save events, places, articles and talks with the bookmark. Your saved list is the same in the app and on sophiacommons.org.')}</Body>
         <AuthForm chatIntro={false} />
       </Screen>
     );
@@ -49,7 +49,7 @@ export default function SavedScreen() {
   return (
     <Screen title={t('app.saved_title', 'Saved')} underHeader>
       {!upcoming.length && !listings.length && !news.length && !jobs.length && !media.length && !channels.length ? (
-        <Body muted>{t('app.saved_empty', 'Tap the heart on an event, a place, an article or a talk and it appears here and on sophiacommons.org, even without a connection. Saved events get a reminder the day before.')}</Body>
+        <Body muted>{t('app.saved_empty', 'Tap the bookmark on an event, a place, an article or a talk and it appears here and on sophiacommons.org, even without a connection. Saved events get a reminder the day before.')}</Body>
       ) : null}
       {upcoming.length ? (
         <View style={styles.section}>
