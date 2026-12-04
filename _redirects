@@ -25,6 +25,8 @@
 /library  /library.html  200
 # Anthroposophic remedies (Weleda, WALA), standalone page (owner, 2026-12-02)
 /remedies  /remedies.html  200
+# Find an anthroposophic doctor, standalone page opened from the Sophia app (owner, 2026-12-03)
+/find-a-doctor  /doctors.html  200
 /ai  /ai.html  200
 /admin/ai-app  /ai_stats.html  200
 /*    /index.html   200
