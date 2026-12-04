@@ -79,3 +79,11 @@ android/*.apk
 android/*.aab
 android/*.idsig
 automation/ig_preview/
+
+# Local working files (2026-12-03)
+.impeccable/
+Anthro_Font/
+automation/x_drafts/
+screenshots/
+mobile/store/screenshots/
+mob*.png
