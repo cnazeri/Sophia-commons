@@ -1747,5 +1747,10 @@
   "doctors.count": "{n} Treffer",
   "doctors.none": "Keine Treffer. Versuchen Sie ein kürzeres Wort oder ein anderes Land, oder schauen Sie in die Arztlisten unten.",
   "doctors.error": "Die Liste konnte nicht geladen werden. Die Arztlisten unten funktionieren trotzdem.",
-  "doctors.kind_doctor": "Ärztin oder Arzt"
+  "doctors.kind_doctor": "Ärztin oder Arzt",
+  "doctors.amw": "Alle anthroposophischen Behandler",
+  "doctors.amw_src": "AnthroMedWatch: Ärzte, Pflege, Therapeuten und Psychotherapeuten",
+  "doctors.span": "Naturheilkundliche Ärzte (ND)",
+  "doctors.span_src": "SPAN Verzeichnis, USA und Kanada",
+  "doctors.more_note": "Diese Listen werden von anderen geführt und können unvollständig oder veraltet sein."
 }

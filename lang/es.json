@@ -1747,5 +1747,10 @@
   "doctors.count": "{n} resultados",
   "doctors.none": "Sin resultados. Pruebe una palabra más corta u otro país, o mire las listas nacionales de abajo.",
   "doctors.error": "No se pudo cargar la lista. Las listas nacionales de abajo siguen funcionando.",
-  "doctors.kind_doctor": "Médico"
+  "doctors.kind_doctor": "Médico",
+  "doctors.amw": "Todos los profesionales antroposóficos",
+  "doctors.amw_src": "AnthroMedWatch: médicos, enfermería, terapeutas y psicoterapeutas",
+  "doctors.span": "Médicos naturópatas",
+  "doctors.span_src": "Directorio de SPAN, EE. UU. y Canadá",
+  "doctors.more_note": "Estas listas las mantienen otros y pueden estar incompletas o desactualizadas."
 }

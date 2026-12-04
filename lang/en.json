@@ -1687,5 +1687,10 @@
   "doctors.count": "{n} places match",
   "doctors.none": "Nothing matches. Try a shorter word or another country, or look in the national lists below.",
   "doctors.error": "The list could not be loaded. The national lists below still work.",
-  "doctors.kind_doctor": "Doctor"
+  "doctors.kind_doctor": "Doctor",
+  "doctors.amw": "All anthroposophic providers",
+  "doctors.amw_src": "AnthroMedWatch: doctors, nurses, therapists and counselors",
+  "doctors.span": "Naturopathic doctors",
+  "doctors.span_src": "SPAN directory, US and Canada",
+  "doctors.more_note": "These lists are kept by others and may be incomplete or out of date."
 }

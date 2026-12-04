@@ -56,3 +56,4 @@
   .doc-search .rem-clear { grid-column: 2; grid-row: 4; }
 }
 @media (prefers-reduced-motion: no-preference) { html:has(.doc-page) { scroll-behavior: smooth; } }
+.doc-more .doc-more-note { margin: 8px 0 0; font-size: 13px; color: var(--text-muted); }
