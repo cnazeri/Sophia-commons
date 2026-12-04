@@ -64,6 +64,13 @@
       "directory_entry_id": "1eca1b85-b014-47c1-8ad2-d89b62c2840f",
       "country": "USA",
       "lang": "en"
+    },
+    {
+      "name": "GAÄD (Gesellschaft Anthroposophischer Ärztinnen und Ärzte in Deutschland)",
+      "page": "https://www.gaed.de/veranstaltungen.html",
+      "timezone": "Europe/Berlin",
+      "directory_entry_id": "6f6b944b-f2c7-4de7-9c54-1e0db7d5296b",
+      "country": "Germany"
     }
   ]
 }
