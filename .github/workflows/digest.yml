@@ -2,7 +2,11 @@ name: Weekly digest draft
 
 on:
   schedule:
-    - cron: "0 4 * * 5"          # Thursday night: Fridays 04:00 UTC = Thu 8 pm Pacific (9 pm in summer) (owner, 2026-11-17)
+    # Thursday daytime so the draft is ready well before Friday (owner, 2026-12-03: "earlier in the day in case it takes a long time").
+    # GitHub often starts scheduled runs hours late, so there are backups; a run that finds a draft already waiting stops.
+    - cron: "17 17 * * 4"        # Thu 9:17 am Pacific (10:17 am in summer)
+    - cron: "17 21 * * 4"        # backup, Thu 1:17 pm Pacific
+    - cron: "0 4 * * 5"          # last backup, Thu 8 pm Pacific (the old time)
   workflow_dispatch:             # "Run workflow" button in the Actions tab
 
 permissions: {}
