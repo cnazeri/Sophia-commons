@@ -7,7 +7,7 @@
   'use strict';
   var SB_URL = 'https://bnrvgitzbpocratvszgk.supabase.co';
   var SB_KEY = 'sb_publishable_Quj2NdNaaDKJOe4UT5Y5nw_1Sog2yjI'; // public anon key, the same one sb-init.js uses
-  var COLUMNS = 'id,slug,organization_name,description,city,region,country,tags,website_url';
+  var COLUMNS = 'id,slug,organization_name,description,city,region,country,location,address,tags,website_url';
   var FIRST = 5; // rows shown per group before "Show all"
 
   var state = { all: [], ready: false, mistletoe: false, open: { clinic: false, practice: false } };
@@ -71,13 +71,23 @@
     return function (a, b) {
       return countryRank(a.country, home) - countryRank(b.country, home)
         || fold(a.country).localeCompare(fold(b.country))
-        || fold(a.city).localeCompare(fold(b.city))
+        || fold(a.city || a.location).localeCompare(fold(b.city || b.location))
         || fold(a.organization_name).localeCompare(fold(b.organization_name));
     };
   }
 
+  // Town, region, country. Many listings have no city but a free-text location ("Arlesheim, Basel-Landschaft"),
+  // so fall back to that. Repeats are dropped ("UK, UK").
   function place(d) {
-    return [d.city, d.region && d.region !== d.city ? d.region : '', d.country].filter(Boolean).join(', ');
+    var parts = [];
+    function add(s) {
+      s = String(s == null ? '' : s).trim();
+      if (s && parts.map(fold).indexOf(fold(s)) < 0) parts.push(s);
+    }
+    if (String(d.city || '').trim()) { add(d.city); add(d.region); }
+    else String(d.location || '').split(',').forEach(add);
+    add(d.country);
+    return parts.join(', ');
   }
   function readForm() {
     return { q: $('doc-q').value.trim(), country: $('doc-country').value, mistletoe: state.mistletoe };
@@ -100,6 +110,7 @@
       + '<div class="rem-head"><a class="rem-name doc-name" href="' + href + '">' + esc(d.organization_name) + '</a>'
       + (d._mistletoe ? '<span class="rem-maker doc-badge">' + esc(tr('doctors.mistletoe', 'Mistletoe therapy')) + '</span>' : '') + '</div>'
       + '<div class="rem-line doc-place">' + esc(kindLabel(d._kind)) + (where ? ' · ' + esc(where) : '') + '</div>'
+      + (String(d.address || '').trim() ? '<div class="rem-line doc-addr">' + esc(d.address) + '</div>' : '')
       + '<div class="doc-links"><a class="rem-link" href="' + href + '">' + esc(tr('doctors.details', 'Contact and details'))
       + '<span class="rem-sr"> ' + esc(d.organization_name) + '</span></a>'
       + (site ? '<a class="rem-link" href="' + site + '" target="_blank" rel="noopener">' + esc(tr('doctors.website', 'Website'))
@@ -197,7 +208,7 @@
       state.all = (Array.isArray(list) ? list : []).filter(function (d) { return d && d.organization_name; })
         .map(function (d) {
           classify(d);
-          d._hay = fold([d.organization_name, d.city, d.region, d.country, (d.tags || []).join(' ')].join(' '));
+          d._hay = fold([d.organization_name, d.city, d.region, d.country, d.location, d.address, (d.tags || []).join(' ')].join(' '));
           return d;
         })
         .sort(byPlace(homeCountry()));
