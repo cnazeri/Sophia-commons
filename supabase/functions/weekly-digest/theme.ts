@@ -26,6 +26,7 @@ export interface Theme {
   pickId: string;
   relatedIds: string[];
   source: "claude" | "score";
+  title?: string;      // the issue's own title, e.g. "Second Week of Advent and the Last Mani Lecture"
 }
 
 // The very top tier: the Goetheanum, conferences and other gatherings that draw people from far away
@@ -52,9 +53,11 @@ export function fallbackTheme(cands: Candidate[]): Theme | null {
 
 const PROMPT = `You choose the theme of this week's Sophia Commons email. Readers are people in the anthroposophical world: Waldorf teachers and parents, biodynamic farmers, eurythmists, Camphill co-workers, members of the Christian Community and of anthroposophical branches.
 
-You get this week's candidates as JSON (upcoming events, news, new videos, new places in the directory). Pick the ONE item with the most influence and reach for these readers: a major conference or festival, an event at the Goetheanum or a national society, a significant news story, or something many readers can join (online). Prefer something happening soon over something months away. Then pick up to ${MAX_RELATED} other candidates that relate to it (same topic, festival, place or organization), or none.
+You get JSON with "season" (the time of the anthroposophical year this issue is read in) and "candidates" (upcoming events, news, new videos, new places in the directory). Every event listed is still to come. An event's summary may say it opens or closes a series; when it does, say so in "why" and in the title (for example "the Last Mani Lecture"). Pick the ONE item with the most influence and reach for these readers: a major conference or festival, an event at the Goetheanum or a national society, the start or close of a lecture series, a significant news story, or something many readers can join (online). Prefer an upcoming event happening in the next ten days, and one that fits the season, over something months away. Then pick up to ${MAX_RELATED} other candidates that relate to it or to the season (same topic, festival, place or organization), or none.
 
-Return JSON: {"pick": "<id>", "theme": "<2 to 6 word theme name>", "why": "<one sentence on why it matters this week>", "related": ["<id>", ...]}.
+Also write the issue's title: 4 to 10 words in title case that join the season and the main pick, e.g. "Second Week of Advent and the Last Mani Lecture" or "Michaelmas Courage and the Goetheanum Conference". No dates, no colons.
+
+Return JSON: {"pick": "<id>", "theme": "<2 to 6 word theme name>", "why": "<one sentence on why it matters this week>", "related": ["<id>", ...], "title": "<the issue's title>"}.
 
 Rules:
 - Use only ids and facts from the JSON. Never invent events, dates, places, numbers or people.
@@ -64,9 +67,9 @@ const SCHEMA = {
   type: "object",
   properties: {
     pick: { type: "string" }, theme: { type: "string" }, why: { type: "string" },
-    related: { type: "array", items: { type: "string" } },
+    related: { type: "array", items: { type: "string" } }, title: { type: "string" },
   },
-  required: ["pick", "theme", "why", "related"],
+  required: ["pick", "theme", "why", "related", "title"],
   additionalProperties: false,
 };
 
@@ -77,7 +80,7 @@ const plain = (s: string) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"
 export function fromReply(body: unknown, cands: Candidate[]): Theme | null {
   const content = ((body as { content?: unknown[] })?.content ?? []) as { type?: string; text?: string }[];
   const text = content.filter((c) => c.type === "text").map((c) => c.text ?? "").join("");
-  let j: { pick?: unknown; theme?: unknown; why?: unknown; related?: unknown };
+  let j: { pick?: unknown; theme?: unknown; why?: unknown; related?: unknown; title?: unknown };
   try { j = JSON.parse(text); } catch (_) { return null; }
   const ids = new Set(cands.map((c) => c.id));
   if (typeof j.pick !== "string" || !ids.has(j.pick) || typeof j.theme !== "string" || !j.theme.trim()) return null;
@@ -86,10 +89,12 @@ export function fromReply(body: unknown, cands: Candidate[]): Theme | null {
   return {
     label: plain(j.theme).slice(0, 80), why: typeof j.why === "string" ? plain(j.why).slice(0, 300) : "",
     pickId: j.pick, relatedIds: [...new Set(related)].slice(0, MAX_RELATED), source: "claude",
+    title: typeof j.title === "string" && j.title.trim() ? plain(j.title).replace(/[:.]+/g, "").slice(0, 90) : undefined,
   };
 }
 
-export async function chooseTheme(cands: Candidate[], apiKey: string | undefined, fetchFn: typeof fetch = fetch): Promise<Theme | null> {
+export async function chooseTheme(cands: Candidate[], apiKey: string | undefined, fetchFn: typeof fetch = fetch,
+  season: { name: string; moment: string } | null = null): Promise<Theme | null> {
   if (!cands.length) return null;
   if (!apiKey) return fallbackTheme(cands);
   try {
@@ -99,7 +104,7 @@ export async function chooseTheme(cands: Candidate[], apiKey: string | undefined
       body: JSON.stringify({
         model: THEME_MODEL, max_tokens: 1000, system: PROMPT,
         output_config: { format: { type: "json_schema", schema: SCHEMA } },
-        messages: [{ role: "user", content: JSON.stringify(cands.slice(0, 40)) }],
+        messages: [{ role: "user", content: JSON.stringify({ season, candidates: cands.slice(0, 40) }) }],
       }),
     });
     if (!res.ok) return fallbackTheme(cands);

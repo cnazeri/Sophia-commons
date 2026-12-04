@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════
 //  Sophia Commons - Weekly Digest Draft
 //  POST /functions/v1/weekly-digest
-//  Body: { preview?: boolean }
+//  Body: { preview?: boolean, replace?: boolean }  (replace rebuilds the waiting draft in place)
 //  Auth: an admin's session token (the "Generate draft" button), or a server secret key
 //        (the Thursday-night GitHub Action). Deploy with --no-verify-jwt; auth is checked here.
 //
@@ -17,6 +17,8 @@ import { soulVerseHtml } from "./soul_calendar.ts";
 import { writeLetter } from "./letter.ts";
 import { localDay } from "./local_day.ts";
 import { chooseTheme, fallbackTheme } from "./theme.ts";
+import { seasonOf } from "./seasons.ts";
+import type { Season } from "./seasons.ts";
 import type { Candidate, Theme } from "./theme.ts";
 import { REGION_LABEL, regionOfCountry } from "../_shared/regions.ts";
 
@@ -68,7 +70,8 @@ export function shortDescription(text: string | null, max = 180): string {
   const lines = text.split(/\n+/).map((l) => l.trim()).filter((l) =>
     l && !/^(https?:\/\/|www\.|#|\d{1,2}:\d{2})/i.test(l)
   );
-  const joined = lines.join(" ").replace(/https?:\/\/\S+/g, "").replace(/#\w+/g, "")
+  // no emoji in the email (owner style)
+  const joined = lines.join(" ").replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "").replace(/https?:\/\/\S+/g, "").replace(/#\w+/g, "")
     .replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, "").replace(/\s+/g, " ").trim();
   // drop promo sentences and dangling "More:" style endings
   const sentences = (joined.match(/[^.!?]+[.!?]*/g) ?? []).map((x) => x.trim())
@@ -102,14 +105,17 @@ async function gather(sb: SupabaseClient) {
   const now = new Date();
   const weekAgo = new Date(now.getTime() - 7 * DAY).toISOString();
   const threeWeeks = new Date(now.getTime() + 21 * DAY).toISOString();
+  // Only events still to come when readers open it: the draft is built Thursday and sent Friday, so
+  // nothing that starts within a day of the draft (owner, 2026-12-03: "only upcoming events").
+  const from = new Date(now.getTime() + DAY).toISOString();
 
   const sixMonths = new Date(now.getTime() + 183 * DAY).toISOString();
   const [videos, channels, events, listings, news, places, added] = await Promise.all([
     sb.from("youtube_videos").select("video_id, channel_slug, title, url, thumbnail_url, published_at, description")
       .gte("published_at", weekAgo).order("published_at", { ascending: false }).limit(40),
     sb.from("youtube_channels").select("slug, name").eq("active", true),
-    sb.from("events").select("id, title, start_date, timezone, location_name, city, country, is_online, featured, created_at")
-      .in("status", ["upcoming", "ongoing"]).gte("start_date", now.toISOString().slice(0, 10)).lte("start_date", threeWeeks)
+    sb.from("events").select("id, title, start_date, timezone, location_name, city, country, is_online, featured, created_at, description")
+      .in("status", ["upcoming", "ongoing"]).gte("start_date", from).lte("start_date", threeWeeks)
       .order("start_date", { ascending: true }).limit(40),
     sb.from("directory_entries").select("id, organization_name, category, city, country")
       .eq("status", "approved").gte("created_at", weekAgo).order("created_at", { ascending: false }).limit(12),
@@ -117,8 +123,8 @@ async function gather(sb: SupabaseClient) {
       .eq("status", "published").gte("published_at", weekAgo).order("published_at", { ascending: false }).limit(10),
     approvedCountries(sb),
     // events added or approved this week, even when they are months away (owner plan, Phase C, 2026-11-02)
-    sb.from("events").select("id, title, start_date, timezone, location_name, city, country, is_online, featured, created_at")
-      .in("status", ["upcoming", "ongoing"]).gte("created_at", weekAgo).gte("start_date", now.toISOString().slice(0, 10))
+    sb.from("events").select("id, title, start_date, timezone, location_name, city, country, is_online, featured, created_at, description")
+      .in("status", ["upcoming", "ongoing"]).gte("created_at", weekAgo).gte("start_date", from)
       .lte("start_date", sixMonths).order("start_date", { ascending: true }).limit(20),
   ]);
   for (const r of [videos, channels, events, listings, news, added]) if (r.error) throw new Error(r.error.message);
@@ -142,6 +148,7 @@ async function gather(sb: SupabaseClient) {
   }).slice(0, 16);
   return {
     weekOf: longDate(now),
+    season: seasonOf(new Date(now.getTime() + DAY)),
     videos: vids.map((v) => ({ ...v, channel: names[v.channel_slug], summary: shortDescription(v.description) })),
     events: evs,
     listings: listings.data ?? [],
@@ -231,7 +238,9 @@ function nearHtml(d: Digest): string {
     const r = e.is_online ? null : regionOfCountry(e.country);
     if (r) (by[r] = by[r] || []).push(e);
   }
-  return Object.keys(by).map((r) => `<!--near:${r}-->`
+  // North America first: the primary audience (owner, 2026-12-03); the rest in REGION_LABEL's order
+  const order = Object.keys(REGION_LABEL);
+  return Object.keys(by).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((r) => `<!--near:${r}-->`
     + `<h3 ${H3}>Near you: ${esc(REGION_LABEL[r])}</h3>` + by[r].slice(0, NEAR_EVENTS).map(eventHtml).join("")
     + `<!--/near:${r}-->`).join("");
 }
@@ -246,7 +255,9 @@ export function dayLabel(e: { start_date: string; timezone?: string | null }): s
 export function candidatesOf(d: Digest): Candidate[] {
   return [
     ...d.events.map((e): Candidate => ({ id: `event:${e.id}`, kind: "event", title: e.title, date: dayLabel(e),
-      where: e.is_online ? "online" : (e.location_name || [e.city, e.country].filter(Boolean).join(", ")), featured: !!e.featured })),
+      where: e.is_online ? "online" : (e.location_name || [e.city, e.country].filter(Boolean).join(", ")), featured: !!e.featured,
+      // e.g. "Closing presentation of the series", so the issue can say it is the last one
+      summary: shortDescription(e.description, 220) || undefined })),
     ...d.news.map((n): Candidate => ({ id: `news:${n.id}`, kind: "news", title: n.title, summary: shortDescription(n.excerpt, 200) })),
     ...d.videos.map((v): Candidate => ({ id: `video:${v.video_id}`, kind: "video", title: v.title, summary: v.summary, where: v.channel })),
     ...d.listings.map((l): Candidate => ({ id: `listing:${l.id}`, kind: "listing", title: l.organization_name,
@@ -267,6 +278,23 @@ export function themedItems(d: Digest, theme: Theme | null) {
     listings: d.listings.filter((l) => has("listing", l.id)).sort(by("listing", (l: Digest["listings"][number]) => l.id)),
     news: d.news.filter((n) => has("news", n.id)).sort(by("news", (n: Digest["news"][number]) => n.id)),
   };
+}
+
+// The seasonal opening: where we are in the year, with checked Steiner and festival text (seasons.ts)
+export function seasonHtml(s: Season): string {
+  return `<div style="margin:26px 0 0;padding:18px 22px;background:${SURFACE};border:1px solid ${RULE};border-radius:12px">`
+    + `<p style="margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${GOLD};font-weight:bold">The season</p>`
+    + `<p style="font-family:${HEAD};font-size:22px;line-height:1.25;margin:2px 0 4px;color:${INK}">${esc(s.name)}</p>`
+    + `<p style="margin:0 0 10px;color:${MUTED_C};font-size:13px">We're in ${esc(s.moment)}.</p>`
+    + `<p style="margin:0;color:${INK2};font-size:15px">${esc(s.text)}</p></div>`;
+}
+
+// Follow us, at the bottom of every issue (owner, 2026-12-03)
+const INSTAGRAM = "https://www.instagram.com/sophiacommons7";
+const X_URL = "https://x.com/SophiaCommons7";
+export function socialHtml(): string {
+  return `<p style="margin:22px 0 0;text-align:center;font-size:14px;color:${INK2}">Follow Sophia Commons on `
+    + `<a href="${INSTAGRAM}" ${LINK}>Instagram</a> and <a href="${X_URL}" ${LINK}>X</a> for a new Reel or post most days.</p>`;
 }
 
 function newsHtml(n: Digest["news"][number]): string {
@@ -306,6 +334,7 @@ export function buildHtml(d: Digest, note = "", theme: Theme | null = fallbackTh
   h += `<p style="font-family:${HEAD};font-size:24px;line-height:1.25;margin:0 0 8px;color:${INK}">This week across the anthroposophical world</p>`;
   h += `<p style="margin:0;color:${INK2}">${parts.length ? `Here's what's new: ${parts.join(", ").replace(/, ([^,]*)$/, " and $1")}. Videos in other languages are marked; their titles and summaries are translated.` : "A quiet week."}</p>`;
 
+  h += seasonHtml(d.season);
   h += themeHtml(theme, d, t);
   h += soulVerseHtml(new Date());
   h += nearHtml(d);
@@ -326,6 +355,7 @@ export function buildHtml(d: Digest, note = "", theme: Theme | null = fallbackTh
   }
   h += shareHtml(d);
   h += `<div style="margin:32px 0 4px;text-align:center"><a href="${SITE}" style="display:inline-block;background:${GOLD_FILL};color:${INK};font-weight:bold;font-size:15px;text-decoration:none;padding:13px 28px;border-radius:999px">Explore Sophia Commons</a></div>`;
+  h += socialHtml();
   h += `</div>`;
   return h;
 }
@@ -373,37 +403,47 @@ serve(async (req: Request) => {
     callerId = user.id;
   }
 
-  let preview = false;
-  try { preview = !!(await req.json()).preview; } catch (_) { /* empty body */ }
+  let preview = false, replace = false;
+  try { const b = await req.json(); preview = !!b.preview; replace = !!b.replace; } catch (_) { /* empty body */ }
 
   try {
     const { digest: data, translated, reason } = await englishOnly(await gather(sb), Deno.env.get("ANTHROPIC_API_KEY"));
     // the personal "Dear Friends" note on top, written from this week's items (editable in Admin)
     const cands = candidatesOf(data);
-    const theme = await chooseTheme(cands, Deno.env.get("ANTHROPIC_API_KEY"));
+    const theme = await chooseTheme(cands, Deno.env.get("ANTHROPIC_API_KEY"), fetch, data.season);
     const byId = new Map(cands.map((c) => [c.id, c]));
-    const describe = (id: string) => { const c = byId.get(id)!; return [c.kind, c.title, c.date, c.where].filter(Boolean).join(" | "); };
+    const describe = (id: string) => { const c = byId.get(id)!; return [c.kind, c.title, c.date, c.where, c.summary].filter(Boolean).join(" | "); };
     const letter = await writeLetter({ ...data, events: data.events.map((e) => ({ ...e, start_date: dayLabel(e) })), theme: theme
-      ? { label: theme.label, blurb: theme.why, items: [theme.pickId, ...theme.relatedIds].map(describe) } : undefined },
+      ? { label: theme.label, blurb: theme.why, items: [theme.pickId, ...theme.relatedIds].map(describe) } : undefined,
+      season: data.season },
       Deno.env.get("ANTHROPIC_API_KEY"));
     const html = buildHtml(data, letter.html, theme);
     const counts = `${data.videos.length} videos, ${data.events.length} events, ${data.listings.length} new listings`
       + (translated ? "" : `; NOT translated to English (${reason})`)
       + (letter.html ? "" : `; no personal note (${letter.reason})`);
-    const title = `Sophia Commons weekly: ${data.weekOf}`;
+    // "Sophia Commons weekly: December 4, 2026: Second Week of Advent and the Last Mani Lecture" (send-newsletter's format)
+    const title = `Sophia Commons weekly: ${data.weekOf}` + (theme?.title ? `: ${theme.title}` : `: ${data.season.name}`);
     if (preview) return jsonResponse({ title, html, counts, translated });
 
     // one draft per week: the Thursday-night run and a manual click do not stack up drafts
     const { data: existing } = await sb.from("news").select("id, title").eq("status", "pending")
       .contains("tags", ["weekly-digest"]).gte("created_at", new Date(Date.now() - 5 * DAY).toISOString()).limit(1);
-    if (existing && existing.length && isCron) return jsonResponse({ message: "Draft already waiting", id: existing[0].id });
+    if (existing && existing.length && isCron && !replace) return jsonResponse({ message: "Draft already waiting", id: existing[0].id });
+    const excerpt = theme?.why ? `${theme.label}. ${theme.why}`.slice(0, 400) : `This week: ${counts}.`;
+    // { replace: true } rebuilds the waiting draft in place instead of adding a second one
+    if (existing && existing.length && replace) {
+      const { error } = await sb.from("news").update({ title, body: html, email_subject: title, excerpt, updated_at: new Date().toISOString() })
+        .eq("id", existing[0].id).eq("status", "pending");
+      if (error) throw new Error(error.message);
+      return jsonResponse({ message: "Draft rebuilt", id: existing[0].id, title, counts });
+    }
 
     const userId = callerId ?? await adminUserId(sb);
     if (!userId) return jsonResponse({ error: "No admin account found to own the draft" }, 500);
     const { data: row, error } = await sb.from("news").insert({
       title, body: html, email_subject: title,
       // shown on the Blog card and used for the social post (owner, 2026-11-18)
-      excerpt: theme?.why ? `${theme.label}. ${theme.why}`.slice(0, 400) : `This week: ${counts}.`,
+      excerpt,
       source_name: "Sophia Commons", tags: ["weekly-digest"], featured: false,
       user_id: userId, status: "pending", published_at: null,
     }).select("id").single();
