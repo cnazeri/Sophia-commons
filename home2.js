@@ -103,7 +103,7 @@ function h2RememberCard(m) {
     + '<div class="h2-rm"><span class="h2-ini" aria-hidden="true">' + esc(initials) + '</span><div><b>' + esc(name) + '</b>'
     + '<div class="h2-small">' + esc(localDate(m.date, { month: 'long', day: 'numeric' }) + (yrs ? ', ' + t('home2.years_ago', '{n} years ago').replace('{n}', yrs[1]) : '')) + '</div>'
     + (m.desc ? '<div class="h2-s">' + esc(String(m.desc).slice(0, 140)) + '</div>' : '') + '</div></div>'
-    + '<a class="h2-link" href="/memorial" onclick="showSec(\'memorial\');return false;">' + esc(t('home2.in_memoriam', 'In Memoriam')) + ' ' + h2Ico('arrow', 15) + '</a></section>';
+    + '<a class="h2-link" href="/memorial" onclick="showSec(\'memorial\');return false;">' + esc(t('home2.in_memoriam', 'Profiles')) + ' ' + h2Ico('arrow', 15) + '</a></section>';
 }
 
 function h2FollowCard() {

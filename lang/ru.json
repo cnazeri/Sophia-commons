@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.139.5",
+  "footer.version": "v1.139.6",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -1458,7 +1458,7 @@
   "home2.advent_light_3": "Свет животных",
   "home2.advent_light_4": "Свет людей",
   "home2.years_ago": "{n} лет назад",
-  "home2.in_memoriam": "In Memoriam",
+  "home2.in_memoriam": "Профили",
   "home2.post": "Добавить",
   "app": {
     "get_for": "Приложение для",

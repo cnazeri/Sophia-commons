@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.139.5",
+  "footer.version": "v1.139.6",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
   "footer.contact": "contact",
@@ -1397,7 +1397,7 @@
   "home2.advent_light_3": "The light of animals",
   "home2.advent_light_4": "The light of human beings",
   "home2.years_ago": "{n} years ago",
-  "home2.in_memoriam": "In Memoriam",
+  "home2.in_memoriam": "Profiles",
   "home2.post": "Post",
   "app": {
     "get_for": "Get the app for",
