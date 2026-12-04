@@ -59,7 +59,10 @@ def main():
     key = env('ANTHROPIC_API_KEY')
     head = {'apikey': service, 'Authorization': f'Bearer {service}', 'Content-Type': 'application/json'}
     r = requests.get(f'{url}/rest/v1/events', headers=head, timeout=60, params={
-        'select': 'id,title,description', 'lang': 'is.null', 'status': 'in.(upcoming,ongoing,past)',
+        # also events that arrive with a language already set but no English title (the page scan sets lang from its
+        # source, e.g. Schloss Hohenfels 'de', so those were never translated, 2026-12-03), pending ones included
+        'select': 'id,title,description', 'or': '(lang.is.null,and(lang.neq.en,title_en.is.null))',
+        'status': 'in.(pending,upcoming,ongoing,past)',
         'order': 'start_date.desc', 'limit': 300})
     r.raise_for_status()
     todo = r.json()

@@ -210,7 +210,10 @@ def main():
     if dry or not rows:
         print('Dry run: nothing written.' if dry else 'Nothing new.')
         return
-    r = requests.post(url + '/rest/v1/events', headers=H, data=json.dumps(rows), timeout=30)
+    # one column list for the batch, so rows with different keys can't fail the whole insert (PGRST102)
+    cols = sorted({k for r in rows for k in r})
+    r = requests.post(url + '/rest/v1/events', headers={**H, 'Prefer': (H.get('Prefer', '') + ',missing=default').lstrip(',')},
+                      params={'columns': ','.join(cols)}, data=json.dumps(rows), timeout=30)
     if not r.ok:
         sys.exit(f'insert failed: HTTP {r.status_code} {r.text[:300]}')
     print(f'Added {len(rows)} events.')

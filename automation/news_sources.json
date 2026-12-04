@@ -1,5 +1,5 @@
 {
-  "note": "RSS feeds read by automation/news_roundup.py. New articles arrive as pending news for the admin to publish. English only (owner choice, 2026-10-10). Google News searches (kind gnews) add recent press coverage; headlines must match \"must\" and pass the NOISE filter in the script (2026-10-24). Added 2026-11-22 (owner: keep the news most current): Das Goetheanum weekly, The Christian Community (UK and North America), Camphill Village Trust, Demeter USA, Biodynamic Agriculture Australia, IVAA, Center for Anthroposophy, Google News: Goetheanum.",
+  "note": "RSS feeds read by automation/news_roundup.py. New articles arrive as pending news for the admin to publish. International since 2026-12-03 (owner: \"we will start sending it out in other languages\"): stories in other languages are reviewed like English ones, and the reviewer writes the headline and summary in English, naming the original language. Google News searches (kind gnews) add recent press coverage; headlines must match \"must\" and pass the NOISE filter in the script (2026-10-24). Added 2026-11-22 (owner: keep the news most current): Das Goetheanum weekly, The Christian Community (UK and North America), Camphill Village Trust, Demeter USA, Biodynamic Agriculture Australia, IVAA, Center for Anthroposophy, Google News: Goetheanum.",
   "sources": [
     {
       "name": "Goetheanum",
@@ -146,6 +146,133 @@
       "must": "\\bGoetheanum\\b",
       "lang": "EN",
       "topic": "goetheanum"
+    },
+    {
+      "name": "Google News (German): anthroposophy",
+      "kind": "gnews",
+      "query": "Anthroposophie OR anthroposophisch OR \"Rudolf Steiner\" OR Goetheanum",
+      "must": "anthroposoph|steiner|goetheanum",
+      "lang": "DE",
+      "topic": "society",
+      "hl": "de",
+      "gl": "DE",
+      "ceid": "DE:de"
+    },
+    {
+      "name": "Google News (German): Waldorf",
+      "kind": "gnews",
+      "query": "Waldorfschule OR Waldorfkindergarten OR Waldorfpädagogik",
+      "must": "waldorf",
+      "lang": "DE",
+      "topic": "waldorf",
+      "hl": "de",
+      "gl": "DE",
+      "ceid": "DE:de"
+    },
+    {
+      "name": "Google News (German): anthroposophic medicine",
+      "kind": "gnews",
+      "query": "\"anthroposophische Medizin\" OR Misteltherapie OR Filderklinik OR \"Gemeinschaftskrankenhaus Havelhöhe\" OR \"Gemeinschaftskrankenhaus Herdecke\"",
+      "must": "anthroposophisch|mistel|filderklinik|havelh|gemeinschaftskrankenhaus",
+      "lang": "DE",
+      "topic": "health",
+      "hl": "de",
+      "gl": "DE",
+      "ceid": "DE:de"
+    },
+    {
+      "name": "Google News (Swiss German): Goetheanum",
+      "kind": "gnews",
+      "query": "Goetheanum OR Anthroposophie OR Ita-Wegman-Klinik",
+      "must": "goetheanum|anthroposoph|wegman",
+      "lang": "DE",
+      "topic": "goetheanum",
+      "hl": "de",
+      "gl": "CH",
+      "ceid": "CH:de"
+    },
+    {
+      "name": "Google News (Spanish, Latin America)",
+      "kind": "gnews",
+      "query": "antroposofía OR antroposófica OR \"pedagogía Waldorf\" OR \"escuela Waldorf\" OR biodinámica",
+      "must": "antropos|waldorf|biodin",
+      "lang": "ES",
+      "topic": "society",
+      "hl": "es-419",
+      "gl": "MX",
+      "ceid": "MX:es-419"
+    },
+    {
+      "name": "Google News (Spanish, Spain)",
+      "kind": "gnews",
+      "query": "antroposofía OR \"pedagogía Waldorf\" OR \"escuela Waldorf\" OR biodinámica",
+      "must": "antropos|waldorf|biodin",
+      "lang": "ES",
+      "topic": "society",
+      "hl": "es",
+      "gl": "ES",
+      "ceid": "ES:es"
+    },
+    {
+      "name": "Google News (Portuguese, Brazil)",
+      "kind": "gnews",
+      "query": "antroposofia OR antroposófica OR \"pedagogia Waldorf\" OR \"escola Waldorf\" OR biodinâmica",
+      "must": "antropos|waldorf|biodin",
+      "lang": "PT",
+      "topic": "society",
+      "hl": "pt-BR",
+      "gl": "BR",
+      "ceid": "BR:pt-419"
+    },
+    {
+      "name": "Google News (French)",
+      "kind": "gnews",
+      "query": "anthroposophie OR \"école Steiner\" OR \"pédagogie Steiner\" OR biodynamie",
+      "must": "anthropos|steiner|biodynam",
+      "lang": "FR",
+      "topic": "society",
+      "hl": "fr",
+      "gl": "FR",
+      "ceid": "FR:fr"
+    },
+    {
+      "name": "Google News (Dutch)",
+      "kind": "gnews",
+      "query": "antroposofie OR \"vrije school\" OR biodynamisch",
+      "must": "antropos|vrije school|biodynam",
+      "lang": "NL",
+      "topic": "society",
+      "hl": "nl",
+      "gl": "NL",
+      "ceid": "NL:nl"
+    },
+    {
+      "name": "Google News (Italian)",
+      "kind": "gnews",
+      "query": "antroposofia OR \"scuola Waldorf\" OR \"pedagogia Waldorf\" OR biodinamica",
+      "must": "antropos|waldorf|biodinam",
+      "lang": "IT",
+      "topic": "society",
+      "hl": "it",
+      "gl": "IT",
+      "ceid": "IT:it"
+    },
+    {
+      "name": "Google News: anthroposophic medicine",
+      "kind": "gnews",
+      "query": "\"anthroposophic medicine\" OR \"anthroposophical medicine\" OR \"mistletoe therapy\" OR \"mistletoe extract\"",
+      "must": "anthropos|mistletoe",
+      "lang": "EN",
+      "topic": "health",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "name": "Die Christengemeinschaft (Germany)",
+      "feed": "https://www.christengemeinschaft.de/feed/",
+      "lang": "DE",
+      "topic": "christian-community"
     }
   ]
 }

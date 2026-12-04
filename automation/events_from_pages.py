@@ -2,14 +2,14 @@
 """
 Events from organizations' event pages that have no feed (owner, 2026-11-18).
 
-Once a week (Mondays, or any day with --force) each page in automation/event_pages.json is fetched, and Claude
+Twice a week (Mondays and Thursdays, or any day with --force) each page in automation/event_pages.json is fetched, and Claude
 lists the upcoming public events on it, the same way events_from_inbox.py reads newsletters. New ones are added
 as PENDING: they appear in Admin > Events for the owner to approve and never go live by themselves. Events
 already on the calendar (same title on the same day, or a close match) are skipped.
 
 Usage: python3 automation/events_from_pages.py --dry-run --force   (prints what it finds, writes nothing)
        python3 automation/events_from_pages.py --dry-run --force --only lukas   (only sources whose name has the word)
-       python3 automation/events_from_pages.py                     (daily workflow; does nothing except on Mondays)
+       python3 automation/events_from_pages.py                     (daily workflow; does nothing except on Mondays and Thursdays)
 Env:   ANTHROPIC_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SERVICE_KEY).
 """
 import hashlib
@@ -66,7 +66,8 @@ def events_on(src, key, owner):
             continue
         stable = hashlib.sha1(f"{r['title'].lower()}|{r['start_date'][:10]}".encode()).hexdigest()[:16]
         r['source_event_id'] = f'page:{host}:{stable}'
-        r['organizer_name'] = src['name']
+        # the source's name without our own note, e.g. 'Sophia Foundation (other events, international)' -> 'Sophia Foundation'
+        r['organizer_name'] = re.sub(r'\s*\([^)]*\)\s*$', '', src['name'])
         r['directory_entry_id'] = src.get('directory_entry_id')
         r['timezone'] = ev.get('timezone') or src.get('timezone')
         # a source can give the country and language its page leaves out (Schloss Hohenfels, 2026-11-27)
@@ -80,8 +81,10 @@ def events_on(src, key, owner):
 
 def main():
     load_env()
-    if datetime.now(timezone.utc).weekday() != 0 and '--force' not in sys.argv:
-        print('Event pages are read on Mondays (use --force to run now).')
+    # Mondays and Thursdays: GitHub sometimes skips a scheduled run (both Mondays in late Nov 2026 were
+    # skipped), so a second day keeps a missed run from costing a whole week. Known events are skipped.
+    if datetime.now(timezone.utc).weekday() not in (0, 3) and '--force' not in sys.argv:
+        print('Event pages are read on Mondays and Thursdays (use --force to run now).')
         return
     key = os.environ.get('ANTHROPIC_API_KEY')
     if not key:
@@ -113,7 +116,11 @@ def main():
     if dry or not rows:
         print('Dry run: nothing written.' if dry else 'Nothing new.')
         return
-    r = requests.post(url + '/rest/v1/events', headers={**H, 'Prefer': 'return=minimal'}, data=json.dumps(rows), timeout=30)
+    # Rows can differ in keys (only some carry 'lang'); a bulk insert needs one column list, and a
+    # missing key then takes the column's default instead of failing the whole batch with PGRST102.
+    cols = sorted({k for r in rows for k in r})
+    r = requests.post(url + '/rest/v1/events', headers={**H, 'Prefer': 'return=minimal,missing=default'},
+                      params={'columns': ','.join(cols)}, data=json.dumps(rows), timeout=30)
     if r.status_code >= 300:
         sys.exit(f'insert failed {r.status_code}: {r.text[:300]}')
     print(f'Added {len(rows)} pending events for review in Admin > Events.')

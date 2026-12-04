@@ -24,6 +24,8 @@ from news_checks import same_story, fix_missing_times
 MODEL = os.environ.get('NEWS_REVIEW_MODEL', 'claude-haiku-5-5')
 MAX_AGE_DAYS = 30            # same window as the home page News slider
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'}
+LANG_NAME = {'de': 'German', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'nl': 'Dutch', 'it': 'Italian',
+             'sv': 'Swedish', 'no': 'Norwegian', 'da': 'Danish', 'fi': 'Finnish', 'cs': 'Czech', 'hu': 'Hungarian', 'ja': 'Japanese', 'ru': 'Russian'}
 REASONS = ['on-topic', 'off-topic', 'duplicate', 'job-ad', 'obituary', 'sports', 'advert', 'not-english', 'too-thin']
 
 PROMPT = """You review news for Sophia Commons, a directory and news site for the anthroposophical community:
@@ -36,7 +38,6 @@ Reject when:
 - the word only appears in passing (a person who once attended a Waldorf school, a hotel or town called Waldorf
   or Camp Hill, a list of many schools),
 - it is a job ad, an obituary, a sports result, an advert or a product promotion,
-- it is not in English,
 - it repeats a story already published (list below), even from another publisher,
 - there is too little to go on (no article text and a vague headline).
 
@@ -50,7 +51,10 @@ URL: {url}
 ARTICLE TEXT (from the page, may be cut short or missing):
 {text}
 
-Also write a summary in your own words, using only facts in the article text or headline: 2 or 3 short paragraphs,
+The story may be in any language (the site is international). Give its language as a two-letter code, and
+write "headline": the headline in natural English (the original headline when it is already English).
+
+Also write a summary in English, in your own words, using only facts in the article text or headline: 2 or 3 short paragraphs,
 90 to 170 words in all, separated by a blank line, with the who, what, where and when and any names, numbers and
 dates. If a time or number looks missing from the text ("from a. m. to p. m."), leave that detail out
 rather than writing it incomplete. Fewer words if the article says less; never pad. Do not copy sentences. No hype, no em or en dashes,
@@ -63,8 +67,9 @@ SCHEMA = {
         'reason': {'type': 'string', 'enum': REASONS},
         'note': {'type': 'string', 'description': 'One short sentence explaining the decision.'},
         'summary': {'type': 'string'},
+        'lang': {'type': 'string'}, 'headline': {'type': 'string'},
     },
-    'required': ['publish', 'reason', 'note', 'summary'],
+    'required': ['publish', 'reason', 'note', 'summary', 'lang', 'headline'],
 }
 
 
@@ -195,7 +200,10 @@ def main():
         when = art['date'] or feed_date
         tags = [t for t in (n.get('tags') or []) if not t.startswith('review:')]
         patch = {}
-        twin = next((p for p in published if p != n['title'] and same_story(n['title'], p)), None)
+        # an identical headline is a duplicate too (the same Christengemeinschaft story came in twice, 2026-12-03);
+        # only when re-checking published stories is the story's own title in the list
+        twin = next((p for p in published if (p == n['title'] and args.status == 'pending')
+                     or (p != n['title'] and same_story(n['title'], p))), None)
         if when and when < cutoff:
             verdict = {'publish': False, 'reason': 'too-old', 'note': 'The article page is dated %s.' % when.date(), 'summary': ''}
         elif twin:
@@ -215,6 +223,12 @@ def main():
                 patch['source_url'] = art['url']   # the publisher's page, not Google's redirect
             if verdict.get('summary'):
                 paras = [tidy(fix_missing_times(p), 900) for p in re.split(r'\n\s*\n', verdict['summary']) if p.strip()]
+                lang = (verdict.get('lang') or 'en').lower()[:2]
+                if lang != 'en' and verdict.get('headline'):
+                    # an international story: English headline and summary, original language named (2026-12-03)
+                    patch['title'] = tidy(verdict['headline'], 200)
+                    paras.append('Translated from %s.' % LANG_NAME.get(lang, lang.upper()))
+                    patch['tags'] = [t for t in patch['tags'] if not re.fullmatch(r'[a-z]{2}', t)] + [lang, 'translated']
                 patch['excerpt'] = tidy(paras[0], 280)
                 patch['body'] = '\n\n'.join(paras)
         counts[status] = counts.get(status, 0) + 1

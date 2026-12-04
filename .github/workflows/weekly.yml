@@ -109,7 +109,7 @@ jobs:
           INBOX_APP_PASSWORD: ${{ secrets.INBOX_APP_PASSWORD }}
         run: python3 automation/events_from_inbox.py
 
-      - name: Events from event pages without a feed (automation/event_pages.json), Mondays only, as pending
+      - name: Events from event pages without a feed (automation/event_pages.json), Mondays and Thursdays, as pending
         continue-on-error: true      # owner 2026-11-18
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

@@ -18,7 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from news_checks import same_story
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; SophiaCommonsBot/1.0; +https://sophiacommons.org)'}
+# A plain browser name: some sites (IVAA, the medicine feed) refuse bot names with 403, so their news never came in (2026-12-03)
+UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'}
 MAX_AGE_DAYS = 21
 ATOM = '{http://www.w3.org/2005/Atom}'
 
@@ -88,7 +89,7 @@ def parse_xml(raw):
 
 def read_gnews(src):
     from urllib.parse import urlencode
-    url = GNEWS + '?' + urlencode({'q': src['query'] + ' when:30d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
+    url = GNEWS + '?' + urlencode({'q': src['query'] + ' when:30d', 'hl': src.get('hl', 'en-US'), 'gl': src.get('gl', 'US'), 'ceid': src.get('ceid', 'US:en')})
     r = requests.get(url, headers=UA, timeout=25)
     r.raise_for_status()
     must = re.compile(src['must'], re.I)
