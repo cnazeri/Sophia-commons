@@ -1088,9 +1088,10 @@ function showCategory(name, skipPush, opts) {
 }
 
 // ── School of Spiritual Science, First Class (blue card holders) ──
-// Opens Groups & Circles and scrolls to the Blue Card Holders section once it has rendered
+// Opens Societies & Organizations and scrolls to the Blue Card Holders section once it has rendered
+// (Groups & Circles listed the same societies and was merged into it, owner 2026-12-03)
 function showBlueCard() {
-  showCategory('Groups & Circles');
+  showCategory('Societies & Organizations');
   _scrollToFirstClass();
 }
 function _scrollToFirstClass() {
@@ -1243,7 +1244,7 @@ async function loadCategoryPage(catKey, dirCat, opts) {
   }
 
   // Groups: the School of Spiritual Science, First Class (blue card holders) gets its own section first
-  if (catKey === 'groups & circles') html += await _firstClassBlock();
+  if (catKey === 'groups & circles' || catKey === 'societies & organizations') html += await _firstClassBlock();
   // Medicine: a card to the remedies list at the top (owner, 2026-12-02)
   if (catKey === 'anthroposophic medicine') html += await _remediesCard();
 
@@ -4487,6 +4488,8 @@ function _dirCardHtml(name, label, count, rows) {
         return '<li><a href="/listing/' + esc(e.id) + '" onclick="showDetail(\'directory\',\'' + esc(escJs(e.id)) + '\');return false;">' + esc(e.organization_name)
           + (e.is_verified ? '<sup>&#10003;</sup>' : '') + '</a>' + (e.location ? ' <span class="dir-card-loc">' + esc(e.location) + '</span>' : '') + '</li>';
       }).join('') + '</ul>'
+    // Societies & Organizations also carries the Blue Card Holders link from the old Groups & Circles box (2026-12-03)
+    + (name === 'Societies & Organizations' ? '<a class="dir-seeall dir-bluecard" href="/category/societies-organizations#first-class" onclick="showBlueCard();return false;">' + esc(t('firstclass.link', 'Blue Card Holders (First Class)')) + ' &rarr;</a>' : '')
     + '<a class="dir-seeall" href="' + href + '" onclick="' + open + '">' + esc(t('dir.see_all_n', 'See all {n}').replace('{n}', count)) + ' &rarr;</a>'
     + '</div>';
 }
@@ -6445,6 +6448,33 @@ async function adminPostToX(btn, id) {
   }
 }
 
+// Delete an X post from Admin (owner, 2026-12-03): the first click asks, the second deletes. A posted one is
+// removed from X too; the row stays as 'deleted' so the Reel auto-poster never posts it again.
+async function adminDeleteX(btn, id, posted) {
+  var msg = btn.parentNode.querySelector('.xp-msg');
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = '1';
+    btn.textContent = posted ? 'Click again to delete it from X' : 'Click again to delete this draft';
+    btn.classList.add('xp-armed');
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Deleting...';
+  try {
+    var s = await _sb.auth.getSession();
+    var tok = s && s.data && s.data.session && s.data.session.access_token;
+    var r = await fetch(SUPABASE_URL + '/functions/v1/x-post', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok, 'apikey': SUPABASE_ANON_KEY },
+      body: JSON.stringify({ id: id, 'delete': true }) });
+    var out = await r.json().catch(function () { return {}; });
+    if (!r.ok || !out.deleted) throw new Error(out.error || ('HTTP ' + r.status));
+    if (msg) msg.textContent = out.fromX ? 'Deleted from X.' : 'Deleted.';
+    setTimeout(function () { loadAdminXPosts(); checkAdminPendingCounts(); }, 1200);
+  } catch (e) {
+    btn.disabled = false; delete btn.dataset.armed; btn.classList.remove('xp-armed'); btn.textContent = 'Delete';
+    if (msg) msg.textContent = 'Not deleted: ' + e.message;
+  }
+}
+
 // ── Admin: X posts (owner, 2026-11-20) ── written by automation/x_post.py into x_posts (admins read only)
 async function loadAdminXPosts() {
   var box = document.getElementById('admin-xposts-list');
@@ -6456,9 +6486,9 @@ async function loadAdminXPosts() {
   if (!rows.length) { box.innerHTML = '<div class="admin-empty">No X posts yet.</div>'; return; }
   var when = function (d) { return d ? localDate(d, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; };
   box.innerHTML = rows.map(function (x) {
-    var posted = x.status === 'posted';
-    return '<div class="adm-row xp-row' + (posted ? ' is-posted' : ' is-draft') + '"><div class="xp-main">'
-      + '<div class="xp-meta"><span class="adm-tag xp-status">' + (posted ? 'Posted' : 'Draft: waiting for your OK') + '</span> '
+    var posted = x.status === 'posted', gone = x.status === 'deleted';
+    return '<div class="adm-row xp-row' + (posted ? ' is-posted' : gone ? ' is-deleted' : ' is-draft') + '"><div class="xp-main">'
+      + '<div class="xp-meta"><span class="adm-tag xp-status">' + (posted ? 'Posted' : gone ? 'Deleted' : 'Draft: waiting for your OK') + '</span> '
       + '<span class="adm-tag">' + (String(x.id).indexOf('reel-') === 0 ? 'From a Reel' : x.kind === 'events' ? 'Monday events' : x.kind === 'newsletter' ? 'Newsletter' : 'Other') + '</span> '
       + '<span class="adm-note">' + esc(posted ? 'Posted ' + when(x.posted_at) : 'Drafted ' + when(x.drafted_at)) + (x.length ? ' &middot; ' + x.length + ' of 280 characters' : '') + '</span></div>'
       + (x.title ? '<div class="xp-title">' + esc(x.title) + '</div>' : '')
@@ -6466,6 +6496,7 @@ async function loadAdminXPosts() {
       + (posted && x.posted_url ? '<a class="adm-btn" href="' + escUrl(x.posted_url) + '" target="_blank" rel="noopener">View on X &#8599;</a>' : '')
       + (x.status === 'draft' ? '<button type="button" class="adm-btn xp-post-btn" onclick="adminPostToX(this, \'' + escJs(x.id) + '\')">Post to X</button>' : '')
       + (x.status === 'posting' ? '<span class="adm-note">Posting...</span>' : '')
+      + ((posted || x.status === 'draft') ? '<button type="button" class="adm-btn xp-del-btn" onclick="adminDeleteX(this, \'' + escJs(x.id) + '\', ' + (posted ? 'true' : 'false') + ')">Delete</button>' : '')
       + '<div class="adm-note xp-msg" role="status"></div>'
       + '</div></div>';
   }).join('');

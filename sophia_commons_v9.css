@@ -4470,6 +4470,8 @@ body.ev-focus #center { width: 100%; max-width: 1040px; margin: 0 auto; padding-
 .xp-text { white-space: pre-line; overflow-wrap: anywhere; margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
 .xp-post-btn { background: var(--gold); color: var(--on-gold, #1E1810); border-color: var(--gold); font-weight: 700; }
 .xp-post-btn.xp-armed { background: var(--rose, #A33); color: #fff; border-color: var(--rose, #A33); }
+.xp-del-btn.xp-armed { background: var(--rose, #A33); color: #fff; border-color: var(--rose, #A33); }
+.xp-row.is-deleted { opacity: .6; border-left: 4px solid var(--border-strong, #bbb); }
 
 /* Home X box before the first post (owner, 2026-11-20) */
 .xcard .xc-intro { margin: 0; font-size: 13px; line-height: 1.45; color: #e7e9ea; }

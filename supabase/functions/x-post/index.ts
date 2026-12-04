@@ -2,6 +2,8 @@
 //  Sophia Commons - Post to X from the Admin dashboard (owner, 2026-11-20)
 //  POST /functions/v1/x-post
 //  Body: { id: "<x_posts id>" }   posts that draft's exact text to @SophiaCommons7, marks it posted
+//     or { id, delete: true }     deletes it: a posted one is removed from X too; the row stays as 'deleted' so the
+//                                 Reel auto-poster never posts it again (owner, 2026-12-03)
 //     or { check: true }          no post: confirms the X keys work (reads the account name)
 //  Auth: a signed-in admin (app_metadata.role "admin"), or the server key for { check: true } and for
 //        { id, auto: true } (the scheduled Friday newsletter and Monday events posts, owner rule 2026-11-20).
@@ -77,7 +79,7 @@ Deno.serve(async (req) => {
 
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey());
   const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
-  let body: { id?: string; check?: boolean; auto?: boolean } = {};
+  let body: { id?: string; check?: boolean; auto?: boolean; delete?: boolean } = {};
   try { body = await req.json(); } catch (_) { /* empty */ }
 
   const isServer = token.length > 20 && serverKeys().includes(token);
@@ -101,6 +103,22 @@ Deno.serve(async (req) => {
     if (!body.id) return json({ error: "Missing draft id" }, 400);
     const { data: row } = await sb.from("x_posts").select("*").eq("id", body.id).maybeSingle();
     if (!row) return json({ error: "Draft not found" }, 404);
+    if (body.delete) {
+      if (isServer) return json({ error: "Admins only" }, 403);   // deleting always needs a signed-in admin
+      if (row.status === "deleted") return json({ ok: true, deleted: true });
+      if (row.status === "posting") return json({ error: "This post is being sent right now; try again in a minute" }, 409);
+      const tid = row.status === "posted" ? String(row.posted_url ?? "").match(/status\/(\d+)/)?.[1] : null;
+      if (tid) {
+        const durl = `${X_API}/tweets/${tid}`;
+        const r = await fetch(durl, { method: "DELETE", headers: { Authorization: await oauthHeader("DELETE", durl) } });
+        const out = await r.json().catch(() => ({}));
+        // 404: already gone on X, so marking it deleted here is still right
+        if (!r.ok && r.status !== 404) return json({ error: `X did not delete the post: ${xError(out, r.status)}` }, 502);
+      }
+      const { error } = await sb.from("x_posts").update({ status: "deleted" }).eq("id", row.id);
+      if (error) return json({ error: error.message }, 500);
+      return json({ ok: true, deleted: true, fromX: !!tid });
+    }
     if (row.status === "posted") return json({ error: "Already posted", url: row.posted_url }, 409);
 
     // Claim the row first so a double click cannot post twice
