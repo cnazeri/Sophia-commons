@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.0",
+  "footer.version": "v1.140.1",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
   "footer.contact": "contact",
@@ -1644,7 +1644,7 @@
   "remedies.res_card": "Search 149 Weleda and WALA remedies by name, maker or form.",
   "remedies.res_desc": "Search 149 anthroposophic remedies from Weleda and WALA by name, maker or form, with pack sizes, the countries they are sold in and links to the makers' pages. Names and forms only, no advice.",
   "doctors.skip": "Skip to the list",
-  "doctors.title": "Find an anthroposophic doctor",
+  "doctors.title": "Find anthroposophic medical care",
   "doctors.intro": "Hospitals, clinics and practices from the Sophia Commons directory, and the national doctor lists.",
   "doctors.note": "Sophia Commons lists these places. It does not recommend any of them. Please contact each one directly.",
   "doctors.search_label": "Search by name or town",
@@ -1692,5 +1692,7 @@
   "doctors.amw_src": "AnthroMedWatch: doctors, nurses, therapists and counselors",
   "doctors.span": "Naturopathic doctors",
   "doctors.span_src": "SPAN directory, US and Canada",
-  "doctors.more_note": "These lists are kept by others and may be incomplete or out of date."
+  "doctors.more_note": "These lists are kept by others and may be incomplete or out of date.",
+  "doctors.other_sub": "National medical associations, nursing and pharmacy groups, training and research, and the remedy makers.",
+  "doctors.other_short": "Associations"
 }

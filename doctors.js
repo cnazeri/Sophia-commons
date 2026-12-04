@@ -10,7 +10,7 @@
   var COLUMNS = 'id,slug,organization_name,description,city,region,country,location,address,tags,website_url';
   var FIRST = 5; // rows shown per group before "Show all"
 
-  var state = { all: [], ready: false, mistletoe: false, open: { clinic: false, practice: false } };
+  var state = { all: [], ready: false, mistletoe: false, open: { clinic: false, practice: false, other: false } };
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -145,8 +145,7 @@
       return words.every(function (w) { return d._hay.indexOf(w) >= 0; });
     });
     var places = fillGroup('clinic', hits, filtering) + fillGroup('practice', hits, filtering);
-    var others = fillGroup('other', hits, true);
-    if (filtering && others) $('doc-other').open = true;
+    var others = fillGroup('other', hits, filtering);
     $('doc-status').textContent = !filtering
       ? ''
       : (places + others
@@ -190,7 +189,7 @@
     $('doc-clear').addEventListener('click', function () {
       $('doc-q').value = ''; $('doc-country').value = ''; setMistletoe(false); render(); $('doc-q').focus();
     });
-    ['clinic', 'practice'].forEach(function (g) {
+    ['clinic', 'practice', 'other'].forEach(function (g) {
       $('doc-all-' + g).addEventListener('click', function () {
         state.open[g] = true; render();
         var rows = $('doc-list-' + g).querySelectorAll('.doc-name');

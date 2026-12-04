@@ -19,6 +19,7 @@
 .doc-jump a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 .doc-sec { margin-top: 24px; scroll-margin-top: 16px; }
+@media (max-width: 720px) { .doc-sec, .doc-more { scroll-margin-top: 72px; } }   /* clear the sticky phone header */
 .doc-sec h2, .doc-more h2 { margin: 0 0 4px; font-size: 22px; }
 .doc-sub { margin: 0 0 4px; font-size: 14px; color: var(--text-secondary); }
 .doc-name { color: var(--text-primary); text-decoration: none; }

@@ -57,3 +57,19 @@
 /* The site stylesheet paints every <footer> dark brown; keep this one light so its muted text stays readable (AA) */
 .rem-page .lib-foot { background: var(--bg); color: var(--text-secondary); }
 .rem-page .lib-foot a { color: var(--gold-text); }
+
+/* Header like the home page (owner, 2026-12-03: "align to what the home page looks like, it is too much to the right"):
+   same 1240px column and 28px inset, menu right after the logo in the 19px menu font, dark text, gold line under the
+   current page. Phones keep their header; the bottom bar is unchanged. */
+@media (min-width: 721px) {
+  .rem-page .lib-top { max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 0 28px; min-height: 70px;
+    justify-content: flex-start; gap: 18px; flex-wrap: nowrap; background: transparent; border-bottom: 0; }
+  .rem-page .lib-mark { height: 40px; }
+  .rem-page .lib-top nav { display: flex; align-self: stretch; }
+  .rem-page .lib-top nav a { display: block; line-height: 68px; margin: 0; padding: 0 7px; border-bottom: 2px solid transparent;
+    font-size: 19px; letter-spacing: .03em; text-transform: none; color: var(--text-secondary); text-decoration: none; }
+  .rem-page .lib-top nav a::first-letter { text-transform: uppercase; }   /* "Social media", as on the home page */
+  .rem-page .lib-top nav a:hover { color: var(--text-primary); text-decoration: none; }
+  .rem-page .lib-top nav a[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--gold); text-decoration: none; }
+  .rem-page .lib-top nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+}

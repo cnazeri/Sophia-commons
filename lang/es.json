@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.0",
+  "footer.version": "v1.140.1",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -1704,7 +1704,7 @@
   "remedies.res_card": "Busque entre 149 remedios de Weleda y WALA por nombre, fabricante o forma.",
   "remedies.res_desc": "Busque entre 149 remedios antroposóficos de Weleda y WALA por nombre, fabricante o forma, con tamaños de envase, los países donde se venden y enlaces a las páginas de los fabricantes. Solo nombres y formas, sin consejos.",
   "doctors.skip": "Ir a la lista",
-  "doctors.title": "Buscar un médico antroposófico",
+  "doctors.title": "Buscar atención médica antroposófica",
   "doctors.intro": "Hospitales, clínicas y consultas del directorio de Sophia Commons, y las listas nacionales de médicos.",
   "doctors.note": "Sophia Commons enumera estos lugares, pero no recomienda ninguno. Contacte directamente con cada uno.",
   "doctors.search_label": "Buscar por nombre o localidad",
@@ -1752,5 +1752,7 @@
   "doctors.amw_src": "AnthroMedWatch: médicos, enfermería, terapeutas y psicoterapeutas",
   "doctors.span": "Médicos naturópatas",
   "doctors.span_src": "Directorio de SPAN, EE. UU. y Canadá",
-  "doctors.more_note": "Estas listas las mantienen otros y pueden estar incompletas o desactualizadas."
+  "doctors.more_note": "Estas listas las mantienen otros y pueden estar incompletas o desactualizadas.",
+  "doctors.other_sub": "Asociaciones médicas nacionales, grupos de enfermería y farmacia, formación e investigación, y los fabricantes de remedios.",
+  "doctors.other_short": "Asociaciones"
 }

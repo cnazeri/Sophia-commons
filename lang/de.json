@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "Abonnieren",
   "footer.newsletter_success": "Sie sind abonniert!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.0",
+  "footer.version": "v1.140.1",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Nutzungsbedingungen",
   "footer.contact": "Kontakt",
@@ -1704,7 +1704,7 @@
   "remedies.res_card": "149 Mittel von Weleda und WALA nach Name, Hersteller oder Form durchsuchen.",
   "remedies.res_desc": "149 anthroposophische Arzneimittel von Weleda und WALA nach Name, Hersteller oder Darreichungsform durchsuchen, mit Packungsgrößen, Ländern, in denen sie erhältlich sind, und Links zu den Seiten der Hersteller. Nur Namen und Formen, keine Beratung.",
   "doctors.skip": "Zur Liste springen",
-  "doctors.title": "Anthroposophische Ärzte finden",
+  "doctors.title": "Anthroposophische medizinische Versorgung finden",
   "doctors.intro": "Krankenhäuser, Kliniken und Praxen aus dem Verzeichnis von Sophia Commons, dazu die Arztlisten der Länder.",
   "doctors.note": "Sophia Commons führt diese Einrichtungen auf, empfiehlt aber keine davon. Bitte wenden Sie sich direkt an die jeweilige Einrichtung.",
   "doctors.search_label": "Nach Name oder Ort suchen",
@@ -1752,5 +1752,7 @@
   "doctors.amw_src": "AnthroMedWatch: Ärzte, Pflege, Therapeuten und Psychotherapeuten",
   "doctors.span": "Naturheilkundliche Ärzte (ND)",
   "doctors.span_src": "SPAN Verzeichnis, USA und Kanada",
-  "doctors.more_note": "Diese Listen werden von anderen geführt und können unvollständig oder veraltet sein."
+  "doctors.more_note": "Diese Listen werden von anderen geführt und können unvollständig oder veraltet sein.",
+  "doctors.other_sub": "Ärzteverbände der Länder, Pflege- und Pharmazieverbände, Ausbildung und Forschung sowie die Arzneimittelhersteller.",
+  "doctors.other_short": "Verbände"
 }
