@@ -1,5 +1,5 @@
 {
-  "note": "Event pages with no machine-readable feed. Read once a week (Mondays) by automation/events_from_pages.py: Claude lists the upcoming events on the page and new ones are added as PENDING for the owner to approve in Admin > Events (owner, 2026-11-18).",
+  "note": "Event pages with no machine-readable feed. Read twice a week (Mondays and Thursdays) by automation/events_from_pages.py: Claude lists the upcoming events on the page and new ones are added as PENDING for the owner to approve in Admin > Events (owner, 2026-11-18).",
   "sources": [
     {
       "name": "Michaeliten (Michaelites)",
@@ -71,6 +71,87 @@
       "timezone": "Europe/Berlin",
       "directory_entry_id": "6f6b944b-f2c7-4de7-9c54-1e0db7d5296b",
       "country": "Germany"
+    },
+    {
+      "name": "Goetheanum (German calendar)",
+      "page": "https://goetheanum.ch/de/kalender",
+      "country": "Switzerland",
+      "lang": "de",
+      "timezone": "Europe/Zurich",
+      "city": "Dornach"
+    },
+    {
+      "name": "Die Christengemeinschaft in Deutschland",
+      "page": "https://christengemeinschaft.de/erleben-mitmachen/veranstaltungskalender/",
+      "country": "Germany",
+      "lang": "de",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "name": "Pedagogie Waldorf (French Waldorf federation)",
+      "page": "https://pedagogie-waldorf.fr/evenements/",
+      "country": "France",
+      "lang": "fr",
+      "timezone": "Europe/Paris"
+    },
+    {
+      "name": "Alanus Hochschule",
+      "page": "https://www.alanus.edu/alle-events/",
+      "country": "Germany",
+      "lang": "de",
+      "timezone": "Europe/Berlin",
+      "city": "Alfter"
+    },
+    {
+      "name": "Societa Antroposofica in Italia",
+      "page": "https://www.rudolfsteiner.it/it/appuntamenti/",
+      "country": "Italy",
+      "lang": "it",
+      "timezone": "Europe/Rome"
+    },
+    {
+      "name": "Dialogos (Norway)",
+      "page": "https://www.dialogos.no/kalender/",
+      "country": "Norway",
+      "lang": "no",
+      "timezone": "Europe/Oslo"
+    },
+    {
+      "name": "Demeter Deutschland",
+      "page": "https://www.demeter.de/veranstaltungen",
+      "country": "Germany",
+      "lang": "de",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "name": "Eurythmeum CH",
+      "page": "https://eurythmeum.ch/kalender/alle-termine",
+      "country": "Switzerland",
+      "lang": "de",
+      "timezone": "Europe/Zurich",
+      "city": "Aesch"
+    },
+    {
+      "name": "Goetheanum Section for Agriculture (German)",
+      "page": "https://www.sektion-landwirtschaft.org/aktuelle-veranstaltungen",
+      "country": "Switzerland",
+      "lang": "de",
+      "timezone": "Europe/Zurich"
+    },
+    {
+      "name": "Societe anthroposophique en France",
+      "page": "https://anthroposophie.fr/evenements",
+      "country": "France",
+      "lang": "fr",
+      "timezone": "Europe/Paris"
+    },
+    {
+      "name": "Rudolf Steiner Haus Stuttgart",
+      "page": "https://www.rudolfsteinerhaus.org/kalender",
+      "country": "Germany",
+      "lang": "de",
+      "timezone": "Europe/Berlin",
+      "city": "Stuttgart"
     }
   ]
 }

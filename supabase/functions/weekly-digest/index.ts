@@ -145,7 +145,8 @@ async function gather(sb: SupabaseClient) {
     if (evSeen.has(key)) return false;
     evSeen.add(key);
     return true;
-  }).slice(0, 16);
+  }).slice(0, 16)   // the soonest, plus this week's additions even when months away
+    .sort((a, b) => a.start_date.localeCompare(b.start_date));   // every list in the email runs by date, soonest first
   return {
     weekOf: longDate(now),
     season: seasonOf(new Date(now.getTime() + DAY)),
@@ -309,7 +310,12 @@ function themeHtml(theme: Theme | null, d: Digest, t: ReturnType<typeof themedIt
   for (const v of t.videos) html[`video:${v.video_id}`] = videoHtml(v);
   for (const l of t.listings) html[`listing:${l.id}`] = listingHtml(l);
   for (const n of t.news) html[`news:${n.id}`] = newsHtml(n);
-  const items = [theme.pickId, ...theme.relatedIds].map((id) => html[id] ?? "").join("");
+  // events in date order, soonest first (owner, 2026-12-03), then any video, listing or news item
+  const start: Record<string, string> = {};
+  for (const e of t.events) start[`event:${e.id}`] = e.start_date;
+  const ids = [theme.pickId, ...theme.relatedIds];
+  const evIds = ids.filter((id) => start[id]).sort((a, b) => start[a].localeCompare(start[b]));
+  const items = [...evIds, ...ids.filter((id) => !start[id])].map((id) => html[id] ?? "").join("");
   return `<div style="margin:26px 0 0;padding:18px 22px 6px;background:${GOLD_LIGHT};border-left:4px solid ${GOLD_FILL};border-radius:12px">`
     + `<p style="margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${GOLD};font-weight:bold">This week's theme</p>`
     + `<p style="font-family:${HEAD};font-size:22px;line-height:1.25;margin:2px 0 6px;color:${INK}">${esc(theme.label)}</p>`

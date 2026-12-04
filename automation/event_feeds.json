@@ -1,5 +1,5 @@
 {
-  "note": "Organizations whose websites publish a machine-readable events feed (WordPress 'The Events Calendar' API). Read daily by automation/events_from_feeds.py. English-language sources only, like the news roundup (owner, 2026-10-29). German, Spanish and Portuguese feeds that also exist: Johanneshaus Oeschelbronn, Christophorus-Schule Basel, Camphill Dorfgemeinschaft Lehenhof, La Comunidad de Cristianos Andalucia, A Comunidade de Cristaos Belo Horizonte. Added 2026-10-31 (owner OK): feeds with the calendar installed but no upcoming events yet; their events come in once they post. Wineries left out (tastings).",
+  "note": "Organizations whose websites publish a machine-readable events feed (WordPress 'The Events Calendar' API). Read daily by automation/events_from_feeds.py. International since 2026-12-03 (owner: the newsletter will go out in other languages); events in other languages get an English title from translate_events.py. Was English-only from 2026-10-29. German, Spanish and Portuguese feeds that also exist: Johanneshaus Oeschelbronn, Christophorus-Schule Basel, Camphill Dorfgemeinschaft Lehenhof, La Comunidad de Cristianos Andalucia, A Comunidade de Cristaos Belo Horizonte. Added 2026-10-31 (owner OK): feeds with the calendar installed but no upcoming events yet; their events come in once they post. Wineries left out (tastings).",
   "sources": [
     {
       "name": "Rudolf Steiner House London",
@@ -74,6 +74,47 @@
       "country": "Australia",
       "city": "Bellingen",
       "region": "New South Wales"
+    },
+    {
+      "name": "Camphill Dorfgemeinschaft Lehenhof",
+      "base": "https://www.lehenhof.de",
+      "country": "Germany",
+      "city": "Deggenhausertal",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "name": "La Comunidad de Cristianos (Spain)",
+      "base": "https://www.comunidaddecristianos.es",
+      "country": "Spain",
+      "timezone": "Europe/Madrid"
+    },
+    {
+      "name": "Den Antroposofiske Kalender (Denmark)",
+      "base": "https://antroposofisk-kalender.dk",
+      "country": "Denmark",
+      "timezone": "Europe/Copenhagen"
+    },
+    {
+      "name": "Antroposofische Vereniging in Belgie",
+      "base": "https://www.antroposofie.be",
+      "country": "Belgium",
+      "city": "Antwerpen",
+      "timezone": "Europe/Brussels"
+    },
+    {
+      "name": "Johanneshaus Oeschelbronn",
+      "base": "https://www.johanneshaus-oeschelbronn.de",
+      "ical": "https://www.johanneshaus-oeschelbronn.de/events.ics",
+      "country": "Germany",
+      "city": "Niefern-Oeschelbronn",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "name": "Antropozofiai Tarsasag (Hungary)",
+      "base": "https://antropozofia.hu",
+      "ical": "https://antropozofia.hu/events.ics",
+      "country": "Hungary",
+      "timezone": "Europe/Budapest"
     }
   ]
 }

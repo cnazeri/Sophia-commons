@@ -133,6 +133,8 @@ def read_feed(src, until):
 def to_row(ev, src, owner):
     venue = ev.get('venue') if isinstance(ev.get('venue'), dict) else {}
     title = re.sub(r'^(\d+)\.(?=\S)', r'\1. ', plain(ev.get('title'), 200))   # "5.Spiritual" -> "5. Spiritual"
+    # a date the title repeats at the start ("Sa. 30.01.2027 Klavierkonzert", Johanneshaus): the date has its own field
+    title = re.sub(r'^(?:[A-Za-z]{2,3}\.?\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?\s*[-:|,]?\s*(?=\S)', '', title) or title
     online = bool(re.search(r'\b(online|zoom|virtual|webinar)\b', ' '.join([title, venue.get('venue', ''), venue.get('address', '')]), re.I))
     start = datetime.strptime(ev['utc_start_date'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
     end = datetime.strptime(ev['utc_end_date'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc) if ev.get('utc_end_date') else None
