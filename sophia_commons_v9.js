@@ -1087,6 +1087,35 @@ function showCategory(name, skipPush, opts) {
   loadCategoryPage(key, meta.dirCat, opts);
 }
 
+// "All news" (Home) and /news: the News part of the Events page, with its full list open (owner, 2026-12-03).
+// The calendar and event lists above it are still filling in, which pushes News down, so keep re-aiming until
+// it stops moving (up to about 5 seconds), clear of the sticky header. A scroll by the reader stops it.
+function _openNewsSection() {
+  _newsListOpen = true;
+  var box = document.getElementById('news-more-rows');
+  if (box && box.hidden) {
+    var btn = document.querySelector('[aria-controls="news-more-rows"]');
+    if (btn) _moreToggle(btn); else box.hidden = false;
+  }
+  var tries = 0, lastTop = null, steady = 0, stopped = false;
+  var stop = function () { stopped = true; };
+  window.addEventListener('wheel', stop, { once: true, passive: true });
+  window.addEventListener('touchstart', stop, { once: true, passive: true });
+  (function aim() {
+    if (stopped) return;
+    var el = document.getElementById('sec-news');
+    if (!el) return;
+    var hdr = 0;
+    document.querySelectorAll('#site-header').forEach(function (h) {
+      var cs = getComputedStyle(h);
+      if (cs.position === 'sticky' || cs.position === 'fixed') hdr = Math.max(hdr, h.getBoundingClientRect().bottom);
+    });
+    var top = Math.round(el.getBoundingClientRect().top + window.scrollY - hdr - 12);
+    if (top !== lastTop) { window.scrollTo({ top: top }); lastTop = top; steady = 0; } else steady++;
+    if (steady < 4 && ++tries < 50) setTimeout(aim, 100);
+  })();
+}
+
 // ── School of Spiritual Science, First Class (blue card holders) ──
 // Opens Societies & Organizations and scrolls to the Blue Card Holders section once it has rendered
 // (Groups & Circles listed the same societies and was merged into it, owner 2026-12-03)
@@ -2045,7 +2074,7 @@ function showSec(id, skipPush) {
   if (id === 'blog' && typeof loadBlogList === 'function') loadBlogList();
   if (id === 'advent' && typeof renderAdvent === 'function') renderAdvent();
   if (id === 'admin') { if (!isAdmin()) { showSec('home'); return; } initAdminPanel(); }
-  if (_toNews) setTimeout(function() { var n = document.getElementById('sec-news'); if (n) n.scrollIntoView({ block: 'start' }); }, 50);
+  if (_toNews) _openNewsSection();
   closeMobileMenu();
   _syncMainNav();
   // Update SEO meta

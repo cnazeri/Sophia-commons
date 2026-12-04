@@ -20,7 +20,7 @@ Same facts as the Google Play listing (build 11). Keep both stores in step when 
 - Secondary category: Education
 - Content rights: "Does your app contain, show, or access third-party content?" YES. It shows public listing details and links to YouTube talks, podcasts and articles from their own sites; it does not host copies of them.
 - Privacy policy URL: https://sophiacommons.org/privacy
-- Copyright: 2026 Cameron Nazeri  (must match the name on the Apple developer account)
+- Copyright: 2026 Reform Industries LLC  (owner, 2026-12-03: the company on the Apple developer account)
 
 ---------------------------------------------------------------------------
 ## English (U.S.)
