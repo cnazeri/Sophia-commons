@@ -352,10 +352,11 @@ export function buildHtml(d: Digest, note = "", theme: Theme | null = fallbackTh
     if (fresh.length) h += `<h3 ${H3}>Newly added events</h3>` + fresh.map(eventHtml).join("");
   }
   if (rest.videos.length) h += `<h3 ${H3}>New videos</h3>` + rest.videos.map(videoHtml).join("");
+  // News before New in the directory (owner, 2026-12-03)
+  if (rest.news.length) h += `<h3 ${H3}>News</h3>` + rest.news.map(newsHtml).join("");
   if (rest.listings.length) {
     h += `<h3 ${H3}>New in the directory</h3>` + rest.listings.map(listingHtml).join("");
   }
-  if (rest.news.length) h += `<h3 ${H3}>News</h3>` + rest.news.map(newsHtml).join("");
   if (!d.videos.length && !d.events.length && !d.listings.length && !d.news.length) {
     h += `<p>Browse the <a href="${SITE}/directory" ${LINK}>directory</a> or the <a href="${SITE}/events" ${LINK}>calendar</a>.</p>`;
   }
