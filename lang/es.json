@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.3",
+  "footer.version": "v1.140.4",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -1754,5 +1754,9 @@
   "doctors.span_src": "Directorio de SPAN, EE. UU. y Canadá",
   "doctors.more_note": "Estas listas las mantienen otros y pueden estar incompletas o desactualizadas.",
   "doctors.other_sub": "Asociaciones médicas nacionales, grupos de enfermería y farmacia, formación e investigación, y los fabricantes de remedios.",
-  "doctors.other_short": "Asociaciones"
+  "doctors.other_short": "Asociaciones",
+  "newsletter.unsub_ask_title": "¿Darse de baja del boletín semanal?",
+  "newsletter.unsub_ask_text": "Pulse el botón para dejar de recibir el correo semanal de Sophia Commons. Hasta entonces no cambia nada.",
+  "newsletter.unsub_button": "Darse de baja",
+  "newsletter.unsub_keep": "Seguir recibiéndolo"
 }

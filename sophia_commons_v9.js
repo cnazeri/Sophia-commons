@@ -3437,6 +3437,19 @@ async function handleNewsletterLink(action, token) {
     box.innerHTML = '<div class="detail-hero newsletter-result"><h1>' + esc(title) + '</h1><p>' + esc(text) + '</p>'
       + '<p><a href="/" onclick="showSec(\'home\');return false;">' + esc(t('newsletter.back_home', 'Back to Sophia Commons')) + '</a></p></div>';
   };
+  // Unsubscribing waits for a click: school and company mail scanners open every link in a new message, and
+  // they were unsubscribing people on their own within a minute of each send (found 2026-12-05).
+  if (action === 'unsubscribe' && !handleNewsletterLink._clicked) {
+    box.innerHTML = '<div class="detail-hero newsletter-result"><h1>' + esc(t('newsletter.unsub_ask_title', 'Unsubscribe from the weekly digest?')) + '</h1>'
+      + '<p>' + esc(t('newsletter.unsub_ask_text', 'Press the button to stop the weekly Sophia Commons email. Nothing changes until you do.')) + '</p>'
+      + '<p><button type="button" class="btn-primary-detail" id="nl-unsub-btn">' + esc(t('newsletter.unsub_button', 'Unsubscribe')) + '</button></p>'
+      + '<p><a href="/" onclick="showSec(\'home\');return false;">' + esc(t('newsletter.unsub_keep', 'Keep getting it')) + '</a></p></div>';
+    document.getElementById('nl-unsub-btn').onclick = function () {
+      handleNewsletterLink._clicked = true;
+      handleNewsletterLink(action, token);
+    };
+    return;
+  }
   msg(t('common.loading', 'Loading...'), '');
   try {
     var r = await fetch(SUPABASE_URL + '/functions/v1/newsletter', {

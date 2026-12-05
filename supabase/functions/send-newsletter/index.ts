@@ -41,6 +41,7 @@ function same(a: string, b: string) {
 
 const CONTINUE_FROM_UTC = 14;   // a digest spread over days continues from 14:00 UTC (7 am Pacific, 10 am Eastern)
 const BATCH_SIZE = 100;   // Resend batch endpoint maximum
+const PAGE = 1000;        // Supabase row cap per request
 const BATCH_DELAY_MS = 600;  // stay under 2 requests/second
 const FROM_ADDRESS = "Sophia Commons <newsletter@sophiacommons.org>";
 const REPLY_TO = "hello@sophiacommons.org";   // forwarded to the owner's inbox (Namecheap email forwarding)
@@ -208,11 +209,21 @@ serve(async (req: Request) => {
   }
 
   // ── Fetch confirmed subscribers ──
-  const { data: subscribers, error: fetchError } = await supabaseClient
-    .from("newsletter_subscribers")
-    .select("id, email, name, unsubscribe_token, preferences")
-    .eq("confirmed", true)
-    .is("unsubscribed_at", null);
+  // Supabase returns at most 1,000 rows per request, so read the list in pages (it went to only 1,000 of 1,109 until 2026-12-05)
+  const subscribers: Record<string, any>[] = [];
+  let fetchError: { message: string } | null = null;
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabaseClient
+      .from("newsletter_subscribers")
+      .select("id, email, name, unsubscribe_token, preferences")
+      .eq("confirmed", true)
+      .is("unsubscribed_at", null)
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (error) { fetchError = error; break; }
+    subscribers.push(...(data || []));
+    if (!data || data.length < PAGE) break;
+  }
 
   if (fetchError) {
     if (started) await supabaseClient.from("news").update({ emailed_at: null }).eq("id", newsId);
@@ -227,7 +238,13 @@ serve(async (req: Request) => {
   // ── Daily limit: everyone still waiting, people who signed up themselves first ──
   let todo = subscribers;
   if (newsId) {
-    const { data: done } = await supabaseClient.from("newsletter_deliveries").select("subscriber_id").eq("news_id", newsId).limit(20000);
+    const done: Record<string, string>[] = [];
+    for (let from = 0; ; from += PAGE) {
+      const { data } = await supabaseClient.from("newsletter_deliveries").select("subscriber_id")
+        .eq("news_id", newsId).order("subscriber_id").range(from, from + PAGE - 1);
+      done.push(...(data || []));
+      if (!data || data.length < PAGE) break;
+    }
     const have = new Set((done || []).map((d: Record<string, string>) => d.subscriber_id));
     const bulkAdded = (s: Record<string, any>) => (s.preferences?.batch ? 1 : 0);
     todo = subscribers.filter((s) => !have.has(s.id)).sort((x, y) => bulkAdded(x) - bulkAdded(y));

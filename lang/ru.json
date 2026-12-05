@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.3",
+  "footer.version": "v1.140.4",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -1754,5 +1754,9 @@
   "doctors.span_src": "Справочник SPAN, США и Канада",
   "doctors.more_note": "Эти списки ведут другие организации, они могут быть неполными или устаревшими.",
   "doctors.other_sub": "Национальные врачебные ассоциации, объединения медсестёр и фармацевтов, обучение и исследования, а также производители препаратов.",
-  "doctors.other_short": "Ассоциации"
+  "doctors.other_short": "Ассоциации",
+  "newsletter.unsub_ask_title": "Отписаться от еженедельной рассылки?",
+  "newsletter.unsub_ask_text": "Нажмите кнопку, чтобы больше не получать еженедельное письмо Sophia Commons. До этого ничего не изменится.",
+  "newsletter.unsub_button": "Отписаться",
+  "newsletter.unsub_keep": "Продолжать получать"
 }

@@ -416,7 +416,7 @@ def reel_sentences(reel):
 def cmd_reel(a):
     url, H = supabase()
     now = datetime.now(timezone.utc)
-    if a.if_new:
+    if a.if_new and not a.newsletter:
         # One Reel post per scheduled day: the backup runs that day find it and stop
         recent = requests.get(url + '/rest/v1/x_posts', headers=H, timeout=30, params={
             'select': 'id,status', 'id': 'like.reel-*', 'drafted_at': 'gte.' + (now - timedelta(hours=20)).isoformat()}).json()
@@ -430,7 +430,13 @@ def cmd_reel(a):
         'posted_at': 'gte.' + (now - timedelta(days=REEL_DAYS)).isoformat(), 'order': 'posted_at.desc', 'limit': '20'}).json()
     done = {r['id'] for r in requests.get(url + '/rest/v1/x_posts', headers=H, timeout=30,
                                           params={'select': 'id', 'id': 'like.reel-*'}).json()}
-    reel = next((r for r in reels if 'reel-' + r['id'] not in done), None)
+    fresh = [r for r in reels if 'reel-' + r['id'] not in done]
+    # The newsletter and Monday events Reels always get their X post, even when a newer daily Reel came after them
+    # (owner, 2026-12-05: the Dec 4 newsletter got no X post because the Saturday run took the day's exercise Reel)
+    if a.newsletter:
+        # Owner, 2026-12-05: every newsletter gets its X post the day it goes out, on top of the 4 a week
+        fresh = [r for r in fresh if r.get('kind') == 'newsletter']
+    reel = next((r for r in fresh if r.get('kind') in ('newsletter', 'events')), None) or (fresh[0] if fresh else None)
     if not reel:
         print(f'No Instagram Reel from the last {REEL_DAYS} days that is not on X yet; nothing posted.'); return
     text = clean(a.text) if a.text else reel_sentences(reel)
@@ -470,6 +476,7 @@ def main():
     p = sub.add_parser('reel'); p.add_argument('--text'); p.add_argument('--preview', action='store_true')
     p.add_argument('--if-new', action='store_true', help='scheduled run: skip if a Reel post was already made today')
     p.add_argument('--post-now', action='store_true', help='post right after drafting (owner rule 2026-12-03)')
+    p.add_argument('--newsletter', action='store_true', help="only this week's newsletter Reel, on the day it goes out")
     sub.add_parser('show')
     p = sub.add_parser('post'); p.add_argument('--id'); p.add_argument('--approved', action='store_true')
     a = ap.parse_args()

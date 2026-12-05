@@ -1,0 +1,54 @@
+name: Newsletter Reel and X post (every 30 minutes on newsletter day until both are out)
+
+# Owner, 2026-12-05: "make sure the oversight on both does not happen again". The Dec 4 Reel went out hours late
+# because GitHub skipped the 9:17 am and 12:17 pm Friday runs, and the X post was never made because the Saturday
+# X run took a newer daily Reel. This checks every 30 minutes from Friday morning to Saturday morning (Pacific):
+# once the week's issue has been emailed, it posts the Reel, then the X post from it. Both are recorded
+# (instagram_posts "newsletter-<id>", x_posts "reel-newsletter-<id>"), so later runs see them and stop in seconds.
+
+on:
+  schedule:
+    - cron: "7,37 13-23 * * 5"   # Friday 5 am to 4 pm Pacific
+    - cron: "7,37 0-15 * * 6"    # Friday 4 pm to Saturday 8 am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter-social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests==2.32.3
+      - name: Is this week's issue out, and is anything still missing?
+        id: need
+        run: python3 automation/newsletter_social_check.py >> "$GITHUB_OUTPUT"
+      - name: Install ffmpeg and Pillow (only when the Reel is still missing)
+        if: steps.need.outputs.reel == 'yes'
+        run: |
+          for try in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break
+            echo "apt failed (try $try), waiting 20 s"; sleep 20
+          done
+          pip install --quiet Pillow==11.0.0
+      - name: The newsletter Reel
+        if: steps.need.outputs.reel == 'yes'
+        run: python3 automation/instagram_post.py post --newsletter
+      - name: The newsletter X post (from the Reel)
+        if: always() && steps.need.outputs.x == 'yes'
+        run: python3 automation/x_post.py reel --newsletter --post-now

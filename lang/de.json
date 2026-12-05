@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "Abonnieren",
   "footer.newsletter_success": "Sie sind abonniert!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.3",
+  "footer.version": "v1.140.4",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Nutzungsbedingungen",
   "footer.contact": "Kontakt",
@@ -1754,5 +1754,9 @@
   "doctors.span_src": "SPAN Verzeichnis, USA und Kanada",
   "doctors.more_note": "Diese Listen werden von anderen geführt und können unvollständig oder veraltet sein.",
   "doctors.other_sub": "Ärzteverbände der Länder, Pflege- und Pharmazieverbände, Ausbildung und Forschung sowie die Arzneimittelhersteller.",
-  "doctors.other_short": "Verbände"
+  "doctors.other_short": "Verbände",
+  "newsletter.unsub_ask_title": "Vom wöchentlichen Newsletter abmelden?",
+  "newsletter.unsub_ask_text": "Drücken Sie die Schaltfläche, um die wöchentliche E-Mail von Sophia Commons abzubestellen. Vorher ändert sich nichts.",
+  "newsletter.unsub_button": "Abmelden",
+  "newsletter.unsub_keep": "Weiter erhalten"
 }
