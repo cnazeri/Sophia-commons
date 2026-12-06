@@ -2254,6 +2254,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "axel-burkart",
+      "name": "Axel Burkart",
+      "url": "https://www.youtube.com/channel/UCfuSf2VRuxbPQqmpxFGYN8g",
+      "channel_id": "UCfuSf2VRuxbPQqmpxFGYN8g",
+      "language": null,
+      "category": "other",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
