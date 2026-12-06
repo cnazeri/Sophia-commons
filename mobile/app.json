@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "org.sophiacommons.app",
-      "versionCode": 11,
+      "versionCode": 12,
       "adaptiveIcon": {
         "backgroundColor": "#FDFBF7",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
