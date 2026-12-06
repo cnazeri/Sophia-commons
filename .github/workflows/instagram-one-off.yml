@@ -1,0 +1,35 @@
+name: Instagram one-off Reel (a row prepared by hand)
+
+# Owner, 2026-12-05: posts one Reel whose instagram_posts row (status 'failed', error 'waiting', caption, video_url) was made by hand,
+# such as the ChatGPT plugin announcement. Only run by hand; posts a row once.
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "instagram_posts id"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-one-off
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      POST_ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests==2.32.3 Pillow==11.0.0
+      - run: python3 automation/ig_post_row.py "$POST_ID"
