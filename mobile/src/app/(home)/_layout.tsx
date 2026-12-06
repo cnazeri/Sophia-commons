@@ -8,6 +8,7 @@ export default function StackLayout() {
   const c = useTheme();
   return (
     <Stack screenOptions={{
+      headerBackButtonDisplayMode: 'minimal',   // just the arrow: iOS showed the previous route name ("< index")
       headerStyle: { backgroundColor: c.background }, headerTintColor: c.goldText, headerShadowVisible: false,
       headerTitleStyle: { fontFamily: Fonts.bodyBold, color: c.text }, contentStyle: { backgroundColor: c.background },
     }}>
@@ -19,6 +20,7 @@ export default function StackLayout() {
       <Stack.Screen name="media/talks" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="media/blogs" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="media/podcasts" options={{ title: '', headerBackTitle: '' }} />
+      <Stack.Screen name="media/steiner" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="media/[kind]/[id]" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="post/index" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="post/event" options={{ title: '', headerBackTitle: '' }} />

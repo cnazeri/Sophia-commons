@@ -28,6 +28,7 @@ export default function MediaHub() {
     { href: '/media/talks', icon: 'smart-display', title: t('app.media_talks', 'Talks'), desc: t('app.media_talks_desc', 'The newest videos from anthroposophical YouTube channels') },
     { href: '/media/blogs', icon: 'article', title: t('app.media_blogs', 'Blogs'), desc: (blogCount ? blogCount + ' ' : '') + t('app.media_blogs_desc', 'Substack writers, with their latest post') },
     { href: '/media/podcasts', icon: 'podcasts', title: t('app.media_podcasts', 'Podcasts'), desc: PODCASTS.length + ' ' + t('app.media_podcasts_desc', 'podcasts to listen to') },
+    { href: '/media/steiner', icon: 'menu-book', title: t('steiner_app.title', "Rudolf Steiner's works"), desc: t('steiner_app.hub_desc', 'Lectures, books and free audio') },
   ];
 
   return (

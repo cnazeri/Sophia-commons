@@ -8,6 +8,7 @@ export default function ChatLayout() {
   const c = useTheme();
   return (
     <Stack screenOptions={{
+      headerBackButtonDisplayMode: 'minimal',   // just the arrow: iOS showed the previous route name ("< index")
       headerStyle: { backgroundColor: c.background }, headerTintColor: c.goldText, headerShadowVisible: false,
       headerTitleStyle: { fontFamily: Fonts.bodyBold, color: c.text }, contentStyle: { backgroundColor: c.background },
     }}>

@@ -146,6 +146,8 @@ export default function Home() {
       <View style={styles.side}>
         {festival ? <FestivalCard day={festival} /> : null}
         {prefs.cots ? <CotsCard /> : null}
+        <LinkRow title={t('steiner_app.title', "Rudolf Steiner's works")} meta={t('steiner_app.home_meta', 'Search his lectures, books and free audio')}
+          onPress={() => router.push('/media/steiner')} />
         <DayExercise />
         {memorial ? <RememberCard day={memorial} /> : null}
         <FollowCard />

@@ -2,8 +2,9 @@
 //   /event/<id>   -> Events page      /listing/<id or slug> -> Directory page
 //   /article/<id> -> news article     /classified/<id>      -> job page
 //   /remedies     -> Directory > Anthroposophic remedies (its ?q=, ?maker=, ?form= kept)
+//   /library      -> Rudolf Steiner's works (its ?q=, ?topic=, ?year=, ?ga= kept)
 //   an app page (/events, /directory, /saved, ...) -> as given
-//   any other website page (/category/..., /memorial, /library) -> the matching tab, else Home,
+//   any other website page (/category/..., /memorial) -> the matching tab, else Home,
 //   so a link never lands on the "Unmatched route" screen
 const MAP: [RegExp, string][] = [
   [/^\/event\/([^/?#]+)/, '/events/'],
@@ -14,6 +15,7 @@ const MAP: [RegExp, string][] = [
 const APP_ROOTS = /^\/(events|directory|saved|chat|article|community|day|jobs|media|post|admin)(\/|$|\?)/;
 const SITE_TABS: [RegExp, string][] = [
   [/^\/remedies(\.html)?(\/|$|\?)/, '/directory/remedies'],
+  [/^\/library(\.html)?(\/|$|\?)/, '/media/steiner'],
   [/^\/(category|region|map)(\/|$)/, '/directory'],
   [/^\/(calendar|news)(\/|$)/, '/events'],
 ];
@@ -32,7 +34,7 @@ export function redirectSystemPath({ path }: { path: string; initial: boolean })
     for (const [re, to] of SITE_TABS) {
       if (!re.test(p)) continue;
       // The remedies search travels with the link (sophiacommons.org/remedies?q=arnica&maker=WALA)
-      const query = to === '/directory/remedies' ? (p.match(/\?[^#]*/) || [''])[0] : '';
+      const query = to === '/directory/remedies' || to === '/media/steiner' ? (p.match(/\?[^#]*/) || [''])[0] : '';
       return to + query;
     }
     return '/';
