@@ -260,7 +260,7 @@ for (const [slug, label, desc] of SECTIONS) {
 // Sitemap: sections, categories, regions, every listing and upcoming event
 const urls = [{ loc: SITE + '/', pri: '1.0' }]
   .concat(written.map(r => ({ loc: SITE + r })))
-  .concat([{ loc: SITE + '/privacy' }, { loc: SITE + '/terms' }, { loc: SITE + '/region/verified' }, { loc: SITE + '/remedies' }])
+  .concat([{ loc: SITE + '/privacy' }, { loc: SITE + '/terms' }, { loc: SITE + '/region/verified' }, { loc: SITE + '/remedies' }, { loc: SITE + '/app' }])
   .concat(dir.map(e => ({ loc: SITE + listingPath(e), lastmod: day(e.updated_at) })))
   .concat(events.map(ev => ({ loc: `${SITE}/event/${ev.id}` })))
   .concat(pastEvents.map(ev => ({ loc: `${SITE}/event/${ev.id}`, lastmod: day(ev.updated_at) })));
