@@ -43,7 +43,11 @@ function renderAccount() {
       + '<div id="acc-events"><p class="org-empty">' + _accEsc(t('common.loading', 'Loading...')) + '</p></div></section>'
       + '<section class="acc-card"><div class="acc-head"><h3>' + _accEsc(t('acc.h_listings', 'My listings')) + '</h3>'
       + '<a href="#" onclick="showSubmitForm();return false;">+ ' + _accEsc(t('topbar.post_listing_link', 'post a listing')) + '</a></div>'
-      + '<div id="acc-listings"><p class="org-empty">' + _accEsc(t('common.loading', 'Loading...')) + '</p></div></section>';
+      + '<div id="acc-listings"><p class="org-empty">' + _accEsc(t('common.loading', 'Loading...')) + '</p></div></section>'
+      + '<section class="acc-card acc-danger"><h3>' + _accEsc(t('acc.h_delete', 'Delete account')) + '</h3>'
+      + '<p class="acc-line">' + _accEsc(t('acc.delete_desc', 'This deletes your Sophia Commons account, your posts and your comments for good, on the website and the app. Listings you claimed stay in the directory. It cannot be undone.')) + '</p>'
+      + '<button type="button" class="org-btn acc-del-btn" onclick="deleteMyAccount(this)">' + _accEsc(t('acc.delete_btn', 'Delete my account')) + '</button>'
+      + '<p id="acc-del-msg" class="acc-msg" role="status"></p></section>';
     if (recovery) { var p = document.getElementById('acc-pw1'); if (p) p.focus(); }
     _loadAccountEvents(user.id);
     _loadAccountListings(user.id);
@@ -108,6 +112,29 @@ function saveAccountPassword(e) {
     e.target.reset();
     msg.className = 'acc-msg acc-msg-ok';
     msg.textContent = t('acc.pw_saved', 'Your new password is saved.');
+  });
+}
+
+// Delete account (owner, 2026-12-06): the same delete-account edge function as the app (supabase/functions/delete-account)
+function deleteMyAccount(btn) {
+  if (!confirm(t('acc.delete_confirm', 'Delete your Sophia Commons account for good? This cannot be undone.'))) return;
+  var msg = document.getElementById('acc-del-msg');
+  btn.disabled = true; msg.className = 'acc-msg'; msg.textContent = t('acc.deleting', 'Deleting...');
+  _sb.functions.invoke('delete-account', { body: { confirm: 'DELETE' } }).then(function (r) {
+    var d = r && r.data;
+    if (r.error || !d || !d.ok) {
+      btn.disabled = false; msg.className = 'acc-msg acc-msg-err';
+      msg.textContent = (d && d.error) || t('acc.delete_error', 'Your account could not be deleted. Please email hello@sophiacommons.org.');
+      return;
+    }
+    _sb.auth.signOut().catch(function () {}).then(function () {
+      window._supabaseUser = null;
+      alert(t('acc.deleted', 'Your account has been deleted.'));
+      location.href = '/';
+    });
+  }).catch(function () {
+    btn.disabled = false; msg.className = 'acc-msg acc-msg-err';
+    msg.textContent = t('acc.delete_error', 'Your account could not be deleted. Please email hello@sophiacommons.org.');
   });
 }
 

@@ -4111,6 +4111,9 @@ p, .feat-ev-desc, .lmeta { text-wrap: pretty; }
 /* Account settings page (account.js, owner 2026-11-01) */
 #acc-root { max-width: 760px; }
 .acc-card { margin: 0 0 18px; padding: 20px 22px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface); }
+.acc-card.acc-danger h3 { color: var(--error); }
+.acc-card .acc-del-btn { background: transparent; color: var(--error); border: 1px solid var(--error); }
+.acc-card .acc-del-btn:hover { background: var(--error); color: #fff; }
 .acc-card h3 { margin: 0 0 10px; font-family: 'Lora', Georgia, serif; font-size: 18px; color: var(--text-primary); }
 .acc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .acc-head a { font-size: 14px; color: var(--gold-text); font-weight: 600; }

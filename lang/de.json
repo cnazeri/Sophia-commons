@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "Abonnieren",
   "footer.newsletter_success": "Sie sind abonniert!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.7",
+  "footer.version": "v1.140.8",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Nutzungsbedingungen",
   "footer.contact": "Kontakt",
@@ -1758,5 +1758,12 @@
   "newsletter.unsub_ask_title": "Vom wöchentlichen Newsletter abmelden?",
   "newsletter.unsub_ask_text": "Drücken Sie die Schaltfläche, um die wöchentliche E-Mail von Sophia Commons abzubestellen. Vorher ändert sich nichts.",
   "newsletter.unsub_button": "Abmelden",
-  "newsletter.unsub_keep": "Weiter erhalten"
+  "newsletter.unsub_keep": "Weiter erhalten",
+  "acc.h_delete": "Konto löschen",
+  "acc.delete_desc": "Damit werden dein Sophia-Commons-Konto, deine Beiträge und deine Kommentare endgültig gelöscht, auf der Website und in der App. Einträge, die du übernommen hast, bleiben im Verzeichnis. Das lässt sich nicht rückgängig machen.",
+  "acc.delete_btn": "Mein Konto löschen",
+  "acc.delete_confirm": "Dein Sophia-Commons-Konto endgültig löschen? Das lässt sich nicht rückgängig machen.",
+  "acc.deleting": "Wird gelöscht...",
+  "acc.delete_error": "Dein Konto konnte nicht gelöscht werden. Bitte schreib an hello@sophiacommons.org.",
+  "acc.deleted": "Dein Konto wurde gelöscht."
 }

@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.7",
+  "footer.version": "v1.140.8",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -1758,5 +1758,12 @@
   "newsletter.unsub_ask_title": "¿Darse de baja del boletín semanal?",
   "newsletter.unsub_ask_text": "Pulse el botón para dejar de recibir el correo semanal de Sophia Commons. Hasta entonces no cambia nada.",
   "newsletter.unsub_button": "Darse de baja",
-  "newsletter.unsub_keep": "Seguir recibiéndolo"
+  "newsletter.unsub_keep": "Seguir recibiéndolo",
+  "acc.h_delete": "Eliminar cuenta",
+  "acc.delete_desc": "Esto elimina para siempre tu cuenta de Sophia Commons, tus publicaciones y tus comentarios, en el sitio web y en la app. Las fichas que reclamaste siguen en el directorio. No se puede deshacer.",
+  "acc.delete_btn": "Eliminar mi cuenta",
+  "acc.delete_confirm": "¿Eliminar tu cuenta de Sophia Commons para siempre? No se puede deshacer.",
+  "acc.deleting": "Eliminando...",
+  "acc.delete_error": "No se pudo eliminar tu cuenta. Escribe a hello@sophiacommons.org.",
+  "acc.deleted": "Tu cuenta ha sido eliminada."
 }

@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.7",
+  "footer.version": "v1.140.8",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
   "footer.contact": "contact",
@@ -1698,5 +1698,12 @@
   "newsletter.unsub_ask_title": "Unsubscribe from the weekly digest?",
   "newsletter.unsub_ask_text": "Press the button to stop the weekly Sophia Commons email. Nothing changes until you do.",
   "newsletter.unsub_button": "Unsubscribe",
-  "newsletter.unsub_keep": "Keep getting it"
+  "newsletter.unsub_keep": "Keep getting it",
+  "acc.h_delete": "Delete account",
+  "acc.delete_desc": "This deletes your Sophia Commons account, your posts and your comments for good, on the website and the app. Listings you claimed stay in the directory. It cannot be undone.",
+  "acc.delete_btn": "Delete my account",
+  "acc.delete_confirm": "Delete your Sophia Commons account for good? This cannot be undone.",
+  "acc.deleting": "Deleting...",
+  "acc.delete_error": "Your account could not be deleted. Please email hello@sophiacommons.org.",
+  "acc.deleted": "Your account has been deleted."
 }

@@ -185,7 +185,7 @@ function renderDirectoryDetail(d) {
     + badges
     + '<h1>' + esc(d.organization_name) + '</h1>'
     + '<div class="detail-meta">' + meta + '</div>'
-    + '<div class="detail-body">' + esc(d.description || t('detail.no_description')) + '</div>'
+    + '<div class="detail-body" style="white-space:pre-line;">' + esc(d.description || t('detail.no_description')) + '</div>'
     + tags
     + '<div class="detail-actions">' + actions + '</div>'
     + '</div>'

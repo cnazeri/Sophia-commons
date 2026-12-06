@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.7",
+  "footer.version": "v1.140.8",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -1758,5 +1758,12 @@
   "newsletter.unsub_ask_title": "Отписаться от еженедельной рассылки?",
   "newsletter.unsub_ask_text": "Нажмите кнопку, чтобы больше не получать еженедельное письмо Sophia Commons. До этого ничего не изменится.",
   "newsletter.unsub_button": "Отписаться",
-  "newsletter.unsub_keep": "Продолжать получать"
+  "newsletter.unsub_keep": "Продолжать получать",
+  "acc.h_delete": "Удалить аккаунт",
+  "acc.delete_desc": "Ваш аккаунт Sophia Commons, ваши посты и комментарии будут удалены навсегда, на сайте и в приложении. Записи, которые вы подтвердили, останутся в каталоге. Это нельзя отменить.",
+  "acc.delete_btn": "Удалить мой аккаунт",
+  "acc.delete_confirm": "Удалить аккаунт Sophia Commons навсегда? Это нельзя отменить.",
+  "acc.deleting": "Удаление...",
+  "acc.delete_error": "Не удалось удалить аккаунт. Напишите на hello@sophiacommons.org.",
+  "acc.deleted": "Ваш аккаунт удален."
 }
