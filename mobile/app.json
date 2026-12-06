@@ -10,7 +10,7 @@
     "backgroundColor": "#FDFBF7",
     "ios": {
       "bundleIdentifier": "org.sophiacommons.app",
-      "buildNumber": "4",
+      "buildNumber": "5",
       "supportsTablet": false,
       "icon": "./assets/images/icon.png",
       "config": {

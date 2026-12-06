@@ -1,11 +1,17 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "org.sophiacommons.app",
       "sha256_cert_fingerprints": [
-        "06:71:2F:B6:6C:78:05:71:91:FA:B0:65:EC:31:22:4C:26:3D:A4:F4:EB:1A:4B:DF:B2:43:E4:9D:AB:06:FD:65"
+        "06:71:2F:B6:6C:78:05:71:91:FA:B0:65:EC:31:22:4C:26:3D:A4:F4:EB:1A:4B:DF:B2:43:E4:9D:AB:06:FD:65",
+        "7A:00:9D:23:F1:90:18:5E:42:11:CF:D4:4F:0E:D3:4F:19:41:4F:E7:96:97:14:DD:08:16:12:D5:86:06:97:80",
+        "29:9D:64:67:9E:F9:05:BD:3A:9E:E8:9C:97:7E:6C:1B:6B:BC:76:FC:4F:A7:73:5A:E8:4A:B4:FB:4B:7E:CF:4D",
+        "E4:5A:0B:F1:CB:D6:9E:5F:60:AC:3C:FA:D8:DD:D2:D4:25:11:DA:05:44:DA:C9:B2:6E:83:38:85:03:6E:E1:44"
       ]
     }
   }
