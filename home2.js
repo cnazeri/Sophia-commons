@@ -152,10 +152,14 @@ function h2AppBand() {
 // ── Sophia Commons in AI assistants (owner, 2026-11-27: "put the logos up right away"): Claude, ChatGPT and any MCP
 // app, with the connector address. On Home, in the footer (every page) and on About. ──
 var SC_MCP_URL = 'https://sophiacommons.org/mcp';
-var SC_AI_APPS = [['claude', 'Claude'], ['chatgpt', 'ChatGPT'], ['mcp', 'MCP']];
+// ChatGPT badge opens Sophia Commons in ChatGPT's plugin directory (owner, 2026-12-05)
+var SC_CHATGPT_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6b0a8a926174819187f439ef5d3b248e';
+var SC_AI_APPS = [['claude', 'Claude'], ['chatgpt', 'ChatGPT', SC_CHATGPT_URL], ['mcp', 'MCP']];
 function scAiBadges(cls) {
   return '<div class="' + cls + '">' + SC_AI_APPS.map(function (a) {
-    return '<span class="ai-badge"><img src="/img/ai/' + a[0] + '.svg" alt="" width="22" height="22"><span>' + esc(a[1]) + '</span></span>'; }).join('') + '</div>';
+    var inner = '<img src="/img/ai/' + a[0] + '.svg" alt="" width="22" height="22"><span>' + esc(a[1]) + '</span>';
+    return a[2] ? '<a class="ai-badge ai-badge-link" href="' + escUrl(a[2]) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      : '<span class="ai-badge">' + inner + '</span>'; }).join('') + '</div>';
 }
 function scAiCopy(btn) {
   try { navigator.clipboard.writeText(SC_MCP_URL); btn.textContent = t('ai.copied', 'Copied'); setTimeout(function () { btn.textContent = t('ai.copy', 'Copy'); }, 2000); }
@@ -172,8 +176,8 @@ function scAiBlock(cls) {
 }
 function scAiFooter() {
   var box = document.getElementById('ft-ai'); if (!box) return;
-  box.innerHTML = '<a href="/ai">'   // the step-by-step page (owner, 2026-11-27)
-    + '<span class="ft-ai-t">' + esc(t('ai.footer', 'Use us in your AI assistant')) + '</span>' + scAiBadges('ai-badges sm') + '</a>';
+  box.innerHTML = '<a class="ft-ai-t" href="/ai">' + esc(t('ai.footer', 'Use us in your AI assistant')) + '</a>'   // the step-by-step page (owner, 2026-11-27)
+    + scAiBadges('ai-badges sm');
 }
 
 // The footer buttons are on every page, not only Home

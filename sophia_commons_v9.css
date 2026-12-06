@@ -5240,7 +5240,13 @@ h1.seclabel, .dash-card .dash-value, .news-ev-mark span, .books-more .bm-title {
 .ai-badge img { width: 22px; height: 22px; }
 .ai-badges.sm .ai-badge { min-height: 32px; padding: 0 10px 0 8px; font-size: 12.5px; gap: 6px; }
 .ai-badges.sm .ai-badge img { width: 16px; height: 16px; }
-.ft-ai a { display: inline-flex; flex-direction: column; gap: 8px; margin-top: 12px; text-decoration: none; }
+.ft-ai { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 12px; }
+.ft-ai a.ft-ai-t { text-decoration: none; }
+.ft-ai a.ft-ai-t:hover { text-decoration: underline; }
+a.ai-badge-link, a.ai-badge-link:visited, footer a.ai-badge-link, .lib-main a.ai-badge-link { color: #1E1810; text-decoration: none; }
+footer .ai-badges.sm a.ai-badge-link { font-weight: 800; min-height: 32px; font-size: 12.5px; padding: 0 10px 0 8px; }
+a.ai-badge-link:hover { border-color: var(--gold); }
+a.ai-badge-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .ft-ai-t { font-size: 13px; font-weight: 700; color: inherit; opacity: .85; }
 .ai-about { margin-top: 24px; }
 @media (max-width: 760px) { .ai-band { grid-template-columns: minmax(0, 1fr); padding: 20px; } .ai-band .ai-badges { flex-direction: row; } .ai-band h2 { font-size: 22px; } }
@@ -5428,3 +5434,7 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 #mainnav button, #mainnav button.active { font-size: 19px; }
 @media (max-width: 1240px) { #mainnav button, #mainnav button.active { font-size: 18px; } }
 @media (max-width: 760px) { #mainnav button, #mainnav button.active { font-size: 17px; } }
+/* /ai page: open Sophia Commons in ChatGPT (owner, 2026-12-05) */
+a.ai-open-btn, a.ai-open-btn:visited, .lib-main a.ai-open-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--gold); color: #1E1810; font-weight: 800; text-decoration: none; }
+.ai-open-btn:hover { filter: brightness(1.05); }
+.ai-open-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
