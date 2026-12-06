@@ -45,6 +45,8 @@ See what's happening. The calendar brings together conferences, courses, festiva
 
 Keep the year. The app follows the festivals of the year, from Advent and the Holy Nights to Easter, St. John's and Michaelmas, and shows each week's verse from Rudolf Steiner's Calendar of the Soul and the exercise for each day.
 
+Read and listen to Rudolf Steiner. Search more than 6,600 of his lectures by subject, date, place or GA number, see what he said on this day, and browse his books and free audio recordings. Read links open the free texts at the Rudolf Steiner Archive.
+
 Join the community board. Ask questions, share news and add a picture to your post.
 
 Add your place. With a free account you can submit a school, farm, clinic or group to the directory.
@@ -147,7 +149,9 @@ All sizes are in ~/Desktop/SophiaCommons-iPhone-screenshots/ (one folder per dis
 The app is iPhone only (supportsTablet: false), so no iPad screenshots.
 Header and Search Results creative asset (optional): app-store-banner/banner-5244x2950.png (also 3840x1646).
 
-## For 1.0.1
-- Add a Steiner's Works screen (books, lectures, audio, like sophiacommons.org/library), then add this to the description:
-  Read and listen to Rudolf Steiner. Browse his books and more than 6,000 lectures by title, subject, date and place, with links to the free text at the Rudolf Steiner Archive and free audio recordings where they exist.
-- Fix the "< index" back label on the New post screen.
+## For 1.0.1 (ready 2026-12-05; send after Apple approves 1.0)
+- Done in the code: Rudolf Steiner's works screen (Media tab and Home), and back buttons show just an arrow (the "< index" fix).
+- app.json version is 1.0.1. EAS raises the build numbers itself (iOS 6, Android 13).
+- Build and send: `eas build --platform ios --profile production`, then `eas submit --platform ios`. Same for android.
+- App Store Connect: + Version 1.0.1, pick the build. The descriptions above and in play_console.md already have the Steiner paragraph.
+- What's New: Rudolf Steiner's works: search more than 6,600 lectures by subject, date, place or GA number, see what he said on this day, and browse his books and free audio. Back buttons now show just an arrow.

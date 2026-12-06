@@ -23,6 +23,8 @@ See what's happening. The calendar brings together conferences, courses, festiva
 
 Keep the year. The app follows the festivals of the year, from Advent and the Holy Nights to Easter, St. John's and Michaelmas, and shows each week's verse from Rudolf Steiner's Calendar of the Soul and the exercise for each day.
 
+Read and listen to Rudolf Steiner. Search more than 6,600 of his lectures by subject, date, place or GA number, see what he said on this day, and browse his books and free audio recordings. Read links open the free texts at the Rudolf Steiner Archive.
+
 Join the community board. Ask questions, share news and add a picture to your post.
 
 Add your place. With a free account you can submit a school, farm, clinic or group to the directory.
@@ -48,6 +50,8 @@ Finden, was in Ihrer Nähe ist. Über 4.800 Waldorf- und Steinerschulen, Kinderg
 Sehen, was geschieht. Der Kalender bringt Tagungen, Kurse, Feste, Vorträge und Arbeitsgruppen zusammen, vor Ort und online. Jede Veranstaltung zeigt Ihre Uhrzeit und die Ortszeit. Fügen Sie eine Veranstaltung Ihrem Kalender hinzu, teilen Sie sie oder merken Sie sie sich mit einer Erinnerung am Vortag.
 
 Durch das Jahr. Die App folgt den Festen des Jahres, vom Advent und den Heiligen Nächten bis Ostern, Johanni und Michaeli, und zeigt den Wochenspruch aus Rudolf Steiners Seelenkalender und die Übung für jeden Tag.
+
+Rudolf Steiner lesen und hören. Durchsuchen Sie mehr als 6.600 seiner Vorträge nach Thema, Datum, Ort oder GA-Nummer, sehen Sie, was er an diesem Tag sagte, und stöbern Sie in seinen Büchern und kostenlosen Hörbüchern. Die Lesen-Links öffnen die kostenlosen Texte im Rudolf Steiner Archiv.
 
 Die Pinnwand. Stellen Sie Fragen, teilen Sie Neuigkeiten und fügen Sie Ihrem Beitrag ein Bild hinzu.
 
@@ -75,6 +79,8 @@ Vea lo que está pasando. El calendario reúne congresos, cursos, fiestas, confe
 
 A lo largo del año. La aplicación sigue las fiestas del año, desde el Adviento y las Noches Santas hasta la Pascua, San Juan y San Miguel, y muestra el verso de cada semana del Calendario del Alma de Rudolf Steiner y el ejercicio de cada día.
 
+Lee y escucha a Rudolf Steiner. Busca entre más de 6.600 de sus conferencias por tema, fecha, lugar o número GA, descubre lo que dijo un día como hoy y explora sus libros y grabaciones gratuitas. Los enlaces de lectura abren los textos gratuitos del Rudolf Steiner Archive.
+
 El Tablón de la comunidad. Haga preguntas, comparta noticias y añada una foto a su publicación.
 
 Añada su lugar. Con una cuenta gratuita puede proponer una escuela, granja, clínica o grupo para el directorio.
@@ -100,6 +106,8 @@ Sophia Commons: бесплатный каталог и календарь соб
 Узнайте, что происходит. В календаре собраны конференции, курсы, праздники, лекции и учебные группы, очно и онлайн. Для каждого события показано ваше время и местное время. Добавьте событие в календарь, поделитесь им или сохраните с напоминанием накануне.
 
 Круг года. Приложение следует праздникам года, от Адвента и Святых ночей до Пасхи, Иванова дня и Михайлова дня, и показывает изречение недели из "Календаря души" Рудольфа Штейнера и упражнение на каждый день.
+
+Читайте и слушайте Рудольфа Штейнера. Ищите среди более чем 6 600 его лекций по теме, дате, месту или номеру GA, узнайте, что он говорил в этот день, и просматривайте его книги и бесплатные аудиозаписи. Ссылки "Читать" открывают бесплатные тексты в архиве Рудольфа Штейнера.
 
 Доска сообщества. Задавайте вопросы, делитесь новостями и добавляйте к записи фотографию.
 

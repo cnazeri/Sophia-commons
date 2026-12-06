@@ -73,12 +73,14 @@ def parse_year(page, year):
         date_cell, lecture_cell, book_cell, city_cell = cells[:4]
         volume_cell = cells[4] if len(cells) > 4 else ""
         url, title = first_link(lecture_cell)
-        if not url or not title:
-            continue
+        if not url or not title or re.fullmatch(r"\d{4}", title.strip()):
+            continue   # the year navigation bar ("1883 1884 ...") is a table too: not a lecture
         small = SMALL.search(lecture_cell)
         translation = {"u": absolute(url), "t": title, "by": text(small.group(1)) if small else ""}
         day = parse_day(date_cell, year)
-        if day or not lectures:
+        if not day and not lectures:
+            continue   # an undated row with no lecture above it to belong to
+        if day:
             de_url = None
             for href, _ in LINK.findall(date_cell):
                 if "/German/" in href:
@@ -87,7 +89,7 @@ def parse_year(page, year):
             _, city = first_link(city_cell)
             _, volume = first_link(volume_cell)
             lectures.append({
-                "d": day or f"{year}", "t": title, "b": book, "bu": absolute(book_url),
+                "d": day, "t": title, "b": book, "bu": absolute(book_url),
                 "c": city or text(city_cell), "ga": volume or text(volume_cell),
                 "de": de_url, "en": [translation],
             })
