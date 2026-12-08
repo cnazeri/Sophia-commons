@@ -38,10 +38,11 @@ export default async (request, context) => {
       return new Response(null, { status: 301, headers: { Location: listingPath(entry) + reqUrl.search, 'Cache-Control': 'public, max-age=86400' } });
     }
     if (entry) {
-      // The phone of this one listing (for the page and its LocalBusiness data); never in bulk
+      // The phone of this one listing (for the page and its LocalBusiness data); never in bulk. The private key lets
+      // this function past the per-visitor limit on listing_contact (2026-12-07), so crawlers still get the phone
       const r = await fetch(db.url + '/rest/v1/rpc/listing_contact', { method: 'POST',
         headers: { apikey: db.key, Authorization: 'Bearer ' + db.key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_id: entry.id }) }).catch(() => null);
+        body: JSON.stringify({ p_id: entry.id, p_key: Netlify.env.get('SC_CONTACT_KEY') || null }) }).catch(() => null);
       const c = r && r.ok ? (await r.json().catch(() => []))[0] : null;
       if (c && c.phone) entry.phone = c.phone;
     }

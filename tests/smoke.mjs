@@ -87,10 +87,10 @@ try {
     };
     const ids = await page.evaluate(async () => {
       if (typeof _sb === 'undefined' || !_sb) return [];
-      const { data } = await _sb.from('directory_entries').select('id, organization_name, website_url, email, address')
+      const { data } = await _sb.from('directory_entries').select('id, organization_name, website_url, address')
         .eq('status', 'approved').order('updated_at', { ascending: false }).limit(1000);
       const by = f => [...(data || [])].sort((a, b) => (b[f] || '').length - (a[f] || '').length)[0]?.id;
-      return [...new Set(['organization_name', 'website_url', 'email', 'address'].map(by).filter(Boolean))];
+      return [...new Set(['organization_name', 'website_url', 'address'].map(by).filter(Boolean))];
     });
     await page.evaluate(() => showCategory('waldorf & education'));
     await page.waitForTimeout(1500);

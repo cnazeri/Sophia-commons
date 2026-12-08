@@ -54,7 +54,11 @@ export default async (request) => {
   });
 };
 
+// Rate limit (owner, 2026-12-07: harder to scrape): one address can load 120 of these pages a minute. Search engines
+// and AI crawlers stay well below that (Google crawls a site this size at about one page a second at most), so they
+// are never blocked; a scraper copying all 4,800 listings is slowed to over 40 minutes and answered with 429.
 export const config = {
   path: ['/', '/listing/*', '/category/*', '/country/*', '/region/*', '/directory', '/browse', '/events', '/event/*'],
   cache: 'manual',
+  rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };

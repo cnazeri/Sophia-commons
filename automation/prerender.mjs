@@ -28,7 +28,7 @@ async function rest(pathAndQuery, init = {}) {
 async function allDirectory() {
   const rows = [];
   for (let from = 0; from < 20000; from += 1000) {
-    const page = await rest(`/rest/v1/directory_entries?select=${DATA_SELECT}&status=eq.approved&order=organization_name.asc`, { headers: { Range: `${from}-${from + 999}` } });
+    const page = await rest(`/rest/v1/directory_entries?select=${DATA_SELECT}&status=eq.approved&category=neq.reference&order=organization_name.asc`, { headers: { Range: `${from}-${from + 999}` } });
     rows.push(...page);
     if (page.length < 1000) break;
   }
