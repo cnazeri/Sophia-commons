@@ -89,6 +89,15 @@ export function eventDescription(e: EventRow) {
   return getLang() === 'en' && e.description_en ? e.description_en : e.description || '';
 }
 
+// "Translated from German (Switzerland). Original title: ..." under a translated event (owner, 2026-12-07)
+const LANG_NAMES: Record<string, string> = { de: 'German', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese',
+  nl: 'Dutch', no: 'Norwegian', da: 'Danish', sv: 'Swedish', ru: 'Russian', hu: 'Hungarian', fi: 'Finnish', pl: 'Polish', cs: 'Czech' };
+export function translatedNote(e: EventRow, template: string): string {
+  if (getLang() !== 'en' || !e.lang || e.lang === 'en' || !e.title_en) return '';
+  const lang = (LANG_NAMES[e.lang] || e.lang.toUpperCase()) + (e.country ? ' (' + e.country + ')' : '');
+  return template.replace('{lang}', lang) + ' ' + e.title;
+}
+
 export function isOnline(e: EventRow) { return !!e.is_online; }
 
 export function eventPlace(e: EventRow): string {

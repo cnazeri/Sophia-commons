@@ -390,7 +390,7 @@ function renderEventDetail(ev) {
   if (endStr && endStr !== dateStr) meta += '<span>to ' + esc(endStr) + '</span>';
   meta += '<span>&#128336; ' + esc(timeStr) + '</span>';
   if (mode === 'online') meta += '<span>&#127760; ' + esc(t('event_detail.online', 'Online')) + '</span>';
-  else if (ev.city) meta += '<span>&#128205; ' + esc(ev.city) + (ev.country ? ', ' + esc(ev.country) : '') + (mode === 'both' ? ' + ' + esc(t('event_detail.online', 'Online')) : '') + '</span>';
+  else if (ev.city || ev.country) meta += '<span>&#128205; ' + esc([ev.city, ev.country].filter(Boolean).join(', ')) + (mode === 'both' ? ' + ' + esc(t('event_detail.online', 'Online')) : '') + '</span>';
   if (ev.organizer_name) meta += '<span>&#127915; ' + esc(ev.organizer_name) + '</span>';
 
   // Zoom meetings: show the meeting ID and passcode plainly (owner, 2026-10-29)
@@ -430,7 +430,7 @@ function renderEventDetail(ev) {
     + img
     + badges
     + '<h1>' + esc(showEn ? ev.title_en : ev.title) + '</h1>'
-    + (showEn ? '<p class="ev-translated">' + esc(t('event_detail.translated_from', 'Translated from {lang}. Original title:').replace('{lang}', langName)) + ' <span lang="' + esc(ev.lang) + '">' + esc(ev.title) + '</span></p>' : '')
+    + (showEn ? '<p class="ev-translated">' + esc(t('event_detail.translated_from', 'Translated from {lang}. Original title:').replace('{lang}', langName + (ev.country ? ' (' + ev.country + ')' : ''))) + ' <span lang="' + esc(ev.lang) + '">' + esc(ev.title) + '</span></p>' : '')
     + '<div class="detail-meta">' + meta + '</div>'
     + '</div>'
     + '<div id="ev-next"></div>'

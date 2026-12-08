@@ -53,6 +53,8 @@ ARTICLE TEXT (from the page, may be cut short or missing):
 
 The story may be in any language (the site is international). Give its language as a two-letter code, and
 write "headline": the headline in natural English (the original headline when it is already English).
+Give "country": the country the story comes from, in English (for example Germany, Austria, Brazil), from the place
+named in the story or else the publisher's country; empty if you cannot tell.
 
 Also write a summary in English, in your own words, using only facts in the article text or headline: 2 or 3 short paragraphs,
 90 to 170 words in all, separated by a blank line, with the who, what, where and when and any names, numbers and
@@ -67,9 +69,9 @@ SCHEMA = {
         'reason': {'type': 'string', 'enum': REASONS},
         'note': {'type': 'string', 'description': 'One short sentence explaining the decision.'},
         'summary': {'type': 'string'},
-        'lang': {'type': 'string'}, 'headline': {'type': 'string'},
+        'lang': {'type': 'string'}, 'headline': {'type': 'string'}, 'country': {'type': 'string'},
     },
-    'required': ['publish', 'reason', 'note', 'summary', 'lang', 'headline'],
+    'required': ['publish', 'reason', 'note', 'summary', 'lang', 'headline', 'country'],
 }
 
 
@@ -179,6 +181,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true', help='decide and print, change nothing')
     ap.add_argument('--status', default='pending', help='which stories to review (testing: --status published --dry-run)')
+    ap.add_argument('--keep-pending', action='store_true', help='translate and summarize, but leave every story pending for the admin')
     args = ap.parse_args()
     url, skey, akey = os.environ.get('SUPABASE_URL'), os.environ.get('SUPABASE_SERVICE_ROLE_KEY'), os.environ.get('ANTHROPIC_API_KEY')
     if not (url and skey and akey):
@@ -204,7 +207,15 @@ def main():
         # only when re-checking published stories is the story's own title in the list
         twin = next((p for p in published if (p == n['title'] and args.status == 'pending')
                      or (p != n['title'] and same_story(n['title'], p))), None)
-        if when and when < cutoff:
+        # the same story filed before under the publisher's link: its title was translated, so the roundup's
+        # title check missed it and it came back every week (2026-12-07)
+        seen = None
+        if art['url'].startswith('http') and 'news.google.com' not in art['url']:
+            seen = next(iter(requests.get(rest, headers=H, timeout=20, params={
+                'select': 'title', 'source_url': 'eq.' + art['url'], 'id': 'neq.' + n['id']}).json()), None)
+        if seen:
+            verdict = {'publish': False, 'reason': 'duplicate', 'note': 'Already filed as: %s' % seen['title'], 'summary': ''}
+        elif when and when < cutoff:
             verdict = {'publish': False, 'reason': 'too-old', 'note': 'The article page is dated %s.' % when.date(), 'summary': ''}
         elif twin:
             verdict = {'publish': False, 'reason': 'duplicate', 'note': 'Same story as: %s' % twin, 'summary': ''}
@@ -213,9 +224,9 @@ def main():
                 published='\n'.join('- ' + t for t in published[-60:] if t != n['title']) or '(none)', title=n['title'],
                 publisher=n.get('source_name') or '', url=art['url'], text=art['text'] or '(the page could not be read)'))
         status = 'published' if verdict['publish'] else 'rejected'
-        patch['status'] = status
+        patch['status'] = 'pending' if args.keep_pending else status
         patch['tags'] = tags + ['review:' + ('published' if verdict['publish'] else verdict['reason'])]
-        if verdict['publish']:
+        if verdict['publish'] or (args.keep_pending and verdict.get('summary')):
             published.append(n['title'])
             if when:
                 patch['published_at'] = when.isoformat()
@@ -226,8 +237,10 @@ def main():
                 lang = (verdict.get('lang') or 'en').lower()[:2]
                 if lang != 'en' and verdict.get('headline'):
                     # an international story: English headline and summary, original language named (2026-12-03)
+                    # and its country (owner, 2026-12-07)
                     patch['title'] = tidy(verdict['headline'], 200)
-                    paras.append('Translated from %s.' % LANG_NAME.get(lang, lang.upper()))
+                    where = tidy(verdict.get('country') or '', 60)
+                    paras.append('Translated from %s.%s' % (LANG_NAME.get(lang, lang.upper()), ' Original story from %s.' % where if where else ''))
                     patch['tags'] = [t for t in patch['tags'] if not re.fullmatch(r'[a-z]{2}', t)] + [lang, 'translated']
                 patch['excerpt'] = tidy(paras[0], 280)
                 patch['body'] = '\n\n'.join(paras)

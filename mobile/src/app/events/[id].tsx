@@ -16,7 +16,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { addToCalendar } from '@/lib/calendar';
 import { cancelReminder, remindEvent } from '@/lib/reminders';
 import { toggleEvent, useSaved } from '@/lib/saved';
-import { type EventRow, eventDescription, eventPlace, eventTitle, fetchEvent, sizedImage } from '@/lib/events';
+import { type EventRow, eventDescription, eventPlace, eventTitle, fetchEvent, sizedImage, translatedNote } from '@/lib/events';
 import { useAuth } from '@/lib/auth';
 import { localDate, localTime, t } from '@/lib/i18n';
 import { reportItem } from '@/lib/report';
@@ -104,6 +104,11 @@ export default function EventDetail() {
         <Card>
           <Text style={[styles.h, { color: c.text, fontFamily: headingFont(t('event_detail.about', 'About this event')) }]}>{t('event_detail.about', 'About this event')}</Text>
           <Body selectable>{eventDescription(e)}</Body>
+          {translatedNote(e, t('event_detail.translated_from', 'Translated from {lang}. Original title:')) ? (
+            <Text selectable style={[styles.reportText, { color: c.textMuted, marginTop: Spacing.sm }]}>
+              {translatedNote(e, t('event_detail.translated_from', 'Translated from {lang}. Original title:'))}
+            </Text>
+          ) : null}
         </Card>
       ) : null}
 

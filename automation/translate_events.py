@@ -54,6 +54,21 @@ def ask_claude(key, batch):
     raise RuntimeError('Claude API busy, gave up')
 
 
+# country names in English on every event page (owner, 2026-12-07); sources send them in their own language
+COUNTRY_EN = {'Deutschland': 'Germany', 'DE': 'Germany', 'Italia': 'Italy', 'CH': 'Switzerland', 'Schweiz': 'Switzerland',
+              'Suisse': 'Switzerland', 'Svizzera': 'Switzerland', 'Danmark': 'Denmark', 'België': 'Belgium', 'Belgique': 'Belgium',
+              'Norge': 'Norway', 'Österreich': 'Austria', 'Sverige': 'Sweden', 'Nederland': 'Netherlands', 'España': 'Spain',
+              'Magyarország': 'Hungary', 'Brasil': 'Brazil', 'México': 'Mexico', 'United States': 'USA', 'US': 'USA',
+              'United Kingdom': 'UK', 'England': 'UK'}
+
+
+def english_countries(url, head):
+    for local, english in COUNTRY_EN.items():
+        if not DRY:
+            requests.patch(f'{url}/rest/v1/events', headers=head, params={'country': f'eq.{local}'},
+                           json={'country': english}, timeout=60).raise_for_status()
+
+
 def main():
     url, service = env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SERVICE_KEY')
     key = env('ANTHROPIC_API_KEY')
@@ -83,6 +98,7 @@ def main():
             if not DRY:
                 requests.patch(f"{url}/rest/v1/events", headers=head, params={'id': f"eq.{out['id']}"}, json=row, timeout=60).raise_for_status()
     print(f'translated {translated}')
+    english_countries(url, head)
 
 
 if __name__ == '__main__':
