@@ -1,5 +1,7 @@
-name: X posts from the Instagram Reels (Sun, Tue, Thu, Sat)
+name: X posts from the Instagram Reels (backup; the main post follows each evening Reel)
 
+# Owner, 2026-12-07: a Reel and an X post every day. The evening Instagram run posts the day's Reel to X right after
+# it goes out (instagram.yml); this morning run only catches a day the evening post missed.
 # Owner, 2026-12-03: "a tweet every other day, 4 per week, based on the Instagram Reels". This replaces the
 # Monday events and Friday newsletter X posts (rule of 2026-11-20); those Reels are picked up here like any other.
 # Each run takes the newest Instagram Reel from the last 4 days that has not been on X yet, writes a short post
@@ -8,7 +10,7 @@ name: X posts from the Instagram Reels (Sun, Tue, Thu, Sat)
 
 on:
   schedule:
-    - cron: "7 17,20,23 * * 0,2,4,6"   # Sun, Tue, Thu, Sat 9:07 am Pacific, backups noon and 3 pm (GitHub often starts late or skips)
+    - cron: "7 17 * * *"   # every day 9:07 am Pacific: a backup that posts the newest Reel only if no X post went out in 20 hours
   workflow_dispatch:
 
 permissions:

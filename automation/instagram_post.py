@@ -493,7 +493,7 @@ def main():
     ap.add_argument('--festival', action='store_true', help='a festival 1 to 3 days ahead (preview: the next one)')
     ap.add_argument('--new', action='store_true', help="the week's new directory listings")
     ap.add_argument('--daily', action='store_true', help='a Reel only if none went out today (Pacific time)')
-    ap.add_argument('--as', dest='as_kind', choices=['spotlight', 'weekend', 'exercise'], help='daily: which kind (preview)')
+    ap.add_argument('--as', dest='as_kind', choices=['farms', 'resources', 'schools', 'medicine', 'launches', 'spotlight', 'weekend', 'exercise'], help='daily: which kind (preview)')
     a = ap.parse_args()
     load_env()
     if a.newsletter:

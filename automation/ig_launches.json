@@ -1,0 +1,35 @@
+{
+  "_about": "Sunday Reels: launches and new products (owner, 2026-12-07). Each Sunday posts the first entry with ready true that has not been posted yet (by id). Add new ones at the top; set ready to true only once the thing is live. Plain keyboard characters only.",
+  "launches": [
+    {
+      "id": "app-1-0",
+      "ready": false,
+      "head": "Now in the App Store and Google Play",
+      "title": "The Sophia Commons app",
+      "lines": ["The whole directory, the events calendar and Rudolf Steiner's works in your pocket.", "Find schools, farms, clinics and gatherings near you, save them and add events to your calendar."],
+      "image": "mobile/store/screenshots/ios/1-home-1290x2796.png",
+      "link": "sophiacommons.org/app",
+      "tags": ["#Anthroposophy", "#WaldorfEducation", "#Biodynamic"]
+    },
+    {
+      "id": "steiner-library",
+      "ready": true,
+      "head": "New on Sophia Commons",
+      "title": "The Steiner Library",
+      "lines": ["Search 6,800 of Rudolf Steiner's lectures by word, topic, year, GA volume or day.", "Each one links to the full text on the Rudolf Steiner Archive, with his books and free audio recordings."],
+      "image": null,
+      "link": "sophiacommons.org/library",
+      "tags": ["#RudolfSteiner", "#Anthroposophy", "#SpiritualScience"]
+    },
+    {
+      "id": "remedies",
+      "ready": true,
+      "head": "New on Sophia Commons",
+      "title": "Anthroposophic remedies",
+      "lines": ["Search 149 remedies from Weleda and WALA by name, maker or form.", "Pack sizes, the countries they are sold in and links to the makers' own pages. Names and forms only, no medical advice."],
+      "image": null,
+      "link": "sophiacommons.org/remedies",
+      "tags": ["#AnthroposophicMedicine", "#Weleda", "#Anthroposophy"]
+    }
+  ]
+}

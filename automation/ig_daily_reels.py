@@ -1,14 +1,18 @@
 """
 At least one Instagram Reel every day (owner, 2026-11-25). Runs every evening (Pacific time); if no Reel went out
-that day (Monday events, Wednesday new listings, Friday newsletter or a festival), it posts one of these, with
-music and the usual end card:
+that day (Monday events, Friday newsletter or a festival), it posts one of these, with music and the usual end card.
+Weekly plan (owner, 2026-12-07):
 
-  Tuesday   Listing spotlight: one directory listing with its picture and description, never the same one twice.
-  Thursday  This weekend: Friday to Sunday gatherings, leaving out pictures already in Monday's Reel.
+  Tuesday    Two biodynamic or Demeter farms from the directory, picture and description, never repeated.
+  Wednesday  Three online resources from the Resources page (index.html), never repeated until all are shown.
+  Thursday   Two Waldorf schools from the directory, picture and description, never repeated.
+  Saturday   Two anthroposophic medicine practices or clinics from the directory, never repeated.
+  Sunday     A launch or new product from automation/ig_launches.json (the next ready one not yet posted).
   Any other day, and whenever the above has nothing to show: that day's exercise from Rudolf Steiner's
             "For the days of the week" (GA 245), in Sophia Commons' own English (mobile/src/data/day-exercises.json).
+  Still available by hand: --as spotlight (one listing), --as weekend (this weekend's gatherings).
 
-  python3 automation/instagram_post.py preview --daily [--as spotlight|weekend|exercise]   # builds it; posts nothing
+  python3 automation/instagram_post.py preview --daily [--as farms|resources|schools|medicine|launches|spotlight|weekend|exercise]   # builds it; posts nothing
   python3 automation/instagram_post.py post --daily                                       # posts once, only if needed
 """
 import json
@@ -142,18 +146,33 @@ def spotlighted():
     """Listing ids already in a spotlight (kept in the post titles)."""
     url, hd = supabase()
     rows = requests.get(url + '/rest/v1/instagram_posts', headers=hd, timeout=30, params={
-        'select': 'title', 'id': 'like.daily-*', 'title': 'like.Listing spotlight*'}).json()
+        'select': 'title', 'id': 'like.daily-*',
+        'or': '(title.like.Listing spotlight*,title.like.Farm spotlight*,title.like.School spotlight*,title.like.Medicine spotlight*)'}).json()
     return {m for r in (rows if isinstance(rows, list) else []) for m in re.findall(r'\[([0-9a-f-]{36})\]', r['title'] or '')}
 
 
-def pick_listing():
-    """A verified listing with a real picture (not a logo) and a description, never shown before."""
+def readable(r):
+    """The Reel font has plain Latin letters only (accents and Cyrillic show as boxes, 2026-12-07), and the
+    cards should read in English: plain-letter name, place and description with everyday English words."""
+    text = ' '.join(str(r.get(k) or '') for k in ('organization_name', 'location', 'country', 'description'))
+    return text.isascii() and len(re.findall(r'\b(the|and|of|for|with|our|is)\b', ' ' + text.lower())) >= 3
+
+
+def short_name(name):
+    """Drop a bracketed second name so the title fits: 'School X (Shkola X)' -> 'School X'."""
+    return re.sub(r'\s*\(.*$', '', name).strip() or name
+
+
+def pick_listing(category=None, count=1):
+    """Verified listings first, with a real picture (not a logo) and a description, never shown before.
+    count > 1 returns a list (Tuesday's farms); count 1 returns one listing or None."""
     url, hd = supabase()
     used = spotlighted()
+    found = []
     for verified in ('true', None):
         params = {'select': 'id,organization_name,location,country,category,photo_url,description,website_url',
                   'status': 'eq.approved', 'photo_url': 'not.is.null', 'description': 'not.is.null',
-                  'category': 'neq.online',   # a real place: schools, farms, clinics, communities
+                  'category': ('eq.' + category) if category else 'neq.online',   # a real place
                   'order': 'id', 'limit': '300'}
         if verified:
             params['is_verified'] = 'is.true'
@@ -162,8 +181,11 @@ def pick_listing():
             sys.exit(f'Could not read directory_entries: {rows}')
         for r in rows:
             desc = clean(r.get('description') or '')
-            if r['id'] not in used and not r['photo_url'].endswith('#contain') and len(desc.split()) >= 15:
-                return r
+            if r['id'] not in used and r['id'] not in {f['id'] for f in found} \
+                    and not r['photo_url'].endswith('#contain') and len(desc.split()) >= 15 and readable(r):
+                found.append(r)
+                if len(found) == count:
+                    return found if count > 1 else r
     return None
 
 
@@ -213,6 +235,155 @@ def spotlight_reel(day):
     return row, frames[:MAX_SLIDES], caption
 
 
+# ---------- Tuesday farms, Thursday Waldorf schools: two listings from the directory (owner, 2026-12-07) ----------
+
+PAIR_WORDS = 40   # description words on each listing's card
+PAIRS = {
+    'farms': {'category': 'biodynamic', 'label': 'Biodynamic farm', 'title': 'Farm spotlight',
+              'intro': 'Two biodynamic farms from the directory this Tuesday.',
+              'outro': 'Hundreds of biodynamic and Demeter farms are in the free directory at {site}. Is yours listed?',
+              'tags': ('#Biodynamic', '#Demeter', '#RudolfSteiner')},
+    'medicine': {'category': 'medicine', 'label': 'Anthroposophic medicine', 'title': 'Medicine spotlight',
+                 'intro': 'Two places for anthroposophic medicine from the directory this Saturday.',
+                 'outro': 'Doctors, clinics, therapists and pharmacies are in the free directory at {site}. Is yours listed?',
+                 'tags': ('#AnthroposophicMedicine', '#IntegrativeMedicine', '#RudolfSteiner')},
+    'schools': {'category': 'waldorf', 'label': 'Waldorf school', 'title': 'School spotlight',
+                'intro': 'Two Waldorf schools from the directory this Thursday.',
+                'outro': 'Thousands of Waldorf schools and kindergartens are in the free directory at {site}. Is yours listed?',
+                'tags': ('#WaldorfEducation', '#SteinerSchool', '#RudolfSteiner')},
+}
+
+
+def pair_title(r, label, n):
+    name, place = short_name(clean(r['organization_name'])), clean(r.get('location') or r.get('country') or '')
+    out = Image.new('RGB', (W, H), BG)
+    draw = ImageDraw.Draw(out)
+    centered(draw, 560, f'{label} {n} of 2', anthro(56), SOFT)
+    lines = wrap(draw, name, anthro(92, True), W - 150)[:3]
+    for i, line in enumerate(lines):
+        centered(draw, 690 + i * 112, line, anthro(92, True), INK)
+    if place:
+        centered(draw, 690 + len(lines) * 112 + 40, place[:46], anthro(54), GOLD)
+    return jpeg(out)
+
+
+def pair_reel(kind):
+    cfg = PAIRS[kind]
+    picked = pick_listing(cfg['category'], 2)
+    if not picked:
+        return None
+    frames, parts = [], []
+    for n, r in enumerate(picked, 1):
+        try:
+            photo = listing_frame({**r, 'organization_name': short_name(clean(r['organization_name']))})
+        except Exception as err:
+            print(f'picture unreadable ({err}); trying the exercise instead')
+            return None
+        name = short_name(clean(r['organization_name']))
+        desc = clean(r['description'])
+        words = desc.split()
+        shown = ' '.join(words[:PAIR_WORDS]) + ('...' if len(words) > PAIR_WORDS else '')
+        card = text_card(card_lines(shown), head=name if len(name) <= 30 else 'About them')
+        frames += [pair_title(r, cfg['label'], n), photo, photo, card]
+        place = clean(r.get('location') or r.get('country') or '')
+        body = desc if len(desc) <= 400 else desc[:380].rsplit(' ', 1)[0] + '...'
+        parts.append('\n'.join(filter(None, [f'{n}. {name}' + (f', {place}' if place else ''), body,
+                                             f"sophiacommons.org/listing/{r['id']}"])))
+    caption = '\n\n'.join([cfg['intro'], *parts, cfg['outro'].format(site=SITE_HOST), tags(*cfg['tags'])])
+    names = ' and '.join(f"{clean(r['organization_name'])} [{r['id']}]" for r in picked)
+    return {'kind': 'other', 'title': f"{cfg['title']}: {names}"}, frames[:MAX_SLIDES], caption
+
+
+def farms_reel(day):
+    return pair_reel('farms')
+
+
+def schools_reel(day):
+    return pair_reel('schools')
+
+
+def medicine_reel(day):
+    return pair_reel('medicine')
+
+
+# ---------- Sunday: launches and new products, from automation/ig_launches.json (owner, 2026-12-07) ----------
+
+LAUNCHES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ig_launches.json')
+
+
+def image_frame(path):
+    """A picture from the repository (an app screenshot) fitted onto the ivory card."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    img = Image.open(os.path.join(root, path)).convert('RGB')
+    img.thumbnail((W - 160, H - 360))
+    out = Image.new('RGB', (W, H), BG)
+    out.paste(img, ((W - img.width) // 2, (H - img.height) // 2))
+    return jpeg(out)
+
+
+def launches_reel(day):
+    url, hd = supabase()
+    done = {r['title'].split('[')[-1].rstrip(']') for r in requests.get(url + '/rest/v1/instagram_posts', headers=hd, timeout=30,
+            params={'select': 'title', 'id': 'like.daily-*', 'title': 'like.Launch:*'}).json() if '[' in (r.get('title') or '')}
+    item = next((x for x in json.load(open(LAUNCHES, encoding='utf-8'))['launches'] if x.get('ready') and x['id'] not in done), None)
+    if not item:
+        return None
+    title = text_card(wrap(ImageDraw.Draw(Image.new('RGB', (W, H))), item['title'], anthro(60), W - 200)[:3],
+                      head=item['head'], foot=item['link'])
+    frames = [title, title]
+    if item.get('image'):
+        pic = image_frame(item['image'])
+        frames += [pic, pic]
+    for line in item['lines']:
+        card = text_card(card_lines(line), head=item['title'] if len(item['title']) <= 30 else None, foot=item['link'])
+        frames += [card, card]
+    caption = '\n\n'.join([f"{item['head']}: {item['title']}", *item['lines'], item['link'], tags(*item.get('tags', []))])
+    return {'kind': 'other', 'title': f"Launch: {item['title']} [{item['id']}]"}, frames[:MAX_SLIDES], caption
+
+
+# ---------- Wednesday: three online resources from the Resources page (owner, 2026-12-07) ----------
+
+INDEX_HTML = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html')
+RES_ROW = re.compile(r'<div class="lrow res-row"><a class="ltitle" href="([^"]+)"[^>]*>(.*?)</a>'
+                     r'<span class="res-desc"[^>]*>(.*?)</span>', re.S)
+
+
+def resources_shown():
+    """Links already in a resources Reel (kept in the post titles)."""
+    url, hd = supabase()
+    rows = requests.get(url + '/rest/v1/instagram_posts', headers=hd, timeout=30, params={
+        'select': 'title', 'id': 'like.daily-*', 'title': 'like.Online resources*'}).json()
+    return {m for r in (rows if isinstance(rows, list) else []) for m in re.findall(r'\[(\S+?)\]', r['title'] or '')}
+
+
+def resources_reel(day):
+    from html import unescape
+    used = resources_shown()
+    rows = [(href if href.startswith('http') else 'https://' + SITE_HOST + href, clean(unescape(re.sub('<[^>]+>', '', t))),
+             clean(unescape(re.sub('<[^>]+>', '', d)))) for href, t, d in RES_ROW.findall(open(INDEX_HTML, encoding='utf-8').read())]
+    fresh = [r for r in rows if r[0] not in used and len(r[2].split()) >= 8]
+    if len(fresh) < 3:
+        used, fresh = set(), [r for r in rows if len(r[2].split()) >= 8]   # every resource shown once: start over
+    picked = fresh[:3]
+    if len(picked) < 3:
+        return None
+    title = text_card(['Three places', 'to read and learn', 'online'], head='Online resources',
+                      foot='From the Resources page at ' + SITE_HOST)
+    frames, parts = [title, title], []
+    for n, (link, name, desc) in enumerate(picked, 1):
+        words = desc.split()
+        shown = ' '.join(words[:PAIR_WORDS]) + ('...' if len(words) > PAIR_WORDS else '')
+        host = re.sub(r'^https?://(www\.)?', '', link).split('/')[0]
+        card = text_card(card_lines(shown), head=name if len(name) <= 30 else f'Resource {n}', foot=host)
+        frames += [card, card]
+        parts.append(f'{n}. {name}\n{desc}\n{link}')
+    caption = '\n\n'.join(['Three online resources for anthroposophical study and practice.', *parts,
+                             f'More than 140 more on the Resources page at {SITE_HOST}.',
+                             tags('#Anthroposophy', '#RudolfSteiner')])
+    names = ' and '.join(f'{name} [{link}]' for link, name, _ in picked)
+    return {'kind': 'other', 'title': f'Online resources: {names}'}, frames[:MAX_SLIDES], caption
+
+
 # ---------- this weekend ----------
 
 def weekend_reel(day):
@@ -260,8 +431,9 @@ def weekend_reel(day):
 
 # ---------- the daily run ----------
 
-PLAN = {1: 'spotlight', 3: 'weekend'}   # Python weekday numbers: Tuesday, Thursday; every other day the exercise
-MAKERS = {'spotlight': spotlight_reel, 'weekend': weekend_reel, 'exercise': exercise_reel}
+PLAN = {1: 'farms', 2: 'resources', 3: 'schools', 5: 'medicine', 6: 'launches'}   # Python weekday numbers, Tue to Sun
+#   (owner, 2026-12-07); Monday events and Friday newsletter come from instagram.yml; any gap: the exercise
+MAKERS = {'medicine': medicine_reel, 'launches': launches_reel, 'farms': farms_reel, 'schools': schools_reel, 'resources': resources_reel, 'spotlight': spotlight_reel, 'weekend': weekend_reel, 'exercise': exercise_reel}
 
 
 def run_daily(cmd, force=None):

@@ -14,6 +14,7 @@ the exact text ("post it").
   python3 automation/x_post.py events --text "..."   # replace the sentences
   python3 automation/x_post.py reel                  # X post from the newest Instagram Reel not yet on X
   python3 automation/x_post.py reel --if-new --post-now   # scheduled run: Sun/Tue/Thu/Sat (owner, 2026-12-03)
+  python3 automation/x_post.py reel --events --post-now   # Monday: the events Reel's lineup, after it posts (2026-12-07)
   python3 automation/x_post.py show                  # print the current draft and its length
   python3 automation/x_post.py post --approved       # post via Composio, then fill the home page X card
                                                      # (X_LATEST_POST in sophia_commons_v9.js; deploy after)
@@ -416,7 +417,7 @@ def reel_sentences(reel):
 def cmd_reel(a):
     url, H = supabase()
     now = datetime.now(timezone.utc)
-    if a.if_new and not a.newsletter:
+    if a.if_new and not (a.newsletter or a.events):
         # One Reel post per scheduled day: the backup runs that day find it and stop
         recent = requests.get(url + '/rest/v1/x_posts', headers=H, timeout=30, params={
             'select': 'id,status', 'id': 'like.reel-*', 'drafted_at': 'gte.' + (now - timedelta(hours=20)).isoformat()}).json()
@@ -436,6 +437,9 @@ def cmd_reel(a):
     if a.newsletter:
         # Owner, 2026-12-05: every newsletter gets its X post the day it goes out, on top of the 4 a week
         fresh = [r for r in fresh if r.get('kind') == 'newsletter']
+    if a.events:
+        # Owner, 2026-12-07: Monday's events Reel goes to X the same morning, the same lineup, on top of the 4 a week
+        fresh = [r for r in fresh if r.get('kind') == 'events' and r.get('posted_at', '')[:10] >= (now - timedelta(days=1)).date().isoformat()]
     reel = next((r for r in fresh if r.get('kind') in ('newsletter', 'events')), None) or (fresh[0] if fresh else None)
     if not reel:
         print(f'No Instagram Reel from the last {REEL_DAYS} days that is not on X yet; nothing posted.'); return
@@ -477,6 +481,7 @@ def main():
     p.add_argument('--if-new', action='store_true', help='scheduled run: skip if a Reel post was already made today')
     p.add_argument('--post-now', action='store_true', help='post right after drafting (owner rule 2026-12-03)')
     p.add_argument('--newsletter', action='store_true', help="only this week's newsletter Reel, on the day it goes out")
+    p.add_argument('--events', action='store_true', help="only Monday's events Reel, the day it goes out")
     sub.add_parser('show')
     p = sub.add_parser('post'); p.add_argument('--id'); p.add_argument('--approved', action='store_true')
     a = ap.parse_args()
