@@ -1,4 +1,4 @@
-name: "Instagram Reels (at least one a day: Monday events, Wednesday new listings, Friday newsletter, festivals, daily fill-in)"
+name: "Instagram Reels (one a day: Mon events, Tue farms, Wed resources, Thu Waldorf, Fri newsletter, Sat medicine, Sun launches, festivals)"
 
 # Owner, 2026-11-23: every Monday a Reel of this week's event pictures, set to a track from automation/ig_music/,
 # goes to Instagram on its own, like the Monday X post. automation/instagram_post.py claims the week in instagram_posts first, so the backup runs
