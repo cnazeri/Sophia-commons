@@ -66,6 +66,6 @@ jobs:
       - name: At least one Reel today (posts only if nothing went out today, Pacific time)
         if: always() && steps.deps.outcome == 'success' && github.event.schedule == '47 1,3 * * *'
         run: python3 automation/instagram_post.py post --daily
-      - name: The day's Reel on X too (owner, 2026-12-07: a Reel and an X post every day; skips if today's X post went out)
+      - name: "The day's Reel on X too (owner, 2026-12-07: a Reel and an X post every day; skips if today's X post went out)"
         if: always() && steps.deps.outcome == 'success' && github.event.schedule == '47 1,3 * * *'
         run: python3 automation/x_post.py reel --if-new --post-now
