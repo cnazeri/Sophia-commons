@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════
 //  Sophia Commons - Post to X from the Admin dashboard (owner, 2026-11-20)
 //  POST /functions/v1/x-post
-//  Body: { id: "<x_posts id>" }   posts that draft's exact text to @SophiaCommons7, marks it posted
+//  Body: { id: "<x_posts id>" }   posts that draft's exact text to @AnthroWLD, marks it posted
 //     or { id, delete: true }     deletes it: a posted one is removed from X too; the row stays as 'deleted' so the
 //                                 Reel auto-poster never posts it again (owner, 2026-12-03)
 //     or { check: true }          no post: confirms the X keys work (reads the account name)
@@ -17,7 +17,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SITE = "https://sophiacommons.org";
-const HANDLE = "SophiaCommons7";
+const HANDLE = "AnthroWLD";
 const X_API = "https://api.x.com/2";
 
 const corsHeaders = {

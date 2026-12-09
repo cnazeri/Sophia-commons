@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.10",
+  "footer.version": "v1.141.0",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
   "footer.contact": "контакты",
@@ -1028,7 +1028,7 @@
   "catmeta.the_christian_community_name": "Христианская община",
   "events.join_zoom": "Подключиться в Zoom",
   "events.join_online": "Подключиться онлайн",
-  "about2.sponsor_p": "Sophia Commons поддерживается фондом Christ and Michael Foundation Trust, религиозной организацией по статусу 508(c)(1)(A).",
+  "about2.sponsor_p": "Sophia Commons поддерживается некоммерческой организацией по статусу 508(c)(1)(A).",
   "modal.newsletter_opt_in": "Присылайте мне еженедельную рассылку Sophia Commons. Отписаться можно в любом письме.",
   "home.news_heading": "Новости",
   "home.all_news_link": "все новости →",
@@ -1040,7 +1040,7 @@
   "social.reddit_offline": "Разговоры об антропософии, вопросы и совместное чтение на Reddit.",
   "social.reddit_visit": "Перейти в r/Anthroposophy",
   "home.x_heading": "Sophia Commons в X",
-  "home.x_follow": "подписаться на @SophiaCommons7 →",
+  "home.x_follow": "подписаться на @AnthroWLD →",
   "home.x_latest": "Последний пост",
   "home.all_pages_groups": "все страницы и группы",
   "home.featured_story": "Главная новость",
@@ -1766,5 +1766,8 @@
   "acc.delete_confirm": "Удалить аккаунт Sophia Commons навсегда? Это нельзя отменить.",
   "acc.deleting": "Удаление...",
   "acc.delete_error": "Не удалось удалить аккаунт. Напишите на hello@sophiacommons.org.",
-  "acc.deleted": "Ваш аккаунт удален."
+  "acc.deleted": "Ваш аккаунт удален.",
+  "dir_cat_labels.apitherapy": "Апитерапия (лечение пчёлами)",
+  "catmeta.apitherapy__bee_therapies__name": "Апитерапия (лечение пчёлами)",
+  "catmeta.apitherapy__bee_therapies__desc": "Врачи, натуропаты и центры, предлагающие лечение пчёлами: пчелиный яд, прополис, мёд и воздух улья. Пчелиный яд может вызвать тяжёлую аллергическую реакцию, поэтому сначала посоветуйтесь с врачом. Эти записи носят информационный характер и не являются медицинской консультацией."
 }

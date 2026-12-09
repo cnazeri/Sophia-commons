@@ -19,6 +19,7 @@ export const CATEGORIES = [
   ['societies-organizations', 'Societies & Organizations', ['societies'], 'Anthroposophical Society branches, national societies and membership organizations.'],
   ['groups-circles', 'Groups & Circles', ['societies'], 'Study groups, reading circles and local branch meetings in the anthroposophical tradition.'],
   ['esoteric-studies', 'Esoteric Studies', ['societies', 'online'], 'Study groups, courses and resources for the study of Rudolf Steiner\'s spiritual science.'],
+  ['apitherapy-bee-therapies', 'Apitherapy (Bee Therapies)', ['apitherapy'], 'Doctors, naturopaths and centers offering bee therapies: bee venom, propolis, honey and beehive air.'],
   ['science-technology', 'Science & Technology', ['science'], 'Goethean science, research and moral technology from an anthroposophical perspective.'],
   ['online-resources', 'Online Resources', ['online'], 'Websites, archives, publishers, podcasts and online courses for the anthroposophical community.'],
 ];

@@ -66,7 +66,7 @@ ${body}
     </td></tr>
     <!-- Every issue ends with the X handle (owner, 2026-11-19) -->
     <tr><td align="center" style="padding:12px 16px 0;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.ink}">
-      Follow us on X: ${footLink("https://x.com/SophiaCommons7", "@SophiaCommons7")}
+      Follow us on X: ${footLink("https://x.com/AnthroWLD", "@AnthroWLD")}
     </td></tr>
     <tr><td align="center" style="padding:14px 16px 8px;font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted}">
       ${footLink(`${SITE}/directory`, "Directory")} &nbsp;&middot;&nbsp; ${footLink(`${SITE}/events`, "Events")} &nbsp;&middot;&nbsp; ${footLink(`${SITE}/podcasts`, "Social media")}

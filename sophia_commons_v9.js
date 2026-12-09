@@ -1032,6 +1032,7 @@ const catMeta = {
   'science & technology':    { dirCat: 'science', desc: 'Goethean science, research and the question of a moral, human-centered technology, from an anthroposophical perspective.' },
   'online resources':        { dirCat: 'online',      desc: 'Websites, archives, podcasts, video channels, online courses, and digital tools for the anthroposophical community.' },
   'societies & organizations': { dirCat: 'societies', desc: 'National and international anthroposophical societies, branches, federations, and membership organizations.' },
+  'apitherapy (bee therapies)': { dirCat: 'apitherapy', desc: 'Doctors, naturopaths and centers offering bee therapies: bee venom, propolis, honey and beehive air. Bee venom can cause severe allergic reactions, so ask your doctor first. These listings are information, not medical advice.' },
   'eldercare':                 { dirCat: 'eldercare', desc: 'Anthroposophical senior living, nursing care, Camphill elder programs and support for the later years of life.' },
   'podcasts & media':          { dirCat: 'online', desc: 'Podcasts, video channels, archives and publications from the anthroposophical world.' },
   'social media':              { dirCat: 'social_media', desc: 'Facebook groups, YouTube channels, X/Twitter accounts, Instagram pages, Discord communities, and other social media for the anthroposophical movement.' }
@@ -1500,6 +1501,7 @@ var DIR_PH_ICONS = {
   societies: '<path d="M4 6.5c2.5-1 5.5-1 8 .5v12c-2.5-1.5-5.5-1.5-8-.5z"/><path d="M20 6.5c-2.5-1-5.5-1-8 .5v12c2.5-1.5 5.5-1.5 8-.5z"/>',
   online: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.5 2.5 3.5 5 3.5 8s-1 5.5-3.5 8c-2.5-2.5-3.5-5-3.5-8s1-5.5 3.5-8z"/>',
   eldercare: '<path d="M12 19s-7-4.3-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8c0 4.9-7 9.2-7 9.2z"/>',
+  apitherapy: '<path d="M12 3l6.5 3.75v7.5L12 18l-6.5-3.75v-7.5z"/><path d="M12 8.5v6M9 11.5h6"/>',
   science: '<path d="M10 4h4"/><path d="M11 4v6l-5 8.5c-.4.8.1 1.5 1 1.5h10c.9 0 1.4-.7 1-1.5L13 10V4"/><path d="M8.5 15h7"/>',
   social_media: '<path d="M5 6h14v9H10l-4 3v-3H5z"/>'
 };
@@ -1633,7 +1635,7 @@ function _applyCatFilter(q, more) {
 function _catLabel(slug) {
   var m = { waldorf: ['catmeta.waldorf_name', 'Waldorf & Education'], biodynamic: ['catmeta.biodynamic_name', 'Biodynamic Agriculture'],
     eurythmy: ['catmeta.arts_name', 'Arts & Eurythmy'], medicine: ['catmeta.medicine_name', 'Anthroposophic Medicine'],
-    camphill: ['catmeta.camphill_name', 'Camphill'], community: ['catmeta.camphill_name', 'Community'], eldercare: ['dir.cat_eldercare', 'Eldercare'],
+    camphill: ['catmeta.camphill_name', 'Camphill'], community: ['catmeta.camphill_name', 'Community'], eldercare: ['dir.cat_eldercare', 'Eldercare'], apitherapy: ['dir_cat_labels.apitherapy', 'Apitherapy (Bee Therapies)'],
     online: ['catmeta.online_name', 'Online Resources'], social_media: ['catmeta.social_media_name', 'Social Media'],
     societies: ['catmeta.societies_name', 'Societies & Branches'], christian_community: ['catmeta.the_christian_community_name', 'The Christian Community'],
     science: ['catmeta.science___technology_name', 'Science & Technology'], esoteric: ['catmeta.esoteric_name', 'Esoteric Studies'] };
@@ -3655,7 +3657,7 @@ const mapLocs = [
   {name:'SteinerBooks',cat:'societies',lat:42.19,lng:-73.36,city:'Great Barrington, MA'},
 ];
 // Colorblind-friendly palette (Okabe-Ito based) so neighbouring categories are easy to tell apart
-const catColors = {societies:'#0072B2',waldorf:'#D55E00',biodynamic:'#009E73',medicine:'#56B4E9',camphill:'#CC79A7',eurythmy:'#E69F00',cc:'#5B3A8C',eldercare:'#8C6D46',online:'#666666',science:'#3B6E8F',social_media:'#666666'};
+const catColors = {societies:'#0072B2',waldorf:'#D55E00',biodynamic:'#009E73',medicine:'#56B4E9',camphill:'#CC79A7',eurythmy:'#E69F00',cc:'#5B3A8C',eldercare:'#8C6D46',apitherapy:'#B8860B',online:'#666666',science:'#3B6E8F',social_media:'#666666'};
 var _clusterer = null;
 function _loadClusterer() {
   if (window.markerClusterer || document.getElementById('mc-lib')) return;
@@ -4509,6 +4511,7 @@ var DIR_CARDS = [
   ['Waldorf & Education', ['waldorf']],
   ['Biodynamic Agriculture', ['biodynamic']],
   ['Anthroposophic Medicine', ['medicine']],
+  ['Apitherapy (Bee Therapies)', ['apitherapy']],
   ['Arts & Eurythmy', ['eurythmy']],
   ['Community & Camphill', ['camphill', 'community']],
   ['The Christian Community', ['christian_community']],
@@ -4555,6 +4558,7 @@ async function loadDirectoryFromSupabase() {
       camphill: t('dir_cat_labels.camphill'),
       eurythmy: t('dir_cat_labels.eurythmy'),
       eldercare: t('dir_cat_labels.eldercare'),
+      apitherapy: t('dir_cat_labels.apitherapy', 'Apitherapy (Bee Therapies)'),
       community: t('dir_cat_labels.community'),
       christian_community: t('dir_cat_labels.christian_community', 'The Christian Community'),
       online: t('dir_cat_labels.online'),
@@ -6853,7 +6857,7 @@ function _categorySlug(label) {
   var map = {
     'waldorf & education': 'waldorf', 'biodynamic agriculture': 'biodynamic', 'esoteric studies': 'societies',
     'arts & eurythmy': 'eurythmy', 'anthroposophic medicine': 'medicine', 'community & camphill': 'camphill',
-    'eldercare': 'eldercare', 'online resources': 'online', 'social media': 'social_media',
+    'eldercare': 'eldercare', 'apitherapy (bee therapies)': 'apitherapy', 'apitherapy': 'apitherapy', 'online resources': 'online', 'social media': 'social_media',
     'groups & circles': 'community', 'christian community': 'christian_community', 'the christian community': 'christian_community',
     'groups & societies': 'societies', 'societies & branches': 'societies', 'podcasts & media': 'online', 'books & library': 'online'
   };   // fixed 2026-11-28: Christian Community went to 'community' and "Groups & societies" was stored as typed
@@ -10479,9 +10483,9 @@ async function toggleFeaturedJob(id, btn) {
 
 // ── Sophia Commons on X (owner, 2026-11-18) ──
 // The home card stays hidden while X_LATEST_POST is null. After each post, set it to
-// { url: 'https://x.com/SophiaCommons7/status/<id>', text: '<the post>', date: 'YYYY-MM-DD' }.
+// { url: 'https://x.com/AnthroWLD/status/<id>', text: '<the post>', date: 'YYYY-MM-DD' }.
 // No X embed script: it sets third-party cookies, so the card shows the text and a link instead.
-var X_HANDLE = 'SophiaCommons7';
+var X_HANDLE = 'AnthroWLD';
 var X_LATEST_POST = null;
 function renderHomeX(fromDb) {
   var block = document.getElementById('side-x-block'), el = document.getElementById('side-x');

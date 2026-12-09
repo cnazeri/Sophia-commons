@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "suscribirse",
   "footer.newsletter_success": "estas suscrito!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.140.10",
+  "footer.version": "v1.141.0",
   "footer.privacy": "privacidad",
   "footer.terms": "términos",
   "footer.contact": "contacto",
@@ -1028,7 +1028,7 @@
   "catmeta.the_christian_community_name": "La Comunidad de Cristianos",
   "events.join_zoom": "Unirse por Zoom",
   "events.join_online": "Unirse en línea",
-  "about2.sponsor_p": "Sophia Commons cuenta con el patrocinio del Christ and Michael Foundation Trust, una organización religiosa 508(c)(1)(A).",
+  "about2.sponsor_p": "Sophia Commons cuenta con el apoyo de una organización sin fines de lucro 508(c)(1)(A).",
   "modal.newsletter_opt_in": "Envíame el boletín semanal de Sophia Commons por correo. Puedes darte de baja desde cualquier envío.",
   "home.news_heading": "Noticias",
   "home.all_news_link": "todas las noticias →",
@@ -1040,7 +1040,7 @@
   "social.reddit_offline": "Conversaciones sobre antroposofía, preguntas y lecturas compartidas en Reddit.",
   "social.reddit_visit": "Ir a r/Anthroposophy",
   "home.x_heading": "Sophia Commons en X",
-  "home.x_follow": "seguir a @SophiaCommons7 →",
+  "home.x_follow": "seguir a @AnthroWLD →",
   "home.x_latest": "Publicación más reciente",
   "home.all_pages_groups": "todas las páginas y grupos",
   "home.featured_story": "Noticia destacada",
@@ -1766,5 +1766,8 @@
   "acc.delete_confirm": "¿Eliminar tu cuenta de Sophia Commons para siempre? No se puede deshacer.",
   "acc.deleting": "Eliminando...",
   "acc.delete_error": "No se pudo eliminar tu cuenta. Escribe a hello@sophiacommons.org.",
-  "acc.deleted": "Tu cuenta ha sido eliminada."
+  "acc.deleted": "Tu cuenta ha sido eliminada.",
+  "dir_cat_labels.apitherapy": "Apiterapia (terapias con abejas)",
+  "catmeta.apitherapy__bee_therapies__name": "Apiterapia (terapias con abejas)",
+  "catmeta.apitherapy__bee_therapies__desc": "Médicos, naturópatas y centros que ofrecen terapias con abejas: veneno de abeja, propóleo, miel y aire de colmena. El veneno de abeja puede causar reacciones alérgicas graves, así que consulte primero a su médico. Estos listados son información, no consejo médico."
 }

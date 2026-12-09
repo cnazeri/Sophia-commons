@@ -291,8 +291,8 @@ export function seasonHtml(s: Season): string {
 }
 
 // Follow us, at the bottom of every issue (owner, 2026-12-03)
-const INSTAGRAM = "https://www.instagram.com/sophiacommons7";
-const X_URL = "https://x.com/SophiaCommons7";
+const INSTAGRAM = "https://www.instagram.com/anthroposophy.world";
+const X_URL = "https://x.com/AnthroWLD";
 export function socialHtml(): string {
   return `<p style="margin:22px 0 0;text-align:center;font-size:14px;color:${INK2}">Follow Sophia Commons on `
     + `<a href="${INSTAGRAM}" ${LINK}>Instagram</a> and <a href="${X_URL}" ${LINK}>X</a> for a new Reel or post most days.</p>`;

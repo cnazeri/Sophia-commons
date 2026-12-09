@@ -113,8 +113,8 @@ function h2FollowCard() {
     return '<a class="h2-follow" href="' + url + '" target="_blank" rel="noopener">' + icon + '<span><b>' + name + '</b><span class="h2-small">' + handle + '</span></span></a>';
   };
   return '<section class="h2-card h2-side" aria-label="' + esc(t('home.social_heading', 'Follow Sophia Commons')) + '"><div class="h2-kick">' + esc(t('home.social_heading', 'Follow Sophia Commons')) + '</div>'
-    + row(ig, 'Instagram', '@sophiacommons7', 'https://www.instagram.com/sophiacommons7/')
-    + row(x, 'X', '@SophiaCommons7', 'https://x.com/SophiaCommons7') + '</section>';
+    + row(ig, 'Instagram', '@anthroposophy.world', 'https://www.instagram.com/anthroposophy.world/')
+    + row(x, 'X', '@AnthroWLD', 'https://x.com/AnthroWLD') + '</section>';
 }
 
 // ── The app (on standby): the band at the bottom of Home and the footer buttons stay hidden until a store link
