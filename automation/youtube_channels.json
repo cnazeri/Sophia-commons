@@ -2265,6 +2265,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "mountain-lauel-waldorf-school-new-paltz",
+      "name": "Mountain Lauel Waldorf School (New Paltz, NY)",
+      "url": "https://www.youtube.com/channel/UCSokEQsskdsKjSLZ2j46JWw",
+      "channel_id": "UCSokEQsskdsKjSLZ2j46JWw",
+      "language": null,
+      "category": "waldorf",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
