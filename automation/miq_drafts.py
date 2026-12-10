@@ -69,11 +69,11 @@ def allowed_urls():
 
 # ---------- schedule ----------
 
-def next_slots(now, taken):
-    """The next PER_WEEK free Tuesday/Friday slots after `now`, skipping times already planned."""
+def next_slots(now, taken, n=PER_WEEK):
+    """The next n free Tuesday/Friday slots after `now`, skipping times already planned."""
     local = now.astimezone(PACIFIC)
     out, day = [], 1
-    while len(out) < PER_WEEK and day < 60:
+    while len(out) < n and day < 400:
         d = (local + timedelta(days=day)).date()
         for wd, hour in SLOTS:
             if d.weekday() == wd:
@@ -81,7 +81,7 @@ def next_slots(now, taken):
                 if t.isoformat() not in taken:
                     out.append(t)
         day += 1
-    return out[:PER_WEEK]
+    return out[:n]
 
 
 # ---------- checks ----------
@@ -322,7 +322,7 @@ def run(dry, count):
     need = max(0, count - len(waiting))
     taken = {datetime.fromisoformat(r['planned_for']).astimezone(timezone.utc).isoformat()
              for r in existing if r.get('planned_for')}
-    slots = next_slots(now, taken)
+    slots = next_slots(now, taken, need)
     todo = [t for t in topics if t['pair'] not in done][:min(need, len(slots))]
     if not todo:
         print('Nothing new to write: the batch is full or topics.json has no unused topics.')
@@ -345,7 +345,8 @@ def run(dry, count):
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--dry-run', action='store_true', help='write pages to automation/miq/out/, change nothing')
-    p.add_argument('--count', type=int, default=PER_WEEK, help='articles waiting per week (default 2)')
+    p.add_argument('--count', type=int, default=PER_WEEK,
+                   help='how many planned articles should be waiting (default 2; 10 writes the whole queue)')
     a = p.parse_args()
     load_env()
     if not os.environ.get('ANTHROPIC_API_KEY'):

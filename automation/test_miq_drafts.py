@@ -84,6 +84,18 @@ def test_slots_are_next_tuesday_and_friday_at_six_pacific():
     assert c == b and d.astimezone(PACIFIC).strftime('%a %d') == 'Tue 22'
 
 
+def test_ten_slots_cover_five_weeks():
+    sat = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+    s = next_slots(sat, set(), 10)
+    days = [x.astimezone(PACIFIC).strftime('%a %b %d') for x in s]
+    assert len(s) == 10 and days[0] == 'Tue Dec 15' and days[-1] == 'Fri Jan 15', days
+
+
+def test_listing_links_are_allowed():
+    assert any(u.startswith('https://sophiacommons.org/listing/klinik-arlesheim') for u in ALLOWED)
+    assert 'https://www.helixor.de' in ALLOWED
+
+
 if __name__ == '__main__':
     import sys
     fails = 0
