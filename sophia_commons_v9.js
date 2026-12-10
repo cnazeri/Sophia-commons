@@ -9254,10 +9254,28 @@ function _digestNoteText(body) {
   if (!m) return '';
   var paras = (m[0].match(/<p[^>]*>[\s\S]*?<\/p>/g) || []).map(function (p) {
     var div = document.createElement('div');
-    div.innerHTML = p.replace(/<br\s*\/?>/gi, '\n');
+    div.innerHTML = _noteMarkup(p).replace(/<br\s*\/?>/gi, '\n');
     return div.textContent.trim();
   });
   return paras.filter(function (t) { return t && t !== 'Dear Friends,' && !/^Warmly,/.test(t) && t !== 'Cameron'; }).join('\n\n');
+}
+
+// The note's little markup (owner, 2026-12-10), same as weekly-digest/letter.ts: **bold** and
+// [words](https link). _noteMarkup turns stored HTML into it for the editor; _noteInline turns it back.
+function _noteMarkup(p) {
+  return String(p)
+    .replace(/<strong>([\s\S]*?)<\/strong>/gi, '**$1**')
+    .replace(/<a [^>]*href="(https:[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, function (_m, href, words) {
+      return '[' + words + '](' + href.replace(/&amp;/g, '&') + ')';
+    });
+}
+function _noteInline(p) {
+  return esc(p)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^()\s]+(?:\([^()\s]*\))?)\)/g, function (_m, words, target) {
+      var raw = target.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      return /^https:\/\//.test(raw) ? '<a href="' + esc(raw) + '" style="color:#7A5C12;font-weight:700">' + words + '</a>' : words;
+    });
 }
 
 function _digestNoteHtml(text) {
@@ -9265,7 +9283,7 @@ function _digestNoteHtml(text) {
   if (!paras.length) return '';
   return '<!--note--><div style="margin:0 0 28px;padding:0 0 22px;border-bottom:1px solid #E8E2DA">'
     + '<p ' + DIGEST_NOTE_P + '>Dear Friends,</p>'
-    + paras.map(function (p) { return '<p ' + DIGEST_NOTE_P + '>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('')
+    + paras.map(function (p) { return '<p ' + DIGEST_NOTE_P + '>' + _noteInline(p).replace(/\n/g, '<br>') + '</p>'; }).join('')
     + '<p style="margin:0;color:#1E1810">Warmly,<br>Cameron</p></div><!--/note-->';
 }
 

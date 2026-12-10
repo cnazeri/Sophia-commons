@@ -287,7 +287,8 @@ serve(async (req: Request) => {
       // Every newsletter carries a one-click unsubscribe link (required by CAN-SPAM / GDPR)
       // "Near you": only the block for the reader's region (from the country they gave us)
       html: emailShell({ subject, preheader, kicker, body: forReader(html_content, regionOfCode(subscriber.preferences?.country)),
-        unsubscribeUrl: `${SITE}/newsletter/unsubscribe?t=${subscriber.unsubscribe_token}` }),
+        unsubscribeUrl: `${SITE}/newsletter/unsubscribe?t=${subscriber.unsubscribe_token}`,
+        webUrl: newsId ? `${SITE}/article/${newsId}` : "" }),
       headers: {
         "List-Unsubscribe": `<${SITE}/newsletter/unsubscribe?t=${subscriber.unsubscribe_token}>, <mailto:hello@sophiacommons.org?subject=unsubscribe>`,
       },

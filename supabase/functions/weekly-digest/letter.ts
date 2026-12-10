@@ -8,16 +8,20 @@
 
 export const LETTER_MODEL = "claude-sonnet-5-5";
 const API_URL = "https://api.anthropic.com/v1/messages";
-const MAX_PARAGRAPHS = 4;
+const MAX_PARAGRAPHS = 8;
+const SITE = "https://sophiacommons.org";
 
 const PROMPT = `You write the short personal note that opens the Sophia Commons weekly email, signed by Cameron, who runs the site. Readers are people in the anthroposophical world: Waldorf teachers and parents, biodynamic farmers, eurythmists, Camphill co-workers, members of the Christian Community and of anthroposophical branches.
 
-You get this week's material as JSON: upcoming events (date, title, place, online or not), new videos, new places in the directory and recent news. Write 2 or 3 short paragraphs (each 1 to 3 sentences) in Cameron's voice:
-- Open with the season ("season": where we are in the anthroposophical year, and a short checked text about it). One or two sentences that bring the season close to the reader, using only what that text says about Rudolf Steiner and the festivals.
-- Then the big event: the theme of the week ("theme": its name, why it matters, and the items, the first being the main one). Name the main item with its date and place, and mention a related item if there is one. Use only what the JSON says about it.
-- Then what else stands out on the calendar: name 2 to 4 specific upcoming events with their dates and places. Mention online events for people who can't travel, if there are any. Every event in the JSON is still to come; never write about something as happening today.
-- Then, if something is worth it, one paragraph on a video, a news story or new places in the directory.
-- End with a short thank-you, for example for reading and for passing the email along.
+You get this week's material as JSON: upcoming events (date, title, place, online or not), new videos, new places in the directory, recent news, the season ("season": where we are in the anthroposophical year and a short checked text about it), the week's main item ("theme") and the week's thought ("thought": a checked Rudolf Steiner quote and a statistic). The note is a personal letter from Cameron, not a summary: the rest of the email lists the events, videos and places, so the note doesn't list them.
+
+Write about 280 to 360 words in all (never under 200), in the shape below. Make the reader want to learn something. Many readers are older, so keep sentences plain, but give them something real to think about:
+- Paragraph 1: open with something the reader may not know, taken from "season.text" (for example where a custom comes from, or what a week of Advent is linked to). Tell it like a small story.
+- Paragraph 2: unfold it: what it means, why it matters, how it feels to live with it this week, perhaps what you notice yourself. Use only the facts in "season.text"; your own reflection is welcome, new facts are not.
+- Paragraph 3: connect the season to the week's thought: the Steiner quote and the statistic, quoted or named exactly as given. Ask a question or offer a small thing readers could do this week.
+- Then 2 or 3 little points, each its own short paragraph, sending readers to places in the directory ("places" in the JSON). Each point opens with a bold lead in **double stars**, like "**Check out Meadow Farm in Viroqua.**", then one or two sentences drawn only from that place's "about", then a link written as [a few words](its id), like "[See their page](P2)". Prefer places that fit the season or the week. Use only ids from "places"; skip the points if "places" is empty.
+- Last paragraph: one or two sentences pointing to the week's main item (the first theme item) by its own name and date, saying it is highlighted below; never call it a "theme" and never list other events. Then a short, personal thank-you.
+Write in the first person ("I", "we"), warm and specific, like a letter to friends. Never invent personal experiences or history for Cameron (no "I recently learned", "when I visited", "years ago I"); reflections and feelings in the present are fine.
 
 Rules:
 - Use only facts in the JSON. Never invent events, dates, places, numbers, people or site features.
@@ -42,15 +46,31 @@ const SCHEMA = {
 export interface LetterInput {
   events: { start_date: string; title: string; is_online?: boolean | null; location_name?: string | null; city?: string | null; country?: string | null }[];
   videos: { title: string; channel: string; summary?: string }[];
-  listings: { organization_name: string; city?: string | null; country?: string | null }[];
+  listings: { id?: string; organization_name: string; city?: string | null; country?: string | null; description?: string | null }[];
   news: { title: string; excerpt?: string | null }[];
   theme?: { label: string; blurb: string; items: string[] };
   season?: { name: string; moment: string; text: string };
+  thought?: { theme: string; quote: string; quoteSource: string; stat: string };
+}
+
+// Directory places the note may point to, under short ids the model can't mistype into a wrong address
+export interface Place { id: string; name: string; where: string; about: string }
+export function linksOf(d: LetterInput): { places: Place[]; links: Record<string, string> } {
+  const places: Place[] = [], links: Record<string, string> = {};
+  d.listings.filter((l) => l.id).slice(0, 12).forEach((l, i) => {
+    const id = `P${i + 1}`;
+    links[id] = `${SITE}/listing/${encodeURIComponent(l.id!)}`;
+    places.push({ id, name: l.organization_name, where: [l.city, l.country].filter(Boolean).join(", "),
+      about: (l.description || "").replace(/\s+/g, " ").trim().slice(0, 300) });
+  });
+  return { places, links };
 }
 
 function facts(d: LetterInput) {
   return {
+    places: linksOf(d).places,
     season: d.season ?? null,
+    thought: d.thought ?? null,
     theme: d.theme ? { name: d.theme.label, about: d.theme.blurb, items: d.theme.items.slice(0, 8) } : null,
     events: d.events.slice(0, 10).map((e) => ({
       date: e.start_date, title: e.title,
@@ -80,13 +100,26 @@ export function cleanParagraphs(raw: unknown): string[] {
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-const P = `style="margin:0 0 14px;color:#1E1810"`;
+const P = `style="margin:0 0 16px;color:#1E1810"`;
 
-export function noteHtml(paragraphs: string[]): string {
+// The note's little markup (owner, 2026-12-10): **bold** and [words](id or https link). The admin
+// note editor (sophia_commons_v9.js _digestNoteText/_digestNoteHtml) reads and writes the same.
+const LINK_STYLE = `style="color:#7A5C12;font-weight:700"`;
+export function inline(text: string, links: Record<string, string> = {}): string {
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^()\s]+(?:\([^()\s]*\))?)\)/g, (_m, words: string, target: string) => {
+      const raw = target.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      const url = links[raw] ?? (/^https:\/\//.test(raw) ? raw : "");
+      return url ? `<a href="${esc(url)}" ${LINK_STYLE}>${words}</a>` : words;
+    });
+}
+
+export function noteHtml(paragraphs: string[], links: Record<string, string> = {}): string {
   if (!paragraphs.length) return "";
   return `<!--note--><div style="margin:0 0 28px;padding:0 0 22px;border-bottom:1px solid #ECE5D9">`
     + `<p ${P}>Dear Friends,</p>`
-    + paragraphs.map((p) => `<p ${P}>${esc(p)}</p>`).join("")
+    + paragraphs.map((p) => `<p ${P}>${inline(p, links)}</p>`).join("")
     + `<p style="margin:0;color:#1E1810">Warmly,<br>Cameron</p></div><!--/note-->`;
 }
 
@@ -108,7 +141,7 @@ export async function writeLetter(d: LetterInput, apiKey: string | undefined, fe
     if (!res.ok) return { html: "", reason: `Claude HTTP ${res.status}: ${(await res.text()).slice(0, 200)}` };
     const body = await res.json();
     const paras = cleanParagraphs(fromReply(body));
-    return paras.length ? { html: noteHtml(paras) } : { html: "", reason: "empty note" };
+    return paras.length ? { html: noteHtml(paras, linksOf(d).links) } : { html: "", reason: "empty note" };
   } catch (e) {
     return { html: "", reason: (e as Error).message };
   }

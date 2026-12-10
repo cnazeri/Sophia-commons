@@ -34,3 +34,11 @@ test("season texts use plain characters only", () => {
     assert.doesNotMatch(s.text + s.moment, /[–—‘’“”]/, day);
   }
 });
+
+test("each Advent week has its own heading and kingdom of nature", () => {
+  const s = seasonOf(d("2026-12-11"));
+  assert.equal(s.headline, "Second week of Advent");
+  assert.match(s.focus ?? "", /plants/);
+  assert.match(seasonOf(d("2026-12-18")).focus ?? "", /animals/);
+  assert.match(seasonOf(d("2026-11-30")).focus ?? "", /stones/);
+});
