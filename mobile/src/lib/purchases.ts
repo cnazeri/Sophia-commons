@@ -10,6 +10,7 @@ import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-nativ
 import { track } from '@/lib/analytics';
 import type { ChatPlanId } from '@/lib/chat-plans';
 import { supabase } from '@/lib/supabase';
+import { ensureStoreUser } from './purchase-identity';
 
 export const CHAT_ENTITLEMENT = 'chat';
 
@@ -58,26 +59,38 @@ export async function loadPackages(): Promise<StorePackages> {
   return { monthly: cur?.monthly ?? undefined, yearly: cur?.annual ?? undefined };
 }
 
-export type BuyResult = 'bought' | 'cancelled' | 'unavailable' | { error: string };
+// Errors are codes; the plan screen shows them in the person's language.
+export type BuyResult = 'bought' | 'cancelled' | 'unavailable' | 'signin' | 'not_confirmed' | 'failed';
+export type RestoreResult = 'restored' | 'none' | 'unavailable' | 'signin' | 'failed';
+
+async function storeUserReady(): Promise<boolean> {
+  const { data } = await supabase.auth.getSession();
+  return ensureStoreUser(data.session?.user.id ?? null, () => Purchases.getAppUserID(), (uid) => Purchases.logIn(uid));
+}
 
 export async function buy(pkg: PurchasesPackage | undefined): Promise<BuyResult> {
   if (!KEY || !pkg) return 'unavailable';
+  if (!(await storeUserReady())) return 'signin';
   try {
     const { customerInfo } = await Purchases.purchasePackage(pkg);
     apply(customerInfo);
     const ok = Boolean(customerInfo.entitlements.active[CHAT_ENTITLEMENT]);
     if (ok) track('chat_subscribed', { product: pkg.product.identifier });
-    return ok ? 'bought' : { error: 'The store did not confirm the plan. Try Restore purchases.' };
+    return ok ? 'bought' : 'not_confirmed';
   } catch (e: unknown) {
     if (typeof e === 'object' && e && 'userCancelled' in e && (e as { userCancelled?: boolean }).userCancelled) return 'cancelled';
-    return { error: e instanceof Error ? e.message : 'The purchase did not go through.' };
+    return 'failed';
   }
 }
 
-// null when purchases are off in this build.
-export async function restore(): Promise<boolean | null> {
-  if (!KEY) return null;
-  const info = await Purchases.restorePurchases();
-  apply(info);
-  return Boolean(info.entitlements.active[CHAT_ENTITLEMENT]);
+export async function restore(): Promise<RestoreResult> {
+  if (!KEY) return 'unavailable';
+  if (!(await storeUserReady())) return 'signin';
+  try {
+    const info = await Purchases.restorePurchases();
+    apply(info);
+    return info.entitlements.active[CHAT_ENTITLEMENT] ? 'restored' : 'none';
+  } catch {
+    return 'failed';
+  }
 }

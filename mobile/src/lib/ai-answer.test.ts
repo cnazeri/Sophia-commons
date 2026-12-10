@@ -35,3 +35,11 @@ test('free users see the count; paid users and unknown counts see none', () => {
   assert.equal(askOrPaywall({ paid: true, left: 0 }), 'ask');
   assert.equal(askOrPaywall({ paid: false, left: null }), 'ask');
 });
+
+test('a 429 shows the month limit, the confirming note or the paywall', async () => {
+  const { limitAction } = await import('./ai-answer.ts');
+  assert.equal(limitAction({ member: true, localActive: true }), 'month_limit');
+  assert.equal(limitAction({ member: true, localActive: false }), 'month_limit');
+  assert.equal(limitAction({ member: false, localActive: true }), 'confirming');
+  assert.equal(limitAction({ member: false, localActive: false }), 'paywall');
+});

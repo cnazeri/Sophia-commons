@@ -34,3 +34,10 @@ export function askOrPaywall({ paid, left }: { paid: boolean; left: number | nul
   if (paid || left === null) return 'ask';
   return left > 0 ? 'count' : 'paywall';
 }
+
+// What a 429 means. member is the server's view (from the database); localActive is the phone's store entitlement.
+// member: the paid monthly limit is reached. Not member but paid on the phone: the webhook has not arrived yet.
+export function limitAction({ member, localActive }: { member: boolean; localActive: boolean }): 'month_limit' | 'confirming' | 'paywall' {
+  if (member) return 'month_limit';
+  return localActive ? 'confirming' : 'paywall';
+}

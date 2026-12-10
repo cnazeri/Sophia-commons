@@ -13,8 +13,8 @@ import { LinkRow } from '@/components/link-row';
 import { Body, Card, H1 } from '@/components/ui';
 import { Fonts, MaxContentWidth, Radius, Spacing, isIOS } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { askOrPaywall, splitAnswer } from '@/lib/ai-answer';
-import { askChat, type ChatMsg } from '@/lib/ai-chat';
+import { askOrPaywall, limitAction, splitAnswer } from '@/lib/ai-answer';
+import { askChat, type ChatErrorCode, type ChatMsg } from '@/lib/ai-chat';
 import { track } from '@/lib/analytics';
 import { setQuestionsLeft, useQuestionsLeft } from '@/lib/ask-count';
 import { useAuth } from '@/lib/auth';
@@ -22,6 +22,10 @@ import { FREE_QUESTIONS } from '@/lib/chat-plans';
 import { t } from '@/lib/i18n';
 import { useChatPlan } from '@/lib/purchases';
 
+const errorText = (code: ChatErrorCode) =>
+  code === 'offline' ? t('ask.err_offline', 'No connection. Your question was not sent.')
+    : code === 'timeout' ? t('ask.err_timeout', 'That took too long. Your question was not counted. Try again.')
+      : t('ask.err_unavailable', 'Ask could not answer just now. Your question was not counted. Try again in a moment.');
 const KEEP = 24; // messages kept in the conversation
 
 function Answer({ text }: { text: string }) {
@@ -47,6 +51,7 @@ export default function AskScreen() {
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // a ref, so a fast double tap can not send twice before the state updates
   const [note, setNote] = useState<string | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
@@ -72,30 +77,35 @@ export default function AskScreen() {
 
   const send = async (text: string) => {
     const q = text.trim();
-    if (!q || busy) return;
+    if (!q || sending.current) return;
     if (mode === 'paywall') { openPlans(); return; }
-    const next = [...msgs, { role: 'user' as const, content: q }].slice(-KEEP);
+    sending.current = true;
+    const before = msgs;
+    const next = [...before, { role: 'user' as const, content: q }].slice(-KEEP);
     setMsgs(next);
     setDraft('');
     setNote(null);
     setBusy(true);
     const r = await askChat(next);
     setBusy(false);
+    sending.current = false;
     if (r.kind === 'answer') {
-      setMsgs([...next, { role: 'assistant' as const, content: r.answer }].slice(-KEEP));
+      setMsgs((cur) => (cur === next ? [...next, { role: 'assistant' as const, content: r.answer }].slice(-KEEP) : cur));
       if (!plan.active) setQuestionsLeft(session.user.id, r.left);
       track('chat_asked', { paid: plan.active });
       return;
     }
     // The question did not count: take it back out so it can be asked again.
-    setMsgs(msgs);
+    setMsgs((cur) => (cur === next ? before : cur));
     setDraft(q);
     if (r.kind === 'limit') {
-      if (plan.active) { setNote(t('ask.confirming', 'Your plan is being confirmed. Try again in a minute.')); return; }
+      const action = limitAction({ member: r.member, localActive: plan.active });
+      if (action === 'month_limit') { setNote(t('ask.month_limit', 'You have used this month\'s questions. They start again on the 1st.')); return; }
+      if (action === 'confirming') { setNote(t('ask.confirming', 'Your plan is being confirmed. Try again in a minute.')); return; }
       setQuestionsLeft(session.user.id, 0);
       openPlans();
     } else if (r.kind === 'signin') router.push('/saved/sign-in');
-    else setNote(r.message);
+    else setNote(errorText(r.code));
   };
 
   return (

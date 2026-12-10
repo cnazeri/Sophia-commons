@@ -12,13 +12,11 @@ import { GOLD_TINT } from '@/components/redesign';
 import { Body, H1 } from '@/components/ui';
 import { Fonts, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { CHAT_PLANS, type ChatPlanId, FREE_QUESTIONS, perMonth, savingsPercent, usd } from '@/lib/chat-plans';
+import { type ChatPlanId, FREE_QUESTIONS, planLines } from '@/lib/chat-plans';
 import { t } from '@/lib/i18n';
 import { buy, loadPackages, restore, type StorePackages, useChatPlan } from '@/lib/purchases';
 import { SITE } from '@/lib/supabase';
 
-const MONTHLY = CHAT_PLANS.find((p) => p.id === 'monthly')!.price;
-const YEARLY = CHAT_PLANS.find((p) => p.id === 'yearly')!.price;
 
 function PlanOption({ id, on, onPick, save, meta }: { id: ChatPlanId; on: boolean; onPick: (id: ChatPlanId) => void; save: number; meta: string }) {
   const c = useTheme();
@@ -53,8 +51,9 @@ export default function PlansScreen() {
   useEffect(() => { loadPackages().then(setPkgs).catch(() => undefined); }, []);
   useEffect(() => { if (plan.active) router.back(); }, [plan.active]);
 
-  const price = (id: ChatPlanId) => pkgs[id]?.product.priceString ?? usd(id === 'yearly' ? YEARLY : MONTHLY);
-  const save = savingsPercent(MONTHLY, YEARLY);
+  // Store prices in the local currency once both load; US prices until then, never mixed.
+  const lines = planLines({ monthly: pkgs.monthly?.product, yearly: pkgs.yearly?.product });
+  const save = lines.save;
 
   const onBuy = async () => {
     setBusy(true);
@@ -62,19 +61,24 @@ export default function PlansScreen() {
     setBusy(false);
     if (r === 'bought' || r === 'cancelled') return;
     if (r === 'unavailable') Alert.alert(t('ask.plans_unavailable_title', 'Not available yet'), t('ask.plans_unavailable', 'The plan can not be bought in this version of the app yet.'));
-    else Alert.alert(t('ask.plans_failed', 'The purchase did not go through'), r.error);
+    else if (r === 'signin') Alert.alert(t('ask.plans_failed', 'The purchase did not go through'), t('ask.plans_signin', 'Sign in again, then try once more. Nothing was charged.'));
+    else if (r === 'not_confirmed') Alert.alert(t('ask.plans_failed', 'The purchase did not go through'), t('ask.plans_not_confirmed', 'The store did not confirm the plan. Try Restore purchases.'));
+    else Alert.alert(t('ask.plans_failed', 'The purchase did not go through'), t('ask.plans_try_again', 'Please try again in a moment.'));
   };
   const onRestore = async () => {
     setBusy(true);
-    const ok = await restore().catch(() => false);
+    const r = await restore();
     setBusy(false);
-    if (!ok) Alert.alert(t('ask.restore_none_title', 'Nothing to restore'), t('ask.restore_none', 'No Ask plan was found for this store account.'));
+    if (r === 'none') Alert.alert(t('ask.restore_none_title', 'Nothing to restore'), t('ask.restore_none', 'No Ask plan was found for this store account.'));
+    else if (r === 'signin') Alert.alert(t('ask.restore_failed', 'Restore did not work'), t('ask.plans_signin', 'Sign in again, then try once more. Nothing was charged.'));
+    else if (r === 'failed' || r === 'unavailable') Alert.alert(t('ask.restore_failed', 'Restore did not work'), t('ask.plans_try_again', 'Please try again in a moment.'));
   };
 
   const option = (id: ChatPlanId) => (
     <PlanOption key={id} id={id} on={pick === id} onPick={setPick} save={save}
-      meta={id === 'yearly' ? t('ask.yearly_meta', '{price} a year, {month} a month', { price: price('yearly'), month: perMonth(YEARLY) })
-        : t('ask.monthly_meta', '{price} a month', { price: price('monthly') })} />
+      meta={id === 'yearly' ? (lines.perMonth ? t('ask.yearly_meta', '{price} a year, {month} a month', { price: lines.yearly, month: lines.perMonth })
+        : t('ask.yearly_meta_short', '{price} a year', { price: lines.yearly }))
+        : t('ask.monthly_meta', '{price} a month', { price: lines.monthly })} />
   );
 
   return (

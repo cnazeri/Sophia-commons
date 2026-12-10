@@ -2098,5 +2098,14 @@
   "ask.title_long": "Hacer una pregunta",
   "ask.yearly": "Anual",
   "ask.yearly_meta": "{price} al año, {month} al mes",
-  "app.privacy_ask": "Preguntar: tus preguntas se envían a Anthropic, cuya IA escribe la respuesta, y no se usan para entrenarla. Sophia Commons solo guarda cuántas preguntas hace cada cuenta, nunca las preguntas. Las compras del plan se hacen a través de Apple o Google y RevenueCat."
+  "app.privacy_ask": "Preguntar: tus preguntas se envían a Anthropic, cuya IA escribe la respuesta, y no se usan para entrenarla. Sophia Commons solo guarda cuántas preguntas hace cada cuenta, nunca las preguntas. Las compras del plan se hacen a través de Apple o Google y RevenueCat.",
+  "ask.month_limit": "Ya usaste las preguntas de este mes. Vuelven el día 1.",
+  "ask.err_offline": "Sin conexión. Tu pregunta no se envió.",
+  "ask.err_timeout": "Tardó demasiado. Tu pregunta no se contó. Inténtalo de nuevo.",
+  "ask.err_unavailable": "Ask no pudo responder ahora. Tu pregunta no se contó. Inténtalo en un momento.",
+  "ask.plans_signin": "Vuelve a iniciar sesión e inténtalo otra vez. No se cobró nada.",
+  "ask.plans_not_confirmed": "La tienda no confirmó el plan. Prueba \"Restaurar compras\".",
+  "ask.plans_try_again": "Inténtalo de nuevo en un momento.",
+  "ask.restore_failed": "No se pudo restaurar",
+  "ask.yearly_meta_short": "{price} al año"
 }

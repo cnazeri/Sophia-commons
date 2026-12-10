@@ -26,3 +26,7 @@ test('502 and junk bodies are errors that say the question was not counted', () 
   assert.equal(r.kind, 'error');
   assert.equal(parseChatResponse(500, null).kind, 'error');
 });
+
+test('errors carry a code the screen translates, not English text', () => {
+  assert.deepEqual(parseChatResponse(502, { error: 'unavailable' }), { kind: 'error', code: 'unavailable' });
+});

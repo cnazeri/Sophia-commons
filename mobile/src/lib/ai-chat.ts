@@ -3,8 +3,12 @@
 import { getLang } from '@/lib/i18n';
 import { SUPABASE_URL, supabase } from '@/lib/supabase';
 
-import { type ChatMsg, type ChatResult, NOT_SENT, parseChatResponse } from './ai-chat-parse';
+import { type ChatMsg, type ChatResult, parseChatResponse } from './ai-chat-parse';
 
+// The server stops starting new rounds after 80 s and always replies within about 140 s.
+const TIMEOUT_MS = 150_000;
+
+export type { ChatErrorCode } from './ai-chat-parse';
 export type { ChatMsg, ChatResult };
 
 export async function askChat(messages: readonly ChatMsg[]): Promise<ChatResult> {
@@ -16,9 +20,10 @@ export async function askChat(messages: readonly ChatMsg[]): Promise<ChatResult>
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ messages, lang: getLang() }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     return parseChatResponse(res.status, await res.json().catch(() => null));
-  } catch {
-    return { kind: 'error', message: NOT_SENT };
+  } catch (e) {
+    return { kind: 'error', code: e instanceof Error && e.name === 'TimeoutError' ? 'timeout' : 'offline' };
   }
 }

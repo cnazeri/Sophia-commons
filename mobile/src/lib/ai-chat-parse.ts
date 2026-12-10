@@ -6,10 +6,12 @@ export type ChatResult =
   | { kind: 'answer'; answer: string; left: number }
   | { kind: 'limit'; member: boolean }
   | { kind: 'signin' }
-  | { kind: 'error'; message: string };
+  | { kind: 'error'; code: ChatErrorCode };
 
-export const NOT_SENT = 'No connection. Your question was not sent.';
-const NOT_COUNTED = 'Ask could not answer just now. Your question was not counted. Try again in a moment.';
+// unavailable: the server answered but could not (the question was given back).
+// offline: the request did not reach the server. timeout: no reply in time.
+export type ChatErrorCode = 'unavailable' | 'offline' | 'timeout';
+
 
 export function parseChatResponse(status: number, body: unknown): ChatResult {
   const b = (body && typeof body === 'object' ? body : {}) as { answer?: unknown; left?: unknown; member?: unknown };
@@ -18,5 +20,5 @@ export function parseChatResponse(status: number, body: unknown): ChatResult {
   if (status === 200 && typeof b.answer === 'string') {
     return { kind: 'answer', answer: b.answer, left: typeof b.left === 'number' ? b.left : 0 };
   }
-  return { kind: 'error', message: NOT_COUNTED };
+  return { kind: 'error', code: 'unavailable' };
 }

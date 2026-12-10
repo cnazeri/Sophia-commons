@@ -2037,5 +2037,14 @@
   "ask.title_long": "Ask a question",
   "ask.yearly": "Yearly",
   "ask.yearly_meta": "{price} a year, {month} a month",
-  "app.privacy_ask": "Ask: your questions are sent to Anthropic, whose AI writes the answer, and are not used to train it. Sophia Commons keeps only a count of questions per account, never the questions. Ask plan purchases go through Apple or Google and RevenueCat."
+  "app.privacy_ask": "Ask: your questions are sent to Anthropic, whose AI writes the answer, and are not used to train it. Sophia Commons keeps only a count of questions per account, never the questions. Ask plan purchases go through Apple or Google and RevenueCat.",
+  "ask.month_limit": "You have used this month's questions. They start again on the 1st.",
+  "ask.err_offline": "No connection. Your question was not sent.",
+  "ask.err_timeout": "That took too long. Your question was not counted. Try again.",
+  "ask.err_unavailable": "Ask could not answer just now. Your question was not counted. Try again in a moment.",
+  "ask.plans_signin": "Sign in again, then try once more. Nothing was charged.",
+  "ask.plans_not_confirmed": "The store did not confirm the plan. Try Restore purchases.",
+  "ask.plans_try_again": "Please try again in a moment.",
+  "ask.restore_failed": "Restore did not work",
+  "ask.yearly_meta_short": "{price} a year"
 }
