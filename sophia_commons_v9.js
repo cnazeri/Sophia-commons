@@ -4270,7 +4270,7 @@ async function loadEventsFromSupabase() {
   if (!sbReady()) return;
   try {
     // get_upcoming_events has no lang column, so the languages of non-English events come alongside
-    var both = await Promise.all([_sb.rpc('get_upcoming_events', { days_ahead: 365, limit_n: 200 }),
+    var both = await Promise.all([_sb.rpc('get_upcoming_events', { days_ahead: 365, limit_n: 1000 }),
       _sb.from('events').select('id, lang').neq('lang', 'en').limit(1000)]);
     var result = both[0];
     if (result.error || !result.data) { console.warn('Events load failed:', result.error); return; }

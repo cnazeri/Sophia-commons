@@ -80,7 +80,7 @@ function render(route, title, desc, bodyHtml, ld, h1 = '', opts = {}) {
 const day = s => (s || '').slice(0, 10);
 
 const dir = await allDirectory();
-const events = await rest('/rest/v1/rpc/get_upcoming_events', { method: 'POST', body: JSON.stringify({ days_ahead: 365, limit_n: 100 }) }).catch(() => []);
+const events = await rest('/rest/v1/rpc/get_upcoming_events', { method: 'POST', body: JSON.stringify({ days_ahead: 365, limit_n: 1000 }) }).catch(() => []);
 // Past events keep their pages (owner, 2026-10-31: people should find them later), so they stay in the sitemap
 const pastEvents = await rest(`/rest/v1/events?select=id,updated_at&status=eq.past&order=start_date.desc&limit=1000`).catch(() => []);
 const written = [];
