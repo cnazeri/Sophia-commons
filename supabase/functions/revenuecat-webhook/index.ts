@@ -30,10 +30,9 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false },
   });
-  const updatedAt = new Date().toISOString();
-  const rows = update.userIds.map((user_id) => ({ user_id, expires_at: update.expiresAt, last_event: update.lastEvent, updated_at: updatedAt }));
-  const { error } = await db.from('sc_chat_members').upsert(rows, { onConflict: 'user_id' });
-  // 23503: the id is not an account in this project (for example a sandbox tester). Nothing to retry.
-  if (error && error.code !== '23503') return reply(500, 'could not save');
+  const { error } = await db.rpc('sc_chat_member_set', {
+    uids: update.userIds, expires: update.expiresAt, ev: update.lastEvent, ms: update.eventMs,
+  });
+  if (error) return reply(500, 'could not save'); // RevenueCat retries
   return reply(200, 'saved');
 });

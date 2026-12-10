@@ -9,12 +9,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import { cleanMessages, systemPrompt } from './logic.ts';
+import { type Reply, runChat } from './loop.ts';
 
 const MODEL = 'claude-sonnet-5-5';
 const SOPHIA_MCP = 'https://sophiacommons.org/mcp?src=app-chat';
-const MAX_ROUNDS = 6; // tool rounds per question
+const REFUSED = 'I can not help with that one. Ask me about places, events, doctors or books.';
 
-type Block = { type: string; id?: string; name?: string; input?: Record<string, unknown>; text?: string };
 type Tool = { name: string; description: string; input_schema: Record<string, unknown> };
 
 const CORS = {
@@ -61,15 +61,20 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
   }
 }
 
-async function claude(messages: unknown[], toolList: Tool[], key: string, system: string) {
+// Sonnet 5.5 thinks by default and that counts toward max_tokens; for a chat the docs suggest the lowest
+// thinking setting (between_tools) and medium effort. The tools list is the same on every round.
+async function claude(messages: unknown[], toolList: Tool[], key: string, system: string): Promise<Reply> {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 1200, system, tools: toolList, messages }),
-    signal: AbortSignal.timeout(60000),
+    body: JSON.stringify({
+      model: MODEL, max_tokens: 3000, system, tools: toolList, messages,
+      thinking: { type: 'between_tools' }, output_config: { effort: 'medium' },
+    }),
+    signal: AbortSignal.timeout(40000),
   });
   if (!res.ok) throw new Error(`Claude ${res.status}`);
-  return (await res.json()) as { content: Block[]; stop_reason: string };
+  return (await res.json()) as Reply;
 }
 
 Deno.serve(async (req) => {
@@ -106,27 +111,21 @@ Deno.serve(async (req) => {
   }
 
   const system = systemPrompt(new Date().toISOString().slice(0, 10), lang);
+  let toolList: Tool[];
   try {
-    const toolList = await getTools();
-    const messages: unknown[] = [...history];
-    for (let round = 0; round <= MAX_ROUNDS; round++) {
-      const r = await claude(messages, round === MAX_ROUNDS ? [] : toolList, key, system);
-      const uses = r.content.filter((b) => b.type === 'tool_use');
-      if (r.stop_reason !== 'tool_use' || uses.length === 0) {
-        const text = r.content.filter((b) => b.type === 'text').map((b) => b.text ?? '').join('\n').trim();
-        return reply(200, { answer: text || 'I could not find an answer to that.', left });
-      }
-      messages.push({ role: 'assistant', content: r.content });
-      const results = await Promise.all(uses.map(async (u) => ({
-        type: 'tool_result',
-        tool_use_id: u.id,
-        content: await runTool(u.name ?? '', u.input ?? {}),
-      })));
-      messages.push({ role: 'user', content: results });
-    }
-    return reply(200, { answer: 'That question needed more searching than I can do at once. Try asking about one part of it.', left });
+    toolList = await getTools();
   } catch {
     await db.rpc('sc_chat_refund', { uid });
     return reply(502, { error: 'unavailable' });
   }
+  const out = await runChat(history, {
+    claude: (messages) => claude(messages, toolList, key, system),
+    tool: runTool,
+    now: Date.now,
+  });
+  if (out.kind === 'answer') return reply(200, { answer: out.text, left });
+  // Not answered: the question does not count.
+  await db.rpc('sc_chat_refund', { uid });
+  if (out.kind === 'refusal') return reply(200, { answer: REFUSED, left: left + 1 });
+  return reply(502, { error: 'unavailable' });
 });

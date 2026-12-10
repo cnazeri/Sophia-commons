@@ -6,7 +6,8 @@ export const CHAT_ENTITLEMENT = 'chat';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FOREVER = '9999-12-31T00:00:00.000Z'; // a one-time purchase has no expiry
 
-export type MemberUpdate = { userIds: string[]; expiresAt: string; lastEvent: string };
+// eventMs: RevenueCat's event time (event_timestamp_ms), so the database can ignore late retries of older events.
+export type MemberUpdate = { userIds: string[]; expiresAt: string; lastEvent: string; eventMs: number };
 
 type RcEvent = Record<string, unknown>;
 
@@ -22,9 +23,10 @@ export function memberUpdate(raw: unknown, now: number = Date.now()): MemberUpda
 
   // A purchase moved to another account: the old account loses the plan now. The new account
   // gets its own event from RevenueCat.
+  const eventMs = typeof e.event_timestamp_ms === 'number' ? e.event_timestamp_ms : now;
   if (e.type === 'TRANSFER') {
     const from = accounts(strings(e.transferred_from));
-    return from.length ? { userIds: from, expiresAt: new Date(now).toISOString(), lastEvent: 'TRANSFER' } : null;
+    return from.length ? { userIds: from, expiresAt: new Date(now).toISOString(), lastEvent: 'TRANSFER', eventMs } : null;
   }
 
   const ents = [...strings(e.entitlement_ids), ...(typeof e.entitlement_id === 'string' ? [e.entitlement_id] : [])];
@@ -37,5 +39,5 @@ export function memberUpdate(raw: unknown, now: number = Date.now()): MemberUpda
     : e.type === 'NON_RENEWING_PURCHASE' ? FOREVER : null;
   if (!expiresAt) return null;
 
-  return { userIds, expiresAt, lastEvent: e.type.slice(0, 40) };
+  return { userIds, expiresAt, lastEvent: e.type.slice(0, 40), eventMs };
 }

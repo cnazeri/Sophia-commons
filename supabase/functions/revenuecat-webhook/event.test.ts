@@ -9,7 +9,7 @@ const NOW = Date.UTC(2026, 11, 10, 12, 0, 0);
 test('a chat purchase saves the account and its expiry', () => {
   const ms = Date.UTC(2027, 0, 10);
   const out = memberUpdate({ type: 'INITIAL_PURCHASE', app_user_id: UID, entitlement_ids: ['chat'], expiration_at_ms: ms }, NOW);
-  assert.deepEqual(out, { userIds: [UID], expiresAt: new Date(ms).toISOString(), lastEvent: 'INITIAL_PURCHASE' });
+  assert.deepEqual(out, { userIds: [UID], expiresAt: new Date(ms).toISOString(), lastEvent: 'INITIAL_PURCHASE', eventMs: NOW });
 });
 
 test('another entitlement is ignored', () => {
@@ -34,7 +34,7 @@ test('an expiration sets the past expiry, so the next question is free again', (
 
 test('a transfer ends access now for the accounts it moved from', () => {
   const out = memberUpdate({ type: 'TRANSFER', transferred_from: [UID, '$RCAnonymousID:y'], transferred_to: ['$RCAnonymousID:z'] }, NOW);
-  assert.deepEqual(out, { userIds: [UID], expiresAt: new Date(NOW).toISOString(), lastEvent: 'TRANSFER' });
+  assert.deepEqual(out, { userIds: [UID], expiresAt: new Date(NOW).toISOString(), lastEvent: 'TRANSFER', eventMs: NOW });
 });
 
 test('a subscription event without an expiry is skipped', () => {
@@ -44,4 +44,11 @@ test('a subscription event without an expiry is skipped', () => {
 test('junk input returns null', () => {
   assert.equal(memberUpdate(null, NOW), null);
   assert.equal(memberUpdate({ app_user_id: UID }, NOW), null);
+});
+
+test('the event time travels with the update, so older retries can be ignored', () => {
+  const ev = { type: 'RENEWAL', entitlement_ids: ['chat'], app_user_id: '11111111-1111-1111-1111-111111111111', expiration_at_ms: 2e12, event_timestamp_ms: 1765000000000 };
+  assert.equal(memberUpdate(ev, 5)?.eventMs, 1765000000000);
+  const { event_timestamp_ms: _drop, ...noTime } = ev;
+  assert.equal(memberUpdate(noTime, 5)?.eventMs, 5);
 });

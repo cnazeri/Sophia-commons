@@ -22,6 +22,9 @@ create table if not exists public.sc_chat_members (
   updated_at timestamptz not null default now()
 );
 
+-- RevenueCat's own event time, so a late retry of an old event never overwrites a newer one.
+alter table public.sc_chat_members add column if not exists event_ms bigint not null default 0;
+
 alter table public.sc_chat_usage enable row level security;
 alter table public.sc_chat_members enable row level security;
 revoke all on public.sc_chat_usage from anon, authenticated;
@@ -80,9 +83,33 @@ as $$
   where user_id = uid and month = date_trunc('month', now() at time zone 'utc')::date;
 $$;
 
+-- The webhook's write: one row per account id, only when this event is not older than the saved one.
+-- Ids that are not accounts here (sandbox testers, other projects) are skipped. Returns rows written.
+create or replace function public.sc_chat_member_set(uids uuid[], expires timestamptz, ev text, ms bigint)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare n integer;
+begin
+  insert into public.sc_chat_members as m (user_id, expires_at, last_event, event_ms, updated_at)
+  select u.id, expires, left(ev, 40), ms, now()
+  from auth.users u where u.id = any (uids)
+  on conflict (user_id) do update
+    set expires_at = excluded.expires_at, last_event = excluded.last_event,
+        event_ms = excluded.event_ms, updated_at = excluded.updated_at
+    where m.event_ms <= excluded.event_ms;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+
 revoke all on function public.sc_chat_is_member(uuid) from public, anon, authenticated;
 revoke all on function public.sc_chat_take(uuid, boolean) from public, anon, authenticated;
 revoke all on function public.sc_chat_refund(uuid) from public, anon, authenticated;
 grant execute on function public.sc_chat_is_member(uuid) to service_role;
 grant execute on function public.sc_chat_take(uuid, boolean) to service_role;
 grant execute on function public.sc_chat_refund(uuid) to service_role;
+revoke all on function public.sc_chat_member_set(uuid[], timestamptz, text, bigint) from public, anon, authenticated;
+grant execute on function public.sc_chat_member_set(uuid[], timestamptz, text, bigint) to service_role;
