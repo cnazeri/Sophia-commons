@@ -9,6 +9,26 @@ const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct
 
 function sbReady() { return typeof _sb !== 'undefined' && _sb !== null; }
 
+// Event types (events.event_type) as translated words. An unknown type shows as "Other", never the raw value.
+var EVENT_TYPE_LABELS = {
+  workshop: ['org.type_workshop', 'Workshop or course'], conference: ['org.type_conference', 'Conference'],
+  study_group: ['org.type_study_group', 'Study group'], festival: ['org.type_festival', 'Festival'],
+  retreat: ['org.type_retreat', 'Retreat'], lecture: ['org.type_lecture', 'Lecture'],
+  performance: ['org.type_performance', 'Performance'], first_class: ['firstclass.tag', 'Blue card admission'],
+  other: ['org.type_other', 'Other']
+};
+function eventTypeLabel(type) {
+  var k = EVENT_TYPE_LABELS[String(type || '').toLowerCase().replace(/ /g, '_')] || EVENT_TYPE_LABELS.other;
+  return t(k[0], k[1]);
+}
+// Calendar rows carry either an event type or a curated category name (eurythmy, community, festival...):
+// types get their translated label, category names keep their own words
+function _evCatLabel(cat) {
+  var c = String(cat || 'event');
+  var label = EVENT_TYPE_LABELS[c.toLowerCase().replace(/ /g, '_')] ? eventTypeLabel(c) : c.replace(/_/g, ' ');
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 function captureCurrentSection(excludeId) {
   var activeSec = document.querySelector('.pagesec.active');
   if (activeSec && activeSec.id !== 'sec-' + excludeId) {
@@ -24,13 +44,22 @@ function captureCurrentSection(excludeId) {
 
 // Record how deep we are in in-app history, so the on-page Back button can use the real
 // browser history (keeps Back/Forward and the URL in sync) without ever leaving the site.
+// Also keeps the reader's language in the address: in German, opening an event goes to /de/event/<id>
+// (the address decides the language, see i18n.js).
+function _langUrl(url) {
+  if (typeof url !== 'string' || typeof SC_I18N === 'undefined' || !SC_I18N.urlLang) return url;
+  var lang = SC_I18N.getLang();
+  return lang !== 'en' && SC_I18N.urlLang(url) === 'en' ? SC_I18N.langPath(url, lang) || url : url;
+}
 (function() {
   var origPush = history.pushState.bind(history);
+  var origReplace = history.replaceState.bind(history);
   history.pushState = function(state, title, url) {
     var depth = (history.state && history.state.depth) || 0;
     var st = Object.assign({}, state || {}, { depth: depth + 1 });
-    return origPush(st, title, url);
+    return origPush(st, title, _langUrl(url));
   };
+  history.replaceState = function(state, title, url) { return origReplace(state, title, _langUrl(url)); };
 })();
 
 function goBack() {
@@ -80,7 +109,8 @@ async function showDetail(type, id, skipPush) {
       container.innerHTML = renderDirectoryDetail(data);
       _loadContactButtons(data.id);
       var lpath = _listingPath(data);
-      if (location.pathname === '/listing/' + id && location.pathname !== lpath) {
+      var barePath = location.pathname.replace(/^\/(de|es|ru)(?=\/)/, '');
+      if (barePath === '/listing/' + id && barePath !== lpath) {
         history.replaceState({ type: 'detail', detailType: 'directory', detailId: data.id }, '', lpath + location.search);
       }
       updateSEOMeta(data.organization_name + ' | Sophia Commons', (data.description || '').substring(0, 160), lpath);
@@ -373,7 +403,7 @@ function renderEventDetail(ev) {
   var timeStr = ev.is_all_day ? t('event_detail.all_day')
     : sameDayEnd ? d.toLocaleTimeString('en-US', hm) + ' - ' + new Date(ev.end_date).toLocaleTimeString('en-US', hmz)
       : d.toLocaleTimeString('en-US', hmz);
-  var typeLabel = ev.event_type === 'first_class' ? t('firstclass.tag', 'Blue card admission') : String(ev.event_type || '').replace(/_/g, ' ');
+  var typeLabel = eventTypeLabel(ev.event_type);
 
   var badges = '';
   if (ev.featured) badges += '<span class="detail-badge category">' + t('event_detail.featured') + '</span>';
@@ -1050,6 +1080,14 @@ function _catKeyFromName(name) {
   return k;
 }
 
+// The category picture: set only when there is one (an empty src made the browser fetch the page itself)
+function _setCatHero(h) {
+  var hero = document.getElementById('cat-hero'), heroImg = document.getElementById('cat-hero-img');
+  if (!hero || !heroImg) return;
+  if (h && h.src) { heroImg.src = h.src; heroImg.alt = h.alt || ''; hero.hidden = false; }
+  else { hero.hidden = true; heroImg.removeAttribute('src'); }
+}
+
 function showCategory(name, skipPush, opts) {
   _clearPlaceFaq();
   name = _catKeyFromName(name);
@@ -1063,11 +1101,7 @@ function showCategory(name, skipPush, opts) {
   var displayName = meta.label || (name.charAt(0).toUpperCase() + name.slice(1));
 
   document.getElementById('cat-page-label').textContent = displayName;
-  var hero = document.getElementById('cat-hero'), heroImg = document.getElementById('cat-hero-img');
-  if (hero && heroImg) {
-    if (meta.hero) { heroImg.src = meta.hero.src; heroImg.alt = meta.hero.alt || ''; hero.hidden = false; }
-    else { hero.hidden = true; heroImg.removeAttribute('src'); }
-  }
+  _setCatHero(meta.hero);
   var catI18nKey = 'catmeta.' + key.replace(/[^a-z]/g, '_') + '_desc';
   document.getElementById('cat-page-desc').textContent = t(catI18nKey) !== catI18nKey ? t(catI18nKey) : (meta.desc || t('catpage.default_browse_desc'));
   document.getElementById('cat-page-content').innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);">' + t('common.loading') + '</div>';
@@ -1322,7 +1356,7 @@ async function loadCategoryPage(catKey, dirCat, opts) {
       html += '<div class="evrow" style="cursor:pointer;" onclick="showDetail(\'event\',\'' + ev.id + '\')">'
         + '<div class="evdate"><div class="mo">' + MONTHS_SHORT[d.getMonth()] + '</div><div class="dy">' + d.getDate() + '</div></div>'
         + '<div class="evinfo">'
-        + '<div class="etag">' + esc(ev.event_type || '') + (ev.is_free ? ' &middot; ' + t('common.free') : '') + '</div>'
+        + '<div class="etag">' + (ev.event_type ? esc(eventTypeLabel(ev.event_type)) : '') + (ev.is_free ? ' &middot; ' + t('common.free') : '') + '</div>'
         + '<h5>' + esc(_dbEvTitle(ev)) + _dbEvLangTag(ev) + '</h5>'
         + '<div class="emeta">' + esc(loc) + (ev.organizer_name ? ' &middot; ' + esc(ev.organizer_name) : '') + '</div>'
         + '</div></div>';
@@ -1665,6 +1699,7 @@ async function showRegion(key, skipPush, opts) {
   var r = REGIONS[key];
   if (!r) { showSec('directory', skipPush); return; }
   captureCurrentSection('category');
+  _setCatHero(null);   // region pages have no picture: do not keep the last category's
   var rLabel = t('region.' + key.replace(/-/g, '_'), r.label);
   document.getElementById('cat-page-label').textContent = rLabel;
   document.getElementById('cat-page-desc').textContent = r.verified
@@ -1716,20 +1751,72 @@ var COUNTRY_SLUG_ALIAS = { 'united-states': ['USA', 'United States'], 'united-ki
 var COUNTRY_LABEL = { USA: 'United States', UK: 'United Kingdom' };
 var COUNTRY_WITH_THE = ['United States', 'United Kingdom', 'Netherlands', 'Czech Republic', 'Philippines', 'Dominican Republic', 'United Arab Emirates'];
 
+// Country pages in the reader's language (2026-12-09): the stored English name goes to an ISO code, and
+// Intl.DisplayNames gives the name in German, Spanish or Russian ("Deutschland", "Alemania", "Германия").
+var COUNTRY_CODE_ALIAS = { USA: 'US', 'United States': 'US', UK: 'GB', 'United Kingdom': 'GB', 'Czech Republic': 'CZ', Turkey: 'TR',
+  'South Korea': 'KR', 'Ivory Coast': 'CI', Macedonia: 'MK', 'North Macedonia': 'MK', Swaziland: 'SZ', Burma: 'MM', 'The Netherlands': 'NL',
+  Holland: 'NL', Palestine: 'PS', Russia: 'RU', Taiwan: 'TW', Vietnam: 'VN', 'Cape Verde': 'CV', 'East Timor': 'TL' };
+// German needs an article for a few countries: "in den USA", "in der Schweiz"
+var COUNTRY_IN_DE = { US: 'den USA', CH: 'der Schweiz', NL: 'den Niederlanden', TR: 'der Türkei', GB: 'Großbritannien', CZ: 'Tschechien',
+  PH: 'den Philippinen', AE: 'den Vereinigten Arabischen Emiraten', SK: 'der Slowakei', UA: 'der Ukraine', DO: 'der Dominikanischen Republik',
+  IR: 'dem Iran', MN: 'der Mongolei', CI: 'der Elfenbeinküste' };
+var _countryCodes = null;
+function _countryCode(name) {
+  if (COUNTRY_CODE_ALIAS[name]) return COUNTRY_CODE_ALIAS[name];
+  try {
+    if (!_countryCodes) {
+      var en = new Intl.DisplayNames(['en'], { type: 'region' });
+      _countryCodes = {};
+      NL_COUNTRIES.forEach(function(c) { _countryCodes[String(en.of(c)).toLowerCase()] = c; });
+    }
+  } catch (e) { return null; }
+  return _countryCodes[String(name || '').toLowerCase()] || null;
+}
+function _uiLang() { return (typeof SC_I18N !== 'undefined' && SC_I18N.getLang && SC_I18N.getLang()) || 'en'; }
+// The country's name in the page's language
+function _countryName(name) {
+  var lang = _uiLang(), code = lang === 'en' ? null : _countryCode(name);
+  if (!code) return COUNTRY_LABEL[name] || name;
+  try { return new Intl.DisplayNames([lang], { type: 'region' }).of(code) || name; } catch (e) { return COUNTRY_LABEL[name] || name; }
+}
+// The form that follows "in": "the United States", "den USA", "Alemania"
+function _countryIn(name) {
+  var lang = _uiLang(), label = _countryName(name);
+  if (lang === 'en') return (COUNTRY_WITH_THE.indexOf(label) !== -1 ? 'the ' : '') + label;
+  if (lang === 'de') { var c = _countryCode(name); if (c && COUNTRY_IN_DE[c]) return COUNTRY_IN_DE[c]; }
+  return label;
+}
+// "Waldorf & Steiner Schools in Germany", in the page's language
+function _placeCatLabel(catSlug, where) {
+  var pc = PLACE_CATS[catSlug];
+  return t('place.cat_' + catSlug.replace(/-/g, '_'), pc[0] + ' in {place}').replace('{place}', where);
+}
+
 // City pages (/country/<country>/<city>): keep _citySlug in step with citySlug() in automation/seo_html.mjs
-function _citySlug(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+// Letters that do not split into a base letter and an accent are spelled out (Haßfurt -> hassfurt, Næstved -> naestved,
+// Москва -> moskva) instead of being dropped; old slugs that lost them redirect in _redirects (2026-12-09).
+var SLUG_LETTERS = { 'ß': 'ss', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ı': 'i',
+  'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l',
+  'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh',
+  'щ': 'shch', 'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'і': 'i', 'ї': 'yi', 'є': 'ye', 'ґ': 'g' };
+function _citySlug(s) {
+  return String(s || '').toLowerCase().replace(/[ßæøœłđðþıа-яёіїєґ]/g, function(c) { return SLUG_LETTERS[c]; })
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 
 async function showPlace(catSlug, cSlug, skipPush, cityKey) {
   var pc = catSlug ? PLACE_CATS[catSlug] : null;
   if (catSlug && !pc) { showSec('directory', skipPush); return; }
   captureCurrentSection('category');
+  _setCatHero(null);
   var container = document.getElementById('cat-page-content');
-  var guess = COUNTRY_SLUG_ALIAS[cSlug] ? (COUNTRY_LABEL[COUNTRY_SLUG_ALIAS[cSlug][0]]) : cSlug.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  var guess = COUNTRY_SLUG_ALIAS[cSlug] ? COUNTRY_SLUG_ALIAS[cSlug][0] : cSlug.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  // L is the stored (English) country name; a city page names the city, a country page the country, in the page's language
   var setHead = function(L) {
-    var Lin = (COUNTRY_WITH_THE.indexOf(L) !== -1 ? 'the ' : '') + L;
-    var label = pc ? pc[0] + ' ' + t('place.in', 'in') + ' ' + Lin : t('place.anthroposophy_in', 'Anthroposophy in {country}').replace('{country}', cityName ? cityName + ', ' + L : Lin);
+    var where = cityName ? cityName + ', ' + _countryName(L) : _countryIn(L);
+    var label = pc ? _placeCatLabel(catSlug, where) : t('place.anthroposophy_in', 'Anthroposophy in {country}').replace('{country}', where);
     document.getElementById('cat-page-label').textContent = label;
-    document.getElementById('cat-page-desc').textContent = t('region.desc', 'Anthroposophical schools, farms, clinics, communities and resources in {region}.').replace('{region}', L);
+    document.getElementById('cat-page-desc').textContent = t('region.desc', 'Anthroposophical schools, farms, clinics, communities and resources in {region}.').replace('{region}', where);
     if (!keepStatic) updateSEOMeta(label + ' | Sophia Commons', document.getElementById('cat-page-desc').textContent, path);
   };
   var cityName = '';
@@ -1762,7 +1849,7 @@ async function showPlace(catSlug, cSlug, skipPush, cityKey) {
       container.innerHTML = '<div class="empty-note">' + esc(t('region.empty', 'No listings here yet.')) + ' <a href="#" onclick="showSubmitForm();return false;">' + esc(t('region.add_first', 'Add the first one')) + '</a></div>';
       return;
     }
-    setHead(COUNTRY_LABEL[list[0].country] || list[0].country);
+    setHead(list[0].country);
     window._catGroupByCategory = !pc;
     window._catEntries = list;
     container.innerHTML = _dirListShell(list, '');
@@ -2049,6 +2136,7 @@ function showSec(id, skipPush) {
   var _toNews = (id === 'news');
   if (_toNews) id = 'events';
   if (!document.getElementById('sec-' + id)) id = 'home';
+  var oldSr = document.querySelector('#sec-browse .search-results'); if (oldSr) oldSr.remove();   // search results belong to /search only
   document.querySelectorAll('.pagesec').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('#mainnav button').forEach(b => b.classList.remove('active'));
   document.getElementById('sec-' + id).classList.add('active');
@@ -2206,9 +2294,17 @@ function _armReveal(el, observer, top) {
 
 // ── SPA ROUTER (SEO-friendly URLs) ──
 function routeFromPath(pathname, isPopstate) {
-  // German versions of country, city and category-in-country pages (/de/...) show the same live page
-  var p = (pathname || '/').replace(/^\/de(?=\/(country|category)\/)/, '');
+  // Language versions (/de/..., /es/..., /ru/...) show the same live page; the prefix only picks the language (i18n.js)
+  var p = (pathname || '/').replace(/^\/(de|es|ru)(?=\/|$)/, '') || '/';
   var skip = true; // never pushState when routing from URL
+
+  // Site search: /search?q=... (also the WebSite SearchAction target in index.html)
+  if (p === '/search') {
+    var sq = (new URLSearchParams(window.location.search).get('q') || '').trim();
+    if (!sq) { showSec('browse', skip); return; }
+    if (sbReady()) _doSupabaseSearch(sq, skip); else _doLocalSearch(sq.toLowerCase(), skip);
+    return;
+  }
 
   // Private claim link from an invite email: /claim/<token> (claims.js)
   var claimMatch = p.match(/^\/claim\/([A-Za-z0-9_-]+)$/);
@@ -2281,8 +2377,12 @@ function routeFromPath(pathname, isPopstate) {
 
 // Handle browser back/forward
 window.addEventListener('popstate', function(e) {
+  // The address decides the language (/de/... German, /event/... English): follow it on Back and Forward
+  if (typeof SC_I18N !== 'undefined' && SC_I18N.followUrl) SC_I18N.followUrl();
   if (e.state) {
-    if (e.state.type === 'section') {
+    if (e.state.type === 'search') {
+      _doSupabaseSearch(e.state.q || '', true);
+    } else if (e.state.type === 'section') {
       showSec(e.state.id, true);
     } else if (e.state.type === 'detail') {
       showDetail(e.state.detailType, e.state.detailId, true);
@@ -2303,6 +2403,7 @@ window.addEventListener('popstate', function(e) {
 });
 
 // Route on initial page load
+var _routePending = false;
 document.addEventListener('DOMContentLoaded', function() {
   // Replace current state so back button works from the initial page
   var p = window.location.pathname;
@@ -2311,7 +2412,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   // Only route if not on root (home is default)
   if (p !== '/') {
-    routeFromPath(p, false);
+    // A /de/, /es/ or /ru/ address: wait for its words so the page draws once, in its language
+    var ul = typeof SC_I18N !== 'undefined' && SC_I18N.urlLang ? SC_I18N.urlLang(p) : null;
+    if (ul && ul !== 'en' && !SC_I18N._ready) {
+      _routePending = true;
+      var go = function() { window.removeEventListener('i18n-ready', go); _routePending = false; routeFromPath(window.location.pathname, false); };
+      window.addEventListener('i18n-ready', go);
+    } else {
+      routeFromPath(p, false);
+    }
   }
 });
 
@@ -4081,37 +4190,145 @@ function _mediaResultsHtml(yt, fb) {
   return html;
 }
 
-async function _doSupabaseSearch(q) {
-  var tsQuery = q.trim().split(/\s+/).map(function(w) { return w.replace(/[^\p{L}\p{N}]/gu, ''); }).filter(Boolean).join(' & ');  // keep accented letters (König, Dornach)
-  if (!tsQuery) { _doLocalSearch(q.toLowerCase()); return; }
+// Site search (fixed 2026-12-09): real totals ({ count: 'exact' }), names that contain the words first, only
+// upcoming events, translated badges, and its own shareable address /search?q=... (the WebSite SearchAction
+// in index.html already points there).
+var SEARCH_SHOW = 15;        // rows per block at first
+var SEARCH_SHOW_ALL = 300;   // "See all" loads up to this many
+var _search = null;          // the search on screen: { q, ts, pat }
 
-  showSec('browse');
+function _searchWords(q) {
+  return String(q || '').trim().split(/\s+/).map(function(w) { return w.replace(/[^\p{L}\p{N}]/gu, ''); }).filter(Boolean);   // keep accented letters (König, Dornach)
+}
+function _searchToday() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.toISOString(); }
+
+var SEARCH_KINDS = {
+  dir: { table: 'directory_entries', name: 'organization_name', label: 'search_results.directory',
+    cols: 'id, slug, organization_name, description, category, location',
+    filter: function(q) { return q.eq('status', 'approved'); },
+    order: function(q) { return q.order('is_verified', { ascending: false }).order('organization_name'); } },
+  ev: { table: 'events', name: 'title', label: 'search_results.events',
+    cols: 'id, title, description, city, country, start_date, end_date, event_type',
+    // upcoming only: still running today or starting later
+    filter: function(q) { var d = _searchToday(); return q.in('status', ['upcoming', 'ongoing']).or('end_date.gte.' + d + ',start_date.gte.' + d); },
+    order: function(q) { return q.order('start_date'); } },
+  news: { table: 'news', name: 'title', label: 'search_results.news',
+    cols: 'id, title, excerpt, source_name',
+    filter: function(q) { return q.eq('status', 'published'); },
+    order: function(q) { return q.order('published_at', { ascending: false, nullsFirst: false }); } }
+};
+
+// One block of results: rows whose name contains the words come first, then the other full-text matches.
+// The second query also counts every match. Never throws.
+async function _rankedSearch(kind, n) {
+  var k = SEARCH_KINDS[kind];
+  var query = function(opts, byName) {
+    var q = k.filter(_sb.from(k.table).select(k.cols, opts).textSearch('search_vector', _search.ts));
+    if (byName) q = q.ilike(k.name, _search.pat);
+    return k.order(q).limit(n);
+  };
+  try {
+    var res = await Promise.all([query(undefined, true), query({ count: 'exact' }, false)]);
+    if (res[1].error) { console.warn('search ' + kind + ':', res[1].error.message); return { rows: [], count: 0 }; }
+    var seen = {}, rows = [];
+    ((res[0].error ? null : res[0].data) || []).concat(res[1].data || []).forEach(function(r) {
+      if (!seen[r.id]) { seen[r.id] = true; rows.push(r); }
+    });
+    return { rows: rows.slice(0, n), count: typeof res[1].count === 'number' ? res[1].count : rows.length };
+  } catch (e) { console.warn('search ' + kind + ':', e); return { rows: [], count: 0 }; }
+}
+
+var _SR_ROW = 'padding:8px 0;border-bottom:1px solid var(--border-subtle);';
+var _SR_TITLE = 'font-family:Lora,serif;font-weight:700;font-size:14px;color:var(--text-primary);text-decoration:none;';
+var _SR_BADGE = 'font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:50px;color:var(--text-muted);';
+var _SR_SMALL = 'font-size:13px;color:var(--text-muted);margin-top:2px;';
+
+function _srCut(s) { s = String(s || ''); return esc(s.substring(0, 120)) + (s.length > 120 ? '...' : ''); }
+
+function _srRowHtml(kind, r) {
+  var html = '<div style="' + _SR_ROW + '">';
+  if (kind === 'dir') {
+    html += '<a href="' + escUrl(_listingPath(r)) + '" onclick="showDetail(\'directory\',\'' + escJs(r.id) + '\');return false;" style="' + _SR_TITLE + '">' + esc(r.organization_name) + '</a>';
+    if (r.category) html += ' <span style="' + _SR_BADGE + '">' + esc(_catLabel(r.category)) + '</span>';
+    if (r.description) html += '<div style="' + _SR_SMALL + '">' + _srCut(r.description) + '</div>';
+    if (r.location) html += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">&#128205; ' + esc(r.location) + '</div>';
+  } else if (kind === 'ev') {
+    html += '<a href="/event/' + encodeURIComponent(r.id) + '" onclick="showDetail(\'event\',\'' + escJs(r.id) + '\');return false;" style="' + _SR_TITLE + '">' + esc(r.title) + '</a>';
+    if (r.event_type) html += ' <span style="' + _SR_BADGE + '">' + esc(eventTypeLabel(r.event_type)) + '</span>';
+    if (r.description) html += '<div style="' + _SR_SMALL + '">' + _srCut(r.description) + '</div>';
+    var meta = [];
+    if (r.start_date) meta.push(localDate(r.start_date, { month: 'short', day: 'numeric', year: 'numeric' }));
+    var loc = [r.city, r.country].filter(Boolean).join(', ');
+    if (loc) meta.push(loc);
+    if (meta.length) html += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + esc(meta.join(' - ')) + '</div>';
+  } else {
+    html += '<a href="/article/' + encodeURIComponent(r.id) + '" onclick="showDetail(\'news\',\'' + escJs(r.id) + '\');return false;" style="' + _SR_TITLE + '">' + esc(r.title) + '</a>';
+    if (r.source_name) html += ' <span style="font-size:11px;color:var(--text-muted);">' + esc(r.source_name) + '</span>';
+    if (r.excerpt) html += '<div style="' + _SR_SMALL + '">' + _srCut(r.excerpt) + '</div>';
+  }
+  return html + '</div>';
+}
+
+// The inside of a block: heading with the real total, the rows, and "See all N" when more exist
+function _srBlockInner(kind, res) {
+  var html = '<div style="font-size:11px;text-transform:uppercase;color:var(--gold-text);font-weight:700;letter-spacing:0.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border-subtle);">'
+    + esc(t(SEARCH_KINDS[kind].label)) + ' (' + res.count + ')</div>';
+  html += res.rows.map(function(r) { return _srRowHtml(kind, r); }).join('');
+  if (res.count > res.rows.length) {
+    html += res.rows.length >= SEARCH_SHOW_ALL
+      ? '<div style="' + _SR_SMALL + 'padding-top:8px;">' + esc(t('search.first_n', 'Showing the first {n}. Add a word to narrow the search.').replace('{n}', res.rows.length)) + '</div>'
+      : '<button type="button" class="dir-near-btn" style="margin-top:8px;" onclick="_searchShowAll(\'' + kind + '\', this)">' + esc(t('dir.see_all', 'See all {count}').replace('{count}', res.count)) + '</button>';
+  }
+  return html;
+}
+
+async function _searchShowAll(kind, btn) {
+  if (!_search) return;
+  var box = btn.closest('.sr-block');
+  btn.disabled = true;
+  btn.textContent = t('common.loading', 'Loading...');
+  var res = await _rankedSearch(kind, SEARCH_SHOW_ALL);
+  if (box && box.isConnected) box.innerHTML = _srBlockInner(kind, res);
+}
+
+// The search's own page: /search?q=..., a title that names the query, and not for search engines
+function _searchPage(q, skipPush) {
+  var path = '/search?q=' + encodeURIComponent(q);
+  if (!skipPush && location.pathname + location.search !== path) history.pushState({ type: 'search', q: q }, '', path);
+  else if (skipPush && /\/search$/.test(location.pathname)) history.replaceState(Object.assign({}, history.state || {}, { type: 'search', q: q }), '', location.pathname + location.search);
+  var input = document.getElementById('searchinput');
+  if (input && input.value.trim() !== q) input.value = q;
+}
+function _searchMeta(q) {
+  updateSEOMeta(t('search.meta_title', 'Search: {query} | Sophia Commons').replace('{query}', q),
+    t('search.meta_desc', 'Places, events, news, books and videos on Sophia Commons that match "{query}".').replace('{query}', q),
+    '/search?q=' + encodeURIComponent(q));
+  _setRobots('noindex, follow');
+}
+
+async function _doSupabaseSearch(q, skipPush) {
+  q = String(q || '').trim();
+  var words = _searchWords(q);
+  if (!words.length) { _doLocalSearch(q.toLowerCase(), skipPush); return; }
+  _search = { q: q, ts: words.join(' & '), pat: '%' + words.join('%') + '%' };
+  var mine = _search;
+  _searchPage(q, skipPush);
+  _showSearchResults(q, '<div style="text-align:center;padding:24px 0;color:var(--text-muted);">' + esc(t('common.loading', 'Loading...')) + '</div>', 0);
 
   try {
     var results = await Promise.all([
-      _sb.from('directory_entries')
-        .select('id, organization_name, description, category, location, tags')
-        .textSearch('search_vector', tsQuery)
-        .limit(15),
-      _sb.from('events')
-        .select('id, title, description, city, country, start_date, event_type')
-        .textSearch('search_vector', tsQuery)
-        .limit(15),
-      _sb.from('news')
-        .select('id, title, excerpt, source_name, tags')
-        .textSearch('search_vector', tsQuery)
-        .limit(15),
+      _rankedSearch('dir', SEARCH_SHOW),
+      _rankedSearch('ev', SEARCH_SHOW),
+      _rankedSearch('news', SEARCH_SHOW),
       _mediaSearch('youtube_channels', 'slug, name, description, url, language, category', q, true),
       _mediaSearch('facebook_pages', 'slug, name, description, url, kind, country', q, false),
       _textSearch('steiner_books', 'id, ga_number, title, archive_url, amazon_url', ['title'], q, 'ga_number', 10),
       _textSearch('youtube_videos', 'video_id, channel_slug, title, url, published_at', ['title'], q, 'published_at.desc', 10)
     ]);
-
-    var dirResults = (!results[0].error && results[0].data) ? results[0].data : [];
-    var evResults = (!results[1].error && results[1].data) ? results[1].data : [];
-    var newsResults = (!results[2].error && results[2].data) ? results[2].data : [];
+    if (_search !== mine) return;   // a newer search took over
+    var blocks = { dir: results[0], ev: results[1], news: results[2] };
     var ytResults = results[3], fbResults = results[4], bookResults = results[5], vidResults = results[6];
-    var totalCount = dirResults.length + evResults.length + newsResults.length + ytResults.length + fbResults.length + bookResults.length + vidResults.length;
+    var totalCount = blocks.dir.count + blocks.ev.count + blocks.news.count + ytResults.length + fbResults.length + bookResults.length + vidResults.length;
 
     if (totalCount === 0) {
       _showSearchResults(q, '<div style="text-align:center;padding:32px 0;color:var(--text-muted);">' +
@@ -4123,62 +4340,20 @@ async function _doSupabaseSearch(q) {
     }
 
     var html = '';
-
-    if (dirResults.length > 0) {
-      html += '<div style="margin-bottom:16px;">';
-      html += '<div style="font-size:11px;text-transform:uppercase;color:var(--gold-text);font-weight:700;letter-spacing:0.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border-subtle);">' + t('search_results.directory') + ' (' + dirResults.length + ')</div>';
-      dirResults.forEach(function(d) {
-        html += '<div style="padding:8px 0;border-bottom:1px solid var(--border-subtle);">';
-        html += '<a href="#" onclick="showDetail(\'directory\',\'' + d.id + '\');return false;" style="font-family:Lora,serif;font-weight:700;font-size:14px;color:var(--text-primary);text-decoration:none;">' + esc(d.organization_name) + '</a>';
-        if (d.category) html += ' <span style="font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:50px;color:var(--text-muted);">' + esc(d.category) + '</span>';
-        if (d.description) html += '<div style="font-size:13px;color:var(--text-muted);margin-top:2px;">' + esc(d.description.substring(0, 120)) + (d.description.length > 120 ? '...' : '') + '</div>';
-        if (d.location) html += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">&#128205; ' + esc(d.location) + '</div>';
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-
-    if (evResults.length > 0) {
-      html += '<div style="margin-bottom:16px;">';
-      html += '<div style="font-size:11px;text-transform:uppercase;color:var(--gold-text);font-weight:700;letter-spacing:0.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border-subtle);">' + t('search_results.events') + ' (' + evResults.length + ')</div>';
-      evResults.forEach(function(ev) {
-        var loc = [ev.city, ev.country].filter(Boolean).join(', ');
-        html += '<div style="padding:8px 0;border-bottom:1px solid var(--border-subtle);">';
-        html += '<a href="#" onclick="showDetail(\'event\',\'' + ev.id + '\');return false;" style="font-family:Lora,serif;font-weight:700;font-size:14px;color:var(--text-primary);text-decoration:none;">' + esc(ev.title) + '</a>';
-        if (ev.event_type) html += ' <span style="font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:50px;color:var(--text-muted);">' + esc(ev.event_type) + '</span>';
-        if (ev.description) html += '<div style="font-size:13px;color:var(--text-muted);margin-top:2px;">' + esc(ev.description.substring(0, 120)) + (ev.description.length > 120 ? '...' : '') + '</div>';
-        var meta = [];
-        if (ev.start_date) { meta.push(localDate(ev.start_date, { month: 'short', day: 'numeric', year: 'numeric' })); }
-        if (loc) meta.push(loc);
-        if (meta.length) html += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + esc(meta.join(' - ')) + '</div>';
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-
-    if (newsResults.length > 0) {
-      html += '<div style="margin-bottom:16px;">';
-      html += '<div style="font-size:11px;text-transform:uppercase;color:var(--gold-text);font-weight:700;letter-spacing:0.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border-subtle);">' + t('search_results.news') + ' (' + newsResults.length + ')</div>';
-      newsResults.forEach(function(n) {
-        html += '<div style="padding:8px 0;border-bottom:1px solid var(--border-subtle);">';
-        html += '<a href="#" onclick="showDetail(\'news\',\'' + n.id + '\');return false;" style="font-family:Lora,serif;font-weight:700;font-size:14px;color:var(--text-primary);text-decoration:none;">' + esc(n.title) + '</a>';
-        if (n.source_name) html += ' <span style="font-size:11px;color:var(--text-muted);">' + esc(n.source_name) + '</span>';
-        if (n.excerpt) html += '<div style="font-size:13px;color:var(--text-muted);margin-top:2px;">' + esc(n.excerpt.substring(0, 120)) + (n.excerpt.length > 120 ? '...' : '') + '</div>';
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-
+    ['dir', 'ev', 'news'].forEach(function(kind) {
+      if (blocks[kind].count > 0) html += '<div class="sr-block" style="margin-bottom:16px;">' + _srBlockInner(kind, blocks[kind]) + '</div>';
+    });
     html += _mediaResultsHtml(ytResults, fbResults) + _bookVideoResultsHtml(bookResults, vidResults);
     _showSearchResults(q, html, totalCount);
   } catch(e) {
     console.warn('Supabase search error, falling back to local:', e);
-    _doLocalSearch(q.toLowerCase());
+    _doLocalSearch(q.toLowerCase(), true);
   }
 }
 
 function _showSearchResults(q, contentHtml, count) {
-  showSec('browse');
+  showSec('browse', true);
+  _searchMeta(q);
   var sec = document.getElementById('sec-browse');
   var existing = sec.querySelector('.search-results');
   if (existing) existing.remove();
@@ -4186,15 +4361,16 @@ function _showSearchResults(q, contentHtml, count) {
   sec.insertAdjacentHTML('afterbegin',
     '<div class="search-results" style="background:var(--elevated);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:20px;">' +
       '<div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">' + t('search.results_for').replace('{query}', esc(q)) + (count > 0 ? ' (' + t('search.results_count').replace('{count}', count) + ')' : '') +
-        '<a href="#" onclick="this.closest(\'.search-results\').remove();return false;" style="float:right;font-size:12px;color:var(--text-muted);">' + t('search.close') + '</a>' +
+        '<a href="/browse" onclick="showSec(\'browse\');return false;" style="float:right;font-size:12px;color:var(--text-muted);">' + t('search.close') + '</a>' +
       '</div>' +
       contentHtml +
     '</div>'
   );
 }
 
-function _doLocalSearch(q) {
-  showSec('browse');
+function _doLocalSearch(q, skipPush) {
+  _searchPage(q, skipPush);
+  showSec('browse', true);
 
   setTimeout(function() {
     var links = document.querySelectorAll('#sec-browse a, #sec-directory a');
@@ -4824,7 +5000,8 @@ var EVENT_FALLBACK_IMG = [
   [/st\.? john'?s|johanni|midsummer/i, 'johanni'], [/biodynamic|farm|garden|orchard|compost|soil|seed|harvest/i, 'koberwitz']
 ];
 var EVENT_TYPE_IMG = { conference: 'solstice_winter', retreat: 'solstice_winter', study_group: 'christmas_conference',
-  workshop: 'equinox_autumn', festival: 'equinox_autumn', other: 'christmas_conference' };
+  workshop: 'equinox_autumn', festival: 'equinox_autumn', lecture: 'christmas_conference', performance: 'equinox_autumn',
+  other: 'christmas_conference' };
 function _eventFallbackImg(ev) {
   if (ev.event_type === 'first_class') return null;
   var text = (ev.title || '') + ' ' + (ev.category_name || '');
@@ -5326,7 +5503,7 @@ function _evSeriesKey(ev) {
 function _evRowHtml(ev, seriesInfo) {
   var d = new Date(ev.date + 'T12:00:00');
   var isToday = (d.toDateString() === new Date().toDateString());
-  var cat = String(ev.cat || 'event').replace('_', ' ');
+  var cat = _evCatLabel(ev.cat);
   var meta = _evMeta(ev);
   var title = seriesInfo ? seriesInfo.name + ': ' + seriesInfo.count + ' sessions' : _homeTitle(ev);
   var html = '<div class="evrow reveal">';
@@ -5335,7 +5512,7 @@ function _evRowHtml(ev, seriesInfo) {
     // a picture that fails to load is removed, not left as an empty box (owner, 2026-11-30)
     html += '<img class="evthumb" src="' + escUrl(_imgSized(ev.img.src, 240)) + '" alt="" loading="lazy" title="' + esc(ev.img.credit || '') + '" onerror="this.remove()">';
   }
-  html += '<div class="evinfo"><div class="etag">' + esc(cat.charAt(0).toUpperCase() + cat.slice(1)) + (seriesInfo ? ' &middot; ' + esc(t('events.series', 'series')) : '') + '</div>';
+  html += '<div class="evinfo"><div class="etag">' + esc(cat) + (seriesInfo ? ' &middot; ' + esc(t('events.series', 'series')) : '') + '</div>';
   html += '<h5>' + (ev.id ? '<a href="/event/' + esc(ev.id) + '" onclick="showDetail(\'event\',\'' + escJs(ev.id) + '\');return false;">' + esc(title) + '</a>' : esc(title)) + _evLangTag(ev) + '</h5>';
   if (seriesInfo) html += '<div class="emeta">' + esc(t('events.series_next', 'Next session')) + ': ' + esc(_homeTitle(ev).replace(/^[^:]+:\s*/, '')) + '</div>';
   if (meta) html += '<div class="emeta">' + meta + '</div>';
@@ -5480,7 +5657,7 @@ function renderSeminars() {
     }
     html += '<h5>' + (href ? '<a href="' + escUrl(href) + '">' + esc(_homeTitle(ev)) + '</a>' : esc(_homeTitle(ev))) + _evLangTag(ev) + '</h5>';
     html += '<div class="sem-meta">' + esc(ev.time || localDate(ev.date, { month: 'short', day: 'numeric', year: 'numeric' })) + (ev.loc ? '<br>' + esc(ev.loc) : '') + '</div>';
-    html += '<span class="sem-tag ' + esc(ev.cat) + '">' + esc(String(ev.cat).replace('_', ' ')) + '</span>';
+    html += '<span class="sem-tag ' + esc(ev.cat) + '">' + esc(_evCatLabel(ev.cat)) + '</span>';
     html += '</div>';
   });
   container.innerHTML = html;
@@ -5936,14 +6113,14 @@ function _featBannerHtml(feat) {
 
 function _homeEvRow(ev, isNow) {
   var d = new Date(ev.date + 'T12:00:00');
-  var cat = String(ev.cat || 'event');
+  var cat = _evCatLabel(ev.cat);
   var titleHtml = ev.id
     ? '<a href="/event/' + esc(ev.id) + '" onclick="showDetail(\'event\',\'' + escJs(ev.id) + '\');return false;">' + esc(_homeTitle(ev)) + '</a>'
     : '<a href="/events" onclick="showSec(\'events\');return false;">' + esc(_homeTitle(ev)) + '</a>';
   var meta = _evMeta(ev);
   return '<div class="evrow">'
     + '<div class="evdate"><div class="mo">' + esc(localDate(ev.date, { month: 'short' })) + '</div><div class="dy">' + d.getDate() + '</div></div>'
-    + '<div class="evinfo"><div class="etag">' + (isNow ? '<span class="live-dot" aria-hidden="true"></span>' + esc(t('home.happening_now', 'Happening now')) : esc(cat.charAt(0).toUpperCase() + cat.slice(1))) + '</div><h5 aria-level="3">' + titleHtml + _evLangTag(ev) + '</h5>'
+    + '<div class="evinfo"><div class="etag">' + (isNow ? '<span class="live-dot" aria-hidden="true"></span>' + esc(t('home.happening_now', 'Happening now')) : esc(cat)) + '</div><h5 aria-level="3">' + titleHtml + _evLangTag(ev) + '</h5>'
     + (meta ? '<div class="emeta">' + meta + '</div>' : '') + '</div>'
     + (ev.id && typeof scHeart === 'function' ? scHeart('event', ev.id) : '') + '</div>';
 }
@@ -6195,6 +6372,8 @@ function rerenderForLang() {
 window.addEventListener('i18n-ready', function() {
   var act = document.querySelector('.pagesec.active');
   var id = act && act.id ? act.id.replace(/^sec-/, '') : '';
+  if (_routePending) return;   // a /de/ (/es/, /ru/) address is about to draw its own page and title
+  if (_search && /\/search$/.test(location.pathname)) { _searchMeta(_search.q); return; }   // the search page keeps its own title
   var m = _getSecMeta()[id];
   if (m) updateSEOMeta(m.title, m.desc, window.location.pathname);
 });

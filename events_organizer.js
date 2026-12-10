@@ -12,7 +12,7 @@ var ORG_MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 var ORG_IMAGE_MAX_SIDE = 1600;
 var ORG_QR_SRC = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
 var ORG_QR_SRI = 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k';
-var ORG_EVENT_TYPES = ['workshop', 'conference', 'study_group', 'festival', 'retreat', 'first_class', 'other'];
+var ORG_EVENT_TYPES = ['workshop', 'conference', 'lecture', 'performance', 'study_group', 'festival', 'retreat', 'first_class', 'other'];
 var ORG_ZONES = ['Pacific/Honolulu', 'America/Anchorage', 'America/Los_Angeles', 'America/Vancouver', 'America/Denver',
   'America/Phoenix', 'America/Chicago', 'America/Mexico_City', 'America/New_York', 'America/Toronto', 'America/Halifax',
   'America/Bogota', 'America/Lima', 'America/Santiago', 'America/Sao_Paulo', 'America/Argentina/Buenos_Aires',
@@ -149,7 +149,8 @@ function _evfZoneCheck() {
 function _evfTypeOptions() {
   var labels = { workshop: t('org.type_workshop', 'Workshop or course'), conference: t('org.type_conference', 'Conference'),
     study_group: t('org.type_study_group', 'Study group'), festival: t('org.type_festival', 'Festival'),
-    retreat: t('org.type_retreat', 'Retreat'), first_class: t('firstclass.tag', 'Blue card admission'), other: t('org.type_other', 'Other') };
+    retreat: t('org.type_retreat', 'Retreat'), lecture: t('org.type_lecture', 'Lecture'),
+    performance: t('org.type_performance', 'Performance'), first_class: t('firstclass.tag', 'Blue card admission'), other: t('org.type_other', 'Other') };
   return ORG_EVENT_TYPES.map(function (k) { return '<option value="' + k + '">' + esc(labels[k]) + '</option>'; }).join('');
 }
 

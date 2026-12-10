@@ -1908,6 +1908,8 @@ footer {
 .cal-ev.eurythmy { background: #F3EEFA; color: #7C4D8A; }
 .cal-ev.biodynamic { background: #E8F0E6; color: #4A6B46; }
 .cal-ev.medicine { background: #EEF2F7; color: #5A7088; }
+.cal-ev.lecture { background: var(--gold-light); color: var(--gold-text); }
+.cal-ev.performance { background: #F3EEFA; color: #7C4D8A; }
 
 /* ── DAY DETAIL POPUP ── */
 .day-popup {

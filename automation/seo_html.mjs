@@ -278,7 +278,14 @@ export const countryLabel = c => COUNTRY_LABEL[c] || c;
 // A listing's address: /listing/<slug> once it has one (owner, 2026-11-05), else /listing/<uuid>
 export const listingPath = e => '/listing/' + encodeURIComponent(e.slug || e.id);
 
-export const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+// Letters that do not split into a base letter and an accent are spelled out (Haßfurt -> hassfurt, Næstved -> naestved,
+// Москва -> moskva) instead of being dropped (2026-12-09). Keep SLUG_LETTERS in step with sophia_commons_v9.js.
+const SLUG_LETTERS = { 'ß': 'ss', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ı': 'i',
+  'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l',
+  'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh',
+  'щ': 'shch', 'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'і': 'i', 'ї': 'yi', 'є': 'ye', 'ґ': 'g' };
+export const slugify = s => String(s || '').toLowerCase().replace(/[ßæøœłđðþıа-яёіїєґ]/g, c => SLUG_LETTERS[c])
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 export const countrySlug = c => slugify(countryLabel(c));
 const WITH_THE = new Set(['United States', 'United Kingdom', 'Netherlands', 'Czech Republic', 'Philippines', 'Dominican Republic', 'United Arab Emirates']);
