@@ -152,6 +152,12 @@
       "lang": "de",
       "timezone": "Europe/Berlin",
       "city": "Stuttgart"
+    },
+    {
+      "name": "MysTech events (talks, conferences, study groups)",
+      "page": "https://mystech.org/events/",
+      "directory_entry_id": "b68ac020-6721-4156-afdc-90afe6388a52",
+      "timezone": "America/New_York"
     }
   ]
 }
