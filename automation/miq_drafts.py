@@ -32,6 +32,8 @@ MODEL = os.environ.get('MIQ_MODEL', 'claude-opus-5-5')
 PACIFIC = ZoneInfo('America/Los_Angeles')
 SLOTS = ((1, 6), (4, 6))        # (weekday, hour Pacific): Tuesday and Friday, 6:00 am
 PER_WEEK = len(SLOTS)
+REDDIT_SLOT = (2, 9)            # first Wednesday of the month, 9:00 am Pacific: one Reddit post a month (owner, 2026-12-09)
+SUBREDDIT = 'MistletoeTherapies'
 
 BANNED = [r'\bcures?\b', r'\bcured\b', r'\bheals? cancer\b', r'\bproven to\b', r'\bmiracle',
           r'natural,? so it\'?s safe', r'\bheilt\b', r'\bWunder', r'nachweislich wirksam']
@@ -82,6 +84,24 @@ def next_slots(now, taken, n=PER_WEEK):
                     out.append(t)
         day += 1
     return out[:n]
+
+
+def reddit_month(t):
+    return (t.astimezone(PACIFIC).year, t.astimezone(PACIFIC).month)
+
+
+def reddit_slot(after, taken_months):
+    """The first-Wednesday-of-the-month slot (9:00 Pacific) after `after`, in a month with no Reddit post yet."""
+    local = after.astimezone(PACIFIC)
+    for day in range(0, 3000):
+        d = (local + timedelta(days=day)).date()
+        if d.weekday() != REDDIT_SLOT[0] or d.day > 7:
+            continue
+        t = datetime(d.year, d.month, d.day, REDDIT_SLOT[1], tzinfo=PACIFIC)
+        if t > local and (d.year, d.month) not in taken_months:
+            taken_months.add((d.year, d.month))
+            return t.astimezone(timezone.utc)
+    return None
 
 
 # ---------- checks ----------
@@ -228,6 +248,53 @@ def write_page(topic, lang, planned, allowed, orgs, extra=''):
     return html, errors, notes
 
 
+def check_reddit(title, body, url):
+    notes = []
+    if not title or len(title) > 300:
+        notes.append('Reddit title missing or over 300 characters')
+    links = re.findall(r'https?://[^\s)\]]+', body)
+    if links.count(url) != 1:
+        notes.append('Reddit post should link the article exactly once')
+    others = [u for u in links if u != url]
+    if others:
+        notes.append('Reddit post has other links: ' + ', '.join(others[:3]))
+    if 'MistletoeIQ' not in body:
+        notes.append('Reddit post is missing the founder line')
+    if len(body) > 4000:
+        notes.append('Reddit post is long; Reddit readers prefer short posts')
+    return notes
+
+
+def write_reddit(topic, en_html, extra=''):
+    """A Reddit text post for r/MistletoeTherapies made from the English article. Returns (title, body, notes)."""
+    url = f"{SITE}/learn/{topic['en_slug']}.html"
+    text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style|head|header|footer)[^>]*>.*?</\1>', ' ', en_html)))
+    prompt = f"""Write a Reddit text post for r/{SUBREDDIT} from this article. The community is patients and families
+having mistletoe therapy. The post must be useful even if nobody clicks.
+
+FORMAT (Reddit markdown):
+- Title: a real question people ask, plain, at most 120 characters. Not the article headline word for word.
+- Body: 3 to 5 short sentences with the main points in plain words, then a blank line, then exactly:
+  "Longer write-up with sources: {url}"
+  then a blank line and one open question inviting people to share their experience,
+  then a blank line and exactly: "(I run MistletoeIQ, the site this comes from.)"
+RULES: explain, never advise; no doses, no remedies, no diagnosis; the only health thresholds allowed are temperature over
+38.0 C and redness over 5 cm, each with "tell your doctor, as agreed"; no hype words, no emoji, no hashtags, no em or en
+dashes, no curly quotes; no other links.
+{extra}
+Return JSON only: {{"title": "...", "body": "..."}}
+
+ARTICLE:
+{text[:14000]}"""
+    try:
+        raw = claude(prompt, max_tokens=1500)
+        data = json.loads(raw[raw.find('{'):raw.rfind('}') + 1])
+        title, body = plain_chars(data['title']).strip(), plain_chars(data['body']).strip()
+    except (requests.RequestException, ValueError, KeyError) as e:
+        return None, None, [f'Reddit draft not written ({e})']
+    return title[:300], body[:9000], check_reddit(title, body, url)
+
+
 def summary(errors, notes, revised_from=None):
     lines = []
     if revised_from:
@@ -251,7 +318,7 @@ def sb():
 def rows():
     url, h = sb()
     r = requests.get(url, headers=h, timeout=60,
-                     params={'select': 'id,pair,lang,slug,status,review_note,planned_for,publish_at'})
+                     params={'select': 'id,pair,lang,slug,status,review_note,planned_for,publish_at,reddit_body,reddit_planned_for'})
     r.raise_for_status()
     return r.json()
 
@@ -268,6 +335,14 @@ def update(row_id, patch):
     r = requests.patch(url, headers={**h, 'Prefer': 'return=minimal'}, params={'id': f'eq.{row_id}'},
                        json=patch, timeout=60)
     r.raise_for_status()
+
+
+def row_html(row_id):
+    url, h = sb()
+    r = requests.get(url, headers=h, timeout=60, params={'select': 'html', 'id': f'eq.{row_id}'})
+    r.raise_for_status()
+    data = r.json()
+    return data[0]['html'] if data else ''
 
 
 def excerpt_of(html):
@@ -297,6 +372,8 @@ def run(dry, count):
     orgs = org_urls(read('organizations.md').split('## Manufacturers')[0])   # makers don't count toward rule 4a
     existing = [] if dry and not os.environ.get('SUPABASE_URL') else rows()
     done = {r['pair'] for r in existing}
+    reddit_weeks = {reddit_month(datetime.fromisoformat(r['reddit_planned_for']))
+                    for r in existing if r.get('reddit_planned_for')}
 
     # 1. Revise what the owner sent back.
     for r in [r for r in existing if r['status'] == 'returned']:
@@ -309,11 +386,32 @@ def run(dry, count):
         html, errors, notes = write_page(t, r['lang'], planned, allowed, orgs, extra)
         note = summary(errors, notes, r['review_note'])
         print(f"Revised {r['lang']} {r['slug']}: {len(errors)} problems")
+        patch = {'html': html, 'excerpt': excerpt_of(html), 'status': 'review', 'review_note': None, 'checks': note}
+        if r['lang'] == 'en':
+            rt, rb, rn = write_reddit(t, html, extra)
+            if rb:
+                patch.update({'reddit_title': rt, 'reddit_body': rb})
+            if rn:
+                patch['checks'] = (note + '\n' + '\n'.join('Reddit: ' + n for n in rn))[:3900]
         if dry:
-            save_dry(r['lang'], r['slug'], html, note)
+            save_dry(r['lang'], r['slug'], html, patch['checks'] + '\n\nREDDIT\n' + str(patch.get('reddit_body')))
         else:
-            update(r['id'], {'html': html, 'excerpt': excerpt_of(html), 'status': 'review',
-                             'review_note': None, 'checks': note})
+            update(r['id'], patch)
+
+    # 1b. Reddit drafts for English articles that have none yet (for example the first, hand-made article).
+    for r in [r for r in existing if r['lang'] == 'en' and not r.get('reddit_body') and r['status'] != 'returned']:
+        t = topic_for(r['pair'], topics) or {'en_slug': r['slug']}
+        page = row_html(r['id']) if not dry else ''
+        if not page:
+            continue
+        rt, rb, rn = write_reddit(t, page)
+        if not rb:
+            print(f"Reddit draft failed for {r['slug']}: {rn}")
+            continue
+        after = datetime.fromisoformat(r.get('publish_at') or r.get('planned_for') or datetime.now(timezone.utc).isoformat())
+        slot = reddit_slot(max(after, datetime.now(timezone.utc)), reddit_weeks)
+        print(f"Reddit draft for {r['slug']}, planned {slot.astimezone(PACIFIC):%a %b %-d}" if slot else '')
+        update(r['id'], {'reddit_title': rt, 'reddit_body': rb, 'reddit_planned_for': slot.isoformat() if slot else None})
 
     # 2. Next week's batch.
     now = datetime.now(timezone.utc)
@@ -332,14 +430,23 @@ def run(dry, count):
             slug = t['en_slug'] if lang == 'en' else t['de_slug']
             note = summary(errors, notes)
             print(f"Wrote {lang} {slug} for {when.astimezone(PACIFIC):%a %b %-d %H:%M} Pacific: {len(errors)} problems")
+            row = {'pair': t['pair'], 'lang': lang, 'slug': slug,
+                   'kicker': t['kicker_en'] if lang == 'en' else t['kicker_de'],
+                   'title': t['title_en'] if lang == 'en' else t['title_de'],
+                   'excerpt': excerpt_of(html), 'html': html, 'status': 'review',
+                   'planned_for': when.isoformat(), 'checks': note}
+            if lang == 'en':
+                rt, rb, rn = write_reddit(t, html)
+                if rb:
+                    slot = reddit_slot(when, reddit_weeks)
+                    row.update({'reddit_title': rt, 'reddit_body': rb,
+                                'reddit_planned_for': slot.isoformat() if slot else None})
+                if rn:
+                    row['checks'] = (note + '\n' + '\n'.join('Reddit: ' + n for n in rn))[:3900]
             if dry:
-                save_dry(lang, slug, html, note)
+                save_dry(lang, slug, html, row['checks'] + '\n\nREDDIT\n' + str(row.get('reddit_title')) + '\n' + str(row.get('reddit_body')))
                 continue
-            insert({'pair': t['pair'], 'lang': lang, 'slug': slug,
-                    'kicker': t['kicker_en'] if lang == 'en' else t['kicker_de'],
-                    'title': t['title_en'] if lang == 'en' else t['title_de'],
-                    'excerpt': excerpt_of(html), 'html': html, 'status': 'review',
-                    'planned_for': when.isoformat(), 'checks': note})
+            insert(row)
 
 
 def main():

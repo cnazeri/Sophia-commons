@@ -71,5 +71,6 @@ The owner approves or sends back. Nothing is published without the owner's click
 
 ## 10. Reddit (r/MistletoeTherapies)
 - Share an article only after it is live, posted by the owner (or with the owner's OK on the exact text).
-- At most one article link a week; the rest of the community is discussion, questions and research.
+- At most one article post a month (owner, 2026-12-09): the first Wednesday of the month at 9:00 am Pacific. The Saturday job writes a Reddit version of every article together with the article; it waits in the Admin tab under the English version with its planned month. The owner copies or posts it by hand and clicks "Mark as posted". The rest of the community is discussion, questions and research.
+- Reddit format: a real question as the title; 3 to 5 plain sentences with the main points; one link ("Longer write-up with sources"); one open question inviting experiences; the founder line "(I run MistletoeIQ, the site this comes from.)".
 - The founder note stays honest: the owner runs MistletoeIQ.

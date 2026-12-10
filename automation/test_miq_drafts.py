@@ -1,7 +1,8 @@
 """Run: python3 automation/test_miq_drafts.py"""
 from datetime import datetime, timezone
 
-from miq_drafts import (PACIFIC, allowed_urls, check, next_slots, org_urls, plain_chars, read, strip_links)
+from miq_drafts import (PACIFIC, allowed_urls, check, check_reddit, next_slots, org_urls, plain_chars, read,
+                        reddit_slot, strip_links)
 
 ALLOWED = allowed_urls()
 ORGS = org_urls(read('organizations.md').split('## Manufacturers')[0])
@@ -94,6 +95,25 @@ def test_ten_slots_cover_five_weeks():
 def test_listing_links_are_allowed():
     assert any(u.startswith('https://sophiacommons.org/listing/klinik-arlesheim') for u in ALLOWED)
     assert 'https://www.helixor.de' in ALLOWED
+
+
+def test_reddit_is_first_wednesday_once_a_month():
+    taken = set()
+    a = reddit_slot(datetime(2026, 12, 10, 12, tzinfo=timezone.utc), taken)
+    b = reddit_slot(datetime(2026, 12, 15, 12, tzinfo=timezone.utc), taken)   # December is taken now
+    assert a.astimezone(PACIFIC).strftime('%a %b %d %H:%M') == 'Wed Jan 06 09:00', a
+    assert b.astimezone(PACIFIC).strftime('%a %b %d') == 'Wed Feb 03', b
+    c = reddit_slot(datetime(2026, 11, 20, 12, tzinfo=timezone.utc), set())
+    assert c.astimezone(PACIFIC).strftime('%b %d') == 'Dec 02'
+
+
+def test_reddit_post_checks():
+    url = 'https://mistletoeiq.com/learn/a.html'
+    good = f'Point one. Point two.\n\nLonger write-up with sources: {url}\n\nWhat did you notice?\n\n(I run MistletoeIQ, the site this comes from.)'
+    assert check_reddit('What is it?', good, url) == []
+    bad = good.replace(url, 'https://shop.example.com') + ' MistletoeIQ'
+    notes = check_reddit('', bad, url)
+    assert any('exactly once' in n for n in notes) and any('other links' in n for n in notes) and any('title' in n for n in notes)
 
 
 if __name__ == '__main__':

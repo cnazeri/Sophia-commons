@@ -47,6 +47,77 @@ function _miqChecks(a) {
     + (bad ? 'Automated checks found a problem' : 'Automated checks') + '</summary>' + lines + '</details>';
 }
 
+// ── Reddit drafts (owner, 2026-12-09): one post a month, first Wednesday 9:00 am Pacific. The owner posts by hand. ──
+var _miqRows = {};
+
+function _miqRedditLink(a) {
+  return 'https://www.reddit.com/r/' + MIQ_SUBREDDIT + '/submit?type=TEXT&title=' + encodeURIComponent(a.reddit_title || '')
+    + '&text=' + encodeURIComponent(a.reddit_body || '');
+}
+
+function _miqReddit(a) {
+  if (!a.reddit_body) return '';
+  var live = _miqLive(a);
+  var when = a.reddit_planned_for;
+  var state = a.reddit_posted_at ? 'Posted ' + _miqWhen(a.reddit_posted_at)
+    : (when ? 'Planned for ' + _miqWhen(when) : 'Not planned yet');
+  var due = !a.reddit_posted_at && when && new Date(when) <= new Date();
+  var actions = '<button class="btn-sm" onclick="miqCopyReddit(\'' + a.id + '\')">Copy</button>';
+  if (!a.reddit_posted_at) {
+    actions += live
+      ? '<a class="btn-sm" href="' + _miqRedditLink(a) + '" target="_blank" rel="noopener">Post to r/' + MIQ_SUBREDDIT + '</a>'
+        + '<button class="btn-sm" onclick="miqRedditPosted(\'' + a.id + '\')">Mark as posted</button>'
+      : '<span class="lmeta">The Post button appears once the article is live.</span>';
+    actions += '<label class="lmeta" style="display:inline-flex;align-items:center;gap:6px;">move to <input type="date" id="miq-rd-' + a.id + '" style="min-height:36px;"></label>'
+      + '<button class="btn-sm" onclick="miqRedditMove(\'' + a.id + '\')">Move</button>';
+  }
+  return '<details class="lmeta" style="margin-top:6px;"' + (due ? ' open' : '') + '><summary><b>Reddit post</b> &middot; '
+    + esc(state) + (due ? ' <span style="color:#b3261e;font-weight:600;">(due now)</span>' : '') + '</summary>'
+    + '<div style="margin:6px 0;padding:8px;border:1px solid #ddd;border-radius:6px;background:#fff;">'
+    + '<div style="font-weight:600;margin-bottom:6px;">' + esc(a.reddit_title || '') + '</div>'
+    + '<div style="white-space:pre-wrap;">' + esc(a.reddit_body) + '</div></div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' + actions + '</div></details>';
+}
+
+function _miqRedditDue(rows) {
+  var now = new Date();
+  return rows.filter(function (a) {
+    return a.lang === 'en' && a.reddit_body && !a.reddit_posted_at && a.reddit_planned_for
+      && new Date(a.reddit_planned_for) <= now && _miqLive(a);
+  });
+}
+
+function miqCopyReddit(id) {
+  var a = _miqRows[id];
+  if (!a) return;
+  var text = (a.reddit_title || '') + '\n\n' + (a.reddit_body || '');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { scNotify('Copied: title, then the post.'); },
+      function () { prompt('Copy this:', text); });
+  } else { prompt('Copy this:', text); }
+}
+
+function miqRedditPosted(id) {
+  if (!confirm('Mark this Reddit post as posted?')) return;
+  _miqUpdateRow(id, { reddit_posted_at: new Date().toISOString() }, 'Marked as posted.');
+}
+
+function miqRedditMove(id) {
+  var input = document.getElementById('miq-rd-' + id);
+  if (!input || !input.value) { scNotify('Pick a date first.'); return; }
+  var d = new Date(input.value + 'T09:00:00');
+  if (isNaN(d.getTime())) { scNotify('Pick a date first.'); return; }
+  _miqUpdateRow(id, { reddit_planned_for: d.toISOString() }, 'Reddit post moved to ' + _miqWhen(d.toISOString()) + '.');
+}
+
+async function _miqUpdateRow(id, patch, okMsg) {
+  if (!isAdmin()) return;
+  var r = await _sb.from('miq_articles').update(patch).eq('id', id);
+  if (r.error) { scNotify('Error: ' + r.error.message); return; }
+  scNotify(okMsg);
+  loadAdminMiq();
+}
+
 function _miqGroup(rows) {
   var pairs = {}, order = [];
   rows.forEach(function (a) {
@@ -64,15 +135,11 @@ function _miqLangRow(a, lang) {
   var live = _miqLive(a);
   var links = '<a href="' + MIQ_SITE + '/learn/preview/' + encodeURIComponent(a.preview_token) + '" target="_blank" rel="noopener">Preview</a>'
     + (live ? ' &middot; <a href="' + MIQ_SITE + _miqPath(a) + '" target="_blank" rel="noopener">Open live page</a>' : '');
-  if (live && lang === 'en') {
-    var submit = 'https://www.reddit.com/r/' + MIQ_SUBREDDIT + '/submit?url=' + encodeURIComponent(MIQ_SITE + _miqPath(a))
-      + '&title=' + encodeURIComponent(a.title);
-    links += ' &middot; <a href="' + submit + '" target="_blank" rel="noopener">Post to r/' + MIQ_SUBREDDIT + '</a>';
-  }
   return '<div class="miq-lang"><b>' + MIQ_LANGS[lang] + '</b> <span class="ltag">' + esc(_miqState(a)) + '</span> '
     + '<span class="ltitle">' + esc(a.title) + '</span>'
     + '<div class="lmeta" style="margin-top:4px;">' + links + '</div>'
     + _miqChecks(a)
+    + (lang === 'en' ? _miqReddit(a) : '')
     + (a.status === 'returned' && a.review_note ? '<div class="lmeta" style="margin-top:4px;"><b>Your note:</b> ' + esc(a.review_note) + '</div>' : '')
     + '</div>';
 }
@@ -105,9 +172,17 @@ async function loadAdminMiq() {
   if (!el || !isAdmin()) return;
   el.innerHTML = 'Loading...';
   var r = await _sb.from('miq_articles')
-    .select('id,pair,lang,slug,title,status,review_note,publish_at,planned_for,checks,preview_token,created_at')
+    .select('id,pair,lang,slug,title,status,review_note,publish_at,planned_for,checks,preview_token,created_at,reddit_title,reddit_body,reddit_planned_for,reddit_posted_at')
     .order('created_at', { ascending: false }).limit(200);
   if (r.error) { el.textContent = 'Error: ' + r.error.message; return; }
+  _miqRows = {};
+  (r.data || []).forEach(function (a) { _miqRows[a.id] = a; });
+  var due = _miqRedditDue(r.data || []);
+  var dueBox = due.length
+    ? '<div style="margin:8px 0 12px;padding:10px;border:1px solid #b3261e;border-radius:8px;"><b>Reddit this month:</b> '
+      + due.map(function (a) { return esc(a.reddit_title || a.title); }).join('; ')
+      + '. Open the article below, click Copy or Post, then Mark as posted.</div>'
+    : '';
   var pairs = _miqGroup(r.data || []);
   if (!pairs.length) { el.innerHTML = '<div class="empty-note">No articles yet. New drafts appear here for review.</div>'; return; }
   var waiting = pairs.filter(function (p) { return [p.en, p.de].some(function (a) { return a && a.status !== 'published'; }); });
@@ -118,7 +193,7 @@ async function loadAdminMiq() {
     ? '<div style="margin:8px 0 12px;"><button class="btn-sm" onclick="miqApproveBatch()">Approve this week\'s batch ('
       + batch.length + ' article' + (batch.length > 1 ? 's' : '') + ', each at its planned time)</button></div>'
     : '';
-  el.innerHTML = (waiting.length ? '<h4 style="margin:8px 0;">Waiting for you</h4>' + batchBtn + waiting.map(_miqPairCard).join('') : '')
+  el.innerHTML = dueBox + (waiting.length ? '<h4 style="margin:8px 0;">Waiting for you</h4>' + batchBtn + waiting.map(_miqPairCard).join('') : '')
     + (done.length ? '<h4 style="margin:16px 0 8px;">Published and scheduled</h4>' + done.map(_miqPairCard).join('') : '');
 }
 
