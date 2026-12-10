@@ -375,10 +375,10 @@ function h2FitSearch() {
 // media, In memoriam and Community board were missing once Advent joined the menu)
 function h2MoreBtn(nav) {
   var more = document.getElementById('nav-more');
-  if (more) return more;
+  if (more) { var lab = more.querySelector('[data-i18n="nav.more"]'); if (lab) lab.textContent = t('nav.more', 'More'); return more; }   // in the page's language after a switch
   var wrap = document.createElement('div');
   wrap.className = 'h2-more'; wrap.id = 'nav-more-wrap';
-  wrap.innerHTML = '<button type="button" id="nav-more" aria-haspopup="true" aria-expanded="false" onclick="h2MoreToggle()">' + esc(t('nav.more', 'More')) + ' <span aria-hidden="true">&#9662;</span></button>'
+  wrap.innerHTML = '<button type="button" id="nav-more" aria-haspopup="true" aria-expanded="false" onclick="h2MoreToggle()"><span data-i18n="nav.more">' + esc(t('nav.more', 'More')) + '</span> <span aria-hidden="true">&#9662;</span></button>'
     + '<div class="h2-more-menu" id="nav-more-menu" role="menu" hidden></div>';
   nav.appendChild(wrap);
   document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) h2MoreToggle(false); });

@@ -63,8 +63,15 @@ try {
 
     check(await page.locator('#user-chip').isVisible(), `${vp.name}: shows as signed in`);
     check(await page.locator('#account-link').isVisible() && await page.locator('#myevents-link').isVisible(), `${vp.name}: settings and my events links show`);
-    const homeEv = await page.evaluate(() => { const c = document.querySelector('#sec-home .listblock-body'); return c ? c.textContent.trim().slice(0, 30) : ''; });
-    check(homeEv && !/^Loading/.test(homeEv), `${vp.name}: home events loaded ("${homeEv}")`);
+    // The home "This week" block (home2.js #h2-week): events came from Supabase and every card that should show is drawn.
+    // (.listblock-body matched the Christian Community card once the home page was redesigned.)
+    const homeEv = await page.evaluate(() => {
+      const box = document.getElementById('h2-week'), sec = document.getElementById('h2-week-sec');
+      return { loaded: (window.calEvents || []).filter(e => e.id).length, want: typeof h2WeekEvents === 'function' ? h2WeekEvents().length : -1,
+        cards: box ? box.children.length : -1, shown: !!sec && !sec.hidden, text: box ? box.textContent.trim().slice(0, 30) : '' };
+    });
+    check(homeEv.loaded > 0 && homeEv.want >= 0 && homeEv.cards === homeEv.want && (homeEv.want === 0 || (homeEv.shown && homeEv.text && !/^Loading/.test(homeEv.text))),
+      `${vp.name}: home "This week" events loaded (${homeEv.loaded} events, ${homeEv.cards} of ${homeEv.want} cards, "${homeEv.text}")`);
     check(await page.locator('#home-cc-block').isVisible(), `${vp.name}: home Christian Community card shows`);
     await go('/events');
     const cells = await page.evaluate(() => (document.getElementById('cal-grid') || { children: [] }).children.length);

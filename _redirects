@@ -30,5 +30,8 @@
 # The mobile app landing page, the App Store marketing URL (owner, 2026-12-05)
 /app  /app.html  200
 /ai  /ai.html  200
+# City slugs spell out ß, æ, ø and Cyrillic instead of dropping them (2026-12-09); the only city page whose address changed
+/country/germany/ha-furt  /country/germany/hassfurt  301
+/de/country/germany/ha-furt  /de/country/germany/hassfurt  301
 /admin/ai-app  /ai_stats.html  200
 /*    /index.html   200

@@ -92,6 +92,43 @@ var SC_I18N = (function () {
     return Promise.race([lookup, timeout]);
   }
 
+  // The address decides the language (2026-12-09): /de/..., /es/..., /ru/... open in that language, and the
+  // pages that have their own English address (events, listings, countries, categories...) open in English
+  // without a prefix, whatever was picked before. Home and the sections keep the visitor's saved choice.
+  var LANG_PAGES = /^\/(event|listing|article|classified|channel|country|category|region|blog|memorial)\//;
+  var PREFIX = /^\/(de|es|ru)(?=\/|$|\?)/;
+  function urlLang(path) {
+    var m = PREFIX.exec(path || '');
+    if (m) return m[1];
+    return LANG_PAGES.test(path || '') ? 'en' : null;
+  }
+  function barePath(path) { return String(path || '/').replace(PREFIX, '') || '/'; }
+  // The same page in another language (/event/1 -> /de/event/1, and back). Null when the page has no language versions.
+  function langPath(path, code) {
+    var b = barePath(path);
+    if (b === path && !LANG_PAGES.test(b)) return null;
+    if (b.charAt(0) !== '/') b = '/' + b;
+    return code === 'en' || !LOCALES[code] ? b : '/' + code + b;
+  }
+
+  // The language buttons: keep the choice, and on pages with language versions go to that version's address
+  function pick(code) {
+    var p = langPath(location.pathname, code);
+    var done = setLang(LOCALES[code] ? code : 'en');   // sets the language at once; the words follow
+    if (p && p !== location.pathname) {
+      history.pushState(history.state, '', p + location.search + location.hash);
+      return done.then(function () { if (typeof routeFromPath === 'function') routeFromPath(location.pathname, true); });
+    }
+    return done;
+  }
+
+  // Back and Forward: follow the language of the address being returned to
+  function followUrl() {
+    var code = urlLang(location.pathname);
+    if (!code || code === currentLang) return Promise.resolve();
+    return setLang(code, true).then(function () { if (typeof routeFromPath === 'function') routeFromPath(location.pathname, true); });
+  }
+
   var _ready = false;
 
   function init() {
@@ -100,8 +137,9 @@ var SC_I18N = (function () {
       cache.en = data;
       var saved = null;
       try { saved = localStorage.getItem('sc-lang'); } catch (e) {}
-      // German pages (/de/...) open in German (owner, 2026-10-29)
-      if (/^\/de\//.test(location.pathname)) saved = 'de';
+      // The address decides first (/de/... German, /event/... English); it is not saved as the visitor's choice
+      var fromUrl = urlLang(location.pathname);
+      if (fromUrl) return setLang(fromUrl, true);
       if (saved) return setLang(LOCALES[saved] ? saved : 'en');
       // First visit with no language chosen: visitors in Germany get German (owner, 2026-11-17).
       // Waits at most 1.5 s for the lookup, then falls back to English.
@@ -115,7 +153,8 @@ var SC_I18N = (function () {
   function getLang() { return currentLang; }
   function isReady() { return _ready; }
 
-  return { t: t, localDate: localDate, localTime: localTime, setLang: setLang, init: init, getLang: getLang, applyTranslations: applyTranslations, get _ready() { return _ready; } };
+  return { t: t, localDate: localDate, localTime: localTime, setLang: setLang, pick: pick, followUrl: followUrl,
+    urlLang: urlLang, langPath: langPath, barePath: barePath, init: init, getLang: getLang, applyTranslations: applyTranslations, get _ready() { return _ready; } };
 })();
 
 var t = SC_I18N.t;
