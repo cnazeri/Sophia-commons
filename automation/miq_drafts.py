@@ -3,7 +3,8 @@
 Every Saturday (.github/workflows/miq-drafts.yml) this job:
   1. revises articles the owner sent back, using the owner's note, and returns them to review;
   2. writes next week's two articles (English and German) from automation/miq/topics.json,
-     each planned for its slot: Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany);
+     each planned for its slot: Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany),
+     each with a Reddit draft that is due when its article goes live;
   3. checks every page against the editorial rules (automation/miq/rules.md) and stores the
      result in the row's `checks` column, which the Admin panel shows next to each draft.
 
@@ -32,7 +33,6 @@ MODEL = os.environ.get('MIQ_MODEL', 'claude-opus-5-5')
 PACIFIC = ZoneInfo('America/Los_Angeles')
 SLOTS = ((1, 6), (4, 6))        # (weekday, hour Pacific): Tuesday and Friday, 6:00 am
 PER_WEEK = len(SLOTS)
-REDDIT_SLOT = (2, 9)            # first Wednesday of the month, 9:00 am Pacific: one Reddit post a month (owner, 2026-12-09)
 SUBREDDIT = 'MistletoeTherapies'
 
 BANNED = [r'\bcures?\b', r'\bcured\b', r'\bheals? cancer\b', r'\bproven to\b', r'\bmiracle',
@@ -84,24 +84,6 @@ def next_slots(now, taken, n=PER_WEEK):
                     out.append(t)
         day += 1
     return out[:n]
-
-
-def reddit_month(t):
-    return (t.astimezone(PACIFIC).year, t.astimezone(PACIFIC).month)
-
-
-def reddit_slot(after, taken_months):
-    """The first-Wednesday-of-the-month slot (9:00 Pacific) after `after`, in a month with no Reddit post yet."""
-    local = after.astimezone(PACIFIC)
-    for day in range(0, 3000):
-        d = (local + timedelta(days=day)).date()
-        if d.weekday() != REDDIT_SLOT[0] or d.day > 7:
-            continue
-        t = datetime(d.year, d.month, d.day, REDDIT_SLOT[1], tzinfo=PACIFIC)
-        if t > local and (d.year, d.month) not in taken_months:
-            taken_months.add((d.year, d.month))
-            return t.astimezone(timezone.utc)
-    return None
 
 
 # ---------- checks ----------
@@ -372,8 +354,6 @@ def run(dry, count):
     orgs = org_urls(read('organizations.md').split('## Manufacturers')[0])   # makers don't count toward rule 4a
     existing = [] if dry and not os.environ.get('SUPABASE_URL') else rows()
     done = {r['pair'] for r in existing}
-    reddit_weeks = {reddit_month(datetime.fromisoformat(r['reddit_planned_for']))
-                    for r in existing if r.get('reddit_planned_for')}
 
     # 1. Revise what the owner sent back.
     for r in [r for r in existing if r['status'] == 'returned']:
@@ -408,10 +388,10 @@ def run(dry, count):
         if not rb:
             print(f"Reddit draft failed for {r['slug']}: {rn}")
             continue
-        after = datetime.fromisoformat(r.get('publish_at') or r.get('planned_for') or datetime.now(timezone.utc).isoformat())
-        slot = reddit_slot(max(after, datetime.now(timezone.utc)), reddit_weeks)
-        print(f"Reddit draft for {r['slug']}, planned {slot.astimezone(PACIFIC):%a %b %-d}" if slot else '')
-        update(r['id'], {'reddit_title': rt, 'reddit_body': rb, 'reddit_planned_for': slot.isoformat() if slot else None})
+        # Owner, 2026-12-09: the Reddit post is due when its article goes live.
+        when = r.get('publish_at') or r.get('planned_for')
+        print(f"Reddit draft for {r['slug']}, due with the article")
+        update(r['id'], {'reddit_title': rt, 'reddit_body': rb, 'reddit_planned_for': when})
 
     # 2. Next week's batch.
     now = datetime.now(timezone.utc)
@@ -438,9 +418,8 @@ def run(dry, count):
             if lang == 'en':
                 rt, rb, rn = write_reddit(t, html)
                 if rb:
-                    slot = reddit_slot(when, reddit_weeks)
                     row.update({'reddit_title': rt, 'reddit_body': rb,
-                                'reddit_planned_for': slot.isoformat() if slot else None})
+                                'reddit_planned_for': when.isoformat()})   # due when the article goes live
                 if rn:
                     row['checks'] = (note + '\n' + '\n'.join('Reddit: ' + n for n in rn))[:3900]
             if dry:

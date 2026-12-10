@@ -47,7 +47,7 @@ function _miqChecks(a) {
     + (bad ? 'Automated checks found a problem' : 'Automated checks') + '</summary>' + lines + '</details>';
 }
 
-// ── Reddit drafts (owner, 2026-12-09): one post a month, first Wednesday 9:00 am Pacific. The owner posts by hand. ──
+// ── Reddit drafts (owner, 2026-12-09): each Reddit post is due when its article goes live. The owner posts by hand. ──
 var _miqRows = {};
 
 function _miqRedditLink(a) {
@@ -179,7 +179,7 @@ async function loadAdminMiq() {
   (r.data || []).forEach(function (a) { _miqRows[a.id] = a; });
   var due = _miqRedditDue(r.data || []);
   var dueBox = due.length
-    ? '<div style="margin:8px 0 12px;padding:10px;border:1px solid #b3261e;border-radius:8px;"><b>Reddit this month:</b> '
+    ? '<div style="margin:8px 0 12px;padding:10px;border:1px solid #b3261e;border-radius:8px;"><b>Reddit posts due now:</b> '
       + due.map(function (a) { return esc(a.reddit_title || a.title); }).join('; ')
       + '. Open the article below, click Copy or Post, then Mark as posted.</div>'
     : '';
@@ -216,7 +216,8 @@ async function miqApprove(pair) {
   var hasDe = rows.some(function (a) { return a.lang === 'de'; });
   if (!hasDe && !confirm('This article has no German version yet. Publish the English version alone?')) return;
   if (!confirm('Publish this article on mistletoeiq.com now? It goes live within about two minutes.')) return;
-  _miqUpdate(pair, { status: 'published', publish_at: new Date().toISOString(), review_note: null }, 'Published. Live on mistletoeiq.com within about two minutes.');
+  var now = new Date().toISOString();
+  _miqUpdate(pair, { status: 'published', publish_at: now, reddit_planned_for: now, review_note: null }, 'Published. Live on mistletoeiq.com within about two minutes; its Reddit post is due now.');
 }
 
 async function miqSchedule(pair) {
@@ -226,7 +227,7 @@ async function miqSchedule(pair) {
   if (when <= new Date()) { scNotify('Pick a time in the future, or use Approve and publish now.'); return; }
   var rows = await _miqPairRows(pair);
   if (!rows.some(function (a) { return a.lang === 'de'; }) && !confirm('This article has no German version yet. Schedule the English version alone?')) return;
-  _miqUpdate(pair, { status: 'published', publish_at: when.toISOString(), review_note: null }, 'Scheduled for ' + _miqWhen(when.toISOString()) + '.');
+  _miqUpdate(pair, { status: 'published', publish_at: when.toISOString(), reddit_planned_for: when.toISOString(), review_note: null }, 'Scheduled for ' + _miqWhen(when.toISOString()) + ', with its Reddit post.');
 }
 
 var _miqBatch = [];
@@ -243,7 +244,7 @@ async function miqApprovePlanned(pair) {
   if (!when) { scNotify('Its planned time has passed. Use Publish now, or Schedule a new time.'); return; }
   if (!p.de && !confirm('This article has no German version yet. Schedule the English version alone?')) return;
   if (_miqHasProblem(p) && !confirm('The automated checks found a problem in this article. Approve it anyway?')) return;
-  _miqUpdate(pair, { status: 'published', publish_at: when, review_note: null }, 'Approved. It goes live on ' + _miqWhen(when) + '.');
+  _miqUpdate(pair, { status: 'published', publish_at: when, reddit_planned_for: when, review_note: null }, 'Approved. It goes live on ' + _miqWhen(when) + ', with its Reddit post.');
 }
 
 async function miqApproveBatch() {
@@ -258,7 +259,7 @@ async function miqApproveBatch() {
   if (!confirm('Approve these, each to go live at its planned time?\n\n' + list
     + (skipped ? '\n\n' + skipped + ' article(s) with a flagged problem stay waiting for you.' : ''))) return;
   for (var i = 0; i < ok.length; i++) {
-    var u = await _sb.from('miq_articles').update({ status: 'published', publish_at: _miqPlanned(ok[i]), review_note: null }).eq('pair', ok[i].pair);
+    var u = await _sb.from('miq_articles').update({ status: 'published', publish_at: _miqPlanned(ok[i]), reddit_planned_for: _miqPlanned(ok[i]), review_note: null }).eq('pair', ok[i].pair);
     if (u.error) { scNotify('Error: ' + u.error.message); loadAdminMiq(); return; }
   }
   scNotify('Approved ' + ok.length + '. Each goes live at its planned time.');

@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from miq_drafts import (PACIFIC, allowed_urls, check, check_reddit, next_slots, org_urls, plain_chars, read,
-                        reddit_slot, strip_links)
+                        strip_links)
 
 ALLOWED = allowed_urls()
 ORGS = org_urls(read('organizations.md').split('## Manufacturers')[0])
@@ -95,16 +95,6 @@ def test_ten_slots_cover_five_weeks():
 def test_listing_links_are_allowed():
     assert any(u.startswith('https://sophiacommons.org/listing/klinik-arlesheim') for u in ALLOWED)
     assert 'https://www.helixor.de' in ALLOWED
-
-
-def test_reddit_is_first_wednesday_once_a_month():
-    taken = set()
-    a = reddit_slot(datetime(2026, 12, 10, 12, tzinfo=timezone.utc), taken)
-    b = reddit_slot(datetime(2026, 12, 15, 12, tzinfo=timezone.utc), taken)   # December is taken now
-    assert a.astimezone(PACIFIC).strftime('%a %b %d %H:%M') == 'Wed Jan 06 09:00', a
-    assert b.astimezone(PACIFIC).strftime('%a %b %d') == 'Wed Feb 03', b
-    c = reddit_slot(datetime(2026, 11, 20, 12, tzinfo=timezone.utc), set())
-    assert c.astimezone(PACIFIC).strftime('%b %d') == 'Dec 02'
 
 
 def test_reddit_post_checks():
