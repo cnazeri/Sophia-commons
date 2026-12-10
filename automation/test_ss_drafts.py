@@ -153,7 +153,10 @@ def test_first_class_is_rejected_and_mentions_are_flagged():
 
 
 def test_mma_grand_lodge_and_emblems_are_rejected():
-    for bad in ('the Memphis Misraim rite', 'the MMA', 'the Grand Lodge of Scotland', 'die Großloge',
+    for ok in ('The Memphis Misraim Rite', 'Der Memphis-Misraim-Ritus'):
+        errors, _ = check(page(f'<p>Rudolf Steiner and {ok}. {REC}</p>'), 'en', 'a', 'b', CTX)
+        assert not any('rite' in e for e in errors), (ok, errors)
+    for bad in ('the Mysteria Mystica Americana', 'the International Misraim Alliance', 'the Misraim order', 'the MMA', 'the Grand Lodge of Scotland', 'die Großloge',
                 'a square and compasses', 'the all-seeing eye'):
         errors, _ = check(page(f'<p>Rudolf Steiner and {bad}. {REC}</p>'), 'en', 'a', 'b', CTX)
         assert errors, bad

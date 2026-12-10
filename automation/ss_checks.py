@@ -30,7 +30,10 @@ FOUNDATION_STONE = [r'menschenseele\s*!?\s*du lebest', r'soul of man\s*!?,?\s*(t
 FIRST_CLASS = [r'\bGA\s*270\b', r'klassenstunde', r'\bclass lessons?\b', r'first class (lesson|mantra|meditation|verse)',
                r'klassenmantr', r'mantren der (ersten )?klasse']
 FIRST_CLASS_NOTE = [r'\bfirst class\b', r'\berste klasse\b', r'\bblue card\b', r'\bblaue karte\b']
-LODGE = [r'memphis[- ]+misra', r'misra[iï]m', r'grand lodge', r'gro(ß|ss)loge', r'grande loge', r'gran logia',
+# The path's public title is allowed (owner, 2026-12-05 and 2026-12-09); the order's own name, the
+# Grand Lodge and the emblem still wait for written consent.
+RITE_TITLE = r'memphis[- ]misraim[- ](rite|ritus)'
+LODGE = [r'mysteria mystica', r'misraim alliance', r'american misraim', r'memphis[- ]+misra', r'misra[iï]m', r'grand lodge', r'gro(ß|ss)loge', r'grande loge', r'gran logia',
          r'square and compass', r'winkel und zirkel', r'zirkel und winkel', r'all[- ]seeing eye', r'allsehende[sn]? auge',
          r'eye of providence', r'auge der vorsehung']
 MASONIC_NOTE = [r'freemason', r'masonic', r'freimaurer', r'maurerisch', r'\blodge\b', r'\bloge\b']
@@ -194,8 +197,9 @@ def check_forbidden(page):
             errors.append('First Class (GA 270) content: ' + pat)
     if re.search(r'\bMMA\b', full):
         errors.append('names the MMA')
+    lodge_text = re.sub(RITE_TITLE, ' ', full, flags=re.I)
     for pat in LODGE:
-        if re.search(pat, full, re.I):
+        if re.search(pat, lodge_text, re.I):
             errors.append('names a rite or Grand Lodge, or Masonic emblem: ' + pat)
     for m in re.finditer(r'<img\b[^>]*>', page, re.I):
         if re.search(r'mason|maurer|lodge|loge|compass|zirkel', m.group(0), re.I):

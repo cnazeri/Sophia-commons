@@ -23,7 +23,7 @@ The owner approves or sends back. Nothing is published without the owner's click
 ## 4. Never
 - Never quote or reproduce the Foundation Stone meditation or any of its verses. The Christmas Conference may be described.
 - Nothing from the First Class of the School of Spiritual Science (GA 270): no class lessons, no mantras, no content.
-- Never name the Memphis Misraim Rite (MMA) or any Grand Lodge. No Masonic emblems or imagery (square and compasses, the all-seeing eye and the like), in text or pictures. Where a lecture itself speaks about Freemasonry (for example The Temple Legend, GA 93), describe the lecture as given; the job flags the passage so the owner can read it closely.
+- The path's title "The Memphis Misraim Rite" (German "Der Memphis-Misraim-Ritus") may be used. Never name the order itself (Mysteria Mystica Americana, MMA, the Misraim Alliance) or any Grand Lodge until the owner has written consent. No Masonic emblems or imagery (square and compasses, the all-seeing eye and the like), in text or pictures. Where a lecture itself speaks about Freemasonry (for example The Temple Legend, GA 93), describe the lecture as given; the job flags the passage so the owner can read it closely.
 - No verses or mantras from the Esoteric Lessons or the app's meditations unless the exact text is in the quote bank.
 
 ## 5. Sources and links
@@ -63,4 +63,4 @@ The owner approves or sends back. Nothing is published without the owner's click
 - Drafts only. The owner posts by hand, after the article is live, and clicks "Mark as posted".
 - Each article gets one Reddit draft, written for r/anthroposophy and due when the article goes live. The Admin tab offers a Post button for r/anthroposophy and one for r/Waldorf; use r/Waldorf only when the topic fits that community (the festivals and the year).
 - Reddit format: a real question as the title; 3 to 5 plain sentences with the main points; one link ("Longer write-up with sources"); one open question inviting discussion; the founder line "(I help run Spiritual Science, the site this comes from.)".
-- Same rules as the article: "Rudolf Steiner" in full, no quotes outside the bank, nothing from the First Class or the Foundation Stone verses, no MMA or Grand Lodge.
+- Same rules as the article: "Rudolf Steiner" in full, no quotes outside the bank, nothing from the First Class or the Foundation Stone verses, no order name (MMA) or Grand Lodge; the title "The Memphis Misraim Rite" is fine.
