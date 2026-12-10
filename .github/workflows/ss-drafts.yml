@@ -1,0 +1,65 @@
+name: Spiritual Science monthly article batch
+
+# Owner, 2026-12-09: the spiritualscience.app blog is reviewed in Sophia Commons with MistletoeIQ, "one weekend a
+# month". On the first Saturday of each month this writes all of next month's articles (English and German), one
+# for every Tuesday and Friday at 6:00 am Pacific, each with a Reddit draft due when its article goes live, and
+# revises any article the owner sent back. Everything arrives in Sophia Commons > Admin > Spiritual Science articles
+# as "Waiting for review". Nothing is published until the owner approves; approving the month sets each article's
+# own timer. It only reads Sophia Commons events, talks and news; it writes only to ss_articles.
+# See automation/ss_drafts.py and automation/ss/rules.md.
+
+on:
+  schedule:
+    - cron: "0 15 * * 6"   # every Saturday 7:00 am Pacific; the first step lets only the first Saturday through
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Fill this month instead of next month (YYYY-MM, for example 2026-12). Empty = next month"
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run: write the pages as files only, change nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300   # a month is up to 9 pairs, 18 pages
+    steps:
+      - name: First Saturday of the month only
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%-d)" -gt 7 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Not the first Saturday of the month; nothing to do."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - if: steps.gate.outputs.run == 'true'
+        run: pip install --quiet requests
+      - name: Check the rules engine
+        if: steps.gate.outputs.run == 'true'
+        run: cd automation && python3 test_ss_drafts.py
+      - name: Write the month's articles
+        if: steps.gate.outputs.run == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MONTH: ${{ inputs.month }}
+        run: python3 automation/ss_drafts.py ${MONTH:+--month "$MONTH"} ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Keep the dry-run pages
+        if: ${{ steps.gate.outputs.run == 'true' && inputs.dry_run }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ss-dry-run
+          path: automation/ss/out/

@@ -1,8 +1,8 @@
 """Run: python3 automation/test_miq_drafts.py"""
 from datetime import datetime, timezone
 
-from miq_drafts import (PACIFIC, allowed_urls, check, check_reddit, next_slots, org_urls, plain_chars, read,
-                        strip_links)
+from miq_drafts import (PACIFIC, allowed_urls, check, check_reddit, month_slots, next_month, next_slots, org_urls,
+                        plain_chars, plan_slots, read, strip_links)
 
 ALLOWED = allowed_urls()
 ORGS = org_urls(read('organizations.md').split('## Manufacturers')[0])
@@ -90,6 +90,29 @@ def test_ten_slots_cover_five_weeks():
     s = next_slots(sat, set(), 10)
     days = [x.astimezone(PACIFIC).strftime('%a %b %d') for x in s]
     assert len(s) == 10 and days[0] == 'Tue Dec 15' and days[-1] == 'Fri Jan 15', days
+
+
+def test_monthly_run_fills_all_of_next_month():
+    first_sat = datetime(2027, 1, 2, 15, 0, tzinfo=timezone.utc)   # first Saturday of January
+    assert next_month(first_sat) == (2027, 2)
+    s = plan_slots([], first_sat)
+    days = [x.astimezone(PACIFIC).strftime('%a %b %d %H:%M') for x in s]
+    assert len(s) == 8 and days[0] == 'Tue Feb 02 06:00' and days[-1] == 'Fri Feb 26 06:00', days
+    taken = [{'pair': 'x', 'status': 'review', 'planned_for': s[0].isoformat()}]
+    assert plan_slots(taken, first_sat) == s[1:]
+
+
+def test_month_option_skips_slots_under_24_hours_ahead():
+    wed = datetime(2026, 12, 9, 20, 0, tzinfo=timezone.utc)
+    days = [x.astimezone(PACIFIC).strftime('%a %d') for x in plan_slots([], wed, month=(2026, 12))]
+    assert days == ['Fri 11', 'Tue 15', 'Fri 18', 'Tue 22', 'Fri 25', 'Tue 29'], days
+    thu = datetime(2026, 12, 10, 15, 0, tzinfo=timezone.utc)
+    assert month_slots(2026, 12, thu, set())[0].astimezone(PACIFIC).day == 15
+
+
+def test_weekly_count_mode_still_works():
+    sat = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+    assert len(plan_slots([], sat, count=2)) == 2
 
 
 def test_listing_links_are_allowed():

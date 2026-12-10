@@ -1,24 +1,28 @@
-name: MistletoeIQ weekly article batch
+name: MistletoeIQ monthly article batch
 
-# Owner, 2026-12-09: "batch mode with a timer". Every Saturday morning this writes next week's two
-# mistletoeiq.com articles (English and German), planned for Tuesday and Friday at 6:00 am Pacific,
-# and revises any article the owner sent back. Everything arrives in Sophia Commons > Admin >
-# MistletoeIQ articles as "Waiting for review". Nothing is published until the owner approves;
-# approving the batch sets each article's timer. See automation/miq_drafts.py.
+# Owner, 2026-12-09: "batch mode with a timer", then "one weekend a month". On the first Saturday of each month this
+# writes all of next month's mistletoeiq.com articles (English and German), one for every Tuesday and Friday at
+# 6:00 am Pacific, and revises any article the owner sent back. Everything arrives in Sophia Commons > Admin >
+# MistletoeIQ articles as "Waiting for review". Nothing is published until the owner approves; approving the month
+# sets each article's timer. See automation/miq_drafts.py.
 
 on:
   schedule:
-    - cron: "0 15 * * 6"   # Saturday 7:00 am Pacific (8:00 am in summer)
+    - cron: "0 15 * * 6"   # every Saturday 7:00 am Pacific; the first step lets only the first Saturday through
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Dry run: write the pages as files only, change nothing"
         type: boolean
         default: false
+      month:
+        description: "Fill this month instead of next month (YYYY-MM). Empty = next month"
+        type: string
+        default: ""
       count:
-        description: "How many articles should be waiting (2 = one week, 10 = the whole queue)"
-        type: number
-        default: 2
+        description: "Weekly mode instead: how many articles should be waiting (empty = monthly)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -26,23 +30,38 @@ permissions:
 jobs:
   drafts:
     runs-on: ubuntu-latest
-    timeout-minutes: 180   # a 10-article run writes 20 pages
+    timeout-minutes: 300   # a month is up to 9 articles, 18 pages
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - name: First Saturday of the month only
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%-d)" -gt 7 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Not the first Saturday of the month; nothing to do."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet requests
+      - if: steps.gate.outputs.run == 'true'
+        run: pip install --quiet requests
       - name: Check the rules engine
+        if: steps.gate.outputs.run == 'true'
         run: cd automation && python3 test_miq_drafts.py
-      - name: Write next week's articles
+      - name: Write the month's articles
+        if: steps.gate.outputs.run == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python3 automation/miq_drafts.py --count ${{ inputs.count || 2 }} ${{ inputs.dry_run && '--dry-run' || '' }}
+          MONTH: ${{ inputs.month }}
+          COUNT: ${{ inputs.count }}
+        run: python3 automation/miq_drafts.py ${MONTH:+--month "$MONTH"} ${COUNT:+--count "$COUNT"} ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Keep the dry-run pages
-        if: ${{ inputs.dry_run }}
+        if: ${{ steps.gate.outputs.run == 'true' && inputs.dry_run }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: miq-dry-run

@@ -61,7 +61,7 @@ The owner approves or sends back. Nothing is published without the owner's click
 
 ## 8. Rhythm and review
 - Two articles a week (owner confirmed, 2026-12-09), each in English and German, published Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany).
-- Batch mode with a timer (owner, 2026-12-09): every Saturday morning the miq-drafts job puts next week's two articles in the Admin tab, each with its planned time and automated rule checks. One click ("Approve this week's batch") approves them; each goes live on its own at its planned time. An article with a flagged problem stays waiting until the owner looks at it.
+- Batch mode with a timer, one weekend a month (owner, 2026-12-09): on the first Saturday of each month the miq-drafts job puts all of next month's articles (every Tuesday and Friday slot) in the Admin tab, each with its planned time and automated rule checks. One click ("Approve this month's batch") approves them; each goes live on its own at its planned time. One article's time can be moved before approving. An article with a flagged problem stays waiting until the owner looks at it.
 - The owner approves, schedules, or sends back with a note. Claude revises from the note.
 - Medical review: once a reviewer (doctor or experienced anthroposophic nurse) is in place, no article goes live without their name on it. Until then, the byline says "Medical review pending".
 
@@ -71,6 +71,6 @@ The owner approves or sends back. Nothing is published without the owner's click
 
 ## 10. Reddit (r/MistletoeTherapies)
 - Share an article only after it is live, posted by the owner (or with the owner's OK on the exact text).
-- Each article gets a Reddit post, due when the article goes live (owner, 2026-12-09). The Saturday job writes the Reddit version together with the article; it waits in the Admin tab under the English version. The owner copies or posts it by hand and clicks "Mark as posted". The rest of the community is discussion, questions and research.
+- Each article gets a Reddit post, due when the article goes live (owner, 2026-12-09). The monthly job writes the Reddit version together with the article; it waits in the Admin tab under the English version. The owner copies or posts it by hand and clicks "Mark as posted". The rest of the community is discussion, questions and research.
 - Reddit format: a real question as the title; 3 to 5 plain sentences with the main points; one link ("Longer write-up with sources"); one open question inviting experiences; the founder line "(I run MistletoeIQ, the site this comes from.)".
 - The founder note stays honest: the owner runs MistletoeIQ.
