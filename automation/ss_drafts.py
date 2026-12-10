@@ -472,6 +472,8 @@ def run(dry, count=None, month=None):
                 rt, rb, rn = write_reddit(t, page, bank)
                 if rb:
                     row.update({'reddit_title': rt, 'reddit_body': rb, 'reddit_planned_for': when.isoformat()})
+                else:
+                    print(f"Reddit draft failed for {slug}; the next run fills it in: {rn}")
                 if rn:
                     row['checks'] = (note + '\n' + '\n'.join('Reddit: ' + n for n in rn))[:3900]
             if dry:
