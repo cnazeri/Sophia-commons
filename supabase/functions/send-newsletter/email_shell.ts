@@ -12,7 +12,7 @@ const C = {
   page: "#F7F3EC",      // the site's --surface
   card: "#FFFFFF",
   ink: "#1E1810",
-  muted: "#6F665B",
+  muted: "#5F574D",
   gold: "#7F6116",      // gold text color from the site (passes AA on white)
   goldFill: "#C9A035",
   rule: "#ECE5D9",
@@ -32,9 +32,10 @@ export interface ShellInput {
   kicker?: string;         // small line under the logo, e.g. "Weekly digest · October 16, 2026"
   body: string;            // the newsletter content (HTML)
   unsubscribeUrl: string;
+  webUrl?: string;         // this issue on the site, where the browser can enlarge the text (owner, 2026-12-10)
 }
 
-export function emailShell({ subject, preheader = "", kicker = "", body, unsubscribeUrl }: ShellInput): string {
+export function emailShell({ subject, preheader = "", kicker = "", body, unsubscribeUrl, webUrl = "" }: ShellInput): string {
   const footLink = (href: string, label: string) =>
     `<a href="${href}" style="color:${C.gold};text-decoration:none;font-weight:bold">${label}</a>`;
   return `<!doctype html>
@@ -55,23 +56,23 @@ export function emailShell({ subject, preheader = "", kicker = "", body, unsubsc
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">
     <tr><td align="center" style="padding:0 0 20px">
       <a href="${SITE}" style="text-decoration:none"><img src="${LOGO}" width="300" height="73" alt="Sophia Commons" style="display:block;width:300px;max-width:100%;height:auto;border:0;margin:0 auto"></a>
-      ${kicker ? `<div style="font-family:${SANS};font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:${C.gold};margin-top:8px">${esc(kicker)}</div>` : ""}
+      ${kicker ? `<div style="font-family:${SANS};font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:${C.gold};margin-top:8px">${esc(kicker)}</div>` : ""}
+      ${webUrl ? `<div style="font-family:${SANS};font-size:15px;margin-top:8px"><a href="${esc(webUrl)}" style="color:${C.gold};text-decoration:underline">Read on the website</a></div>` : ""}
     </td></tr>
-    <tr><td class="card" style="background:${C.card};border:1px solid ${C.rule};border-radius:14px;padding:34px 32px 30px;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.ink}">
+    <tr><td class="card" style="background:${C.card};border:1px solid ${C.rule};border-radius:14px;padding:34px 32px 30px;font-family:${SANS};font-size:18px;line-height:1.65;color:${C.ink}">
 ${body}
     </td></tr>
-    <tr><td align="center" style="padding:22px 16px 4px;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.ink}">
-      Know someone who'd enjoy this? Forward it to them.<br>
-      <span style="color:${C.muted};font-size:13px">Got this from a friend? ${footLink(`${SITE}/?subscribe=1#home-nl-email`, "Get your own copy")}, free each week.</span>
+    <tr><td align="center" style="padding:22px 16px 4px;font-family:${SANS};font-size:16px;line-height:1.6;color:${C.ink}">
+      Got this from a friend? ${footLink(`${SITE}/?subscribe=1#home-nl-email`, "Get your own copy")}, free each week.
     </td></tr>
-    <!-- Every issue ends with the X handle (owner, 2026-11-19) -->
-    <tr><td align="center" style="padding:12px 16px 0;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.ink}">
-      Follow us on X: ${footLink("https://x.com/AnthroWLD", "@AnthroWLD")}
+    <!-- Every issue ends with Instagram and X (owner, 2026-11-19 and 2026-12-03); once, here only (2026-12-10) -->
+    <tr><td align="center" style="padding:12px 16px 0;font-family:${SANS};font-size:16px;line-height:1.6;color:${C.ink}">
+      Follow us on ${footLink("https://www.instagram.com/anthroposophy.world", "Instagram")} and ${footLink("https://x.com/AnthroWLD", "X")}
     </td></tr>
-    <tr><td align="center" style="padding:14px 16px 8px;font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted}">
+    <tr><td align="center" style="padding:14px 16px 8px;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.muted}">
       ${footLink(`${SITE}/directory`, "Directory")} &nbsp;&middot;&nbsp; ${footLink(`${SITE}/events`, "Events")} &nbsp;&middot;&nbsp; ${footLink(`${SITE}/podcasts`, "Social media")}
     </td></tr>
-    <tr><td align="center" style="padding:8px 16px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">
+    <tr><td align="center" style="padding:8px 16px 0;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.muted}">
       Sophia Commons is a free directory of the anthroposophical movement worldwide.<br>
       You're getting this because you subscribed at sophiacommons.org.<br>
       <a href="${esc(unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline">Unsubscribe</a>
