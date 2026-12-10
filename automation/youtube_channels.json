@@ -2276,6 +2276,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "portland-waldorf-school",
+      "name": "Portland Waldorf School",
+      "url": "https://www.youtube.com/channel/UCAjZQjO-ws1GnFji7QzXdgw",
+      "channel_id": "UCAjZQjO-ws1GnFji7QzXdgw",
+      "language": null,
+      "category": "waldorf",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
