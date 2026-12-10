@@ -1,0 +1,2751 @@
+{
+ "_note": "Outside links the Spiritual Science article writer may use (owner, 2026-12-09). 'hosts' allows any page on these sites. 'modules' is rebuilt from the app content by automation/ss_build_bank.py: each study module's own source links (rsarchive.org lectures, Dale Brunsvold's free recordings on rudolfsteineraudio.com, German volumes). sophiacommons.org links are allowed only when the job supplied them (events, talks, news) or they are listed here. Anything else is removed by the checks and listed for the owner.",
+ "hosts": [
+  {
+   "url": "https://rsarchive.org",
+   "about": "Rudolf Steiner Archive: the lectures and books in English, often with the German."
+  },
+  {
+   "url": "https://www.rudolfsteineraudio.com",
+   "about": "Free recordings of Rudolf Steiner's books and lectures read by Dale Brunsvold (the app's audio, used with his permission)."
+  }
+ ],
+ "sophia_commons": [
+  {
+   "url": "https://sophiacommons.org",
+   "about": "Sophia Commons home: directory, events, talks."
+  },
+  {
+   "url": "https://sophiacommons.org/events",
+   "about": "Upcoming events, conferences, courses and study groups."
+  },
+  {
+   "url": "https://sophiacommons.org/library",
+   "about": "Index of Rudolf Steiner's books, lectures and free audio."
+  }
+ ],
+ "modules": {
+  "according-to-luke": {
+   "title": "According to Luke",
+   "label": "Module, GA 114, Basel, 15 September 1909",
+   "sources": [
+    {
+     "label": "According to Luke, GA 114, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA114/"
+    },
+    {
+     "label": "According to Luke, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/accordingtoluke/accordingtolukepage.html"
+    }
+   ]
+  },
+  "active-composure": {
+   "title": "The Destinies of Individuals and of Nations",
+   "label": "Short module, GA 157, Berlin, 1 September 1914",
+   "sources": [
+    {
+     "label": "The Destinies of Individuals and of Nations, lecture 1, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/destiniesinvidual%26nationsCW157/destiniesindividual%26nationsCW157.html"
+    }
+   ]
+  },
+  "agriculture": {
+   "title": "The Agriculture Course",
+   "label": "Module, GA 327, Koberwitz, 7 June 1924",
+   "sources": [
+    {
+     "label": "The Agricultural Course, the eight lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA327/"
+    },
+    {
+     "label": "Agriculture (CW 327), read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/agriculture/agriculture.html"
+    }
+   ]
+  },
+  "anthroposophical-community": {
+   "title": "The Anthroposophical Community",
+   "label": "Short module, GA 257, Stuttgart, 28 February 1923",
+   "sources": [
+    {
+     "label": "Awakening to Community, lecture 7, Stuttgart, 28 February 1923, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230228p01.html"
+    },
+    {
+     "label": "Awakening to Community, lecture 7, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/awakeningcommunity1923/awakeningtocommunity1923.html"
+    }
+   ]
+  },
+  "anthroposophy-inner-life": {
+   "title": "Anthroposophy and the Inner Life",
+   "label": "Module, GA 234, Dornach, 19 January to 10 February 1924",
+   "sources": [
+    {
+     "label": "Anthroposophy and the Inner Life (GA 234), the nine lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA234/"
+    },
+    {
+     "label": "Anthroposophy and the Inner Life, recordings of the nine lectures (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/anthroinnerlifecw234/anthroinnerlifecw234.html"
+    },
+    {
+     "label": "Anthroposophie. Eine Zusammenfassung nach einundzwanzig Jahren (GA 234), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_234.pdf"
+    }
+   ]
+  },
+  "at-home-universe": {
+   "title": "At Home in the Universe",
+   "label": "Module, GA 231, The Hague, 13 to 18 November 1923",
+   "sources": [
+    {
+     "label": "Supersensible Man, lecture 1, The Hague, 13 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA231/English/APC1961/19231113p01.html"
+    },
+    {
+     "label": "Lecture 2, The Hague, 14 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA231/English/APC1961/19231114p01.html"
+    },
+    {
+     "label": "Lecture 3, The Hague, 17 November 1923, afternoon (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA231/English/APC1961/19231117a01.html"
+    },
+    {
+     "label": "Lecture 4, The Hague, 17 November 1923, evening (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA231/English/APC1961/19231117p01.html"
+    },
+    {
+     "label": "Lecture 5, The Hague, 18 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA231/English/APC1961/19231118p01.html"
+    },
+    {
+     "label": "At Home in the Universe, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/athomeinuniverse1923/athomeinuniverse1923.html"
+    },
+    {
+     "label": "Der übersinnliche Mensch, anthroposophisch erfaßt (GA 231), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_231.pdf"
+    }
+   ]
+  },
+  "atlantean-oracles": {
+   "title": "The Atlantean Oracles",
+   "label": "Short module, GA 112, Kassel, 29 June 1909",
+   "sources": [
+    {
+     "label": "The Gospel of St. John and its Relation to the Other Gospels, lecture 6, Kassel, 29 June 1909, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA112/English/AP1948/19090629p02.html"
+    },
+    {
+     "label": "The Gospel of St. John in Relation to the Other Gospels, lecture 6, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/gospstjohninrelation/gosprelation.html"
+    },
+    {
+     "label": "Das Johannes-Evangelium im Verhältnis zu den drei anderen Evangelien (GA 112), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_112.pdf"
+    }
+   ]
+  },
+  "awake-future": {
+   "title": "Awake! For the Sake of the Future",
+   "label": "Module, GA 220, Dornach, 5 to 28 January 1923",
+   "sources": [
+    {
+     "label": "Salt, Mercury, Sulphur, lecture 5 in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230113p01.html"
+    },
+    {
+     "label": "Awake! For the Sake of the Future, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/awakeforsakeofutureCW220/awakesakeoffutureCW220.html"
+    },
+    {
+     "label": "Lebendiges Naturerkennen (GA 220), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_220.pdf"
+    }
+   ]
+  },
+  "background-mark": {
+   "title": "Background to the Gospel of St. Mark",
+   "label": "Module, GA 124, Berlin and elsewhere, 17 October 1910 to 10 June 1911",
+   "sources": [
+    {
+     "label": "Lecture 1, A Retrospect, Berlin, 17 October 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19101017p01.html"
+    },
+    {
+     "label": "Lecture 2, Berlin, 24 October 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19101024p01.html"
+    },
+    {
+     "label": "Lecture 3, Berlin, 7 November 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19101107p01.html"
+    },
+    {
+     "label": "Lecture 4, Berlin, 6 December 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19101206p01.html"
+    },
+    {
+     "label": "Lecture 5, Berlin, 19 December 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19101219p01.html"
+    },
+    {
+     "label": "Lecture 6, Berlin, 16 January 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19110116p01.html"
+    },
+    {
+     "label": "Lecture 7, Berlin, 28 February 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19110228p01.html"
+    },
+    {
+     "label": "Lecture 8, Berlin, 7 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19110307p01.html"
+    },
+    {
+     "label": "Lecture 9, Berlin, 13 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19110313p01.html"
+    },
+    {
+     "label": "Lecture 10, Berlin, 10 June 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSPC1937/19110610p01.html"
+    },
+    {
+     "label": "Lecture 11, The Temple Language, Munich, 12 December 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/The_Ego/19101212p01.html"
+    },
+    {
+     "label": "Lecture 12, Mystery Teachings in St. Mark's Gospel, Hanover, 18 December 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSP1985/19101218p02.html"
+    },
+    {
+     "label": "Lecture 13, The Voice of the Angelos and the Speech of the Exousiai, Koblenz, 2 February 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA124/English/RSP1985/19110202p02.html"
+    },
+    {
+     "label": "Background to the Gospel of St. Mark, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/backgroundgospelstmark1910/backgroundgospelstmark1910.html"
+    }
+   ]
+  },
+  "bath-kol": {
+   "title": "The Bath-Kol",
+   "label": "The Fifth Gospel, Kristiania, October 1913, GA 148",
+   "sources": [
+    {
+     "label": "Lecture of 5 October 1913 (English, rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA148/English/RSPC1950/19131005p02.html"
+    },
+    {
+     "label": "Lecture of 6 October 1913, the Lord's Prayer (English, rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA148/English/RSPC1950/19131006p02.html"
+    },
+    {
+     "label": "German and English side by side (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA148/Compare_04.php?version=RSPC"
+    },
+    {
+     "label": "Audio reading, Rudolf Steiner Press (YouTube)",
+     "url": "https://www.youtube.com/watch?v=7-i_Sc7ED5w"
+    },
+    {
+     "label": "The Bath-Kol, a glossary entry (Thalira)",
+     "url": "https://thalira.com/blogs/glossary/the-bath-kol"
+    },
+    {
+     "label": "The Cosmic Our Father and the Lord's Prayer (The Christian Community)",
+     "url": "https://www.thechristiancommunity.org/features/essays-and-articles/the-%E2%80%9Ccosmic-our-father-and-the-lord%E2%80%99s-prayer/"
+    }
+   ]
+  },
+  "being-destiny-evolution": {
+   "title": "Man's Being, His Destiny and World Evolution",
+   "label": "Module, GA 226, Kristiania (Oslo), 16 May 1923",
+   "sources": [
+    {
+     "label": "Man's Being, His Destiny and World Evolution, lecture 1 in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA226/English/AP1966/19230516p01.html"
+    },
+    {
+     "label": "Lecture 2, 17 May 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA226/English/AP1966/19230517a01.html"
+    },
+    {
+     "label": "Lecture 3, 18 May 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA226/English/AP1966/19230518v01.html"
+    },
+    {
+     "label": "Lecture 4, 19 May 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA226/English/AP1966/19230519p01.html"
+    },
+    {
+     "label": "Lecture 5, 20 May 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA226/English/AP1966/19230520a01.html"
+    },
+    {
+     "label": "Lecture 6, 21 May 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA226/English/AP1966/19230521p01.html"
+    },
+    {
+     "label": "Man's Being, His Destiny and World Evolution, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/mandestinyevolution1923/mansbeingdestinyevolution.html"
+    },
+    {
+     "label": "Menschenwesen, Menschenschicksal und Welt-Entwickelung (GA 226), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_226.pdf"
+    }
+   ]
+  },
+  "bhagavad-gita-paul": {
+   "title": "The Bhagavad Gita and the Epistles of Paul",
+   "label": "Module, GA 142, Cologne, 28 December 1912",
+   "sources": [
+    {
+     "label": "The Bhagavad Gita and the Epistles of Paul, lecture 1 in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19121228p01.html"
+    },
+    {
+     "label": "Lecture 2, Cologne, 29 December 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19121229p01.html"
+    },
+    {
+     "label": "Lecture 3, Cologne, 30 December 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19121230p01.html"
+    },
+    {
+     "label": "Lecture 4, Cologne, 31 December 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19121231p01.html"
+    },
+    {
+     "label": "Lecture 5, Cologne, 1 January 1913 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19130101p01.html"
+    },
+    {
+     "label": "The Bhagavad Gita and the Epistles of St. Paul, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/bhagavadgitastpaul/bhagavadgitastpaul.html"
+    },
+    {
+     "label": "Die Bhagavad Gita und die Paulusbriefe (GA 142), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_142.pdf"
+    }
+   ]
+  },
+  "chance-providence": {
+   "title": "Chance, Providence and Necessity",
+   "label": "Module, GA 163, Dornach, 23 August 1915",
+   "sources": [
+    {
+     "label": "Chance, Providence and Necessity (GA 163), the lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA163/"
+    },
+    {
+     "label": "Lecture 1, Probability and Chance, Dornach, 23 August 1915, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19150823p01.html"
+    },
+    {
+     "label": "Lecture 5, Necessity and Past, Chance and Present, Dornach, 30 August 1915, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19150830p01.html"
+    },
+    {
+     "label": "Chance, Providence and Necessity, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/chanceprovidencenecessity/chanceprovidencenecessity.html"
+    },
+    {
+     "label": "Zufall, Notwendigkeit und Vorsehung (GA 163), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_163.pdf"
+    }
+   ]
+  },
+  "christ-impulse-ego": {
+   "title": "The Christ Impulse and the Development of Ego Consciousness",
+   "label": "Module, GA 116, Berlin, 25 October 1909 to 8 May 1910",
+   "sources": [
+    {
+     "label": "The Christ Impulse and the Development of Ego Consciousness, lecture 1, Berlin, 25 October 1909 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19091025p01.html"
+    },
+    {
+     "label": "Lecture 2, Berlin, 22 December 1909 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19091222p01.html"
+    },
+    {
+     "label": "Lecture 3, Berlin, 2 February 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100202p01.html"
+    },
+    {
+     "label": "Lecture 4, Berlin, 8 February 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100208p01.html"
+    },
+    {
+     "label": "Lecture 5, Berlin, 9 March 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100309p01.html"
+    },
+    {
+     "label": "Lecture 6, Berlin, 2 May 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100502p01.html"
+    },
+    {
+     "label": "Lecture 7, Berlin, 8 May 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100508p01.html"
+    },
+    {
+     "label": "The Christ Impulse and the Development of Ego Consciousness, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/christimpulse/christimpulse.html"
+    }
+   ]
+  },
+  "christ-impulse-michael": {
+   "title": "The Christ Impulse and Its Michaelic Spirit",
+   "label": "Short module, GA 157, Berlin, 17 January 1915",
+   "sources": [
+    {
+     "label": "The Destinies of Individuals and of Nations, lecture 4, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/destiniesinvidual%26nationsCW157/destiniesindividual%26nationsCW157.html"
+    },
+    {
+     "label": "The same lecture in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19150117p01.html"
+    }
+   ]
+  },
+  "christianity-mystical-fact": {
+   "title": "Christianity as Mystical Fact",
+   "label": "Module, GA 8, 1902",
+   "sources": [
+    {
+     "label": "Das Christentum als mystische Tatsache und die Mysterien des Altertums, GA 8, German (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_008.pdf"
+    },
+    {
+     "label": "Christianity as Mystical Fact, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA008/"
+    },
+    {
+     "label": "Christianity as Mystical Fact, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/christianitymysticalfact/Christianitymysticalfact.html"
+    }
+   ]
+  },
+  "cosmic-memory": {
+   "title": "Cosmic Memory",
+   "label": "Module, GA 11, essays from 1904",
+   "sources": [
+    {
+     "label": "Cosmic Memory, GA 11, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA011/"
+    },
+    {
+     "label": "Cosmic Memory, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/cosmicmemory/cosmicmemory.html"
+    },
+    {
+     "label": "Cosmic Memory, the whole book, audiobook (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=ngXgu_eKV7A"
+    }
+   ]
+  },
+  "cosmic-new-year": {
+   "title": "Cosmic New Year",
+   "label": "Module, GA 195, Stuttgart, 21 December 1919 to 1 January 1920",
+   "sources": [
+    {
+     "label": "Lecture 1, Stuttgart, 21 December 1919, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA195/English/RSPC1938/19191221p01.html"
+    },
+    {
+     "label": "Lecture 2, 25 December 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA195/English/RSPC1938/19191225a01.html"
+    },
+    {
+     "label": "Lecture 3, 28 December 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA195/English/RSPC1938/19191228p01.html"
+    },
+    {
+     "label": "Lecture 4, 31 December 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA195/English/RSPC1938/19191231a01.html"
+    },
+    {
+     "label": "Lecture 5, 1 January 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA195/English/RSPC1938/19200101p01.html"
+    },
+    {
+     "label": "Cosmic New Year, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/cosmicnewyear1919/cosmicnewyear195.html"
+    }
+   ]
+  },
+  "cycle-year": {
+   "title": "The Cycle of the Year and the Michael Festival",
+   "label": "Module, GA 223, Dornach and Vienna, 31 March to 1 October 1923",
+   "sources": [
+    {
+     "label": "The Cycle of the Year, lecture I, Dornach, 31 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230331p01.html"
+    },
+    {
+     "label": "Lecture II, Dornach, 1 April 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230401p01.html"
+    },
+    {
+     "label": "Lecture III, Dornach, 2 April 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230402p01.html"
+    },
+    {
+     "label": "Michaelmas and the Soul-Forces of Man, lecture I, Vienna, 27 September 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230927p01.html"
+    },
+    {
+     "label": "Lecture II, Vienna, 28 September 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230928p01.html"
+    },
+    {
+     "label": "Lecture III, Vienna, 30 September 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230930p02.html"
+    },
+    {
+     "label": "Lecture IV, Vienna, 1 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19231001p01.html"
+    },
+    {
+     "label": "The Cycle of the Year and Michaelmas, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/cycleoftheyear/cycleoftheyearpage.html"
+    }
+   ]
+  },
+  "dangers-occult-development": {
+   "title": "The So-called Dangers of Occult Development",
+   "label": "Short module, GA 98, Vienna, 5 November 1907",
+   "sources": [
+    {
+     "label": "Natur- und Geistwesen, ihr Wirken in unserer sichtbaren Welt (GA 98), the German volume (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_098.pdf"
+    },
+    {
+     "label": "Nature and Spirit Beings (CW 98), lecture 1, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/naturespiritbeingsCW98/naturespiritbeingsCW98.html"
+    }
+   ]
+  },
+  "driving-force-history": {
+   "title": "The Driving Force of Spiritual Powers in World History",
+   "label": "Module, GA 222, Dornach, 11 to 23 March 1923",
+   "sources": [
+    {
+     "label": "The Driving Force of Spiritual Powers in World History, lecture I (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230311p01.html"
+    },
+    {
+     "label": "Lecture II, Dornach, 12 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230312p01.html"
+    },
+    {
+     "label": "Lecture III, Dornach, 16 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230316p02.html"
+    },
+    {
+     "label": "Lecture IV, Dornach, 17 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230317p01.html"
+    },
+    {
+     "label": "Lecture V, Dornach, 18 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230318p01.html"
+    },
+    {
+     "label": "Lecture VI, Dornach, 22 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230322p01.html"
+    },
+    {
+     "label": "Lecture VII, Dornach, 23 March 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230323p01.html"
+    },
+    {
+     "label": "The Driving Force of Spiritual Powers in World History, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/driveforcespirithistorycw222/drivingforcecw222.html"
+    },
+    {
+     "label": "Die Impulsierung des weltgeschichtlichen Geschehens durch geistige Mächte (GA 222), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_222.pdf"
+    }
+   ]
+  },
+  "earth-human-development": {
+   "title": "Earth and Human Development",
+   "label": "Short module, GA 98, Munich, 17 March 1908",
+   "sources": [
+    {
+     "label": "Natur- und Geistwesen, ihr Wirken in unserer sichtbaren Welt (GA 98), the German volume (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_098.pdf"
+    },
+    {
+     "label": "Nature and Spirit Beings (CW 98), lecture 15, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/naturespiritbeingsCW98/naturespiritbeingsCW98.html"
+    }
+   ]
+  },
+  "earthly-cosmic-man": {
+   "title": "Earthly and Cosmic Man",
+   "label": "Module, GA 133, Berlin, 23 October 1911 to 20 June 1912",
+   "sources": [
+    {
+     "label": "Lecture 1, Berlin, 23 October 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19111023p01.html"
+    },
+    {
+     "label": "Lecture 2, Berlin, 19 March 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120319p01.html"
+    },
+    {
+     "label": "Lecture 3, Berlin, 26 March 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120326p01.html"
+    },
+    {
+     "label": "Lecture 4, Berlin, 23 April 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120423p01.html"
+    },
+    {
+     "label": "Lecture 5, Berlin, 2 May 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120502p01.html"
+    },
+    {
+     "label": "Lecture 6, Berlin, 14 May 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120514p01.html"
+    },
+    {
+     "label": "Lecture 7, Berlin, 20 May 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120520p01.html"
+    },
+    {
+     "label": "Lecture 8, Berlin, 18 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120618p01.html"
+    },
+    {
+     "label": "Lecture 9, Berlin, 20 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA133/English/RSP1948/19120620p01.html"
+    },
+    {
+     "label": "Earthly and Cosmic Man, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/earthlycosmicmanCW133/earthlycosmicmanCW133.html"
+    }
+   ]
+  },
+  "earthly-heavenly": {
+   "title": "Earthly Knowledge and Heavenly Wisdom",
+   "label": "Module, GA 221, Dornach, 2 to 18 February 1923",
+   "sources": [
+    {
+     "label": "Self-Knowledge and the Christ Experience, Dornach, 2 February 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230202p01.html"
+    },
+    {
+     "label": "Knowledge Pervaded with the Experience of Love, Dornach, 18 February 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19230218p01.html"
+    },
+    {
+     "label": "Earthly Knowledge and Heavenly Wisdom, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/earthknowheavenwisdom/earthknowheavenlywis.html"
+    }
+   ]
+  },
+  "effects-esoteric-development": {
+   "title": "The Effects of Esoteric Development",
+   "label": "Module, GA 145, The Hague, 20 March 1913",
+   "sources": [
+    {
+     "label": "The Effects of Esoteric Development, the lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA145/"
+    },
+    {
+     "label": "The Effects of Esoteric Development, recordings read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/effectsesotdevelop1913/effectsesotdevelop1913.html"
+    },
+    {
+     "label": "Welche Bedeutung hat die okkulte Entwicklung des Menschen für seine Hüllen und sein Selbst? GA 145, German text (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_145.pdf"
+    }
+   ]
+  },
+  "egyptian-myths": {
+   "title": "Egyptian Myths and Mysteries",
+   "label": "Module, GA 106, Leipzig, 2 September 1908",
+   "sources": [
+    {
+     "label": "Ägyptische Mythen und Mysterien (GA 106), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_106.pdf"
+    },
+    {
+     "label": "Egyptian Myths and Mysteries, lecture 1, Leipzig, 2 September 1908, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19080902p01.html"
+    },
+    {
+     "label": "Egyptian Myths and Mysteries, lecture 6, Leipzig, 8 September 1908, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19080908p01.html"
+    },
+    {
+     "label": "Egyptian Myths and Mysteries, lecture 12, Leipzig, 14 September 1908, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19080914p01.html"
+    },
+    {
+     "label": "Egyptian Myths and Mysteries, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/egyptianmythsmysteries1908/egyptianmythsmysteries1908.html"
+    }
+   ]
+  },
+  "esoteric-lessons-1": {
+   "title": "Esoteric Lessons I",
+   "label": "Esoteric Lessons, module 1 of 3, GA 266/1, 1904 to 1909",
+   "sources": [
+    {
+     "label": "Esoteric Lessons 1904 to 1909, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/esotericlessons1904-09cw266-1/esotlessons1904-09cw266-1.html"
+    },
+    {
+     "label": "Esoteric Lessons, Volume 1, Part 1 (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=KplavGQ2aEo"
+    },
+    {
+     "label": "Esoteric Lessons, Volume 1, Part 2 (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=fyzmbo7D50E"
+    },
+    {
+     "label": "Aus den Inhalten der esoterischen Stunden, Band I, GA 266/1, German (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_266a.pdf"
+    }
+   ]
+  },
+  "esoteric-lessons-2": {
+   "title": "Esoteric Lessons 1910 to 1912",
+   "label": "Esoteric Lessons, module 2 of 3, GA 266/2, 1910 to 1912",
+   "sources": [
+    {
+     "label": "Esoteric Lessons 1910 to 1912, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/esotericlessonsCW266-2/esotericlessonsCW266-2.html"
+    },
+    {
+     "label": "Esoteric Lessons 1910 to 1912, Volume 2, Part 1 (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=tB3H6OeEzns"
+    },
+    {
+     "label": "Esoteric Lessons 1910 to 1912, Volume 2, Part 2 (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=5EjaW5yxh0U"
+    }
+   ]
+  },
+  "esoteric-lessons-3": {
+   "title": "Esoteric Lessons 1913 to 1923",
+   "label": "Esoteric Lessons, module 3 of 3, GA 266/3, 1913 to 1923",
+   "sources": [
+    {
+     "label": "Esoteric Lessons 1913 to 1923, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/esotericlessonsCW266-3/esotericlessons266-3.html"
+    },
+    {
+     "label": "Esoteric Lessons 1913 to 1923, Part I (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=h1ORZPQNIu8"
+    },
+    {
+     "label": "Esoteric Lessons 1913 to 1923, Part II (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=R67s6_XiuZM"
+    }
+   ]
+  },
+  "esoteric-science-1": {
+   "title": "Outline of Esoteric Science I",
+   "label": "Module 1, GA 13, 1909",
+   "sources": [
+    {
+     "label": "Die Geheimwissenschaft im Umriss, GA 13, German and English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA013/"
+    },
+    {
+     "label": "Esoteric Science, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/esotericscienceoutline/esotericscience.html"
+    },
+    {
+     "label": "Outline of Esoteric Science, part 1, video reading",
+     "url": "https://www.youtube.com/watch?v=NqCksr5w7AU"
+    }
+   ]
+  },
+  "esoteric-science-2": {
+   "title": "Outline of Esoteric Science II",
+   "label": "Module 2, GA 13, 1909",
+   "sources": [
+    {
+     "label": "Die Geheimwissenschaft im Umriss, GA 13, German and English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA013/"
+    },
+    {
+     "label": "Esoteric Science, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/esotericscienceoutline/esotericscience.html"
+    },
+    {
+     "label": "Outline of Esoteric Science, part 2, video reading",
+     "url": "https://www.youtube.com/watch?v=OmYHHq25PMI"
+    }
+   ]
+  },
+  "essentials-education": {
+   "title": "The Essentials of Education",
+   "label": "Module, GA 308, Stuttgart, 8 to 11 April 1924",
+   "sources": [
+    {
+     "label": "The Essentials of Education, lecture 1, Stuttgart, 8 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA308/English/AP1997/19240408d01.html"
+    },
+    {
+     "label": "Lecture 2, Stuttgart, 9 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA308/English/AP1997/19240409d01.html"
+    },
+    {
+     "label": "Lecture 3, Stuttgart, 10 April 1924, morning (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA308/English/AP1997/19240410d01.html"
+    },
+    {
+     "label": "Lecture 4, Stuttgart, 10 April 1924, evening (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA308/English/AP1997/19240410d02.html"
+    },
+    {
+     "label": "Lecture 5, Stuttgart, 11 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA308/English/AP1997/19240411d01.html"
+    },
+    {
+     "label": "The Essentials of Education, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/essentialsofeducation1924/essentialsofeducation1924.html"
+    },
+    {
+     "label": "Die Methodik des Lehrens und die Lebensbedingungen des Erziehens (GA 308), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_308.pdf"
+    }
+   ]
+  },
+  "fall-spirits-darkness": {
+   "title": "The Fall of the Spirits of Darkness",
+   "label": "Module, GA 177, Dornach, 29 September 1917",
+   "sources": [
+    {
+     "label": "The Fall of the Spirits of Darkness, fourteen lectures, Dornach 1917, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA177/"
+    },
+    {
+     "label": "The Fall of the Spirits of Darkness, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/fallspiritsdarknesscw177/fallspiritsdarknesscw177.html"
+    }
+   ]
+  },
+  "fifth-gospel": {
+   "title": "The Fifth Gospel",
+   "label": "Module, GA 148, 1913 and 1914",
+   "sources": [
+    {
+     "label": "The Fifth Gospel, GA 148, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA148/"
+    },
+    {
+     "label": "The Fifth Gospel, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/fifthgospelcw148/fifthgospelcw148.html"
+    },
+    {
+     "label": "The same 13 lectures as one video (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=exevnIdfyO4"
+    },
+    {
+     "label": "The Kristiania lecture of 6 October 1913, translated by Frank Thomas Smith (Southern Cross Review)",
+     "url": "https://southerncrossreview.org/54/steiner-5-gospel.htm"
+    },
+    {
+     "label": "A critical view: Rudolf Steiner's Fifth Gospel (Waldorf Watch, a critic of Rudolf Steiner)",
+     "url": "https://sites.google.com/site/waldorfwatch/steiners-fifth-gospel"
+    }
+   ]
+  },
+  "find-christ-again": {
+   "title": "How Can Humanity Find the Christ Again?",
+   "label": "Module, GA 187, Basel and Dornach, 22 December 1918 to 1 January 1919",
+   "sources": [
+    {
+     "label": "How Can Mankind Find the Christ Again?, the eight lectures in English (rsarchive.org), lecture I, The Birth of Christ in the Human Soul",
+     "url": "https://rsarchive.org/Lectures/19181222p02.html"
+    },
+    {
+     "label": "Lecture II, The Entrance of Christianity into the Course of Earth Evolution, Dornach, 24 December 1918 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181224p01.html"
+    },
+    {
+     "label": "Lecture III, Distribution of Man's Inner Impulses in the Course of His Life, Dornach, 25 December 1918 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181225p01.html"
+    },
+    {
+     "label": "Lecture IV, The Evolution of Christianity from the Mysteries of Prechristian Times, Dornach, 27 December 1918 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181227p01.html"
+    },
+    {
+     "label": "Lecture V, The Change in the Human Soul Constitution, Dornach, 28 December 1918 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181228p01.html"
+    },
+    {
+     "label": "Lecture VI, Transformation of the Human Being in the Course of Evolution, Dornach, 29 December 1918 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181229p01.html"
+    },
+    {
+     "label": "Lecture VII, Experiences of the Old Year and Outlook over the New Year I, Dornach, 31 December 1918 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181231p01.html"
+    },
+    {
+     "label": "Lecture VIII, Experiences of the Old Year and Outlook over the New Year II, Dornach, 1 January 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19190101p01.html"
+    },
+    {
+     "label": "How Can Mankind Find the Christ Again?, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/howcanmanfindchristagain/mankindfindchristagain.html"
+    },
+    {
+     "label": "Wie kann die Menschheit den Christus wiederfinden? (GA 187), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_187.pdf"
+    }
+   ]
+  },
+  "finding-christ": {
+   "title": "How Can I Find Christ?",
+   "label": "Short module, GA 182, Zurich, 16 October 1918",
+   "sources": [
+    {
+     "label": "How Can I Find Christ?, Zurich, 16 October 1918, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19181016p01.html"
+    },
+    {
+     "label": "Death as Metamorphosis of Life, How Can I Find Christ?, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/deathmetamorphosis1918/deathmetamorphsis1918.html"
+    },
+    {
+     "label": "Der Tod als Lebenswandlung (GA 182), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_182.pdf"
+    }
+   ]
+  },
+  "foundation-morality": {
+   "title": "The Spiritual Foundation of Morality",
+   "label": "Module, GA 155, Norrkoping, 28 to 30 May 1912",
+   "sources": [
+    {
+     "label": "The Spiritual Foundation of Morality, lecture 1, Norrkoping, 28 May 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120528p01.html"
+    },
+    {
+     "label": "Lecture 2, Norrkoping, 29 May 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120529p01.html"
+    },
+    {
+     "label": "Lecture 3, Norrkoping, 30 May 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120530p01.html"
+    },
+    {
+     "label": "The Spiritual Foundation of Morality, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/spiritualfoundationofmorality1912/spiritualfoundationofmorality1912.html"
+    }
+   ]
+  },
+  "from-jesus-to-christ": {
+   "title": "From Jesus to Christ",
+   "label": "Module, GA 131, Karlsruhe, 4 October 1911",
+   "sources": [
+    {
+     "label": "Von Jesus zu Christus (GA 131), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_131.pdf"
+    },
+    {
+     "label": "From Jesus to Christ, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/fromjesustochrist2023CW131/fromjesustochrist2023CW131.html"
+    }
+   ]
+  },
+  "genesis-creation": {
+   "title": "Genesis: Secrets of Creation",
+   "label": "Module, GA 122, Munich, 16 to 26 August 1910",
+   "sources": [
+    {
+     "label": "Genesis, lecture of 17 August 1910, Munich (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100817p01.html"
+    },
+    {
+     "label": "Lecture of 18 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100818p01.html"
+    },
+    {
+     "label": "Lecture of 19 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100819p01.html"
+    },
+    {
+     "label": "Lecture of 20 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100820p01.html"
+    },
+    {
+     "label": "Lecture of 21 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100821p01.html"
+    },
+    {
+     "label": "Lecture of 22 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100822p01.html"
+    },
+    {
+     "label": "Lecture of 23 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100823p01.html"
+    },
+    {
+     "label": "Lecture of 24 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100824p01.html"
+    },
+    {
+     "label": "Lecture of 25 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100825p01.html"
+    },
+    {
+     "label": "Lecture of 26 August 1910 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100826p01.html"
+    },
+    {
+     "label": "Genesis: Secrets of Creation, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/genesiscw122/genesiscw122.html"
+    },
+    {
+     "label": "Die Geheimnisse der biblischen Schöpfungsgeschichte (GA 122), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_122.pdf"
+    }
+   ]
+  },
+  "gospel-of-john": {
+   "title": "The Gospel of St. John",
+   "label": "Module, GA 103, Hamburg, 18 May 1908",
+   "sources": [
+    {
+     "label": "The Gospel of St. John, GA 103, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA103/"
+    },
+    {
+     "label": "The Gospel of St. John, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/gospelofstjohn/gospelstjohn.html"
+    },
+    {
+     "label": "Das Johannes-Evangelium, GA 103, German text (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_103.pdf"
+    }
+   ]
+  },
+  "gospel-of-mark": {
+   "title": "The Gospel of St. Mark",
+   "label": "Module, GA 139, Basel, 15 September 1912",
+   "sources": [
+    {
+     "label": "The Gospel of St. Mark, GA 139, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA139/"
+    },
+    {
+     "label": "The Gospel of St. Mark, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/gospelofmark/gospelmark.html"
+    },
+    {
+     "label": "Das Markus-Evangelium, GA 139, German text (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_139.pdf"
+    }
+   ]
+  },
+  "grounding-spiritual-science": {
+   "title": "How Spiritual Science Is Grounded",
+   "label": "Short module, GA 62, Berlin, 7 November 1912",
+   "sources": [
+    {
+     "label": "On What Foundation Is Spiritual Science Based?, Berlin, 7 November 1912, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA062/English/SOL/19121107p01.html"
+    },
+    {
+     "label": "Results of Spiritual Research, lecture 2, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/resultsspiritresearchCW62/resultsspiritresearchCW62.html"
+    }
+   ]
+  },
+  "harmony-creative-word": {
+   "title": "Harmony of the Creative Word",
+   "label": "Module, GA 230, Dornach, 19 October to 11 November 1923",
+   "sources": [
+    {
+     "label": "Harmony of the Creative Word, lecture 1, Dornach, 19 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231019p01.html"
+    },
+    {
+     "label": "Lecture 2, Dornach, 20 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231020p01.html"
+    },
+    {
+     "label": "Lecture 3, Dornach, 21 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231021p01.html"
+    },
+    {
+     "label": "Lecture 4, Dornach, 26 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231026p01.html"
+    },
+    {
+     "label": "Lecture 5, Dornach, 27 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231027p01.html"
+    },
+    {
+     "label": "Lecture 6, Dornach, 28 October 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231028p01.html"
+    },
+    {
+     "label": "Lecture 7, Dornach, 2 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231102p01.html"
+    },
+    {
+     "label": "Lecture 8, Dornach, 3 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231103p01.html"
+    },
+    {
+     "label": "Lecture 9, Dornach, 4 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231104p01.html"
+    },
+    {
+     "label": "Lecture 10, Dornach, 9 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231109p01.html"
+    },
+    {
+     "label": "Lecture 11, Dornach, 10 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231110p01.html"
+    },
+    {
+     "label": "Lecture 12, Dornach, 11 November 1923 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA230/English/RSP1970/19231111p01.html"
+    },
+    {
+     "label": "Harmony of the Creative Word, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/harmonycreativecw230/harmonycreativecw230.html"
+    }
+   ]
+  },
+  "holy-grail": {
+   "title": "Christ and the Spiritual World: The Search for the Holy Grail",
+   "label": "Module, GA 149, Leipzig, 28 December 1913",
+   "sources": [
+    {
+     "label": "Christ and the Spiritual World: The Search for the Holy Grail, the six lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA149/English/RSP1963/"
+    },
+    {
+     "label": "Christ and the Spiritual World, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/christspiritworldgrailcw149/christspiritualworldgrailcw149.html"
+    },
+    {
+     "label": "Christus und die geistige Welt. Von der Suche nach dem heiligen Gral (GA 149), German text (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_149.pdf"
+    }
+   ]
+  },
+  "holy-nights": {
+   "title": "The Holy Nights",
+   "label": "Module, Advent and the Holy Nights, late November to 6 January",
+   "sources": [
+    {
+     "label": "The Mission of the New Spirit Revelation, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/missionnewspiritrevelationCW127/missionnewspiritrevelationCW127.html"
+    },
+    {
+     "label": "Our Connection with the Elemental World, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/ourconnectionelementalworldCW158/ourconnectionelementalworldCW158.html"
+    },
+    {
+     "label": "Three Paths to Christ, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/threepathstochristCW143/threepathschristCW143.html"
+    },
+    {
+     "label": "The Four Seasons and the Archangels, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/fourseasonsarchcw229/fourseasonsarchcw229.html"
+    },
+    {
+     "label": "GA 127, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA127/"
+    },
+    {
+     "label": "GA 158, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA158/"
+    },
+    {
+     "label": "GA 143, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA143/"
+    },
+    {
+     "label": "GA 229, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA229/"
+    },
+    {
+     "label": "The Festivals and Their Meaning, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/festvalsmeaning/festivalsmeaning.html"
+    },
+    {
+     "label": "Deeper Secrets of Human Evolution (GA 117), read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/deepersecretsevolutionCW117/deepersecretsofevolutionCW117.html"
+    },
+    {
+     "label": "Signs and Symbols of the Christmas Festival, 1904 and 1906 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/SignSymbols/"
+    },
+    {
+     "label": "GA 117, The Christmas Tree as a Symbol (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/Festivals/19091221f01.html"
+    },
+    {
+     "label": "GA 343, lectures to the priests, 9 October 1921 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA343/English/SOL/19211009p.html"
+    },
+    {
+     "label": "Signs and Symbols of the Christmas Festival, rsarchive.org Advent and Christmas page, 2026",
+     "url": "https://rsarchive.org/blog/Christmas2026.html"
+    }
+   ]
+  },
+  "human-cosmic-thought": {
+   "title": "Human and Cosmic Thought",
+   "label": "Module, GA 151, Berlin, 20 to 23 January 1914",
+   "sources": [
+    {
+     "label": "Human and Cosmic Thought, lecture one, Berlin, 20 January 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140120p02.html"
+    },
+    {
+     "label": "Lecture two, Berlin, 21 January 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140121p02.html"
+    },
+    {
+     "label": "Lecture three, Berlin, 22 January 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140122p02.html"
+    },
+    {
+     "label": "Lecture four, Berlin, 23 January 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140123p02.html"
+    },
+    {
+     "label": "Human and Cosmic Thought, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/humancosmicthoughtCW151/humancosmicthoughtCW151.html"
+    },
+    {
+     "label": "Der menschliche und der kosmische Gedanke (GA 151), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_151.pdf"
+    }
+   ]
+  },
+  "human-evolution": {
+   "title": "Human Evolution: A Spiritual-Scientific Quest",
+   "label": "Module, GA 183, Dornach, 17 August to 2 September 1918",
+   "sources": [
+    {
+     "label": "Occult Psychology, lectures 1 to 3 in English (rsarchive.org), lecture 1",
+     "url": "https://rsarchive.org/Lectures/19180817p01.html"
+    },
+    {
+     "label": "Mysteries of the Sun and of the Threefold Man, lectures 4 to 6 in English (rsarchive.org), lecture 4",
+     "url": "https://rsarchive.org/Lectures/19180824p01.html"
+    },
+    {
+     "label": "Human Evolution: A Spiritual-Scientific Quest, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/humanevolutionCW183/humaneevolutinocw183.html"
+    },
+    {
+     "label": "Die Wissenschaft vom Werden des Menschen (GA 183), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_183.pdf"
+    }
+   ]
+  },
+  "human-values-education": {
+   "title": "Human Values in Education",
+   "label": "Module, GA 310, Arnhem, 17 to 24 July 1924",
+   "sources": [
+    {
+     "label": "Human Values in Education, lecture 1, Arnhem, 17 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240717a01.html"
+    },
+    {
+     "label": "Lecture 2, Arnhem, 18 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240718a01.html"
+    },
+    {
+     "label": "Lecture 3, Arnhem, 19 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240719a01.html"
+    },
+    {
+     "label": "Lecture 4, Arnhem, 20 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240720a01.html"
+    },
+    {
+     "label": "Lecture 5, Arnhem, 21 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240721a01.html"
+    },
+    {
+     "label": "Lecture 6, Arnhem, 22 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240722p01.html"
+    },
+    {
+     "label": "Lecture 7, Arnhem, 23 July 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240723p01.html"
+    },
+    {
+     "label": "Lecture 8, Arnhem, 24 July 1924, morning (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240724a01.html"
+    },
+    {
+     "label": "Lecture 9, Arnhem, 24 July 1924, afternoon (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240724b01.html"
+    },
+    {
+     "label": "Lecture 10, Arnhem, 24 July 1924, afternoon (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA310/English/RSP1971/19240724c01.html"
+    },
+    {
+     "label": "Human Values in Education, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/humanvalueseducation/humanvaluesed.html"
+    }
+   ]
+  },
+  "initiates": {
+   "title": "The Initiates",
+   "label": "Module, GA 113, 123, 130 and others, 1908 to 1919",
+   "sources": [
+    {
+     "label": "The East in the Light of the West, lecture 9, Munich, 31 August 1909, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19090831p01.html"
+    },
+    {
+     "label": "The Gospel of Matthew, lecture 2, Bern, 2 September 1910, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100902p01.html"
+    },
+    {
+     "label": "Rosicrucian Christianity I, Neuchatel, 27 September 1911, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110927p01.html"
+    },
+    {
+     "label": "Egyptian Myths and Mysteries, lecture 9, Leipzig, 11 September 1908, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19080911p01.html"
+    },
+    {
+     "label": "The Mission of the Archangel Michael, lecture 2, Dornach, 22 November 1919, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19191122p01.html"
+    },
+    {
+     "label": "The East in the Light of the West, recordings (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/eastlightwestCW113/eastlightwestCW113.html"
+    },
+    {
+     "label": "According to Matthew, recordings (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/accordingtomatthew/accordingmatthew.html"
+    },
+    {
+     "label": "Esoteric Christianity and the Mission of Christian Rosenkreutz, recordings (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/esotchristrosenkreutzCW130/esotchristrosenkreutzcw130.html"
+    }
+   ]
+  },
+  "initiation-eternity": {
+   "title": "Initiation, Eternity and the Passing Moment",
+   "label": "Module, GA 138, Munich, 25 August 1912",
+   "sources": [
+    {
+     "label": "Von der Initiation. Von Ewigkeit und Augenblick. Von Geisteslicht und Lebensdunkel (GA 138), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_138.pdf"
+    },
+    {
+     "label": "Initiation, Eternity, and the Passing Moment, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/initiationeternitypassmoment/initiationeternitypassmoment.html"
+    }
+   ]
+  },
+  "inner-experiences-evolution": {
+   "title": "Inner Experiences of Evolution",
+   "label": "Module, GA 132, Berlin, 31 October to 5 December 1911",
+   "sources": [
+    {
+     "label": "The Inner Realities of Evolution, lecture 1 in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111031p01.html"
+    },
+    {
+     "label": "Lecture 2, Berlin, 7 November 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111107p01.html"
+    },
+    {
+     "label": "Lecture 3, Berlin, 14 November 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111114p01.html"
+    },
+    {
+     "label": "Lecture 4, Berlin, 21 November 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111121p01.html"
+    },
+    {
+     "label": "Lecture 5, Berlin, 5 December 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111205p01.html"
+    },
+    {
+     "label": "Inner Experiences of Evolution, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/innerexperienceevolution1911/innerexperiencesevolution1911.html"
+    },
+    {
+     "label": "Die Evolution vom Gesichtspunkte des Wahrhaftigen (GA 132), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_132.pdf"
+    }
+   ]
+  },
+  "inner-nature-man": {
+   "title": "The Inner Nature of Man and the Life Between Death and a New Birth",
+   "label": "Module, GA 153, Vienna, 9 April 1914",
+   "sources": [
+    {
+     "label": "The Inner Nature of Man, the six lectures in English (rsarchive.org), lecture I",
+     "url": "https://rsarchive.org/Lectures/19140409p01.html"
+    },
+    {
+     "label": "Lecture II, Vienna, 10 April 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140410p01.html"
+    },
+    {
+     "label": "Lecture III, Vienna, 11 April 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140411p01.html"
+    },
+    {
+     "label": "Lecture IV, Vienna, 12 April 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140412p01.html"
+    },
+    {
+     "label": "Lecture V, Vienna, 13 April 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140413p01.html"
+    },
+    {
+     "label": "Lecture VI, Vienna, 14 April 1914 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19140414p01.html"
+    },
+    {
+     "label": "The Inner Nature of Man and Our Life between Death and Rebirth, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/innernaturemancw153/innernaturemancw153.html"
+    }
+   ]
+  },
+  "join-society": {
+   "title": "Joining the Anthroposophical Society",
+   "label": "Module, the Anthroposophical Society",
+   "sources": [
+    {
+     "label": "Becoming a member of the General Anthroposophical Society, the Goetheanum's booklet (PDF, Anthroposophy in Great Britain)",
+     "url": "https://anthroposophy.org.uk/wp-content/uploads/2021/02/goetheanum_mitgliederbroschuere_rosa_heft_en-us-2020_06_19-1.pdf"
+    },
+    {
+     "label": "The Goetheanum, Dornach (country societies and contacts)",
+     "url": "https://goetheanum.ch/en"
+    },
+    {
+     "label": "Anthroposophical Society in America: membership",
+     "url": "https://www.anthroposophy.org/membership"
+    },
+    {
+     "label": "Anthroposophical Society in Canada: membership",
+     "url": "https://anthroposophy.ca/en/membership/"
+    },
+    {
+     "label": "Anthroposophy in Great Britain",
+     "url": "https://www.anthroposophy.org.uk/"
+    },
+    {
+     "label": "The Christmas Conference, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/Christmas%20Conference%201923/TheChristmasConference.html"
+    }
+   ]
+  },
+  "karmic-relationships-1": {
+   "title": "Karmic Relationships I",
+   "label": "Module, GA 235, Dornach, 16 February 1924",
+   "sources": [
+    {
+     "label": "Karmic Relationships, Volume 1, GA 235, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA235/"
+    },
+    {
+     "label": "Karmic Relationships, Volume 1, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/KR1/karmarelationshipsvol1.html"
+    }
+   ]
+  },
+  "karmic-relationships-2": {
+   "title": "Karmic Relationships II",
+   "label": "Module, GA 236, Dornach, 6 April 1924",
+   "sources": [
+    {
+     "label": "Karmic Relationships, Volume 2, GA 236, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA236/"
+    },
+    {
+     "label": "Karmic Relationships, Volume 2, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/KR2/karmicrelvol2.html"
+    }
+   ]
+  },
+  "kingdom-childhood": {
+   "title": "The Kingdom of Childhood",
+   "label": "Module, GA 311, Torquay, 12 to 20 August 1924",
+   "sources": [
+    {
+     "label": "The Kingdom of Childhood, lecture 1, Torquay, 12 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240812w01.html"
+    },
+    {
+     "label": "Lecture 2, Torquay, 13 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240813v01.html"
+    },
+    {
+     "label": "Lecture 3, Torquay, 14 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240814w01.html"
+    },
+    {
+     "label": "Lecture 4, Torquay, 15 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240815v01.html"
+    },
+    {
+     "label": "Lecture 5, Torquay, 16 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240816v01.html"
+    },
+    {
+     "label": "Lecture 6, Torquay, 18 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240818v01.html"
+    },
+    {
+     "label": "Lecture 7, Torquay, 19 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240819v01.html"
+    },
+    {
+     "label": "Questions and answers, Torquay, 20 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA311/English/AP1982/19240820v01.html"
+    },
+    {
+     "label": "The Kingdom of Childhood, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/kingdomofchildhood/kingdomchildhood.html"
+    },
+    {
+     "label": "Die Kunst des Erziehens aus dem Erfassen der Menschenwesenheit (GA 311), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_311.pdf"
+    }
+   ]
+  },
+  "knights-templar": {
+   "title": "The Knights Templar and the Mexican Mysteries",
+   "label": "Module, GA 171, Dornach, 16 September 1916",
+   "sources": [
+    {
+     "label": "Inner Impulses of Evolution (GA 171), the lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA171/"
+    },
+    {
+     "label": "The Cosmic Knowledge of the Knights Templar, Dornach, 25 September 1916, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160925p01.html"
+    },
+    {
+     "label": "Inner Impulses of Evolution, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/innerimpulses/innerimpulses.html"
+    },
+    {
+     "label": "Innere Entwicklungsimpulse der Menschheit (GA 171), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_171.pdf"
+    }
+   ]
+  },
+  "leading-thoughts": {
+   "title": "Anthroposophical Leading Thoughts",
+   "label": "Module, GA 26, Dornach, 17 February 1924",
+   "sources": [
+    {
+     "label": "Anthroposophical Leading Thoughts (GA 26), in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA026/English/RSP1973/GA026_index.html"
+    },
+    {
+     "label": "Anthroposophical Guidelines, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/anthroposophicalguidelines/anthroguidelines.html"
+    }
+   ]
+  },
+  "life-between-death-rebirth": {
+   "title": "Life Between Death and Rebirth",
+   "label": "Module, GA 140, Milan, 26 October 1912",
+   "sources": [
+    {
+     "label": "Das Leben zwischen dem Tode und der neuen Geburt im Verhältnis zu den kosmischen Tatsachen (GA 140), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_140.pdf"
+    },
+    {
+     "label": "Life Between Death and Rebirth, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/lifebetweendeathandrebirth/lifebetweendeathandrebirth.html"
+    }
+   ]
+  },
+  "life-death-rebirth": {
+   "title": "Life Between Death and Rebirth in Relation to Cosmic Facts",
+   "label": "Module, GA 141, Berlin, 5 November 1912 to 1 April 1913",
+   "sources": [
+    {
+     "label": "Life Between Death and Rebirth, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/lifebetweendeathrebirthcw141/lifebetweendeathrebirthcw141.html"
+    },
+    {
+     "label": "Das Leben zwischen dem Tode und der neuen Geburt im Verhältnis zu den kosmischen Tatsachen (GA 141), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_141.pdf"
+    }
+   ]
+  },
+  "living-dead": {
+   "title": "The Connection between the Living and the Dead",
+   "label": "Module, GA 168, Germany and Switzerland, 16 February to 3 December 1916",
+   "sources": [
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Hamburg, 16 February 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19160216p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Kassel, 18 February 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19160218p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Leipzig, 22 February 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19160222p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Zurich, 10 October 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19161010p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Zurich, 24 October 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19161024p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), St. Gallen, 26 October 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19161026p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Bern, 9 November 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19161109p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead in English (rsarchive.org), Zurich, 3 December 1916",
+     "url": "https://rsarchive.org/Lectures/GA168/English/SOL/19161203p01.html"
+    },
+    {
+     "label": "The Connection between the Living and the Dead, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/connectionlivingdeadcw168/connectionlivingdeadcw168.html"
+    },
+    {
+     "label": "Die Verbindung zwischen Lebenden und Toten (GA 168), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_168.pdf"
+    }
+   ]
+  },
+  "lucifer-ahriman": {
+   "title": "The Influences of Lucifer and Ahriman",
+   "label": "Module, GA 191, Dornach, 1 November 1919",
+   "sources": [
+    {
+     "label": "Lucifer and Ahriman, the five lectures in English (rsarchive.org), lecture I",
+     "url": "https://rsarchive.org/Lectures/19191101p02.html"
+    },
+    {
+     "label": "Lecture II, Dornach, 2 November 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19191102p02.html"
+    },
+    {
+     "label": "Lecture III, Bern, 4 November 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19191104p02.html"
+    },
+    {
+     "label": "Lecture V, Dornach, 9 November 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19191109p02.html"
+    },
+    {
+     "label": "Lecture IV, Dornach, 15 November 1919 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19191115p02.html"
+    },
+    {
+     "label": "The Influences of Lucifer and Ahriman, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/luciferahriman1919/luciferahriman1919.html"
+    },
+    {
+     "label": "Soziales Verständnis aus geisteswissenschaftlicher Erkenntnis (GA 191), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_191.pdf"
+    },
+    {
+     "label": "Der innere Aspekt des sozialen Rätsels (GA 193), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_193.pdf"
+    }
+   ]
+  },
+  "lucifer-incarnation": {
+   "title": "The Incarnation of Lucifer",
+   "label": "Short module, GA 191, Dornach, 1 November 1919",
+   "sources": [
+    {
+     "label": "The Incarnation of Lucifer, Dornach, 1 November 1919, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA191/English/SBC1976/19191101p02.html"
+    },
+    {
+     "label": "Understanding Society through Spiritual-Scientific Knowledge, lecture 11, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/understandingsocietyCW191/understandingsocietyCW191.html"
+    },
+    {
+     "label": "Soziales Verständnis aus geisteswissenschaftlicher Erkenntnis (GA 191), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_191.pdf"
+    }
+   ]
+  },
+  "macrocosm-microcosm": {
+   "title": "Macrocosm and Microcosm",
+   "label": "Module, GA 119, Vienna, 21 March 1910",
+   "sources": [
+    {
+     "label": "Makrokosmos und Mikrokosmos (GA 119), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_119.pdf"
+    },
+    {
+     "label": "Macrocosm and Microcosm, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/macromicroCW119/macromicrocw119.html"
+    },
+    {
+     "label": "Macrocosm and Microcosm, GA 119, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA119/"
+    }
+   ]
+  },
+  "man-occultism": {
+   "title": "Man in the Light of Occultism, Theosophy and Philosophy",
+   "label": "Module, GA 137, Kristiania (Oslo), 2 to 12 June 1912",
+   "sources": [
+    {
+     "label": "Man in the Light of Occultism, Theosophy and Philosophy in English (rsarchive.org), lecture 1, Kristiania, 2 June 1912",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120602p01.html"
+    },
+    {
+     "label": "Lecture 2, 4 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120604p01.html"
+    },
+    {
+     "label": "Lecture 3, 5 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120605p01.html"
+    },
+    {
+     "label": "Lecture 4, 6 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120606p01.html"
+    },
+    {
+     "label": "Lecture 5, 7 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120607p01.html"
+    },
+    {
+     "label": "Lecture 6, 8 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120608p01.html"
+    },
+    {
+     "label": "Lecture 7, 9 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120609p01.html"
+    },
+    {
+     "label": "Lecture 8, 10 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120610p01.html"
+    },
+    {
+     "label": "Lecture 9, 11 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120611p01.html"
+    },
+    {
+     "label": "Lecture 10, 12 June 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA137/English/RSP1964/19120612p01.html"
+    },
+    {
+     "label": "Man in the Light of Occultism, Theosophy and Philosophy, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/manocculttheosphilCW137/manocculttheosphilcw137.html"
+    },
+    {
+     "label": "Der Mensch im Lichte von Okkultismus, Theosophie und Philosophie (GA 137), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_137.pdf"
+    }
+   ]
+  },
+  "man-world-stars": {
+   "title": "Man and the World of the Stars",
+   "label": "Module, GA 219, Dornach, 26 November 1922",
+   "sources": [
+    {
+     "label": "Das Verhältnis der Sternenwelt zum Menschen und des Menschen zur Sternenwelt (GA 219), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_219.pdf"
+    },
+    {
+     "label": "Man and the World of the Stars, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/manworldstars/manworldstarslist.html"
+    },
+    {
+     "label": "GA 219 lectures in English and German (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA219/"
+    }
+   ]
+  },
+  "manichaeism": {
+   "title": "Manichaeism",
+   "label": "Module, GA 93, Berlin, 11 November 1904",
+   "sources": [
+    {
+     "label": "Manichaeism, Berlin, 11 November 1904, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19041111p01.html"
+    },
+    {
+     "label": "The Temple Legend, lecture 6, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/templelegendcw93/templelegendcw93.html"
+    },
+    {
+     "label": "Manicheism, audiobook (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=MNSeqc-YAF4"
+    }
+   ]
+  },
+  "manifestations-karma": {
+   "title": "Manifestations of Karma",
+   "label": "Module, GA 120, Hamburg, 16 to 28 May 1910",
+   "sources": [
+    {
+     "label": "Manifestations of Karma, lecture of 16 May 1910, Hamburg (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100516p01.html"
+    },
+    {
+     "label": "Lecture of 28 May 1910, Hamburg (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19100528p01.html"
+    },
+    {
+     "label": "Manifestations of Karma, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/manifestkamracw120/manifestkarmacw120.html"
+    }
+   ]
+  },
+  "mexican-mysteries": {
+   "title": "Atlantean Impulses in the Mexican Mysteries",
+   "label": "Short module, GA 171, Dornach, 24 September 1916",
+   "sources": [
+    {
+     "label": "Inner Impulses of Evolution, lecture 5, Dornach, 24 September 1916, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160924p01.html"
+    },
+    {
+     "label": "Inner Impulses of Evolution, lecture 5, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/innerimpulses/innerimpulses.html"
+    },
+    {
+     "label": "Innere Entwicklungsimpulse der Menschheit (GA 171), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_171.pdf"
+    }
+   ]
+  },
+  "mission-of-michael": {
+   "title": "The Mission of the Archangel Michael",
+   "label": "Module, GA 194, Dornach 1919",
+   "sources": [
+    {
+     "label": "The Mission of Archangel Michael, the eight-lecture selection as one video (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=DHfTq7MhgAM"
+    },
+    {
+     "label": "Michael's Mission, all twelve lectures, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/michaelsmissionCW194/michaelsmissioncw194.html"
+    },
+    {
+     "label": "The Mission of the Archangel Michael, eight lectures, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/missionarchangelmichael1919/missionarchangelmichael1919.html"
+    },
+    {
+     "label": "Die Sendung Michaels, GA 194, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA194/"
+    },
+    {
+     "label": "Die Sendung Michaels, GA 194, German (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_194.pdf"
+    }
+   ]
+  },
+  "mystery-centers": {
+   "title": "Mystery Knowledge and Mystery Centers",
+   "label": "Module, GA 232, Dornach, 23 November 1923",
+   "sources": [
+    {
+     "label": "Mystery Knowledge and Mystery Centers, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/mysteryknowledgemysterycenterCW232/mysteryknowledgemysterycenterCW232.html"
+    },
+    {
+     "label": "Mysteriengestaltungen (GA 232), German text, odysseetheater.org",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_232.pdf"
+    },
+    {
+     "label": "GA 232, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA232/"
+    }
+   ]
+  },
+  "necessity-freedom": {
+   "title": "Necessity and Freedom",
+   "label": "Module, GA 166, Berlin, 25 January to 8 February 1916",
+   "sources": [
+    {
+     "label": "Necessity and Freedom, lecture one in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160125p01.html"
+    },
+    {
+     "label": "Lecture two, Berlin, 27 January 1916 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160127p01.html"
+    },
+    {
+     "label": "Lecture three, Berlin, 30 January 1916 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160130p01.html"
+    },
+    {
+     "label": "Lecture four, Berlin, 1 February 1916 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160201p01.html"
+    },
+    {
+     "label": "Lecture five, Berlin, 8 February 1916 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19160208p01.html"
+    },
+    {
+     "label": "Necessity and Freedom, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/necessityandfreedom1916/necessityandfreedom1916.html"
+    },
+    {
+     "label": "Notwendigkeit und Freiheit im Weltengeschehen und im menschlichen Handeln (GA 166), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_166.pdf"
+    }
+   ]
+  },
+  "new-openness": {
+   "title": "A New Openness to the Spiritual World",
+   "label": "Short module, GA 216, Dornach, 1 October 1922",
+   "sources": [
+    {
+     "label": "Supersensible Impulses, lecture 8, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/supersensibleimpulsesCW216/supersenbileimpulsesCW216.html"
+    },
+    {
+     "label": "The same lecture in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19221001p01.html"
+    }
+   ]
+  },
+  "new-spirituality": {
+   "title": "The New Spirituality and the Christ Experience of the Twentieth Century",
+   "label": "Module, GA 200, Dornach, 17 to 31 October 1920",
+   "sources": [
+    {
+     "label": "The New Spirituality and the Christ Experience of the Twentieth Century, lecture one (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201017p01.html"
+    },
+    {
+     "label": "Lecture two, Dornach, 22 October 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201022p01.html"
+    },
+    {
+     "label": "Lecture three, Dornach, 23 October 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201023p01.html"
+    },
+    {
+     "label": "Lecture four, Dornach, 24 October 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201024p01.html"
+    },
+    {
+     "label": "Lecture five, Dornach, 29 October 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201029p01.html"
+    },
+    {
+     "label": "Lecture six, Dornach, 30 October 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201030p01.html"
+    },
+    {
+     "label": "Lecture seven, Dornach, 31 October 1920 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19201031p02.html"
+    },
+    {
+     "label": "The New Spirituality and the Christ Experience of the Twentieth Century, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/newspiritchristcw200/newspiritchristcw200.html"
+    },
+    {
+     "label": "Die neue Geistigkeit und das Christus-Erlebnis des zwanzigsten Jahrhunderts (GA 200), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_200.pdf"
+    }
+   ]
+  },
+  "occult-history": {
+   "title": "Occult History",
+   "label": "Module, GA 126, Stuttgart, 27 December 1910",
+   "sources": [
+    {
+     "label": "Occult History, Stuttgart, 27 December 1910 to 1 January 1911, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19101227p01.html"
+    },
+    {
+     "label": "Occult History, the six lectures read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/occulthistorycw126/occulthistorycw126.html"
+    }
+   ]
+  },
+  "occult-physiology": {
+   "title": "An Occult Physiology",
+   "label": "Module, GA 128, Prague, 20 to 28 March 1911",
+   "sources": [
+    {
+     "label": "An Occult Physiology in English (rsarchive.org), lecture 1, Prague, 20 March 1911",
+     "url": "https://rsarchive.org/Lectures/19110320p01.html"
+    },
+    {
+     "label": "Lecture 2, 21 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110321p01.html"
+    },
+    {
+     "label": "Lecture 3, 22 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110322p01.html"
+    },
+    {
+     "label": "Lecture 4, 23 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110323p01.html"
+    },
+    {
+     "label": "Lecture 5, 24 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110324p01.html"
+    },
+    {
+     "label": "Lecture 6, 26 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110326p01.html"
+    },
+    {
+     "label": "Lecture 7, 27 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110327p01.html"
+    },
+    {
+     "label": "Lecture 8, 28 March 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19110328p01.html"
+    },
+    {
+     "label": "An Occult Physiology, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/anoccultphysiologycw128/anoccultphysiologycw128.html"
+    },
+    {
+     "label": "Eine okkulte Physiologie (GA 128), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_128.pdf"
+    }
+   ]
+  },
+  "opposing-powers": {
+   "title": "The Powers that Oppose the Spirit",
+   "label": "Short module, GA 167, Berlin, 16 May 1916",
+   "sources": [
+    {
+     "label": "The Powers that Oppose the Spirit, Berlin, 16 May 1916, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA167/English/SOL/19160516p01.html"
+    },
+    {
+     "label": "The Human Spirit: Past and Present, lecture 10, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/thehumanspiritcw167/thehumanspiritcw167.html"
+    },
+    {
+     "label": "Gegenwärtiges und Vergangenes im Menschengeiste (GA 167), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_167.pdf"
+    }
+   ]
+  },
+  "philosophy-of-freedom": {
+   "title": "The Philosophy of Freedom",
+   "label": "Module, GA 4, 1894 and 1918",
+   "sources": [
+    {
+     "label": "Die Philosophie der Freiheit, GA 4, German and English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA004/"
+    },
+    {
+     "label": "The Philosophy of Freedom, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/philfreedomwilsoncw4/philfreedomwilson.html"
+    },
+    {
+     "label": "Philosophy of Freedom, a glossary entry (Thalira)",
+     "url": "https://thalira.com/blogs/glossary/philosophy-of-freedom"
+    },
+    {
+     "label": "Ethical Individualism, a glossary entry (Thalira)",
+     "url": "https://thalira.com/blogs/glossary/ethical-individualism"
+    }
+   ]
+  },
+  "reincarnation-fables": {
+   "title": "Reincarnation and the Animal Fables",
+   "label": "Short module, GA 92, Berlin, 22 July 1904",
+   "sources": [
+    {
+     "label": "Reincarnation, Berlin, 22 July 1904, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA092/English/SOL/19040722p01.html"
+    },
+    {
+     "label": "The Occult Truths of Myths and Legends, lecture 5, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/occulttruthslegendsCW92/occulttruthslegendsCW92.html"
+    }
+   ]
+  },
+  "reincarnation-karma": {
+   "title": "Reincarnation and Karma",
+   "label": "Module, GA 135, Berlin and Stuttgart, 23 January to 5 March 1912",
+   "sources": [
+    {
+     "label": "Reincarnation and Karma, lecture of 23 January 1912, Berlin (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120123p01.html"
+    },
+    {
+     "label": "Lecture of 30 January 1912, Berlin (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120130p01.html"
+    },
+    {
+     "label": "Lecture of 20 February 1912, Stuttgart (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120220p01.html"
+    },
+    {
+     "label": "Lecture of 21 February 1912, Stuttgart (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120221p01.html"
+    },
+    {
+     "label": "Lecture of 5 March 1912, Berlin (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120305p01.html"
+    },
+    {
+     "label": "Reincarnation and Karma, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/reincarnationkarmaCW135/reincarnationkarmacw135.html"
+    },
+    {
+     "label": "Wiederverkörperung und Karma (GA 135), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_135.pdf"
+    }
+   ]
+  },
+  "relationship-with-nature": {
+   "title": "The Human Being's Relationship with Nature",
+   "label": "Short module, GA 98, Stuttgart, 7 December 1907",
+   "sources": [
+    {
+     "label": "Natur- und Geistwesen, ihr Wirken in unserer sichtbaren Welt (GA 98), the German volume (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_098.pdf"
+    },
+    {
+     "label": "Nature and Spirit Beings (CW 98), lecture 9, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/naturespiritbeingsCW98/naturespiritbeingsCW98.html"
+    }
+   ]
+  },
+  "riddle-of-death": {
+   "title": "The Riddle of Death",
+   "label": "Short module, GA 62, Berlin, 5 December 1912",
+   "sources": [
+    {
+     "label": "Results of Spiritual Research for Vital Questions and the Riddle of Death, Berlin, 5 December 1912, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA062/English/SOL/19121205p01.html"
+    },
+    {
+     "label": "Results of Spiritual Research, lecture 5, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/resultsspiritresearchCW62/resultsspiritresearchCW62.html"
+    }
+   ]
+  },
+  "roots-education": {
+   "title": "The Roots of Education",
+   "label": "Module, GA 309, Bern, 13 to 17 April 1924",
+   "sources": [
+    {
+     "label": "The Roots of Education, lecture 1, Bern, 13 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA309/English/AP1997/19240413d01.html"
+    },
+    {
+     "label": "Lecture 2, Bern, 14 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA309/English/AP1997/19240414d01.html"
+    },
+    {
+     "label": "Lecture 3, Bern, 15 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA309/English/AP1997/19240415d01.html"
+    },
+    {
+     "label": "Lecture 4, Bern, 16 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA309/English/AP1997/19240416d01.html"
+    },
+    {
+     "label": "Lecture 5, Bern, 17 April 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA309/English/AP1997/19240417d01.html"
+    },
+    {
+     "label": "The Roots of Education, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/rootsofeducation/rootseducation.html"
+    },
+    {
+     "label": "Anthroposophische Pädagogik und ihre Voraussetzungen (GA 309), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_309.pdf"
+    }
+   ]
+  },
+  "rosicrucian-initiation": {
+   "title": "Rosicrucianism and Modern Initiation",
+   "label": "Module, GA 233a, Dornach 1924",
+   "sources": [
+    {
+     "label": "Rosicrucianism and Modern Initiation, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/rosicrucianmodinitiationCW233a/rosmodinitiationCW233a.html"
+    },
+    {
+     "label": "GA 233a, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA233a/"
+    },
+    {
+     "label": "Rosicrucianism and Modern Initiation, audiobook (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=VWp4kQby6QM"
+    }
+   ]
+  },
+  "rosicrucian-wisdom": {
+   "title": "Rosicrucian Wisdom",
+   "label": "Module, GA 99, Munich 1907",
+   "sources": [
+    {
+     "label": "Rosicrucian Wisdom, lecture 1, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA099/English/RSP1966/19070522p01.html"
+    },
+    {
+     "label": "Rosicrucian Wisdom, GA 99, all lectures (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA099/"
+    },
+    {
+     "label": "Rosicrucian Wisdom, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/rosicrucianwisdomCW99/rosicrucianwisdomCW99.html"
+    },
+    {
+     "label": "Rosicrucian Wisdom, all fourteen lectures, audiobook in the Johanna Collis translation (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=tfZDaWJJa38"
+    }
+   ]
+  },
+  "secrets-threshold": {
+   "title": "Secrets of the Threshold",
+   "label": "Module, GA 147, Munich, 24 August 1913",
+   "sources": [
+    {
+     "label": "Secrets of the Threshold, the eight lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA147/English/AP1987/"
+    },
+    {
+     "label": "Secrets of the Threshold, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/secretsthreshold1913/secretsthreshold1913.html"
+    },
+    {
+     "label": "Die Geheimnisse der Schwelle (GA 147), German text (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_147.pdf"
+    }
+   ]
+  },
+  "seer-and-artist": {
+   "title": "The Seer and the Artist",
+   "label": "Short module, GA 271, Vienna, 1 June 1918",
+   "sources": [
+    {
+     "label": "Sensory-Suprasensory: Spiritual Knowledge and Artistic Creativity, Vienna, 1 June 1918, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA271/English/SOL/19180601.html"
+    },
+    {
+     "label": "Art and Theory of Art, recording 10, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/artandtheoryoffartCW271/arttheoryofartCW271.html"
+    }
+   ]
+  },
+  "senses-spirit": {
+   "title": "The World of the Senses and the World of the Spirit",
+   "label": "Module, GA 134, Hanover, 27 December 1911 to 1 January 1912",
+   "sources": [
+    {
+     "label": "The World of the Senses and the World of the Spirit, lecture 1 in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111227p01.html"
+    },
+    {
+     "label": "Lecture 2, Hanover, 28 December 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111228p01.html"
+    },
+    {
+     "label": "Lecture 3, Hanover, 29 December 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111229p01.html"
+    },
+    {
+     "label": "Lecture 4, Hanover, 30 December 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111230p01.html"
+    },
+    {
+     "label": "Lecture 5, Hanover, 31 December 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19111231p01.html"
+    },
+    {
+     "label": "Lecture 6, Hanover, 1 January 1912 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19120101p01.html"
+    },
+    {
+     "label": "The World of the Senses and the World of the Spirit, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/worldsensesworldspiritcw134/worldsensesworldspirit.html"
+    }
+   ]
+  },
+  "seven-degrees": {
+   "title": "The Seven Degrees of Initiation",
+   "label": "Short module, GA 103, Hamburg, 23 May 1908",
+   "sources": [
+    {
+     "label": "The Gospel of St. John, lecture 5, Hamburg, 23 May 1908, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19080523p01.html"
+    },
+    {
+     "label": "The Gospel of St. John, lecture 5, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/gospelofstjohn/gospelstjohn.html"
+    },
+    {
+     "label": "Das Johannes-Evangelium (GA 103), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_103.pdf"
+    }
+   ]
+  },
+  "seven-seals": {
+   "title": "The Seven Apocalyptic Seals",
+   "label": "Module, the seven apocalyptic seals, Munich 1907",
+   "sources": [
+    {
+     "label": "Reading the Pictures of the Apocalypse, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/readpicturesapocalypseCW104a/readpicturesapocalypesCW104a.html"
+    },
+    {
+     "label": "The Apocalypse of St. John, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/apocalypseofstjohn/apocalypsestjohn.html"
+    },
+    {
+     "label": "GA 104, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA104/"
+    },
+    {
+     "label": "GA 104a, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA104a/"
+    },
+    {
+     "label": "GA 284, German text (odysseetheater.org)",
+     "url": "https://www.odysseetheater.org/GA/Buecher/GA_284.pdf"
+    }
+   ]
+  },
+  "social-threefolding": {
+   "title": "Social Threefolding",
+   "label": "Study track, GA 23, 34, 328, 332a, 336, 340",
+   "sources": [
+    {
+     "label": "Towards Social Renewal (GA 23), English, rsarchive.org",
+     "url": "https://rsarchive.org/Books/GA023/"
+    },
+    {
+     "label": "Anthroposophy and the Social Question (from GA 34), English, rsarchive.org",
+     "url": "https://rsarchive.org/Articles/GA034/English/Singles/AnSoQu.html"
+    },
+    {
+     "label": "World Economy, the economics course (GA 340), English, rsarchive.org",
+     "url": "https://rsarchive.org/Lectures/GA340/"
+    },
+    {
+     "label": "The Social Future (GA 332a), English, rsarchive.org",
+     "url": "https://rsarchive.org/Lectures/GA332a/"
+    },
+    {
+     "label": "The Social Question, Zurich 1919 (GA 328), rsarchive.org",
+     "url": "https://rsarchive.org/Lectures/GA328/"
+    },
+    {
+     "label": "Lectures of 1919 on the social question (GA 336), rsarchive.org",
+     "url": "https://rsarchive.org/Lectures/GA336/"
+    }
+   ]
+  },
+  "society-school": {
+   "title": "Society and School",
+   "label": "Module, the Society and the School, Christmas Conference 1923 to 1924",
+   "sources": [
+    {
+     "label": "The Christmas Conference, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/Christmas%20Conference%201923/christmasconference1923.html"
+    },
+    {
+     "label": "GA 260, German text (odysseetheater.org)",
+     "url": "https://www.odysseetheater.org/GA/Buecher/GA_260.pdf"
+    },
+    {
+     "label": "GA 260 in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA260/"
+    },
+    {
+     "label": "Joining the First Class of the School of Spiritual Science (Threefold Educational Center)",
+     "url": "https://threefold.org/"
+    }
+   ]
+  },
+  "spiritual-geography": {
+   "title": "Spiritual Geography: East and West",
+   "label": "Short module, GA 83, Vienna, 4 June 1922",
+   "sources": [
+    {
+     "label": "The Tension Between East and West, lecture 4, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/tensioneastwestCW83/tensioneastwestCW83.html"
+    },
+    {
+     "label": "The same lecture in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19220604p01.html"
+    }
+   ]
+  },
+  "spiritual-guidance": {
+   "title": "The Spiritual Guidance of the Individual and Humanity",
+   "label": "Module, GA 15, Copenhagen, 6 to 8 June 1911",
+   "sources": [
+    {
+     "label": "The Spiritual Guidance of Man and Humanity, chapter I, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA015/English/ASGB1921/GA015_c01.html"
+    },
+    {
+     "label": "Chapter II (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA015/English/ASGB1921/GA015_c02.html"
+    },
+    {
+     "label": "Chapter III (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA015/English/ASGB1921/GA015_c03.html"
+    },
+    {
+     "label": "The Mission of the New Spiritual Revelation, Copenhagen, 5 June 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA127/English/SOL/19110605p01.html"
+    },
+    {
+     "label": "The Spiritual Guidance of the Individual and Humanity, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/spiritualguidanceindividandhumanity/spiritualguidance.html"
+    }
+   ]
+  },
+  "spiritual-hierarchies": {
+   "title": "The Spiritual Hierarchies",
+   "label": "Module, GA 110, Dusseldorf, 12 April 1909",
+   "sources": [
+    {
+     "label": "The Spiritual Hierarchies and the Physical World, GA 110, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA110/"
+    },
+    {
+     "label": "The Spiritual Hierarchies and their Reflection in the Physical World, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/spiritualhierarchies/spiritualhierarchies.html"
+    }
+   ]
+  },
+  "stages-higher-knowledge": {
+   "title": "The Stages of Higher Knowledge",
+   "label": "Module, GA 12, 1905",
+   "sources": [
+    {
+     "label": "Die Stufen der hoeheren Erkenntnis, GA 12, German (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_012.pdf"
+    },
+    {
+     "label": "The Stages of Higher Knowledge, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA012/"
+    },
+    {
+     "label": "Stages of Higher Knowledge, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/stagesofhigherknowledge/stagesofhigherknowledge1905.html"
+    }
+   ]
+  },
+  "sun-at-midnight": {
+   "title": "Seeing the Sun at Midnight",
+   "label": "Short module, GA 144, Berlin, 4 February 1913",
+   "sources": [
+    {
+     "label": "The Mysteries of the East and of Christianity, lecture 2, Berlin, 4 February 1913, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/19130204p01.html"
+    },
+    {
+     "label": "The Mysteries of Initiation, lecture 2, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/mysteriesofinitiationCW144/mysteriesofinitiationCW144.html"
+    }
+   ]
+  },
+  "supersensory-facts": {
+   "title": "Some Supersensory Facts and Beings",
+   "label": "Short module, GA 98, Stuttgart, 8 February 1908",
+   "sources": [
+    {
+     "label": "Natur- und Geistwesen, ihr Wirken in unserer sichtbaren Welt (GA 98), the German volume (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_098.pdf"
+    },
+    {
+     "label": "Nature and Spirit Beings (CW 98), lecture 13, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/naturespiritbeingsCW98/naturespiritbeingsCW98.html"
+    }
+   ]
+  },
+  "symptom-reality": {
+   "title": "From Symptom to Reality in Modern History",
+   "label": "Module, GA 185, Dornach, 18 October to 3 November 1918",
+   "sources": [
+    {
+     "label": "From Symptom to Reality in Modern History, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/fromsymptomtorealityCW185/fromsymptomrealityCW185.html"
+    },
+    {
+     "label": "Geschichtliche Symptomatologie (GA 185), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_185.pdf"
+    }
+   ]
+  },
+  "temple-legend": {
+   "title": "The Temple Legend",
+   "label": "Module, GA 93, Berlin 1904 to 1906",
+   "sources": [
+    {
+     "label": "The Temple Legend, GA 93, lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA093/"
+    },
+    {
+     "label": "The Temple Legend, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/templelegendcw93/templelegendcw93.html"
+    },
+    {
+     "label": "The Temple Legend, audiobook (Rudolf Steiner Press Audio, YouTube)",
+     "url": "https://www.youtube.com/watch?v=bGGbaoz1lDs"
+    }
+   ]
+  },
+  "theosophy": {
+   "title": "Theosophy",
+   "label": "Module, GA 9, 1904",
+   "sources": [
+    {
+     "label": "Theosophie, GA 9, German (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_009.pdf"
+    },
+    {
+     "label": "Theosophy, in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Books/GA009/"
+    },
+    {
+     "label": "Theosophy, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/theosophy/theosophy.html"
+    }
+   ]
+  },
+  "true-false-paths": {
+   "title": "True and False Paths in Spiritual Investigation",
+   "label": "Module, GA 243, Torquay, 11 to 22 August 1924",
+   "sources": [
+    {
+     "label": "True and False Paths in Spiritual Investigation, lecture 1, Torquay, 11 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240811p02.html"
+    },
+    {
+     "label": "Lecture 2, Torquay, 12 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240812p02.html"
+    },
+    {
+     "label": "Lecture 3, Torquay, 13 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240813p02.html"
+    },
+    {
+     "label": "Lecture 4, Torquay, 14 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240814p02.html"
+    },
+    {
+     "label": "Lecture 5, Torquay, 15 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240815p02.html"
+    },
+    {
+     "label": "Lecture 6, Torquay, 16 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240816p02.html"
+    },
+    {
+     "label": "Lecture 7, Torquay, 18 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240818p02.html"
+    },
+    {
+     "label": "Lecture 8, Torquay, 19 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240819p02.html"
+    },
+    {
+     "label": "Lecture 9, Torquay, 20 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240820p02.html"
+    },
+    {
+     "label": "Lecture 10, Torquay, 21 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240821p02.html"
+    },
+    {
+     "label": "Lecture 11, Torquay, 22 August 1924 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA243/English/RSP1985/19240822p02.html"
+    },
+    {
+     "label": "True and False Paths in Spiritual Investigation, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/truefalsepathsspiritcw243/truefalsepathsspiritcw243.html"
+    },
+    {
+     "label": "Das Initiaten-Bewußtsein (GA 243), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_243.pdf"
+    }
+   ]
+  },
+  "value-thinking": {
+   "title": "The Value of Thinking for a Knowledge that Satisfies the Human Being",
+   "label": "Module, GA 164, Dornach, 20 August to 9 October 1915",
+   "sources": [
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 17 September 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150917p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 18 September 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150918p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 19 September 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150919p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 20 September 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150920p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 26 September 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150926p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 27 September 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150927p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 2 October 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19151002p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 3 October 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19151003p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 4 October 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19151004p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 9 October 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19151009p01.html"
+    },
+    {
+     "label": "The Value of Thinking for a Knowledge that Satisfies the Human Being in English (rsarchive.org), Dornach, 20 August 1915",
+     "url": "https://rsarchive.org/Lectures/GA164/English/SOL/19150820p01.html"
+    },
+    {
+     "label": "The Value of Thinking, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/valueofthinkingCW164/valuethinkingCW164.html"
+    },
+    {
+     "label": "Der Wert des Denkens für eine den Menschen befriedigende Erkenntnis (GA 164), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_164.pdf"
+    }
+   ]
+  },
+  "wonders-world": {
+   "title": "Wonders of the World, Ordeals of the Soul, Revelations of the Spirit",
+   "label": "Module, GA 129, Munich, 18 to 27 August 1911",
+   "sources": [
+    {
+     "label": "Wonders of the World, Ordeals of the Soul, Revelations of the Spirit in English (rsarchive.org), lecture 1, Munich, 18 August 1911",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110818p02.html"
+    },
+    {
+     "label": "Lecture 2, 19 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110819p02.html"
+    },
+    {
+     "label": "Lecture 3, 20 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110820p02.html"
+    },
+    {
+     "label": "Lecture 4, 21 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110821p02.html"
+    },
+    {
+     "label": "Lecture 5, 22 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110822p02.html"
+    },
+    {
+     "label": "Lecture 6, 23 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110823p02.html"
+    },
+    {
+     "label": "Lecture 7, 24 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110824p02.html"
+    },
+    {
+     "label": "Lecture 8, 25 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110825p02.html"
+    },
+    {
+     "label": "Lecture 9, 26 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110826p02.html"
+    },
+    {
+     "label": "Lecture 10, 27 August 1911 (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA129/English/RSP1963/19110827p02.html"
+    },
+    {
+     "label": "Wonders of the World, Ordeals of the Soul, Revelations of the Spirit, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/wondersordealssoul1911/wondersordealssoul1911.html"
+    },
+    {
+     "label": "Weltenwunder, Seelenpruefungen und Geistesoffenbarungen (GA 129), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_129.pdf"
+    }
+   ]
+  },
+  "world-around-us": {
+   "title": "The Relationship of Human Beings to the World around Them",
+   "label": "Short module, GA 98, Nuremberg, 1 December 1907",
+   "sources": [
+    {
+     "label": "Natur- und Geistwesen, ihr Wirken in unserer sichtbaren Welt (GA 98), the German volume (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_098.pdf"
+    },
+    {
+     "label": "Nature and Spirit Beings (CW 98), lecture 7, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/naturespiritbeingsCW98/naturespiritbeingsCW98.html"
+    }
+   ]
+  },
+  "world-history-mysteries": {
+   "title": "World History and the Mysteries",
+   "label": "Module, GA 233, Dornach, 24 December 1923 to 1 January 1924",
+   "sources": [
+    {
+     "label": "World History in the Light of Anthroposophy (GA 233), the nine lectures in English (rsarchive.org)",
+     "url": "https://rsarchive.org/Lectures/GA233/"
+    },
+    {
+     "label": "World History and the Mysteries in the Light of Anthroposophy, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/worldhistorycw233/worldhistorycw233.html"
+    },
+    {
+     "label": "Die Weltgeschichte in anthroposophischer Beleuchtung (GA 233), German PDF (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_233.pdf"
+    }
+   ]
+  },
+  "worlds-and-beings": {
+   "title": "The Connections between Worlds and Beings",
+   "label": "Short module, GA 98, Munich, 29 April 1908",
+   "sources": [
+    {
+     "label": "Natur- und Geistwesen, ihr Wirken in unserer sichtbaren Welt (GA 98), the German volume (odysseetheater.org)",
+     "url": "https://odysseetheater.org/GA/Buecher/GA_098.pdf"
+    },
+    {
+     "label": "Nature and Spirit Beings (CW 98), lecture 16, read by Dale Brunsvold (rudolfsteineraudio.com)",
+     "url": "https://www.rudolfsteineraudio.com/naturespiritbeingsCW98/naturespiritbeingsCW98.html"
+    }
+   ]
+  }
+ }
+}

@@ -4,9 +4,10 @@
 // its edge function (Sophia_Care/site/netlify/edge-functions/miq-articles.ts), so an approved
 // article is live within about two minutes. A future publish date schedules it.
 // Table miq_articles: backend/migrations/RUN_THIS_2026-12-09_miq_articles.sql.
-// Batch mode with a timer (owner, 2026-12-09): every Saturday automation/miq_drafts.py adds next week's
-// articles with planned_for (Tuesday and Friday, 6:00 am Pacific) and its rule checks in `checks`.
-// Approving sets publish_at = planned_for, so each article goes live on its own at its time.
+// Batch mode with a timer, one weekend a month (owner, 2026-12-09): on the first Saturday of each month
+// automation/miq_drafts.py adds all of next month's articles with planned_for (Tuesday and Friday, 6:00 am
+// Pacific) and its rule checks in `checks`. Approving sets publish_at = planned_for, so each article goes live
+// on its own at its time. "Move planned time" changes one article's time before approving.
 // Uses globals from sophia_commons_v9.js: _sb, isAdmin, esc, scNotify.
 
 var MIQ_SITE = 'https://mistletoeiq.com';
@@ -159,6 +160,7 @@ function _miqPairCard(p) {
     actions += '<button class="btn-sm" onclick="miqApprove(\'' + id + '\')">' + (planned ? 'Publish now instead' : 'Approve and publish now') + '</button>'
       + '<label class="lmeta" style="display:inline-flex;align-items:center;gap:6px;">or on <input type="datetime-local" id="miq-when-' + id + '" style="min-height:36px;"></label>'
       + '<button class="btn-sm" onclick="miqSchedule(\'' + id + '\')">Schedule</button>'
+      + (planned ? '<button class="btn-sm" onclick="miqMovePlanned(\'' + id + '\')">Move planned time</button>' : '')
       + '<button class="btn-sm" onclick="miqSendBack(\'' + id + '\')">Send back with a note</button>';
   }
   if (anyLiveOrScheduled) actions += '<button class="btn-sm" onclick="miqUnpublish(\'' + id + '\')">Unpublish</button>';
@@ -190,7 +192,7 @@ async function loadAdminMiq() {
   var batch = waiting.filter(function (p) { return _miqPlanned(p) && p.en && p.en.status === 'review'; });
   _miqBatch = batch.map(function (p) { return p.pair; });
   var batchBtn = batch.length
-    ? '<div style="margin:8px 0 12px;"><button class="btn-sm" onclick="miqApproveBatch()">Approve this week\'s batch ('
+    ? '<div style="margin:8px 0 12px;"><button class="btn-sm" onclick="miqApproveBatch()">Approve this month\'s batch ('
       + batch.length + ' article' + (batch.length > 1 ? 's' : '') + ', each at its planned time)</button></div>'
     : '';
   el.innerHTML = dueBox + (waiting.length ? '<h4 style="margin:8px 0;">Waiting for you</h4>' + batchBtn + waiting.map(_miqPairCard).join('') : '')
@@ -231,6 +233,17 @@ async function miqSchedule(pair) {
 }
 
 var _miqBatch = [];
+
+// Change one article's planned time before approving (owner, 2026-12-09). It stays waiting for review; its Reddit
+// post moves with it. Uses the date and time field next to Schedule.
+function miqMovePlanned(pair) {
+  var input = document.getElementById('miq-when-' + pair);
+  var when = input && input.value ? new Date(input.value) : null;
+  if (!when || isNaN(when.getTime())) { scNotify('Pick a date and time first.'); return; }
+  if (when <= new Date()) { scNotify('Pick a time in the future.'); return; }
+  _miqUpdate(pair, { planned_for: when.toISOString(), reddit_planned_for: when.toISOString() },
+    'Planned time moved to ' + _miqWhen(when.toISOString()) + '. It still waits for your approval.');
+}
 
 async function _miqPairFull(pair) {
   var r = await _sb.from('miq_articles').select('lang,planned_for,checks,title').eq('pair', pair);

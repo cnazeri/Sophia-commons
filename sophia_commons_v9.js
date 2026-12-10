@@ -6410,6 +6410,7 @@ function adminSwitchTab(tab) {
   else if (tab === 'activity') loadAdminActivity();
   else if (tab === 'blog' && typeof loadAdminBlog === 'function') loadAdminBlog();
   else if (tab === 'miq' && typeof loadAdminMiq === 'function') loadAdminMiq();
+  else if (tab === 'ss' && typeof loadAdminSs === 'function') loadAdminSs();
   else if (tab === 'claims' && typeof loadAdminClaims === 'function') loadAdminClaims();
   else if (tab === 'outreach') loadAdminOutreach();
   else if (tab === 'featpost') loadAdminFeatPost();
@@ -7150,6 +7151,7 @@ var ADMIN_PENDING = [
   { tab: 'digest',    table: 'news',              q: function (x) { return x.eq('status', 'pending').contains('tags', ['weekly-digest']); } },
   { tab: 'newsq',     table: 'news',              q: function (x) { return x.eq('status', 'pending').contains('tags', ['roundup']); } },
   { tab: 'miq',       table: 'miq_articles',      q: function (x) { return x.eq('status', 'review'); } },   // MistletoeIQ blog drafts (owner, 2026-12-09)
+  { tab: 'ss',        table: 'ss_articles',       q: function (x) { return x.eq('status', 'review'); } },   // Spiritual Science blog drafts (owner, 2026-12-09)
   { tab: 'outreach',  table: 'outreach_queue',    q: function (x) { return x.eq('status', 'queued'); } },
   { tab: 'ytsugg',    table: 'youtube_channels_pending', q: function (x) { return x.eq('status', 'pending'); } },
   { tab: 'xposts',    table: 'x_posts',           q: function (x) { return x.eq('status', 'draft').gte('drafted_at', new Date(Date.now() - 3 * 864e5).toISOString()); } }   // owner, 2026-12-03: a ready X post had no number; drafts older than 3 days are stale and not counted

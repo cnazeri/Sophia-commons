@@ -1,18 +1,20 @@
-"""MistletoeIQ weekly article batch (owner, 2026-12-09: "batch mode with a timer").
+"""MistletoeIQ monthly article batch (owner, 2026-12-09: "batch mode with a timer", then "one weekend a month").
 
-Every Saturday (.github/workflows/miq-drafts.yml) this job:
+On the first Saturday of each month (.github/workflows/miq-drafts.yml) this job:
   1. revises articles the owner sent back, using the owner's note, and returns them to review;
-  2. writes next week's two articles (English and German) from automation/miq/topics.json,
-     each planned for its slot: Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany),
+  2. writes all of next month's articles (English and German) from automation/miq/topics.json,
+     one per free slot: Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany),
      each with a Reddit draft that is due when its article goes live;
   3. checks every page against the editorial rules (automation/miq/rules.md) and stores the
      result in the row's `checks` column, which the Admin panel shows next to each draft.
 
-Nothing is published here. Drafts arrive as 'review'. The owner approves the batch in
+Nothing is published here. Drafts arrive as 'review'. The owner approves the month in
 Sophia Commons > Admin > MistletoeIQ articles; approval sets publish_at = planned_for, and
 mistletoeiq.com shows each article from its planned time on.
 
-Run: python3 automation/miq_drafts.py [--dry-run] [--count 2]
+Run: python3 automation/miq_drafts.py [--dry-run] [--month 2027-01] [--count 2]
+     default: fill every free slot of next month (at least 24 hours ahead)
+     --month YYYY-MM fills that month's free slots instead; --count N keeps N planned articles waiting (old weekly mode)
      --dry-run writes the pages to automation/miq/out/ and changes nothing in the database.
 """
 import argparse
@@ -20,7 +22,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import requests
@@ -33,6 +35,7 @@ MODEL = os.environ.get('MIQ_MODEL', 'claude-opus-5-5')
 PACIFIC = ZoneInfo('America/Los_Angeles')
 SLOTS = ((1, 6), (4, 6))        # (weekday, hour Pacific): Tuesday and Friday, 6:00 am
 PER_WEEK = len(SLOTS)
+LEAD = timedelta(hours=24)      # monthly mode: a slot must be at least this far ahead
 SUBREDDIT = 'MistletoeTherapies'
 
 BANNED = [r'\bcures?\b', r'\bcured\b', r'\bheals? cancer\b', r'\bproven to\b', r'\bmiracle',
@@ -84,6 +87,36 @@ def next_slots(now, taken, n=PER_WEEK):
                     out.append(t)
         day += 1
     return out[:n]
+
+
+def month_slots(year, month, now, taken):
+    """Every free Tuesday/Friday 6:00 am Pacific slot of that month, at least 24 hours after `now`."""
+    hours = dict(SLOTS)
+    d, out = date(year, month, 1), []
+    while d.month == month:
+        if d.weekday() in hours:
+            t = datetime(d.year, d.month, d.day, hours[d.weekday()], tzinfo=PACIFIC).astimezone(timezone.utc)
+            if t >= now + LEAD and t.isoformat() not in taken:
+                out.append(t)
+        d += timedelta(days=1)
+    return out
+
+
+def next_month(now):
+    local = now.astimezone(PACIFIC)
+    return (local.year + 1, 1) if local.month == 12 else (local.year, local.month + 1)
+
+
+def plan_slots(existing, now, count=None, month=None):
+    """Monthly (default): next month's free slots, or `month`'s. Weekly (--count): keep `count` waiting."""
+    taken = {datetime.fromisoformat(r['planned_for']).astimezone(timezone.utc).isoformat()
+             for r in existing if r.get('planned_for')}
+    if count is not None:
+        waiting = {r['pair'] for r in existing if r['status'] == 'review' and r.get('planned_for')
+                   and datetime.fromisoformat(r['planned_for']) > now}
+        return next_slots(now, taken, max(0, count - len(waiting)))
+    year, mon = month or next_month(now)
+    return month_slots(year, mon, now, taken)
 
 
 # ---------- checks ----------
@@ -348,7 +381,7 @@ def save_dry(lang, slug, html, note):
         f.write(note)
 
 
-def run(dry, count):
+def run(dry, count=None, month=None):
     topics = json.loads(read('topics.json'))['topics']
     allowed = allowed_urls()
     orgs = org_urls(read('organizations.md').split('## Manufacturers')[0])   # makers don't count toward rule 4a
@@ -393,15 +426,10 @@ def run(dry, count):
         print(f"Reddit draft for {r['slug']}, due with the article")
         update(r['id'], {'reddit_title': rt, 'reddit_body': rb, 'reddit_planned_for': when})
 
-    # 2. Next week's batch.
+    # 2. Next month's batch (owner, 2026-12-09: "one weekend a month"), or --month / --count.
     now = datetime.now(timezone.utc)
-    waiting = {r['pair'] for r in existing if r['status'] == 'review' and r.get('planned_for')
-               and datetime.fromisoformat(r['planned_for']) > now}
-    need = max(0, count - len(waiting))
-    taken = {datetime.fromisoformat(r['planned_for']).astimezone(timezone.utc).isoformat()
-             for r in existing if r.get('planned_for')}
-    slots = next_slots(now, taken, need)
-    todo = [t for t in topics if t['pair'] not in done][:min(need, len(slots))]
+    slots = plan_slots(existing, now, count, month)
+    todo = [t for t in topics if t['pair'] not in done][:len(slots)]
     if not todo:
         print('Nothing new to write: the batch is full or topics.json has no unused topics.')
     for t, when in zip(todo, slots):
@@ -428,16 +456,24 @@ def run(dry, count):
             insert(row)
 
 
+def parse_month(s):
+    m = re.fullmatch(r'(\d{4})-(\d{2})', s or '')
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        raise argparse.ArgumentTypeError('use YYYY-MM, for example 2027-01')
+    return int(m.group(1)), int(m.group(2))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--dry-run', action='store_true', help='write pages to automation/miq/out/, change nothing')
-    p.add_argument('--count', type=int, default=PER_WEEK,
-                   help='how many planned articles should be waiting (default 2; 10 writes the whole queue)')
+    p.add_argument('--month', type=parse_month, help="fill this month's free slots (YYYY-MM) instead of next month's")
+    p.add_argument('--count', type=int,
+                   help='weekly mode: how many planned articles should be waiting (default: monthly, all of next month)')
     a = p.parse_args()
     load_env()
     if not os.environ.get('ANTHROPIC_API_KEY'):
         sys.exit('ANTHROPIC_API_KEY is not set.')
-    run(a.dry_run, a.count)
+    run(a.dry_run, a.count, a.month)
 
 
 if __name__ == '__main__':
