@@ -29,8 +29,13 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; SophiaCommonsBot/1.0; +https://sop
 DAYS_AHEAD = 365   # a full year (owner, 2026-10-31: far-off workshops were missing)
 # Routine listings that are not events (a farm stand, weekly after-school clubs)
 SKIP = re.compile(r'produce stand|farm stand|after.school|craft clubs?\b|office hours|closed\b', re.I)
-TYPE_WORDS = [('conference', r'\bconference|symposium|congress\b'), ('festival', r"festival|fest\b|fair\b|bazaar|market|michaelmas|martinmas|lantern|advent|christmas|easter|st\.? john'?s (tide|day|festival)"),
-              ('retreat', r'retreat'), ('study_group', r'study|reading group|lecture series|gospel|seminar'), ('workshop', r'workshop|class|course|training|painting|eurythmy|singing|choir')]
+TYPE_WORDS = [('conference', r'\bconference|symposium|congress\b'),
+              ('performance', r'concert|konzert|recital|performance|aufführung|theater|theatre|\bplay\b|\bspiel\b|puppet|marionette|opera\b|sound bath'),
+              ('lecture', r'(?<!weekly )(?<!series )\blecture\b(?! series)|vortrag|\btalk\b|webinar'),
+              ('festival', r"festival|fest\b|fair\b|bazaar|market|michaelmas|martinmas|lantern|advent|christmas|easter|st\.? john'?s (tide|day|festival)"),
+              ('retreat', r'retreat'),
+              ('study_group', r'study|reading group|lecture series|gospel|seminar'),
+              ('workshop', r'workshop|class|course|training|painting|eurythmy|singing|choir')]
 
 
 def admin_owner(users: list) -> str | None:

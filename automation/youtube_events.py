@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 import requests
 
-from events_from_feeds import admin_owner, load_env, norm, plain
+from events_from_feeds import admin_owner, event_type, load_env, norm, plain
 
 API = 'https://www.googleapis.com/youtube/v3/'
 RECENT = 10   # latest uploads checked per channel
@@ -51,7 +51,7 @@ def to_row(v, channel, owner):
     return {
         'user_id': owner, 'title': title,
         'description': plain(s.get('description'), 2000) or f"{title}, streamed live on YouTube by {channel['name']}.",
-        'event_type': 'other', 'start_date': start.isoformat(), 'is_all_day': False,
+        'event_type': event_type(title, []), 'start_date': start.isoformat(), 'is_all_day': False,
         'location_name': 'Online (YouTube)', 'is_online': True, 'online_url': url, 'ticket_url': url,
         'organizer_name': channel['name'], 'organizer_url': 'https://www.youtube.com/channel/' + channel['channel_id'],
         'image_url': img, 'is_free': True, 'status': 'upcoming', 'source_event_id': 'yt:' + v['id'],
