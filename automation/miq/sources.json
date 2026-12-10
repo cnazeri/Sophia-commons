@@ -1,0 +1,14 @@
+{
+  "_note": "Outside links the article writer may use (owner, 2026-12-09). Anything else is removed by the checks and listed for the owner. Add a source here only after opening it and confirming it says what we cite it for. Organization websites are read from organizations.md.",
+  "sources": [
+    {"url": "https://www.cancer.gov/about-cancer/treatment/cam/hp/mistletoe-pdq", "cite": "National Cancer Institute. Mistletoe Extracts (PDQ), Health Professional Version.", "about": "Overview of history, use, research and safety; US regulatory status."},
+    {"url": "https://www.cochrane.org/evidence/CD003297_mistletoe-treatment-cancer-patients", "cite": "Horneber M, et al. Mistletoe therapy in oncology. Cochrane Database of Systematic Reviews, 2008.", "about": "21 trials; some evidence on quality of life during breast cancer chemotherapy; evidence not strong enough for guidelines."},
+    {"url": "https://pubmed.ncbi.nlm.nih.gov/23890767/", "cite": "Troeger W, et al. Viscum album extract therapy in locally advanced or metastatic pancreatic cancer (MAPAC). European Journal of Cancer, 2013.", "about": "Open-label RCT, Serbia; median survival 4.8 vs 2.7 months."},
+    {"url": "https://di.aerzteblatt.de/int/archive/article?id=239558", "cite": "Wode K, et al. Mistletoe extract in advanced pancreatic cancer: double-blind, randomized, placebo-controlled trial (MISTRAL). Deutsches Aerzteblatt International, 2024;121:347-54.", "about": "290 patients; no survival difference (7.8 vs 8.3 months); no difference in overall quality of life; no safety concerns."},
+    {"url": "https://www.hopkinsmedicine.org/news/newsroom/news-releases/2023/02/us-study-of-intravenous-mistletoe-extract-to-treat-advanced-cancer", "cite": "Paller CJ, et al. U.S. study of intravenous mistletoe extract to treat advanced cancer. Johns Hopkins Medicine, 2023.", "about": "Phase I safety trial, 21 patients, intravenous Helixor; manageable side effects."},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056339/", "cite": "Mistletoe in conventional oncological practice: systematic review, part 2 (quality of life and side effects), 2024.", "about": "Better-designed studies showed less or no effect on quality of life; side effects dose-dependent."},
+    {"url": "https://link.springer.com/article/10.1007/s00432-024-05742-1", "cite": "Mistletoe in conventional oncological practice: systematic review, part 1 (survival). Journal of Cancer Research and Clinical Oncology, 2024.", "about": "Survival outcomes across trials."},
+    {"url": "https://en.wikipedia.org/wiki/Ita_Wegman", "cite": "Ita Wegman, Wikipedia.", "about": "History: first preparation 1917, clinic in Arlesheim 1921."},
+    {"url": "https://sophiacommons.org/find-a-doctor", "cite": "Sophia Commons directory of anthroposophic doctors and clinics.", "about": "Free directory; link for finding a doctor."}
+  ]
+}

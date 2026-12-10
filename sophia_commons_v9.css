@@ -5441,3 +5441,8 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 a.ai-open-btn, a.ai-open-btn:visited, .lib-main a.ai-open-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--gold); color: #1E1810; font-weight: 800; text-decoration: none; }
 .ai-open-btn:hover { filter: brightness(1.05); }
 .ai-open-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Admin > MistletoeIQ articles */
+.miq-lang { padding: 6px 0; border-bottom: 1px solid var(--border-subtle); }
+.miq-lang:last-of-type { border-bottom: 0; }
+.miq-missing .ltag { background: var(--rose); color: #fff; }
