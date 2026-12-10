@@ -33,6 +33,8 @@ export default function StackLayout() {
       <Stack.Screen name="admin/[kind]" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="community/[slug]" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="day/[key]" options={{ title: '', headerBackTitle: '' }} />
+      <Stack.Screen name="ask/index" options={{ title: t('ask.title', 'Ask'), headerBackTitle: '' }} />
+      <Stack.Screen name="ask/plans" options={{ title: '', headerBackTitle: '' }} />
     </Stack>
   );
 }

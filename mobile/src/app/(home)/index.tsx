@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { AskCard } from '@/components/ask-card';
 import { CotsCard } from '@/components/cots-card';
 import { AdventBanner, CardRow, FestivalCard, NewPlacesSection, RememberCard, TakePartSection, TalksSection, TILE_WIDTH } from '@/components/home-cards';
 import { NewsletterSection } from '@/components/home-newsletter';
@@ -93,6 +94,7 @@ export default function Home() {
         <Icon name="pin" size={18} color={c.onGold} />
         <Text style={[styles.nearText, { color: c.onGold }]}>{t('app.near_me', 'Near me')}</Text>
       </Pressable>
+      <AskCard />
 
       <Section>
         <SectionHead title={t('app.explore', 'Explore the directory')} link={t('app.all_categories', 'All categories')} onPress={() => router.push('/directory')} />
