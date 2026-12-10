@@ -2097,5 +2097,6 @@
   "ask.title": "Fragen",
   "ask.title_long": "Eine Frage stellen",
   "ask.yearly": "Jährlich",
-  "ask.yearly_meta": "{price} im Jahr, {month} im Monat"
+  "ask.yearly_meta": "{price} im Jahr, {month} im Monat",
+  "app.privacy_ask": "Fragen: Ihre Fragen gehen an Anthropic, dessen KI die Antwort schreibt, und werden nicht zum Training verwendet. Sophia Commons speichert nur die Zahl der Fragen pro Konto, nie die Fragen selbst. Käufe des Fragen-Abos laufen über Apple oder Google und RevenueCat."
 }

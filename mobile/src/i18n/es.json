@@ -2097,5 +2097,6 @@
   "ask.title": "Preguntar",
   "ask.title_long": "Hacer una pregunta",
   "ask.yearly": "Anual",
-  "ask.yearly_meta": "{price} al año, {month} al mes"
+  "ask.yearly_meta": "{price} al año, {month} al mes",
+  "app.privacy_ask": "Preguntar: tus preguntas se envían a Anthropic, cuya IA escribe la respuesta, y no se usan para entrenarla. Sophia Commons solo guarda cuántas preguntas hace cada cuenta, nunca las preguntas. Las compras del plan se hacen a través de Apple o Google y RevenueCat."
 }

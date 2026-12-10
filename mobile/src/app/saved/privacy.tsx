@@ -21,6 +21,7 @@ export default function PrivacyScreen() {
         </View>
         <Switch value={on} onValueChange={(v) => { setAnalyticsSharing(v).catch(() => {}); }} trackColor={{ true: c.gold }} thumbColor="#FFFFFF" accessibilityLabel={label} />
       </View>
+      <Body muted>{t('app.privacy_ask', 'Ask: your questions are sent to Anthropic, whose AI writes the answer, and are not used to train it. Sophia Commons keeps only a count of questions per account, never the questions. Ask plan purchases go through Apple or Google and RevenueCat.')}</Body>
     </Screen>
   );
 }

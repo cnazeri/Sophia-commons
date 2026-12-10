@@ -2036,5 +2036,6 @@
   "ask.title": "Ask",
   "ask.title_long": "Ask a question",
   "ask.yearly": "Yearly",
-  "ask.yearly_meta": "{price} a year, {month} a month"
+  "ask.yearly_meta": "{price} a year, {month} a month",
+  "app.privacy_ask": "Ask: your questions are sent to Anthropic, whose AI writes the answer, and are not used to train it. Sophia Commons keeps only a count of questions per account, never the questions. Ask plan purchases go through Apple or Google and RevenueCat."
 }

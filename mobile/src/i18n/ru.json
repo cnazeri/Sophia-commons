@@ -2097,5 +2097,6 @@
   "ask.title": "Вопрос",
   "ask.title_long": "Задать вопрос",
   "ask.yearly": "Годовая",
-  "ask.yearly_meta": "{price} в год, {month} в месяц"
+  "ask.yearly_meta": "{price} в год, {month} в месяц",
+  "app.privacy_ask": "Вопросы: ваши вопросы отправляются в Anthropic, чей ИИ пишет ответ, и не используются для его обучения. Sophia Commons хранит только число вопросов на аккаунт, но не сами вопросы. Покупки подписки проходят через Apple или Google и RevenueCat."
 }
