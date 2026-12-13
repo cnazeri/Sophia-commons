@@ -13,7 +13,7 @@ export default function PrivacyScreen() {
   const label = t('app.privacy_share', 'Share anonymous usage data');
   return (
     <Screen underHeader title={t('app.privacy_title', 'Privacy')}>
-      <Body muted>{t('app.privacy_intro', 'To see which parts of the app are used, Sophia Commons counts screens opened and actions like saving or searching. These counts are anonymous: no name, email, account or search words are sent. PostHog, the service that counts them, works out only your rough country and city from your connection.')}</Body>
+      <Body muted>{t('app.privacy_intro', 'To see which parts of the app are used, Anthroposophy.world counts screens opened and actions like saving or searching. These counts are anonymous: no name, email, account or search words are sent. PostHog, the service that counts them, works out only your rough country and city from your connection.')}</Body>
       <View style={[styles.box, { backgroundColor: c.elevated, borderColor: c.border }]}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[styles.label, { color: c.text }]}>{label}</Text>
@@ -21,7 +21,7 @@ export default function PrivacyScreen() {
         </View>
         <Switch value={on} onValueChange={(v) => { setAnalyticsSharing(v).catch(() => {}); }} trackColor={{ true: c.gold }} thumbColor="#FFFFFF" accessibilityLabel={label} />
       </View>
-      <Body muted>{t('app.privacy_ask', 'Ask: your questions are sent to Anthropic, whose AI writes the answer, and are not used to train it. Sophia Commons keeps only a count of questions per account, never the questions. Ask plan purchases go through Apple or Google and RevenueCat.')}</Body>
+      <Body muted>{t('app.privacy_ask', 'Ask: your questions are sent to Anthropic, whose AI writes the answer, and are not used to train it. Anthroposophy.world keeps only a count of questions per account, never the questions. Ask plan purchases go through Apple or Google and RevenueCat.')}</Body>
     </Screen>
   );
 }

@@ -71,7 +71,7 @@ export default function SettingsScreen() {
   );
   // Opens the store page (Google asks that a button never calls the in-app rating card). Hidden until the store page exists.
   if (storePageUrl()) {
-    rows.push({ onPress: () => { openStorePage().catch(() => {}); }, icon: 'star', title: t('app.rate_app', 'Rate Sophia Commons'),
+    rows.push({ onPress: () => { openStorePage().catch(() => {}); }, icon: 'star', title: t('app.rate_app', 'Rate Anthroposophy.world'),
       desc: t('app.settings_rate_desc', 'A review in the store helps others find the app') });
   }
 
@@ -112,7 +112,7 @@ export default function SettingsScreen() {
       </Card>
 
       <View style={styles.footer}>
-        <Text style={[styles.small, { color: c.textMuted }]}>Sophia Commons{APP_VERSION ? ' ' + APP_VERSION : ''}</Text>
+        <Text style={[styles.small, { color: c.textMuted }]}>Anthroposophy.world{APP_VERSION ? ' ' + APP_VERSION : ''}</Text>
         <Text style={[styles.small, { color: c.textMuted }]} accessible={false}>·</Text>
         <Pressable onPress={() => WebBrowser.openBrowserAsync(SITE + '/guidelines')} accessibilityRole="link" style={styles.footLink}>
           <Text style={[styles.small, { color: c.goldText }]}>{t('app.guidelines', 'Guidelines')}</Text>

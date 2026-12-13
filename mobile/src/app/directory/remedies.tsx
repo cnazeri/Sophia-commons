@@ -76,7 +76,7 @@ export default function RemediesScreen() {
       ListFooterComponent={
         <View style={styles.foot}>
           <Body muted>{t('remedies.checked', 'Data checked December 2026. Product ranges differ by country.')}</Body>
-          <Body muted>{t('remedies.foot', 'Product names, forms and pack sizes from Weleda and WALA, or from a pharmacy listing where marked. Weleda and WALA are trademarks of their owners; Sophia Commons is not connected with either company.')}</Body>
+          <Body muted>{t('remedies.foot', 'Product names, forms and pack sizes from Weleda and WALA, or from a pharmacy listing where marked. Weleda and WALA are trademarks of their owners; Anthroposophy.world is not connected with either company.')}</Body>
         </View>
       }
     />

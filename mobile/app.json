@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Sophia Commons",
+    "name": "Anthroposophy",
     "slug": "sophia-commons",
     "version": "1.0.1",
     "orientation": "portrait",
@@ -17,7 +17,7 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Sophia Commons uses your location only to show events and places near you. It is never stored or shared."
+        "NSLocationWhenInUseUsageDescription": "Anthroposophy.world uses your location only to show events and places near you. It is never stored or shared."
       }
     },
     "android": {
@@ -106,7 +106,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Sophia Commons uses your photos only when you choose a picture to add to an event, job or community post.",
+          "photosPermission": "Anthroposophy.world uses your photos only when you choose a picture to add to an event, job or community post.",
           "cameraPermission": false,
           "microphonePermission": false
         }
@@ -114,7 +114,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Sophia Commons uses your location only to show events and places near you. It is never stored or shared.",
+          "locationWhenInUsePermission": "Anthroposophy.world uses your location only to show events and places near you. It is never stored or shared.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "motionUsagePermission": false,
@@ -125,8 +125,8 @@
       [
         "expo-calendar",
         {
-          "calendarPermission": "Sophia Commons adds the events you choose to your calendar.",
-          "remindersPermission": "Sophia Commons does not use your reminders."
+          "calendarPermission": "Anthroposophy.world adds the events you choose to your calendar.",
+          "remindersPermission": "Anthroposophy.world does not use your reminders."
         }
       ]
     ],

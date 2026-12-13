@@ -36,7 +36,7 @@ export default function FeedbackScreen() {
 
   return (
     <Screen underHeader title={t('app.feedback_title', 'Send feedback')}>
-      <Body muted>{t('app.feedback_intro', 'What could be better, what is missing, or what you like. It comes straight to the people who make Sophia Commons.')}</Body>
+      <Body muted>{t('app.feedback_intro', 'What could be better, what is missing, or what you like. It comes straight to the people who make Anthroposophy.world.')}</Body>
       {done ? null : (
         <>
           <Field label={t('app.feedback_label', 'Your note')} value={message} onChange={(v) => setMessage(v.slice(0, FEEDBACK_MAX))} error={err.message} multiline />
