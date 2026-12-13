@@ -2287,6 +2287,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "antroposofia-para-todos-paolo-tommasini",
+      "name": "Antroposofia para Todos | Paolo Tommasini",
+      "url": "https://www.youtube.com/channel/UCnyRfGmoaAct2aM9xIWUvfA",
+      "channel_id": "UCnyRfGmoaAct2aM9xIWUvfA",
+      "language": null,
+      "category": "other",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
