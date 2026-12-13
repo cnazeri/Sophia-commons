@@ -1,4 +1,4 @@
-// Admin > MistletoeIQ articles (owner, 2026-12-09). Review and publish the blog articles of
+// Admin > Mistletoe IQ articles (owner, 2026-12-09). Review and publish the blog articles of
 // mistletoeiq.com. Articles come in language pairs (English + German) that share a `pair` key;
 // approving publishes both languages together. mistletoeiq.com reads published rows through
 // its edge function (Sophia_Care/site/netlify/edge-functions/miq-articles.ts), so an approved

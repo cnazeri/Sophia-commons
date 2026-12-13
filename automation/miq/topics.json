@@ -1,5 +1,5 @@
 {
-  "_note": "MistletoeIQ article queue (owner, 2026-12-09). The Saturday job takes the next topics whose pair is not in the database yet, two per week. Add, remove or reorder freely. 'brief' tells the writer what the article covers; rule 1 (explain, never advise) always applies.",
+  "_note": "Mistletoe IQ article queue (owner, 2026-12-09). The Saturday job takes the next topics whose pair is not in the database yet, two per week. Add, remove or reorder freely. 'brief' tells the writer what the article covers; rule 1 (explain, never advise) always applies.",
   "topics": [
     {"pair": "mistletoe-injection-rhythm", "en_slug": "mistletoe-injection-rhythm", "de_slug": "rhythmus-der-mistelinjektionen",
      "kicker_en": "Practice", "kicker_de": "Praxis",

@@ -1,4 +1,4 @@
-"""MistletoeIQ monthly article batch (owner, 2026-12-09: "batch mode with a timer", then "one weekend a month").
+"""Mistletoe IQ monthly article batch (owner, 2026-12-09: "batch mode with a timer", then "one weekend a month").
 
 On the first Saturday of each month (.github/workflows/miq-drafts.yml) this job:
   1. revises articles the owner sent back, using the owner's note, and returns them to review;
@@ -9,7 +9,7 @@ On the first Saturday of each month (.github/workflows/miq-drafts.yml) this job:
      result in the row's `checks` column, which the Admin panel shows next to each draft.
 
 Nothing is published here. Drafts arrive as 'review'. The owner approves the month in
-Sophia Commons > Admin > MistletoeIQ articles; approval sets publish_at = planned_for, and
+Sophia Commons > Admin > Mistletoe IQ articles; approval sets publish_at = planned_for, and
 mistletoeiq.com shows each article from its planned time on.
 
 Run: python3 automation/miq_drafts.py [--dry-run] [--month 2027-01] [--count 2]
@@ -183,7 +183,7 @@ def check(html, lang, slug, other_slug, allowed, orgs):
     for m in re.finditer(r'(\d{2}(?:[.,]\d)?)\s*(?:&deg;|°)\s*C', text):
         if m.group(1).replace(',', '.') not in ('38.0', '38'):
             notes.append(f'names a temperature other than 38.0 C: {m.group(0)}')
-    app = len(re.findall(r'href="/(?:de/)?"[^>]*>MistletoeIQ', html))
+    app = len(re.findall(r'href="/(?:de/)?"[^>]*>Mistletoe IQ', html))
     if app > 1:
         notes.append(f'mentions the app {app} times; rule 4 allows one')
     if len(html) > 380000:
@@ -273,7 +273,7 @@ def check_reddit(title, body, url):
     others = [u for u in links if u != url]
     if others:
         notes.append('Reddit post has other links: ' + ', '.join(others[:3]))
-    if 'MistletoeIQ' not in body:
+    if 'Mistletoe IQ' not in body:
         notes.append('Reddit post is missing the founder line')
     if len(body) > 4000:
         notes.append('Reddit post is long; Reddit readers prefer short posts')
@@ -292,7 +292,7 @@ FORMAT (Reddit markdown):
 - Body: 3 to 5 short sentences with the main points in plain words, then a blank line, then exactly:
   "Longer write-up with sources: {url}"
   then a blank line and one open question inviting people to share their experience,
-  then a blank line and exactly: "(I run MistletoeIQ, the site this comes from.)"
+  then a blank line and exactly: "(I run Mistletoe IQ, the site this comes from.)"
 RULES: explain, never advise; no doses, no remedies, no diagnosis; the only health thresholds allowed are temperature over
 38.0 C and redness over 5 cm, each with "tell your doctor, as agreed"; no hype words, no emoji, no hashtags, no em or en
 dashes, no curly quotes; no other links.

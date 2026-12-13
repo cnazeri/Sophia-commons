@@ -122,9 +122,9 @@ def test_listing_links_are_allowed():
 
 def test_reddit_post_checks():
     url = 'https://mistletoeiq.com/learn/a.html'
-    good = f'Point one. Point two.\n\nLonger write-up with sources: {url}\n\nWhat did you notice?\n\n(I run MistletoeIQ, the site this comes from.)'
+    good = f'Point one. Point two.\n\nLonger write-up with sources: {url}\n\nWhat did you notice?\n\n(I run Mistletoe IQ, the site this comes from.)'
     assert check_reddit('What is it?', good, url) == []
-    bad = good.replace(url, 'https://shop.example.com') + ' MistletoeIQ'
+    bad = good.replace(url, 'https://shop.example.com') + ' Mistletoe IQ'
     notes = check_reddit('', bad, url)
     assert any('exactly once' in n for n in notes) and any('other links' in n for n in notes) and any('title' in n for n in notes)
 

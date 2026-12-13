@@ -1,9 +1,9 @@
-name: MistletoeIQ monthly article batch
+name: Mistletoe IQ monthly article batch
 
 # Owner, 2026-12-09: "batch mode with a timer", then "one weekend a month". On the first Saturday of each month this
 # writes all of next month's mistletoeiq.com articles (English and German), one for every Tuesday and Friday at
 # 6:00 am Pacific, and revises any article the owner sent back. Everything arrives in Sophia Commons > Admin >
-# MistletoeIQ articles as "Waiting for review". Nothing is published until the owner approves; approving the month
+# Mistletoe IQ articles as "Waiting for review". Nothing is published until the owner approves; approving the month
 # sets each article's timer. See automation/miq_drafts.py.
 
 on:
