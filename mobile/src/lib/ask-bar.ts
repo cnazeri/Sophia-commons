@@ -12,7 +12,7 @@ const ASK_MIN_WORDS = 4;
 
 export function barRoute(text: string): BarRoute {
   const q = text.trim();
-  if (!q) return 'search';
+  if (!q) return 'ask'; // the arrow on an empty bar opens Ask with its starter questions
   if (q.includes('?')) return 'ask';
   return q.split(/\s+/).length >= ASK_MIN_WORDS ? 'ask' : 'search';
 }

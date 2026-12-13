@@ -20,9 +20,9 @@ test('four or more words go to Ask', () => {
   assert.equal(barRoute('which Steiner book first'), 'ask');
 });
 
-test('empty input opens the directory', () => {
-  assert.equal(barRoute(''), 'search');
-  assert.equal(barRoute('   '), 'search');
+test('the arrow on an empty bar opens Ask, with its starter questions', () => {
+  assert.equal(barRoute(''), 'ask');
+  assert.equal(barRoute('   '), 'ask');
 });
 
 test('extra spaces do not count as words', () => {

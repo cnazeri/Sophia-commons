@@ -17,14 +17,18 @@ export const CHAT_ENTITLEMENT = 'chat';
 const KEY = Platform.select({ ios: process.env.EXPO_PUBLIC_RC_IOS_KEY, android: process.env.EXPO_PUBLIC_RC_ANDROID_KEY });
 export const PURCHASES_ENABLED = Boolean(KEY);
 
+// Test switch (owner, 2026-12-12): EXPO_PUBLIC_TEST_PAID=1 shows the paid view in a development build only,
+// to try the Home bar before the store products exist. __DEV__ is false in every store build, so it can never turn on there.
+const TEST_PAID = __DEV__ && process.env.EXPO_PUBLIC_TEST_PAID === '1';
+
 export type ChatPlanState = { active: boolean; loading: boolean; manageUrl: string | null; willRenew: boolean };
-let state: ChatPlanState = { active: false, loading: PURCHASES_ENABLED, manageUrl: null, willRenew: false };
+let state: ChatPlanState = { active: TEST_PAID, loading: PURCHASES_ENABLED, manageUrl: null, willRenew: false };
 const listeners = new Set<() => void>();
 let started = false;
 
 function apply(info: CustomerInfo): void {
   const e = info.entitlements.active[CHAT_ENTITLEMENT];
-  state = { active: Boolean(e), loading: false, manageUrl: info.managementURL, willRenew: e?.willRenew ?? false };
+  state = { active: TEST_PAID || Boolean(e), loading: false, manageUrl: info.managementURL, willRenew: e?.willRenew ?? false };
   listeners.forEach((l) => l());
 }
 

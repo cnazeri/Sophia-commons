@@ -78,6 +78,7 @@ export default function Home() {
   // Paid members: one bar for searching and asking (owner, 2026-12-12). Short searches stay free.
   const submit = () => {
     if (!paid || barRoute(q) === 'search') { search(); return; }
+    if (!q.trim()) { router.push('/ask'); return; }
     router.push({ pathname: '/ask', params: { q: q.trim(), k: String(Date.now()) } });
     setQ('');
   };

@@ -31,6 +31,14 @@ const errorText = (code: ChatErrorCode) =>
       : t('ask.err_unavailable', 'Ask could not answer just now. Your question was not counted. Try again in a moment.');
 const KEEP = 24; // messages kept in the conversation
 
+// Ask is a modal over Home: a screen on another tab (sign-in, the directory) would open behind it and look stuck,
+// so close the panel first, then go there.
+type Href = Parameters<typeof router.push>[0];
+function leaveTo(href: Href): void {
+  if (router.canDismiss()) router.dismiss();
+  router.push(href);
+}
+
 function Answer({ text }: { text: string }) {
   const c = useTheme();
   const { body, links } = splitAnswer(text);
@@ -100,7 +108,7 @@ export default function AskScreen() {
       if (action === 'confirming') { setNote(t('ask.confirming', 'Your plan is being confirmed. Try again in a minute.')); return; }
       setQuestionsLeft(session.user.id, 0);
       openPlans();
-    } else if (r.kind === 'signin') router.push('/saved/sign-in');
+    } else if (r.kind === 'signin') leaveTo('/saved/sign-in');
     else setNote(errorText(r.code));
   };
 
@@ -117,7 +125,7 @@ export default function AskScreen() {
       <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.signedOut}>
         <H1>{t('ask.title_long', 'Ask a question')}</H1>
         <Body>{t('ask.signin_body', 'Ask about schools, farms, events, doctors or books, and get an answer with links. Sign in or create a free account to start. Your first {n} questions are free.', { n: FREE_QUESTIONS })}</Body>
-        <Button label={t('ask.signin_button', 'Sign in to ask')} onPress={() => router.push('/saved/sign-in')} />
+        <Button label={t('ask.signin_button', 'Sign in to ask')} onPress={() => leaveTo('/saved/sign-in')} />
       </ScrollView>
     );
   }
@@ -156,7 +164,7 @@ export default function AskScreen() {
             {note ? <Text style={[styles.note, { color: c.goldText }]}>{note}</Text> : null}
             {msgs.length > 0 ? <Text style={[styles.small, { color: c.textMuted }]}>{t('ask.disclaimer', 'Answers can be wrong. Check the listing before you go. Not medical advice.')}</Text> : null}
             {lastQ && !busy ? (
-              <Pressable onPress={() => router.push({ pathname: '/directory', params: { q: lastQ } })} accessibilityRole="button" hitSlop={8} style={styles.newChat}>
+              <Pressable onPress={() => leaveTo({ pathname: '/directory', params: { q: lastQ } })} accessibilityRole="button" hitSlop={8} style={styles.newChat}>
                 <Text style={[styles.link, { color: c.goldText }]}>{t('ask.search_instead', 'Search the directory instead')}</Text>
               </Pressable>
             ) : null}
