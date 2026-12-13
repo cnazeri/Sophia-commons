@@ -1,9 +1,11 @@
 // Ask (AI chat, design 2026-12-09; opened from the card on Home): practical questions about places,
 // events, doctors and books, answered by the ai-chat function with links to their sources.
 // 10 free questions per account, then the plan (/ask/plans). The conversation stays on the phone,
-// in this screen only; the server keeps a count of questions, never the questions.
-import { router } from 'expo-router';
-import { type ComponentRef, useRef, useState } from 'react';
+// in memory only (lib/ask-bar, so it survives closing the screen); the server keeps a count of questions,
+// never the questions. Paid members also reach it from the Home bar, which passes the question as ?q= and a
+// fresh k for each submit; it slides up over Home (presentation: modal in the layout).
+import { router, useLocalSearchParams } from 'expo-router';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -14,7 +16,8 @@ import { Body, Card, H1 } from '@/components/ui';
 import { Fonts, MaxContentWidth, Radius, Spacing, isIOS } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { askOrPaywall, limitAction, splitAnswer } from '@/lib/ai-answer';
-import { askChat, type ChatErrorCode, type ChatMsg } from '@/lib/ai-chat';
+import { setConversation, useConversation } from '@/lib/ask-bar';
+import { askChat, type ChatErrorCode } from '@/lib/ai-chat';
 import { track } from '@/lib/analytics';
 import { setQuestionsLeft, useQuestionsLeft } from '@/lib/ask-count';
 import { useAuth } from '@/lib/auth';
@@ -48,7 +51,10 @@ export default function AskScreen() {
   const { session } = useAuth();
   const plan = useChatPlan();
   const left = useQuestionsLeft();
-  const [msgs, setMsgs] = useState<ChatMsg[]>([]);
+  const msgs = useConversation();
+  const setMsgs = setConversation;
+  const params = useLocalSearchParams<{ q?: string; k?: string }>();
+  const handled = useRef<string | undefined>(undefined);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const sending = useRef(false); // a ref, so a fast double tap can not send twice before the state updates
@@ -62,22 +68,12 @@ export default function AskScreen() {
     t('ask.starter_book', 'Which Rudolf Steiner book should I read first?'),
   ];
 
-  if (!session) {
-    return (
-      <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.signedOut}>
-        <H1>{t('ask.title_long', 'Ask a question')}</H1>
-        <Body>{t('ask.signin_body', 'Ask about schools, farms, events, doctors or books, and get an answer with links. Sign in or create a free account to start. Your first {n} questions are free.', { n: FREE_QUESTIONS })}</Body>
-        <Button label={t('ask.signin_button', 'Sign in to ask')} onPress={() => router.push('/saved/sign-in')} />
-      </ScrollView>
-    );
-  }
-
   const openPlans = () => { track('chat_paywall_shown'); router.push('/ask/plans'); };
   const mode = askOrPaywall({ paid: plan.active, left });
 
   const send = async (text: string) => {
     const q = text.trim();
-    if (!q || sending.current) return;
+    if (!q || sending.current || !session) return;
     if (mode === 'paywall') { openPlans(); return; }
     sending.current = true;
     const before = msgs;
@@ -107,6 +103,26 @@ export default function AskScreen() {
     } else if (r.kind === 'signin') router.push('/saved/sign-in');
     else setNote(errorText(r.code));
   };
+
+  useEffect(() => {
+    // A question typed in the Home bar: send it once per submit (k), after sign-in if needed
+    if (!params.q || !params.k || handled.current === params.k || !session) return;
+    handled.current = params.k;
+    void send(params.q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.q, params.k, session]);
+
+  if (!session) {
+    return (
+      <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.signedOut}>
+        <H1>{t('ask.title_long', 'Ask a question')}</H1>
+        <Body>{t('ask.signin_body', 'Ask about schools, farms, events, doctors or books, and get an answer with links. Sign in or create a free account to start. Your first {n} questions are free.', { n: FREE_QUESTIONS })}</Body>
+        <Button label={t('ask.signin_button', 'Sign in to ask')} onPress={() => router.push('/saved/sign-in')} />
+      </ScrollView>
+    );
+  }
+
+  const lastQ = [...msgs].reverse().find((m) => m.role === 'user')?.content ?? '';
 
   return (
     <SafeAreaView edges={['bottom']} style={{ flex: 1, backgroundColor: c.background }}>
@@ -139,6 +155,11 @@ export default function AskScreen() {
             ) : null}
             {note ? <Text style={[styles.note, { color: c.goldText }]}>{note}</Text> : null}
             {msgs.length > 0 ? <Text style={[styles.small, { color: c.textMuted }]}>{t('ask.disclaimer', 'Answers can be wrong. Check the listing before you go. Not medical advice.')}</Text> : null}
+            {lastQ && !busy ? (
+              <Pressable onPress={() => router.push({ pathname: '/directory', params: { q: lastQ } })} accessibilityRole="button" hitSlop={8} style={styles.newChat}>
+                <Text style={[styles.link, { color: c.goldText }]}>{t('ask.search_instead', 'Search the directory instead')}</Text>
+              </Pressable>
+            ) : null}
             {msgs.length > 0 && !busy ? (
               <Pressable onPress={() => { setMsgs([]); setNote(null); }} accessibilityRole="button" hitSlop={8} style={styles.newChat}>
                 <Text style={[styles.link, { color: c.goldText }]}>{t('ask.new', 'New question')}</Text>

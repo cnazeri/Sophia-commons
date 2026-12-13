@@ -18,11 +18,13 @@ import { CATEGORIES, type Listing, nearListings, searchListings } from '@/lib/di
 import { REMEDIES } from '@/lib/remedies';
 import { track, trackSearch } from '@/lib/analytics';
 import { t } from '@/lib/i18n';
+import { useChatPlan } from '@/lib/purchases';
 
 export default function DirectoryScreen() {
   const c = useTheme();
   // Home opens the directory on a category, a search word or Near me (redesign, owner 2026-11-24)
   const params = useLocalSearchParams<{ cat?: string; q?: string; near?: string }>();
+  const paid = useChatPlan().active;
   const [q, setQ] = useState(params.q || '');
   const [cat, setCat] = useState<string>(params.cat || 'all');
   const [rows, setRows] = useState<(Listing & { km?: number })[] | null>(null);
@@ -53,7 +55,7 @@ export default function DirectoryScreen() {
     setLocMsg(t('app.locating', 'Finding your location...'));
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
-      if (!perm.granted) { setLocMsg(t('app.location_denied', 'Location is off for Sophia Commons. You can still search by town.')); return; }
+      if (!perm.granted) { setLocMsg(t('app.location_denied', 'Location is off for Anthroposophy.world. You can still search by town.')); return; }
       // A fresh position first (the last known one can be hours old); fall back to it after 8 seconds
       const fresh = Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null);
       const timeout = new Promise<null>((r) => setTimeout(() => r(null), 8000));
@@ -115,6 +117,12 @@ export default function DirectoryScreen() {
                 <Text style={[styles.nearText, { color: near ? c.onGold : c.text }]}>{t('app.near_me', 'Near me')}</Text>
               </Pressable>
             </View>
+            {paid && q.trim() ? (
+              <Pressable onPress={() => router.push({ pathname: '/ask', params: { q: q.trim(), k: String(Date.now()) } })} accessibilityRole="button"
+                hitSlop={6} style={{ minHeight: 44, justifyContent: 'center' }}>
+                <Text style={{ fontFamily: Fonts.bodyBold, fontSize: 14.5, color: c.goldText }}>{t('ask.ask_instead', 'Ask this as a question instead')}</Text>
+              </Pressable>
+            ) : null}
             {near && !q ? <Body muted>{t('app.near_me_showing', 'Showing the places nearest to you. Type above to search instead.')}</Body> : null}
             {locMsg ? <Body muted>{locMsg}</Body> : null}
             <CategoryTiles selected={cat} onPick={(k) => setCat(cat === k ? 'all' : k)} />

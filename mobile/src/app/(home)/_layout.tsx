@@ -1,4 +1,5 @@
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
+import { Pressable, Text } from 'react-native';
 
 import { Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -33,7 +34,15 @@ export default function StackLayout() {
       <Stack.Screen name="admin/[kind]" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="community/[slug]" options={{ title: '', headerBackTitle: '' }} />
       <Stack.Screen name="day/[key]" options={{ title: '', headerBackTitle: '' }} />
-      <Stack.Screen name="ask/index" options={{ title: t('ask.title', 'Ask'), headerBackTitle: '' }} />
+      {/* Ask slides up over Home (owner, 2026-12-12); swipe down or Done closes it, the conversation is kept */}
+      <Stack.Screen name="ask/index" options={{
+        title: t('ask.title', 'Ask'), headerBackTitle: '', presentation: 'modal',
+        headerRight: () => (
+          <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10} style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Text style={{ fontFamily: Fonts.bodyBold, fontSize: 16, color: c.goldText }}>{t('ask.done', 'Done')}</Text>
+          </Pressable>
+        ),
+      }} />
       <Stack.Screen name="ask/plans" options={{ title: '', headerBackTitle: '' }} />
     </Stack>
   );
