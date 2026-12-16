@@ -7,7 +7,7 @@ import { SITE, kmBetween, listingPath } from './seo_html.mjs';
 import { categoryLabel } from './agent_data.mjs';
 import { WIDGET_HTML } from './widget_html.mjs';
 
-export const SERVER_VERSION = '1.4.2';
+export const SERVER_VERSION = '1.4.3';
 
 // ── In-chat results (MCP App, owner 2026-11-27): one widget shows every tool's result as a map and cards in
 //    Claude and ChatGPT. Built from automation/widget/results.html. Change the version in the URI whenever the
@@ -419,9 +419,14 @@ const HANDLERS = { search_directory: searchDirectory, find_nearby: findNearby, g
   find_steiner_works: findSteinerWorks, steiner_on_this_day: steinerOnThisDay, find_videos: findVideos };
 
 // ── Traffic tagging: every link to sophiacommons.org says which assistant sent the visitor.
-//    Register the server as /mcp?src=chatgpt in ChatGPT and /mcp?src=claude in Claude. ──
+//    Register the server as /mcp?src=chatgpt in ChatGPT and /mcp/claude in Claude (Claude's directory refuses
+//    addresses with "?", 2026-12-16), so the source is the ?src= value or the last part of the path. ──
 export const SOURCES = ['chatgpt', 'claude'];
-export const sourceOf = url => { const s = new URL(url).searchParams.get('src'); return SOURCES.includes(s) ? s : 'mcp'; };
+export const sourceOf = url => {
+  const u = new URL(url);
+  const s = u.searchParams.get('src') || u.pathname.split('/').filter(Boolean).pop();
+  return SOURCES.includes(s) ? s : 'mcp';
+};
 // App answers carry no affiliate tags (owner, 2026-11-27: Claude's directory bans sponsored content; the website
 // keeps its Amazon affiliate links). Amazon links keep their page, minus the tracking parameters.
 const AFFILIATE_PARAMS = ['tag', 'linkCode', 'linkId', 'ascsubtag', 'camp', 'creative', 'creativeASIN', 'ref_'];

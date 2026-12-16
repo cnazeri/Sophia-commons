@@ -156,6 +156,10 @@ test('link tagging: only sophiacommons.org links, source from the server URL', (
   assert.equal(sourceOf('https://sophiacommons.org/mcp?src=chatgpt'), 'chatgpt');
   assert.equal(sourceOf('https://sophiacommons.org/mcp?src=evil'), 'mcp');
   assert.equal(sourceOf('https://sophiacommons.org/mcp'), 'mcp');
+  // Claude's directory refuses server addresses with "?" (2026-12-16), so the source can also be the last path part
+  assert.equal(sourceOf('https://sophiacommons.org/mcp/claude'), 'claude');
+  assert.equal(sourceOf('https://sophiacommons.org/mcp/chatgpt'), 'chatgpt');
+  assert.equal(sourceOf('https://sophiacommons.org/mcp/evil'), 'mcp');
   const out = tagLinks({ a: ['https://sophiacommons.org/listing/x'], b: 'https://sophiacommons.org.evil.com/', c: 3, d: null }, 'claude');
   assert.equal(out.a[0], 'https://sophiacommons.org/listing/x?utm_source=claude&utm_medium=ai_app');
   assert.equal(out.b, 'https://sophiacommons.org.evil.com/');
