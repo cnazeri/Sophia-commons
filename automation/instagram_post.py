@@ -52,7 +52,7 @@ LISTED_MAX = 12            # events named in the caption
 CALENDAR_URL = 'https://sophiacommons.org/events'
 BIO_LINE = 'Tap the link in our bio for the full calendar.'
 SITE = 'https://sophiacommons.org'
-NEWSLETTER_TAG = '#Anthroposophy'
+NEWSLETTER_TAG = '#AnthroposophyWorld'
 NEWSLETTER_MAX_AGE = timedelta(days=4)   # only an issue sent this week; an old one is never posted
 HASHTAG_MAX = 5            # Instagram caps hashtags at 5 per post (Dec 2025); more can make the post fail
 # Topic tags for the week's events (on top of the X list), chosen by how often each topic comes up that week
@@ -101,7 +101,7 @@ def caption(evs, listed=LISTED_MAX):
     Instagram does not make caption links clickable, but people can copy them. Lists fewer events
     when the caption would pass Instagram's 2,200 characters."""
     online = sum(1 for e in evs if e.get('is_online'))
-    head = f'{len(evs)} anthroposophical events this week on the Anthroposophy calendar'
+    head = f'{len(evs)} anthroposophical events this week on Anthroposophy.world'
     head += f', {online} of them online.' if online else '.'
     head += f'\n\nThe full calendar: {CALENDAR_URL}'
     by_date = sorted(evs, key=lambda e: e['start_date'])
@@ -125,10 +125,10 @@ def newsletter_summary(issue):
     key = os.environ.get('ANTHROPIC_API_KEY')
     if not key:
         return fallback
-    prompt = ("Below is this week's newsletter from the Anthroposophy app (sophiacommons.org), a free directory of the anthroposophical community. "
+    prompt = ("Below is this week's newsletter from Anthroposophy.world, a free directory of the anthroposophical community. "
               f"Write two short sentences for an Instagram caption, {SUMMARY_MAX} characters at most in total, that name the "
               "two or three most interesting things in this issue (a news story, an event, a new video or place), with "
-              "concrete names. Plain, warm, factual. Do not mention the app, Sophia Commons, the newsletter or 'this week's issue'; "
+              "concrete names. Plain, warm, factual. Do not mention Anthroposophy.world or Sophia Commons, the newsletter or 'this week's issue'; "
               "do not thank the reader; no hashtags, links, emoji, exclamation marks, em or en dashes, or filler words "
               "like 'delve'. Return only the two sentences.\n\n"
               f"TITLE: {issue['title']}\nSUMMARY: {issue.get('excerpt') or ''}\n\nTEXT:\n{plain(issue['body'])[:12000]}")
@@ -148,7 +148,7 @@ def newsletter_caption(issue):
     """The weekly newsletter (owner, 2026-11-23): two sentences about the issue (as on X), where to read it,
     how to get it by email, the bio line and 5 hashtags."""
     text = '\n\n'.join([
-        f"This week's Anthroposophy newsletter is out. {newsletter_summary(issue)}".strip(),
+        f"This week's Anthroposophy.world newsletter is out. {newsletter_summary(issue)}".strip(),
         f"Read it here: {SITE}/article/{issue['id']}",
         f'Get it free by email every week: {SITE}',
         'The newsletter and the full calendar are linked in our bio.',
@@ -271,7 +271,7 @@ def end_card():
     draw = ImageDraw.Draw(out)
     font = os.path.join(ASSETS, 'SophiaCommonsDisplay.ttf')
     # Tagline (owner, 2026-11-23), in two lines so it fits the frame
-    for text, size, color, y in [('Anthroposophy', 118, '#1E1810', 1060),        # --text-primary
+    for text, size, color, y in [('Anthroposophy.world', 118, '#1E1810', 1060),        # --text-primary
                                  ('sophiacommons.org', 66, '#7F6116', 1230),      # --gold-text
                                  ('Uniting the world of anthroposophy', 46, '#5A4E42', 1360),  # --text-secondary
                                  ('and the Christian community', 46, '#5A4E42', 1425)]:

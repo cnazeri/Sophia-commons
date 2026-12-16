@@ -107,7 +107,7 @@ def sentences(issue):
     fallback = clean(issue.get('excerpt') or issue['title'])
     if not key:
         return fallback
-    prompt = (f"This is this week's Anthroposophy newsletter (sophiacommons.org), a free directory of the anthroposophical community. "
+    prompt = (f"This is this week's Anthroposophy.world newsletter, a free directory of the anthroposophical community. "
               f"Write the text of a post for X about it: one or two short, warm, plain sentences, at most {SENTENCE_MAX} "
               f"characters, naming two or three concrete things in this issue. No hashtags, no links, no emoji, no em or "
               f"en dashes, no exclamation marks, no 'delve' or similar filler. Return only the post text.\n\n"
@@ -271,7 +271,7 @@ def events_text(evs, n=2):
             picks.append(t + (' (online)' if e.get('is_online') else f" in {e['city']}" if e.get('city') else ''))
         if len(picks) >= n:
             break
-    first = f'{len(evs)} anthroposophical events this week on the Anthroposophy calendar'
+    first = f'{len(evs)} anthroposophical events this week on the Anthroposophy.world calendar'
     first += f', {online} of them online.' if online else '.'
     if picks:
         second = 'Among them: ' + ' and '.join(picks) + '.'
@@ -397,7 +397,7 @@ def reel_sentences(reel):
     key = os.environ.get('ANTHROPIC_API_KEY')
     if not key:
         return fallback
-    prompt = (f"Anthroposophy (sophiacommons.org) is a free directory and events calendar for the anthroposophical community. This is the "
+    prompt = (f"Anthroposophy.world is a free directory and events calendar for the anthroposophical community. This is the "
               f"caption of today's Instagram Reel. Write the text of a post for X about the same thing: one or two short, "
               f"warm, plain sentences, at most {SENTENCE_MAX} characters, with one concrete detail from the caption. "
               f"No hashtags, no links, no emoji, no em or en dashes, no exclamation marks, no filler. Return only the "
