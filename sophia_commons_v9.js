@@ -5727,7 +5727,7 @@ function renderHomeCC() {
   var box = document.getElementById('home-cc');
   if (!block || !box) return;
   var today = _localDay(new Date());
-  var ev = calEvents.filter(function(e) { return e.id && e.date >= today && (HOME_CC.test(e.org || '') || HOME_CC.test(e.title || '')) && /gathering/i.test(e.title || ''); })
+  var ev = calEvents.filter(function(e) { return e.id && e.date >= today && (HOME_CC.test(e.org || '') || HOME_CC.test(e.title || '')) && /gathering|wider circle/i.test(e.title || ''); })   // 'The Wider Circle' series (owner, 2026-12-16)
     .sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; })[0];
   block.hidden = !ev;
   if (!ev) { box.innerHTML = ''; return; }
