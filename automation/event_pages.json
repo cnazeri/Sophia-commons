@@ -158,6 +158,11 @@
       "page": "https://mystech.org/events/",
       "directory_entry_id": "b68ac020-6721-4156-afdc-90afe6388a52",
       "timezone": "America/New_York"
+    },
+    {
+      "name": "Anthroposophy.Social (weekly events newsletter)",
+      "page": "https://anthroposophy-social.kit.com/posts/events-along-our-advent-journey",
+      "timezone": "America/Los_Angeles"
     }
   ]
 }
