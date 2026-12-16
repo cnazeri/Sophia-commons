@@ -2298,6 +2298,50 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "r-steiner-spiritualscience",
+      "name": "R.Steiner_SpiritualScience",
+      "url": "https://www.youtube.com/channel/UCqOAOzzkVR1UipcZO3ngnMg",
+      "channel_id": "UCqOAOzzkVR1UipcZO3ngnMg",
+      "language": null,
+      "category": "steiner-lectures",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "world-youth-of-biodynamic-agriculture",
+      "name": "World Youth of Biodynamic Agriculture",
+      "url": "https://www.youtube.com/channel/UC6uZBsVt3MHSbh7a0x22HuA",
+      "channel_id": "UC6uZBsVt3MHSbh7a0x22HuA",
+      "language": null,
+      "category": "biodynamic",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "biodynamic-agriculture-society-of-bc",
+      "name": "Biodynamic Agriculture Society of BC",
+      "url": "https://www.youtube.com/channel/UC_OxKQOQeo6aKSOlBzub7qQ",
+      "channel_id": "UC_OxKQOQeo6aKSOlBzub7qQ",
+      "language": null,
+      "category": "biodynamic",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "biodynamic-agriculture-australia",
+      "name": "Biodynamic Agriculture Australia",
+      "url": "https://www.youtube.com/channel/UCaeOqt4mUQ34LWoRlXWwoXA",
+      "channel_id": "UCaeOqt4mUQ34LWoRlXWwoXA",
+      "language": null,
+      "category": "biodynamic",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
