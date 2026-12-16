@@ -58,7 +58,7 @@ def posted_today(day):
 
 
 def tags(*extra):
-    return ' '.join(list(dict.fromkeys(['#Anthroposophy', *extra, '#AnthroposophyWorld']))[:HASHTAG_MAX])
+    return ' '.join(list(dict.fromkeys(['#Anthroposophy', *extra]))[:HASHTAG_MAX])
 
 
 def text_card(lines, head=None, foot=None):
@@ -132,7 +132,7 @@ def exercise_reel(day):
         f"{weekday}: {ex['name'].lower()} ({ex['theme'].lower()})",
         *ex['text'],
         f"And every day, {daily['name'].lower()}: {daily['text'][0]}",
-        f"From Rudolf Steiner's exercises for the days of the week (GA 245), in Anthroposophy.world's own English. "
+        f"From Rudolf Steiner's exercises for the days of the week (GA 245), in our own English translation. "
         f"All eight are on {SITE_HOST}.",
         tags('#RudolfSteiner', '#Meditation', '#InnerWork'),
     ])
@@ -421,7 +421,7 @@ def weekend_reel(day):
     centered(draw, 940, f'{len(evs)} gatherings, in person and online', anthro(50), SOFT)
     title = jpeg(out)
     blocks = [f"{event_line(e)}\nsophiacommons.org/event/{e['id']}" for e in sorted(evs, key=lambda e: e['start_date'])]
-    head = f'This weekend on the Anthroposophy.world calendar: {len(evs)} gatherings, in person and online.'
+    head = f'This weekend on the Anthroposophy calendar: {len(evs)} gatherings, in person and online.'
     end = [f'The full calendar: {CALENDAR_URL}', tags('#Events', '#Waldorf', '#RudolfSteiner')]
     while blocks and len('\n\n'.join([head, *blocks, *end])) > CAPTION_MAX:
         blocks.pop()

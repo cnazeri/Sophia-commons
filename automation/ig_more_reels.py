@@ -197,7 +197,7 @@ def festival_caption(fest, day, evs):
         head += '\n\n' + '\n'.join(fest['quote']) + f"\n({fest['quote_src']})"
     blocks = [f"{event_line(e)}\nsophiacommons.org/event/{e['id']}" for e in sorted(evs, key=lambda e: e['start_date'])[:8]]
     gather = ['Gatherings on the calendar:', *blocks] if blocks else []
-    tags = ' '.join(dict.fromkeys([BASE_TAG, fest['tag'], '#Festivals', '#RudolfSteiner', '#AnthroposophyWorld']))
+    tags = ' '.join(dict.fromkeys([BASE_TAG, fest['tag'], '#Festivals', '#RudolfSteiner']))
     credits = 'Pictures: ' + '; '.join(c for _, c in fest['pics']) + '.'
     parts = [head, *gather, f'Find a festival near you: {CALENDAR_URL}', credits, BIO_LINE, tags]
     text = '\n\n'.join(parts)
@@ -275,7 +275,7 @@ def map_card(new, points):
     centered(draw, 480, count, anthro(58, True), GOLD)
     my = 600
     my = _draw_map(out, my, new, points)
-    draw.text((W // 2, my + 30), 'Gold: new this week.  Grey: every listing on Anthroposophy.world.',
+    draw.text((W // 2, my + 30), 'Gold: new this week.  Grey: every listing in the directory.',
               font=anthro(32), fill=SOFT, anchor='mt')
     names = [clean(r['organization_name']) for r in new][:6]
     y0 = my + 130
@@ -342,7 +342,7 @@ def listing_frame(r):
 
 def new_caption(new, listed=NEW_LISTED):
     countries = {r['country'] for r in new if r.get('country')}
-    head = f'{len(new)} new listings joined the Anthroposophy.world directory this week'
+    head = f'{len(new)} new listings joined the Anthroposophy directory this week'
     head += f', in {len(countries)} countries.' if len(countries) > 1 else '.'
     blocks = []
     for r in new[:listed]:
@@ -351,7 +351,7 @@ def new_caption(new, listed=NEW_LISTED):
     more = [f'...and {len(new) - listed} more in the directory.'] if len(new) > listed else []
     # Tags from the listings' categories only: names give false hits ('Michaeliten' is not Michaelmas)
     blob = ' '.join(CATEGORY_WORDS.get(r.get('category') or '', '') for r in new)
-    tags = ' '.join(hashtags(blob, last='#AnthroposophyWorld'))
+    tags = ' '.join(hashtags(blob, last='#Anthroposophy'))
     ask = f'Know a school, farm, clinic or community that belongs here? Add it free at {SITE.replace("https://", "")}.'
     text = '\n\n'.join([head, *blocks, *more, ask, 'The directory and map are linked in our bio.', tags])
     if len(text) > CAPTION_MAX and listed > 1:

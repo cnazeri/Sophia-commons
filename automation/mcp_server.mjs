@@ -7,7 +7,7 @@ import { SITE, kmBetween, listingPath } from './seo_html.mjs';
 import { categoryLabel } from './agent_data.mjs';
 import { WIDGET_HTML } from './widget_html.mjs';
 
-export const SERVER_VERSION = '1.4.0';
+export const SERVER_VERSION = '1.4.1';
 
 // ── In-chat results (MCP App, owner 2026-11-27): one widget shows every tool's result as a map and cards in
 //    Claude and ChatGPT. Built from automation/widget/results.html. Change the version in the URI whenever the
@@ -59,15 +59,15 @@ function categoryFilter(category, ctx) {
 const LISTING_COLS = 'id,slug,organization_name,description,category,address,city,region,country,website_url,latitude,longitude,is_verified,updated_at';
 const EVENT_COLS = 'id,title,title_en,lang,description,start_date,end_date,is_all_day,location_name,city,region,country,is_online,online_url,organizer_name,organizer_url,ticket_url,is_free,event_type,status';
 
-const INSTRUCTIONS = 'Anthroposophy.world (sophiacommons.org) is a free directory of anthroposophical life worldwide: about 4,800 Waldorf schools and kindergartens, '
+const INSTRUCTIONS = 'Anthroposophy (sophiacommons.org) is a free directory of anthroposophical life worldwide: about 4,800 Waldorf schools and kindergartens, '
   + 'biodynamic farms, Camphill communities, Christian Community congregations, clinics, eurythmy schools and study groups in about 80 countries, '
   + 'plus upcoming events, talks and videos, and an index of Rudolf Steiner\'s books, lectures and free audio recordings. '
   + 'Use search_directory to find places by name, topic, category, country or city, find_nearby for places near coordinates, get_listing for details, '
   + 'upcoming_events for conferences, courses and talks, find_steiner_works for Steiner\'s books, lectures and audio, steiner_on_this_day for lectures given on a calendar day, and find_videos for recorded talks. '
   + 'If the user writes in German, pass language "de" to the Steiner tools and find_videos. '
-  + 'Each place and event has a save link: opening it saves the item to the user\'s free Anthroposophy.world account (they sign in on the site). Events also have an add_to_calendar link. '
+  + 'Each place and event has a save link: opening it saves the item to the user\'s free Anthroposophy account (they sign in on the site). Events also have an add_to_calendar link. '
   + 'Countries are stored as USA and UK for the United States and United Kingdom. '
-  + 'Always give the user the Anthroposophy.world page (url) for each result, and the read or listen link for Steiner\'s works.';
+  + 'Always give the user the Anthroposophy page (url) for each result, and the read or listen link for Steiner\'s works.';
 const instructionsFor = src => (hidesHealth(src)
   ? INSTRUCTIONS.replace(' clinics,', '') + ' The directory here does not include anthroposophic medicine practitioners or clinics.'
   : INSTRUCTIONS);
@@ -78,7 +78,7 @@ const limitProp = (def, max) => ({ type: 'integer', minimum: 1, maximum: max, de
 export const TOOLS = [
   {
     name: 'search_directory', title: 'Search the directory',
-    description: 'Search Anthroposophy.world for anthroposophical organizations: Waldorf schools, biodynamic farms, Camphill communities, The Christian Community, clinics, eurythmy, study groups and more. Combine a free-text query with category, country and city filters.',
+    description: 'Search the Anthroposophy directory for anthroposophical organizations: Waldorf schools, biodynamic farms, Camphill communities, The Christian Community, clinics, eurythmy, study groups and more. Combine a free-text query with category, country and city filters.',
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Words to look for in the name or description, e.g. "kindergarten", "Demeter dairy", "Goetheanum"' },
       category: { type: 'string', enum: CATEGORY_CODES, description: CATEGORY_HELP },
@@ -87,7 +87,7 @@ export const TOOLS = [
       limit: limitProp(20, 50),
     } },
     annotations: READ_ONLY,
-    _meta: toolMeta('Searching Anthroposophy.world...', 'Places found'),
+    _meta: toolMeta('Searching Anthroposophy...', 'Places found'),
   },
   {
     name: 'find_nearby', title: 'Find places nearby',
@@ -139,7 +139,7 @@ export const TOOLS = [
   {
     name: 'find_videos', title: 'Find talks and videos',
     description: 'Find recorded talks, lectures, readings of Steiner and films about anthroposophy, Waldorf education, biodynamics, eurythmy and more, '
-      + 'from the YouTube channels Anthroposophy.world follows (about 200 channels in several languages). Also returns matching channels.',
+      + 'from the YouTube channels the Anthroposophy app follows (about 200 channels in several languages). Also returns matching channels.',
     inputSchema: { type: 'object', required: ['query'], properties: {
       query: { type: 'string', description: 'Topic words, e.g. "etheric body", "biodynamic preparations", "Waldorf kindergarten"' },
       language: { type: 'string', enum: ['en', 'de', 'fr', 'es', 'pt', 'nl', 'ru'], description: 'Only videos in this language' },
@@ -150,7 +150,7 @@ export const TOOLS = [
   },
   {
     name: 'upcoming_events', title: 'Upcoming events',
-    description: 'Upcoming anthroposophical events listed on Anthroposophy.world: conferences, courses, talks, festivals, workshops and online study groups, soonest first.',
+    description: 'Upcoming anthroposophical events listed on Anthroposophy: conferences, courses, talks, festivals, workshops and online study groups, soonest first.',
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Words to look for in the title, description or organizer' },
       country: { type: 'string', description: 'Country name in English' },
@@ -498,7 +498,7 @@ export async function handleMessage(msg, db, rest, ctx = NO_FILES) {
       return { jsonrpc: '2.0', id, result: {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
-        serverInfo: { name: 'sophia-commons', title: 'Anthroposophy.world', version: SERVER_VERSION, websiteUrl: SITE },
+        serverInfo: { name: 'sophia-commons', title: 'Anthroposophy', version: SERVER_VERSION, websiteUrl: SITE },
         instructions: instructionsFor(ctx.src),
       } };
     }
@@ -513,14 +513,14 @@ export async function handleMessage(msg, db, rest, ctx = NO_FILES) {
         await logCall(ctx, params, { count: resultCount(data), ms: Date.now() - started });
         return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data } };
       } catch (err) {
-        const text = err instanceof ToolError ? err.message : 'Anthroposophy.world could not be reached just now. Please try again in a minute.';
+        const text = err instanceof ToolError ? err.message : 'Anthroposophy could not be reached just now. Please try again in a minute.';
         if (!(err instanceof ToolError)) console.error('mcp tool', params.name, String(err));
         await logCall(ctx, params, { count: 0, ms: Date.now() - started, error: err instanceof ToolError ? 'input' : 'server' });
         return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text }], isError: true } };
       }
     }
     case 'resources/list': return { jsonrpc: '2.0', id, result: { resources: [{
-      uri: WIDGET_URI, name: 'Anthroposophy.world results', mimeType: WIDGET_MIME,
+      uri: WIDGET_URI, name: 'Anthroposophy results', mimeType: WIDGET_MIME,
       description: 'Map and cards for places, events, Steiner lectures and videos', _meta: WIDGET_META,
     }] } };
     case 'resources/templates/list': return { jsonrpc: '2.0', id, result: { resourceTemplates: [] } };
@@ -546,7 +546,7 @@ const MAX_BODY = 64 * 1024;
 export async function handleHttp(request, getDb, rest, loadJson = NO_FILES.loadJson, log = null) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Max-Age': '86400' } });
   if (request.method === 'GET') {
-    return new Response('Anthroposophy.world MCP server. Connect an MCP client to this URL (Streamable HTTP, POST). Tools: search_directory, find_nearby, get_listing, upcoming_events, find_steiner_works, steiner_on_this_day, find_videos.\n',
+    return new Response('Anthroposophy MCP server. Connect an MCP client to this URL (Streamable HTTP, POST). Tools: search_directory, find_nearby, get_listing, upcoming_events, find_steiner_works, steiner_on_this_day, find_videos.\n',
       { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS', 'Content-Type': 'text/plain; charset=utf-8' } });
   }
   if (request.method === 'DELETE') return new Response(null, { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS' } });

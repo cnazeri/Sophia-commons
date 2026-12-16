@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
-<title>Anthroposophy.world</title>
+<title>Anthroposophy</title>
 <!-- In-chat results for the Sophia Commons app (MCP App, owner 2026-11-27). Built into ../widget_html.mjs by
      build.mjs, which inlines the ext-apps bridge and Leaflet (the chat's iframe blocks scripts from other sites). -->
 <style>/*__LEAFLET_CSS__*/</style>
@@ -60,13 +60,13 @@ h3 { font: 600 13px/1.2 var(--font); letter-spacing: .04em; text-transform: uppe
 </style>
 </head>
 <body>
-<div id="root"><p class="empty">Loading Anthroposophy.world...</p></div>
+<div id="root"><p class="empty">Loading Anthroposophy...</p></div>
 <script>/*__LEAFLET_JS__*/</script>
 <script type="module">
 /*__EXT_APPS_BUNDLE__*/
 const { App, applyDocumentTheme, applyHostStyleVariables } = globalThis.ExtApps;
 const root = document.getElementById('root');
-const app = new App({ name: 'Anthroposophy.world', version: '1.0.0' }, {}, { autoResize: true });
+const app = new App({ name: 'Anthroposophy', version: '1.0.0' }, {}, { autoResize: true });
 let map = null;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -77,7 +77,7 @@ const chip = (text, cls = '') => `<span class="chip ${cls}">${esc(text)}</span>`
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? `${+m[3]} ${FULL_MONTHS[+m[2] - 1]} ${m[1]}` : (d || ''); };
-const footer = (more, label) => `<div class="foot"><span>Anthroposophy.world</span>${okUrl(more) ? `<button class="link" data-url="${esc(more)}">${esc(label)}</button>` : ''}</div>`;
+const footer = (more, label) => `<div class="foot"><span>Anthroposophy</span>${okUrl(more) ? `<button class="link" data-url="${esc(more)}">${esc(label)}</button>` : ''}</div>`;
 
 // Links leave the chat through the host (the sandbox blocks pop-ups and plain links)
 async function openUrl(url) {
@@ -101,7 +101,7 @@ function placeCard(p, i) {
     ${titleLink(p.name, p.url)} ${p.verified ? chip('Verified', 'ok') : ''}
     <div class="meta">${esc(p.category_label || '')}${where ? ' · ' + esc(where) : ''}${esc(dist)}</div>
     ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
-    <div class="acts">${btn('Open on Anthroposophy.world', p.url, true)}${btn('Website', p.website)}${btn('Save', p.save)}</div>
+    <div class="acts">${btn('Open page', p.url, true)}${btn('Website', p.website)}${btn('Save', p.save)}</div>
   </div>`;
 }
 function drawMap(places) {
@@ -160,7 +160,7 @@ function eventCard(ev) {
 }
 function renderEvents(d) {
   root.innerHTML = `<h2>${d.results.length} upcoming event${d.results.length === 1 ? '' : 's'}</h2><div class="list">${d.results.map(eventCard).join('')}</div>`
-    + footer('https://sophiacommons.org/events', 'All events on Anthroposophy.world');
+    + footer('https://sophiacommons.org/events', 'All events');
 }
 
 // ── Steiner's works ──
@@ -196,7 +196,7 @@ function renderVideos(d) {
     <div class="meta">${esc([v.channel, v.published].filter(Boolean).join(' · '))}</div>
     <div class="acts">${btn('Watch', v.watch, true)}${btn('Channel', v.channel_page)}</div></div>`).join('')}</div>`;
   if (chans.length) h += `<h3>Channels</h3><div class="list">${chans.map(c => `<div class="card">${titleLink(c.name, c.page)}
-    ${c.description ? `<p class="desc">${esc(c.description)}</p>` : ''}<div class="acts">${btn('On Anthroposophy.world', c.page, true)}${btn('YouTube', c.youtube)}</div></div>`).join('')}</div>`;
+    ${c.description ? `<p class="desc">${esc(c.description)}</p>` : ''}<div class="acts">${btn('Channel page', c.page, true)}${btn('YouTube', c.youtube)}</div></div>`).join('')}</div>`;
   if (!vids.length && !chans.length) h += '<p class="empty">No videos found for that search.</p>';
   root.innerHTML = h + footer(d.more, 'All talks and channels');
 }
