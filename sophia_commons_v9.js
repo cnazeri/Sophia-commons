@@ -9207,9 +9207,10 @@ function _digestStatus(msg, color) {
 }
 
 // The email is shown in a sandboxed frame: exactly what subscribers will see, with no scripts.
+// Links open in a new tab so they can be checked from the preview (owner, 2026-12-17: "links should be clickable").
 function _digestFrame(html) {
-  return '<iframe class="digest-frame" sandbox="" title="Digest preview" srcdoc="'
-    + esc('<!doctype html><meta charset="utf-8"><body style="margin:12px;background:#fff">' + html) + '"></iframe>';
+  return '<iframe class="digest-frame" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Digest preview" srcdoc="'
+    + esc('<!doctype html><meta charset="utf-8"><base target="_blank"><body style="margin:12px;background:#fff">' + html) + '"></iframe>';
 }
 
 async function previewWeeklyDigest() {
