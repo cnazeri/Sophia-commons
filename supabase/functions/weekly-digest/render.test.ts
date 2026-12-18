@@ -32,10 +32,27 @@ test("no text smaller than 14px, main text 18px", () => {
   assert.match(html, /font-size:18px;line-height:1\.65/);
 });
 
-test("four videos and five news items (owner, 2026-12-10: at least 3 more news)", () => {
+test("six videos and six news items (owner, 2026-12-17: 6 videos, more news and events)", () => {
   const html = buildHtml(digest(), "", null);
-  assert.equal(count(html, /href="https:\/\/youtu\.be\/v\d"/g) / 1, 4);
-  assert.equal(count(html, /\/article\/n\d"/g), 5);
+  assert.equal(count(html, /href="https:\/\/youtu\.be\/v\d"/g) / 1, 6);
+  assert.equal(count(html, /\/article\/n\d"/g), 6);
+});
+
+test("up to six events near the reader in each region", () => {
+  const d = digest();
+  d.events = Array.from({ length: 9 }, (_, i) => ({ id: `u${i}`, title: `Talk ${i}`, start_date: day(i), timezone: "UTC", city: "Town",
+    country: "USA", is_online: false, created_at: day(-9), isNew: false }));
+  const near = buildHtml(d, "", null).match(/<!--near:na-->[\s\S]*?<!--\/near:na-->/)![0];
+  assert.equal(count(near, /\/event\/u\d"/g), 6);
+});
+
+test("news names its source and date; new places get a line about what they are (owner, 2026-12-17: less bare)", () => {
+  const d = digest();
+  d.news[0] = { ...d.news[0], source_name: "Das Goetheanum (weekly)", published_at: day(0) };
+  d.listings[0] = { ...d.listings[0], description: "A Waldorf school with kindergarten and grades 1 to 8. More text here that runs on and on past the cut." };
+  const html = buildHtml(d, "", null);
+  assert.match(html, /Das Goetheanum &middot; Dec 12/);
+  assert.match(html, /A Waldorf school with kindergarten and grades 1 to 8\./);
 });
 
 test("new places get their own section: a count, three named, a link to the directory", () => {
@@ -167,12 +184,12 @@ test("with a note (which tells the season's story), the season box is short and 
   assert.match(buildHtml(digest(), "", null), /Advent spiral/);
 });
 
-test("near you shows up to five events (owner, 2026-12-10: a couple more events)", () => {
+test("near you shows up to six events (owner, 2026-12-17; five from 2026-12-10)", () => {
   const d = digest();
   d.events.push(...[1, 2, 3, 4].map((i) => ({ id: `us${i}`, title: `US ${i}`, start_date: day(10 + i), timezone: "UTC", city: "Ohio",
     country: "USA", is_online: false, created_at: day(-9), isNew: false })));
   const block = buildHtml(d, "", null).match(/<!--near:na-->([\s\S]*?)<!--\/near:na-->/)![1];
-  assert.equal(count(block, /\/event\//g), 5);
+  assert.equal(count(block, /\/event\//g), 6);
 });
 
 test("the week's events are picked per region, so one busy country can't crowd out the rest", () => {
@@ -195,7 +212,7 @@ test("videos on the skip list never appear (owner, 2026-12-10: poor audio)", () 
   d.videos[0] = { ...d.videos[0], video_id: "AzphIcyVqiM", url: "https://www.youtube.com/watch?v=AzphIcyVqiM" };
   const html = buildHtml(d, "", null);
   assert.doesNotMatch(html, /AzphIcyVqiM/);
-  assert.equal(count(html, /href="https:\/\/youtu\.be\/v\d"/g), 4);
+  assert.equal(count(html, /href="https:\/\/youtu\.be\/v\d"/g), 6);
 });
 
 test("the same story published twice shows once", () => {
@@ -204,7 +221,7 @@ test("the same story published twice shows once", () => {
   d.news[1] = { id: "n1", title: "Clown working group at the Goetheanum: Learning to fail, crossing thresholds, soul work" };
   const html = buildHtml(d, "", null);
   assert.equal(count(html, /Goetheanum/g), 1);
-  assert.equal(count(html, /\/article\/n\d"/g), 5);
+  assert.equal(count(html, /\/article\/n\d"/g), 6);
 });
 
 test("nothing repeats from the last issues: events, places, news and videos already sent are dropped", () => {
@@ -218,7 +235,7 @@ test("nothing repeats from the last issues: events, places, news and videos alre
   assert.deepEqual(next.events.map((e) => e.id).filter((id) => sent.has(`event:${id}`)), []);
   assert.ok(next.events.some((e) => e.id === "fresh"));
   // the four sent last week are gone; the ones never shown, and the new one, stay
-  assert.deepEqual(next.videos.map((v) => v.video_id), ["v4", "v5", "v6", "v7", "vNEW"]);
+  assert.deepEqual(next.videos.map((v) => v.video_id), ["v6", "v7", "vNEW"]);
   assert.ok(next.news.every((n) => !sent.has(`article:${n.id}`)));
   assert.ok(next.listings.every((l) => !sent.has(`listing:${l.id}`)));
   // watch?v= links count too

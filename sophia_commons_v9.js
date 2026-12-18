@@ -8562,6 +8562,29 @@ function _likelyBotView(v) {
 }
 var _VIEW_FILTER_COLS = 'language, referrer, device, browser, is_member';
 
+// Email security scanners (school and company mail filters) open every newsletter link as it arrives:
+// one page, no referrer, within minutes of the send (Dec 11, 2026: 344 such visits in 5 minutes, which
+// pushed the 7-day bounce rate to 40%). Leave out one-page, no-referrer visits that start in the
+// 15 minutes after a newsletter went out (owner, 2026-12-17).
+var _SCANNER_WINDOW_MS = 15 * 60000;
+function _dropScannerVisits(views, sendTimes) {
+  if (!sendTimes.length) return { views: views, dropped: 0 };
+  var count = {};
+  views.forEach(function(v) { count[v.session_id] = (count[v.session_id] || 0) + 1; });
+  var sends = sendTimes.map(function(t) { return new Date(t).getTime(); });
+  var kept = views.filter(function(v) {
+    if (count[v.session_id] !== 1 || v.referrer) return true;
+    var t = new Date(v.timestamp).getTime();
+    return !sends.some(function(s) { return t >= s && t < s + _SCANNER_WINDOW_MS; });
+  });
+  return { views: kept, dropped: views.length - kept.length };
+}
+async function _newsletterSendTimes(sinceISO) {
+  var r = await _sb.from('news').select('emailed_at').contains('tags', ['weekly-digest'])
+    .not('emailed_at', 'is', null).gte('emailed_at', sinceISO);
+  return (r.data || []).map(function(n) { return n.emailed_at; });
+}
+
 // Daily visitors for the last 30 days: unique browsers (visitor_id, or the visit id for older rows) per local day
 async function loadDailyVisitors() {
   var cards = document.getElementById('daily-cards'), chart = document.getElementById('daily-chart');
@@ -8632,14 +8655,20 @@ async function refreshDashboard() {
     if (_own) views = views.filter(function(v) { return v.visitor_id !== _own; });
     var botViews = views.filter(_likelyBotView).length;
     views = views.filter(function(v) { return !_likelyBotView(v); });
+    var sendTimes = await _newsletterSendTimes(prevSinceISO);
+    var scan = _dropScannerVisits(views, sendTimes);
+    views = scan.views;
     var botNote = document.getElementById('dash-bot-note');
-    if (botNote) botNote.textContent = botViews ? 'Left out ' + botViews.toLocaleString() + ' automated page views (a scraper with a Chinese browser setting, blocked since Dec 1, 2026).' : '';
+    var notes = [];
+    if (botViews) notes.push('Left out ' + botViews.toLocaleString() + ' automated page views (a scraper with a Chinese browser setting, blocked since Dec 1, 2026).');
+    if (scan.dropped) notes.push('Left out ' + scan.dropped.toLocaleString() + ' email scanner visits (mail filters opening newsletter links in the 15 minutes after a send).');
+    if (botNote) botNote.textContent = notes.join(' ');
     var prevViews = await _fetchAllRows(function(from, to) {
       return _sb.from('page_views').select('session_id, page, timestamp, ' + _VIEW_FILTER_COLS)
         .gte('timestamp', prevSinceISO).lt('timestamp', sinceISO)
         .order('timestamp', { ascending: true }).range(from, to);
     });
-    prevViews = prevViews.filter(function(v) { return !_likelyBotView(v); });
+    prevViews = _dropScannerVisits(prevViews.filter(function(v) { return !_likelyBotView(v); }), sendTimes).views;
 
     var liveThreshold = new Date(Date.now() - 60000).toISOString();
     var { data: liveData } = await _sb

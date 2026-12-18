@@ -26,8 +26,10 @@ export interface Digest {
   videos: { video_id: string; channel_slug: string; title: string; url: string; thumbnail_url?: string | null; published_at: string;
     description?: string | null; channel: string; summary: string }[];
   events: DigestEvent[];
-  listings: { id: string; organization_name: string; category: string; city?: string | null; country?: string | null; photo_url?: string | null }[];
-  news: { id: string; title: string; excerpt?: string | null; tags?: string[] | null; published_at?: string | null; featured?: boolean | null }[];
+  listings: { id: string; organization_name: string; category: string; city?: string | null; country?: string | null; photo_url?: string | null;
+    description?: string | null }[];
+  news: { id: string; title: string; excerpt?: string | null; tags?: string[] | null; published_at?: string | null; featured?: boolean | null;
+    source_name?: string | null }[];
   placeCount: number;
   countryCount: number;
 }
@@ -75,9 +77,12 @@ const ITEM = `style="margin:0 0 22px"`;
 const LINK = `style="color:${GOLD};font-weight:bold;text-decoration:none"`;
 const MUTED = `style="color:${MUTED_C};font-size:16px"`;
 const BODY = `style="font-size:17px;color:${INK2};margin-top:4px"`;
-const NEAR_EVENTS = 5;     // events near the reader (send-newsletter keeps only the reader's region); 3 until 2026-12-10
-const EMAIL_VIDEOS = 4;    // one per channel (owner, 2026-12-10)
-const EMAIL_NEWS = 5;   // 2 until 2026-12-10 (owner: at least 3 more news)
+// owner, 2026-12-17: 6 videos, and more events and news (the issue looked bare)
+const NEAR_EVENTS = 6;     // events near the reader (send-newsletter keeps only the reader's region); 5 until 2026-12-17
+const EMAIL_VIDEOS = 6;    // one per channel; 4 until 2026-12-17
+const EMAIL_NEWS = 6;   // 5 until 2026-12-17
+// Light cards around news and videos, so the issue doesn't read as a bare list (owner, 2026-12-17)
+const CARD = `style="margin:0 0 14px;padding:14px 16px;background:${SURFACE};border:1px solid ${RULE};border-radius:12px"`;
 const NAMED_PLACES = 5;      // new listings named in the one-line "joined the directory" note
 const HIGHLIGHTS = 3;     // highlighted events, from the week's theme
 
@@ -140,7 +145,7 @@ function videoHtml(v: Digest["videos"][number]): string {
     ? `<a href="${esc(v.url)}"><img class="vthumb" src="${esc(src)}" width="176" height="99" align="left" alt="" style="display:block;float:left;width:176px;height:99px;object-fit:cover;border:0;border-radius:10px;margin:0 16px 0 0"></a>`
     : "";
   // the text keeps its own column beside the picture instead of wrapping under it
-  return `<div ${ITEM}>${thumb}<div style="overflow:hidden"><a href="${esc(v.url)}" ${LINK}>${esc(v.title)}</a>`
+  return `<div ${CARD}>${thumb}<div style="overflow:hidden"><a href="${esc(v.url)}" ${LINK}>${esc(v.title)}</a>`
     + `<div ${MUTED}>${esc(v.channel)} &middot; ${esc(shortDate(v.published_at))}</div>`
     + (v.summary ? `<div ${BODY}>${esc(shortDescription(v.summary, 120))}</div>` : "") + `</div>`
     + `<div style="clear:both;font-size:0;line-height:0">&nbsp;</div></div>`;
@@ -208,12 +213,17 @@ function listingHtml(l: Digest["listings"][number]): string {
   const where = [l.city, l.country].filter(Boolean).join(", ");
   return `<div ${ITEM}>` + picture(l.photo_url, 72, 72, "float:left;margin:0 14px 0 0")
     + `<div style="overflow:hidden"><a href="${SITE}/listing/${esc(l.id)}" ${LINK}>${esc(l.organization_name)}</a>`
-    + (where ? `<br><span ${MUTED}>${esc(where)}</span>` : "") + `</div><div style="clear:both;font-size:0;line-height:0"></div></div>`;
+    + (where ? `<br><span ${MUTED}>${esc(where)}</span>` : "")
+    + (l.description ? `<div ${BODY}>${esc(shortDescription(l.description, 110))}</div>` : "") + `</div><div style="clear:both;font-size:0;line-height:0"></div></div>`;
 }
 
+// Each story names where it comes from and when, "Das Goetheanum · Dec 17" (owner, 2026-12-17)
 function newsHtml(n: Digest["news"][number]): string {
-  return `<div ${ITEM}><a href="${SITE}/article/${esc(n.id)}" ${LINK}>${esc(n.title)}</a>`
-    + (n.excerpt ? `<div ${BODY}>${esc(shortDescription(n.excerpt, 120))}</div>` : "") + `</div>`;
+  const source = (n.source_name || "").replace(/\s*\(.*\)\s*$/, "").trim();
+  const meta = [source, n.published_at ? shortDate(n.published_at) : ""].filter(Boolean).map(esc).join(" &middot; ");
+  return `<div ${CARD}><a href="${SITE}/article/${esc(n.id)}" ${LINK}>${esc(n.title)}</a>`
+    + (meta ? `<div ${MUTED}>${meta}</div>` : "")
+    + (n.excerpt ? `<div ${BODY}>${esc(shortDescription(n.excerpt, 160))}</div>` : "") + `</div>`;
 }
 
 // One line asking readers to pass it on (owner, 2026-10-29; shortened 2026-12-10)

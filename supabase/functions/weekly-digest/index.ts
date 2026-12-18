@@ -92,7 +92,7 @@ async function gather(sb: SupabaseClient): Promise<Digest> {
       .order("start_date", { ascending: true }).limit(200),
     sb.from("directory_entries").select("id, organization_name, category, city, country, photo_url, description")
       .eq("status", "approved").gte("created_at", weekAgo).order("created_at", { ascending: false }).limit(12),
-    sb.from("news").select("id, title, excerpt, tags, published_at, featured")
+    sb.from("news").select("id, title, excerpt, tags, published_at, featured, source_name")
       // a month back, so there are still stories once those already sent are dropped
       .eq("status", "published").gte("published_at", monthAgo).order("published_at", { ascending: false }).limit(30),
     approvedCountries(sb),
