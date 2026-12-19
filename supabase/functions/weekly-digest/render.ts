@@ -79,6 +79,8 @@ const MUTED = `style="color:${MUTED_C};font-size:16px"`;
 const BODY = `style="font-size:17px;color:${INK2};margin-top:4px"`;
 // owner, 2026-12-17: 6 videos, and more events and news (the issue looked bare)
 const NEAR_EVENTS = 6;     // events near the reader (send-newsletter keeps only the reader's region); 5 until 2026-12-17
+const NEAR_EVENTS_NA = 12;  // North America, the main audience, gets more (owner, 2026-12-18)
+const nearCap = (region: string): number => region === "na" ? NEAR_EVENTS_NA : NEAR_EVENTS;
 const EMAIL_VIDEOS = 6;    // one per channel; 4 until 2026-12-17
 const EMAIL_NEWS = 6;   // 5 until 2026-12-17
 // Light cards around news and videos, so the issue doesn't read as a bare list (owner, 2026-12-17)
@@ -136,6 +138,7 @@ export function withoutSent<D extends Pick<Digest, "events" | "videos" | "news" 
 // Videos kept out of the newsletter (they stay on the site). Add a YouTube id with the reason.
 export const SKIP_VIDEOS = new Set<string>([
   "AzphIcyVqiM",   // Christmas Eve 1890 (Wisdom Temple of Thalira): poor audio (owner, 2026-12-10)
+  "MfdrL-GYiTc",   // Monetization of Sexuality, Bulgarian astrology (18+): taken out by the owner, 2026-12-18
 ]);
 
 function videoHtml(v: Digest["videos"][number]): string {
@@ -152,13 +155,25 @@ function videoHtml(v: Digest["videos"][number]): string {
 }
 
 // The week's events, picked per region (owner, 2026-12-10: "a couple more events"; the soonest 16
-// worldwide were often all from one busy country). Up to six from each region, four online, soonest first.
-const PER_REGION = 6, ONLINE = 4;
+// worldwide were often all from one busy country). Up to six from each region (twelve from North America), four online, soonest first.
+const ONLINE = 4;
+
+// A series (a weekly webinar, "Holy Nights: ..." evenings) appears once per town, with its next date.
+// The town is part of the key, so the same festival held in several towns still shows each one.
+export function oncePerSeries<E extends { title: string; city?: string | null }>(events: E[]): E[] {
+  const seen = new Set<string>();
+  return events.filter((e) => {
+    const key = e.title.replace(/\s*[:(-].*$/, "").toLowerCase() + "|" + (e.city ?? "").toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 export function pickEvents<E extends { start_date: string; is_online?: boolean | null; country?: string | null }>(all: E[]): E[] {
   const taken: Record<string, number> = {};
   return [...all].sort((a, b) => a.start_date.localeCompare(b.start_date)).filter((e) => {
     const key = e.is_online ? "online" : (regionOfCountry(e.country) ?? "other");
-    const cap = key === "online" ? ONLINE : PER_REGION;
+    const cap = key === "online" ? ONLINE : nearCap(key);
     taken[key] = (taken[key] ?? 0) + 1;
     return taken[key] <= cap;
   });
@@ -250,7 +265,7 @@ function comingUpHtml(events: Digest["events"]): string {
   const order = Object.keys(REGION_LABEL);
   const regions = Object.keys(by).sort((a, b) => order.indexOf(a) - order.indexOf(b));
   const blocks = regions.map((r) => `<!--near:${r}--><p ${H4}>Near you: ${esc(REGION_LABEL[r])}</p>`
-    + by[r].slice(0, NEAR_EVENTS).map((e) => eventHtml(e)).join("") + `<!--/near:${r}-->`).join("");
+    + by[r].slice(0, nearCap(r)).map((e) => eventHtml(e)).join("") + `<!--/near:${r}-->`).join("");
   const online = events.find((e) => e.is_online);
   const world = regions.map((r) => `<!--away:${r}-->${eventHtml(by[r][0])}<!--/away:${r}-->`).join("")
     + (online ? eventHtml(online) : "");

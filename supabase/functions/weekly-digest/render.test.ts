@@ -2,7 +2,7 @@
 // email too long). Run: node --test supabase/functions/weekly-digest/render.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildHtml, pickEvents, sentBefore, withoutSent } from "./render.ts";
+import { buildHtml, oncePerSeries, pickEvents, sentBefore, withoutSent } from "./render.ts";
 import type { Digest } from "./render.ts";
 import type { Theme } from "./theme.ts";
 import { seasonOf } from "./seasons.ts";
@@ -38,12 +38,32 @@ test("six videos and six news items (owner, 2026-12-17: 6 videos, more news and 
   assert.equal(count(html, /\/article\/n\d"/g), 6);
 });
 
-test("up to six events near the reader in each region", () => {
+test("up to six events near the reader in each region, twelve in North America (owner, 2026-12-18)", () => {
   const d = digest();
-  d.events = Array.from({ length: 9 }, (_, i) => ({ id: `u${i}`, title: `Talk ${i}`, start_date: day(i), timezone: "UTC", city: "Town",
-    country: "USA", is_online: false, created_at: day(-9), isNew: false }));
-  const near = buildHtml(d, "", null).match(/<!--near:na-->[\s\S]*?<!--\/near:na-->/)![0];
-  assert.equal(count(near, /\/event\/u\d"/g), 6);
+  const ev = (id: string, i: number, country: string) => ({ id, title: `Talk ${id}`, start_date: day(i), timezone: "UTC", city: "Town",
+    country, is_online: false, created_at: day(-9), isNew: false });
+  d.events = [...Array.from({ length: 15 }, (_, i) => ev(`u${i}`, i, "USA")), ...Array.from({ length: 9 }, (_, i) => ev(`g${i}`, i, "Germany"))];
+  const html = buildHtml(d, "", null);
+  const na = html.match(/<!--near:na-->[\s\S]*?<!--\/near:na-->/)![0];
+  const eu = html.match(/<!--near:eu-->[\s\S]*?<!--\/near:eu-->/)![0];
+  assert.equal(count(na, /\/event\/u\d+"/g), 12);
+  assert.equal(count(eu, /\/event\/g\d+"/g), 6);
+});
+
+test("pickEvents keeps twelve from North America and six from other regions", () => {
+  const ev = (i: number, country: string) => ({ start_date: day(i), country, is_online: false });
+  const picked = pickEvents([...Array.from({ length: 15 }, (_, i) => ev(i, "USA")), ...Array.from({ length: 9 }, (_, i) => ev(i, "France"))]);
+  assert.equal(picked.filter((e) => e.country === "USA").length, 12);
+  assert.equal(picked.filter((e) => e.country === "France").length, 6);
+});
+
+test("a series counts once per town, so Holy Nights events in different towns all stay", () => {
+  const e = (title: string, city: string) => ({ title, city });
+  const kept = oncePerSeries([e("Holy Nights: Candle Making", "New York"), e("Holy Nights: Singing", "New York"),
+    e("Holy Nights: Christmas Eve", "Sebastopol"), e("The Oberufer Shepherds Play", "Santa Cruz"),
+    e("The Oberufer Shepherds Play", "Santa Cruz"), e("The Oberufer Shepherds Play", "Fair Oaks")]);
+  assert.deepEqual(kept.map((x) => x.title + " / " + x.city), ["Holy Nights: Candle Making / New York",
+    "Holy Nights: Christmas Eve / Sebastopol", "The Oberufer Shepherds Play / Santa Cruz", "The Oberufer Shepherds Play / Fair Oaks"]);
 });
 
 test("news names its source and date; new places get a line about what they are (owner, 2026-12-17: less bare)", () => {
@@ -184,11 +204,11 @@ test("with a note (which tells the season's story), the season box is short and 
   assert.match(buildHtml(digest(), "", null), /Advent spiral/);
 });
 
-test("near you shows up to six events (owner, 2026-12-17; five from 2026-12-10)", () => {
+test("near you shows up to six events outside North America (owner, 2026-12-17; five from 2026-12-10)", () => {
   const d = digest();
-  d.events.push(...[1, 2, 3, 4].map((i) => ({ id: `us${i}`, title: `US ${i}`, start_date: day(10 + i), timezone: "UTC", city: "Ohio",
-    country: "USA", is_online: false, created_at: day(-9), isNew: false })));
-  const block = buildHtml(d, "", null).match(/<!--near:na-->([\s\S]*?)<!--\/near:na-->/)![1];
+  d.events.push(...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ id: `de${i}`, title: `DE ${i}`, start_date: day(10 + i), timezone: "UTC", city: "Bonn",
+    country: "Germany", is_online: false, created_at: day(-9), isNew: false })));
+  const block = buildHtml(d, "", null).match(/<!--near:eu-->([\s\S]*?)<!--\/near:eu-->/)![1];
   assert.equal(count(block, /\/event\//g), 6);
 });
 
@@ -203,7 +223,7 @@ test("the week's events are picked per region, so one busy country can't crowd o
   ];
   const picked = pickEvents(all);
   const n = (p: string) => picked.filter((e) => e.id.startsWith(p)).length;
-  assert.deepEqual([n("hu"), n("us"), n("on"), n("au")], [6, 6, 4, 1]);
+  assert.deepEqual([n("hu"), n("us"), n("on"), n("au")], [6, 10, 4, 1]);   // North America keeps up to 12
   assert.ok(picked.every((e, i) => i === 0 || picked[i - 1].start_date <= e.start_date));
 });
 

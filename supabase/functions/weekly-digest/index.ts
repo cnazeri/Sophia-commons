@@ -17,7 +17,7 @@ import { writeLetter } from "./letter.ts";
 import { thoughtOf } from "./thought.ts";
 import { chooseTheme } from "./theme.ts";
 import { seasonOf } from "./seasons.ts";
-import { buildHtml, candidatesOf, dayLabel, longDate, pickEvents, sentBefore, shortDescription, SKIP_VIDEOS, withoutSent } from "./render.ts";
+import { buildHtml, candidatesOf, dayLabel, longDate, oncePerSeries, pickEvents, sentBefore, shortDescription, SKIP_VIDEOS, withoutSent } from "./render.ts";
 import type { Digest } from "./render.ts";
 
 const SITE = "https://sophiacommons.org";
@@ -114,18 +114,12 @@ async function gather(sb: SupabaseClient): Promise<Digest> {
   // one video per channel, so a channel that uploaded ten clips does not crowd out the others
   const seen = new Set<string>();
   const vids = fresh.videos.filter((v) => !SKIP_VIDEOS.has(v.video_id) && names[v.channel_slug] && !seen.has(v.channel_slug) && seen.add(v.channel_slug)).slice(0, 8);
-  // the same series (e.g. a weekly webinar) appears once, with its next date
-  const evSeen = new Set<string>();
+  // the same series (e.g. a weekly webinar) appears once per town, with its next date
   const soon = fresh.events;
   const soonIds = new Set(soon.map((e) => e.id));
   const all = soon.concat(freshAdded.filter((e) => !soonIds.has(e.id)))
     .map((e) => ({ ...e, isNew: e.created_at >= weekAgo }));
-  const evs0 = all.filter((e) => {
-    const key = e.title.replace(/\s*[:(-].*$/, "").toLowerCase();
-    if (evSeen.has(key)) return false;
-    evSeen.add(key);
-    return true;
-  });
+  const evs0 = oncePerSeries(all);
   // up to six per region and four online, soonest first (pickEvents in render.ts), plus this week's additions
   const picked = pickEvents(evs0);
   return {
