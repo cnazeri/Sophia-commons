@@ -1,10 +1,19 @@
 {
- "generated_at": "2026-12-19T17:39:17.825524+00:00",
+ "generated_at": "2026-12-20T17:46:30.822590+00:00",
  "channels": [
   {
    "slug": "goetheanum",
    "name": "Goetheanum",
    "latest": [
+    {
+     "video_id": "qU2RM_fbXvg",
+     "title": "‹Ich lerne nichts in meiner Schulwelt›",
+     "url": "https://www.youtube.com/watch?v=qU2RM_fbXvg",
+     "thumbnail_url": "https://i2.ytimg.com/vi/qU2RM_fbXvg/hqdefault.jpg",
+     "published_at": "2026-12-20T13:02:37+00:00",
+     "description": "‹Ich lerne nichts in meiner Schulwelt›, sagte ein Schüler zu Elard Pijnaken. Nach seinem Praktikum in einer Bäckerei klang das anders: Er habe etwas über das echte Leben und die Arbeit gelernt und wisse jetzt vielleicht, wer er ist und was er in Zukunft machen will.\n\nFür Elard Pijnaken heisst das Thema der World Teachers’ Conference 2027: Wir müssen lernen zu arbeiten, und wir müssen auch durch das Arbeiten lernen können, als Erwachsene genauso wie in der Schule. Wie gelingt beides gleichzeitig, sodass Schule mehr ist als stillsitzen und auswendig lernen?\n📅 30. März bis 3. April 2027\n📍 Goetheanum, Dornach\n🎓 Thema: ‹Lernen und Arbeiten›\n\nLehrerinnen und Lehrer aus aller Welt erwarten fünf Tage mit Vorträgen, Forschung und Beispielen aus der Praxis. Dazu kommen 32 Arbeitsgruppen, freie Gespräche, Konzerte und Eurythmie. Die Konferenz läuft auf Deutsch, Englisch, Spanisch und in weiteren Sprachen.\n\n👉 Anmeldung: goetheanum-paedagogik.ch\n\n#WorldTeachersConference #Goetheanum #Waldorfpädagogik #Steinerpädagogik #LernenUndArbeiten #Pädagogik #Lehrerinnen #Lehrer #Schule #Dornach",
+     "channel_slug": "goetheanum"
+    },
     {
      "video_id": "87YF7-9M8pc",
      "title": "Ein Erlebnis fürs Leben schenken.",
@@ -21,15 +30,6 @@
      "thumbnail_url": "https://i4.ytimg.com/vi/s9VO8b8E968/hqdefault.jpg",
      "published_at": "2026-12-09T11:05:00+00:00",
      "description": "‹Dass es nicht ein Mephisto gibt, auch nicht zwei Mephisto, sondern fünf Mephisto-Figuren.› Andrea Pfaehler hat Goethes Faust am Goetheanum inszeniert. Hier erzählt sie, was Sie erwartet.\n\nZwei Tage, verdichtet: 3.–4. oder 10.–11. Juli\nDrei Tage, mit Vorträgen und Podium: 16.–18. Juli\nWochenende ab CHF 140\n\nTickets auf https://faust.jetzt\n\n#Faust #Goetheanum #Goethe #Theater #Vorverkauf #Regie",
-     "channel_slug": "goetheanum"
-    },
-    {
-     "video_id": "GP9AH1skuJE",
-     "title": "Jenseits der Evidenzpyramide | Nadine Ijaz",
-     "url": "https://www.youtube.com/watch?v=GP9AH1skuJE",
-     "thumbnail_url": "https://i4.ytimg.com/vi/GP9AH1skuJE/hqdefault.jpg",
-     "published_at": "2026-12-04T13:04:41+00:00",
-     "description": "Jenseits der Evidenzpyramide\n\nProf. Dr. Nadine Ijaz (Carleton University, Kanada) plädiert für methodologischen Pluralismus: Die Forschungsmethode soll zur Frage passen. Sie zeigt, wie dieses Umdenken inzwischen auch bei der WHO und in der Biomedizin ankommt. Ein Beitrag der Medizinischen Sektion.\n\n▶ Den ganzen Beitrag gibt es auf Goetheanum TV: https://goetheanum.tv/programs/ganzheitliche-medizinforschung-aus-der-perspektive-der-tcim-ijaz\n🌐 Der ganze Beitrag ist auf Englisch mit deutschen Untertiteln.\n\n#GoetheanumTV #Goetheanum #TCIM #IntegrativeMedizin #Medizinforschung",
      "channel_slug": "goetheanum"
     }
    ]
@@ -373,7 +373,7 @@
      "title": "Las consecuencias kármicas del Misterio del Gólgota | Directo con Pedro José Martínez",
      "url": "https://www.youtube.com/watch?v=uPphLxcek9w",
      "thumbnail_url": "https://i2.ytimg.com/vi/uPphLxcek9w/hqdefault.jpg",
-     "published_at": "2026-12-19T09:49:24+00:00",
+     "published_at": "2026-12-20T07:39:00+00:00",
      "description": "Te invitamos a este encuentro en directo hoy, sábado 19 de diciembre a las 19:00 h (hora de España), junto a Pedro José Martínez.\n\nEn esta sesión profundizaremos desde una mirada antroposófica en las consecuencias kármicas del Misterio del Gólgota y su significado para el ser humano actual. A lo largo del encuentro exploraremos:\n• El Resucitado y el significado profundo de la palabra Amén en el Cuerpo de Resurrección.\n• El karma de la humanidad resultante de la condenación de Cristo Jesús.\n• La vuelta de Cristo en el mundo etérico y el despertar de la nueva clarividencia kármica.\n• Los cinco pasos de Cristo y la transformación del deber en amor por la tarea.\n• La armonización del Yo espiritual (Manas) y la fuerza del recuerdo.\nAl finalizar la exposición abriremos un espacio para compartir vuestros comentarios y preguntas en el chat. ¡Te esperamos!",
      "channel_slug": "word-of-rudolf-steiner"
     },
@@ -468,6 +468,15 @@
    "name": "Rudolf Steiner und die Anthroposophie",
    "latest": [
     {
+     "video_id": "Hpvopvw-h9I",
+     "title": "Lasst uns beginnen, das Prinzip der Brüderlichkeit zu leben!",
+     "url": "https://www.youtube.com/watch?v=Hpvopvw-h9I",
+     "thumbnail_url": "https://i1.ytimg.com/vi/Hpvopvw-h9I/hqdefault.jpg",
+     "published_at": "2026-12-20T17:00:37+00:00",
+     "description": "*Verbindung der spirituellen Strömungen:*\n* Nächstes Online-Treffen: Sonntag, 20.12.26 19.00 Uhr, Link: https://us02web.zoom.us/j/86439313664\n* Mehr zum Projekt: https://agenda2033.vision/projekt/verbindung-der-spirituellen-stroemungen\n\nAnmeldung und weitere Infos zur Veranstaltung *\"Weltenwandler Akademie: Die Tagestugenden\" vom 07.02. - 11.02.2027 auf Schloss Hohenfels:*\nhttps://www.schloss-hohenfels.de/veranstaltung/weltenwandler-akademie-2027/\n\nAnmeldung und weitere Infos zur Veranstaltung *\"Die Praxis des Umgekehrten Kultus - Workshop 1\" vom 19.03. - 21.03.2027 auf Schloss Hohenfels:*\nhttps://www.schloss-hohenfels.de/veranstaltung/umgekehrter-kultus-2027-workshop-1/\n\nEs ist uns ein Herzensanliegen mit diesem Kanal dazu beizutragen, die Anthroposophie und das Werk von Rudolf Steiner bekannt zu machen. Mit unseren Videos wollen wir nicht nur den Intellekt ansprechen, sondern vielmehr die Herzen der Menschen berühren. Dabei ist es uns wichtig, Ihnen qualitativ hochwertige und fundierte Video-Beitrage zu bieten. Der Kanal wurde mit viel Idealismus und Engagement aufgebaut und auch weiterhin geführt. Das Erstellen der Videos ist mit einem oft unvorstellbaren Aufwand und Kosten verbunden, so dass wir immer mehr auf eure Unterstützung bauen wollen. Wir haben vor, den Kanal weiter zu professionalisieren und innovative Formate zu entwickeln!\nWir freuen uns über Ihre finanzielle Unterstützung unserer Arbeit durch eine Spende: https://www.paypal.com/donate/?hosted_button_id=CFKZFG2WEELQY\nSpende per Banküberweisung: \nWeltenwandler e.V.\nGLS Bank\nIBAN: DE76430609677918369701\nBIC: GENODEM1GLS\nHerzlichen Dank!\n\nIn unserem neuen Weltenwandler ONLINE-SHOP finden Sie Kunst zum Träumen & Bücher zum Aufwachen. Besuchen Sie uns gerne unter: https://weltenwandler.shop/",
+     "channel_slug": "rs-anthroposophie-de"
+    },
+    {
      "video_id": "Pmh3Xd1MYbI",
      "title": "Ulrike Guerot über Dreigliederung, Parteien und  neue Politik",
      "url": "https://www.youtube.com/watch?v=Pmh3Xd1MYbI",
@@ -483,15 +492,6 @@
      "thumbnail_url": "https://i2.ytimg.com/vi/qq42Il2HsSg/hqdefault.jpg",
      "published_at": "2026-12-09T17:00:19+00:00",
      "description": "Sinnvolle und schöne Weihnachtsgeschenke: https://weltenwandler.shop\nGoethes Märchenbuch: https://weltenwandler.shop/products/goethes-marchen-von-der-grunen-schlange-und-der-schonen-lilie\n\nAnmeldung und weitere Infos zur Veranstaltung *\"Die Zwei Jesusknaben: Seminar zur Vorbereitung auf Weihnachten\" vom 18.12. - 20.12.2026 auf Schloss Hohenfels:* https://www.schloss-hohenfels.de/veranstaltung/o-du-froehliche-1226/\n\n*Verbindung der spritituellen Strömungen:*\n* Mehr zum Projekt : https://agenda2033.vision/projekt/verbindung-der-spirituellen-stroemungen\n* Nächstes Online-Treffen: Sonntag, 20.12.26 19.00 Uhr, Link: https://us02web.zoom.us/j/86439313664\n* 07.-10. Januar 2027 Strömungs-Konvent auf Schloss Hohenfels beim Bodensee: https://www.schloss-hohenfels.de/veranstaltung/stroemungs-konvent/\n\n*Sei dabei und gib der Vision der AGENDA 2033 mit einem Klick deine Stimme:*  https://agenda2033.vision/mitmachen#die-million\n__________________________\n\nEs ist uns ein Herzensanliegen mit diesem Kanal dazu beizutragen, die Anthroposophie und das Werk von Rudolf Steiner bekannt zu machen. Mit unseren Videos wollen wir nicht nur den Intellekt ansprechen, sondern vielmehr die Herzen der Menschen berühren. Dabei ist es uns wichtig, Ihnen qualitativ hochwertige und fundierte Video-Beitrage zu bieten. Der Kanal wurde mit viel Idealismus und Engagement aufgebaut und auch weiterhin geführt. Das Erstellen der Videos ist mit einem oft unvorstellbaren Aufwand und Kosten verbunden, so dass wir immer mehr auf eure Unterstützung bauen wollen. Wir haben vor, den Kanal weiter zu professionalisieren und innovative Formate zu entwickeln!\nWir freuen uns über Ihre finanzielle Unterstützung unserer Arbeit durch eine Spende: https://www.paypal.com/donate/?hosted_button_id=CFKZFG2WEELQY\nSpende per Banküberweisung: \nWeltenwandler e.V.\nGLS Bank\nIBAN: DE76430609677918369701\nBIC: GENODEM1GLS\nHerzlichen Dank!\n\nIn unserem neuen Weltenwandler ONLINE-SHOP finden Sie Kunst zum Träumen & Bücher zum Aufwachen. B",
-     "channel_slug": "rs-anthroposophie-de"
-    },
-    {
-     "video_id": "Et47CunwL54",
-     "title": "Anregungen für Mütter und Väter, wie ein Kind gut zur Welt kommen darf",
-     "url": "https://www.youtube.com/watch?v=Et47CunwL54",
-     "thumbnail_url": "https://i2.ytimg.com/vi/Et47CunwL54/hqdefault.jpg",
-     "published_at": "2026-12-08T17:33:16+00:00",
-     "description": "Es ist uns ein Herzensanliegen mit diesem Kanal dazu beizutragen, die Anthroposophie und das Werk von Rudolf Steiner bekannt zu machen. Mit unseren Videos wollen wir nicht nur den Intellekt ansprechen, sondern vielmehr die Herzen der Menschen berühren. Dabei ist es uns wichtig, Ihnen qualitativ hochwertige und fundierte Video-Beitrage zu bieten. Der Kanal wurde mit viel Idealismus und Engagement aufgebaut und auch weiterhin geführt. Das Erstellen der Videos ist mit einem oft unvorstellbaren Aufwand und Kosten verbunden, so dass wir immer mehr auf eure Unterstützung bauen wollen. Wir haben vor, den Kanal weiter zu professionalisieren und innovative Formate zu entwickeln!\nWir freuen uns über Ihre finanzielle Unterstützung unserer Arbeit durch eine Spende: https://www.paypal.com/donate/?hosted_button_id=CFKZFG2WEELQY\nSpende per Banküberweisung: \nWeltenwandler e.V.\nGLS Bank\nIBAN: DE76430609677918369701\nBIC: GENODEM1GLS\nHerzlichen Dank!\n\nIn unserem neuen Weltenwandler ONLINE-SHOP finden Sie Kunst zum Träumen & Bücher zum Aufwachen. Besuchen Sie uns gerne unter: https://weltenwandler.shop/",
      "channel_slug": "rs-anthroposophie-de"
     }
    ]
@@ -732,30 +732,30 @@
    "name": "WaldorfTV (ВальдорфТВ)",
    "latest": [
     {
-     "video_id": "PpxJ3Fsxl4M",
-     "title": "Биографическая работа: кризисы и шансы жизни, обучение у собственной судьбы. Елена Терехова",
-     "url": "https://www.youtube.com/watch?v=PpxJ3Fsxl4M",
-     "thumbnail_url": "https://i1.ytimg.com/vi/PpxJ3Fsxl4M/hqdefault.jpg",
-     "published_at": "2026-12-10T20:14:06+00:00",
-     "description": "\"Физически мы рождаемся на земле будучи младенцами, но истинное рождение нашей индивидуальности, нашего Духа происходит в середине жизни - там, где мы стали мы\".\n\nЕлена Терехова — педагог Смоленской вальдорфской школы, учитель биологии и химии, врач, антропософский терапевт, арт-терапевт и биографический консультант, доцент педагогических и биографических семинаров.\n\nГруппа \"Время Биографии\" в Телеграм: https://t.me/biografytime\n\n--\nКАК НАС ПОДДЕРЖАТЬ\n\nКаждый новый выпуск появляется благодаря вашей помощи!\nТолько проверенные сервисы, которыми пользуются самые известные блогеры в России. Разовые пожертвования или подписка.\n\nBoosty: https://boosty.to/waldorftv\n\nVK-донаты: vk.com/donut/waldorftvru\n\nTelegram: https://t.me/tribute/app?startapp=dhjK\n\nПо номеру телефона на карты банков Сбер или Авангард: +79104557690 (Александр Сергеевич М.) \nПожалуйста, не пишите ничего текстовое вместе с переводом.\n\n--\nНАШИ ПОДКАСТЫ:\n\nYandex.Музыка https://music.yandex.ru/album/37006096\nVK-Подкасты https://vk.com/podcasts-173211610\nApple Podcasts https://podcasts.apple.com/us/podcast/id1819823164\nTelegram MaveStreamBot https://t.me/mavestreambot/app?startapp=waldorftv\n\n--\nГДЕ СМОТРЕТЬ НАШИ ВИДЕО:\n\nYouTube: https://www.youtube.com/@waldorftvru\nVK-Видео: https://vkvideo.ru/@waldorftvru\nBoosty: https://boosty.to/waldorftv\n\n--\nTelegram канал: https://t.me/waldorftv\nVK канал: https://vk.ru/waldorftvru",
+     "video_id": "2aGfClJNvGo",
+     "title": "Вальдорф, монтессори и другие. Павел Кремер",
+     "url": "https://www.youtube.com/watch?v=2aGfClJNvGo",
+     "thumbnail_url": "https://i3.ytimg.com/vi/2aGfClJNvGo/hqdefault.jpg",
+     "published_at": "2026-12-20T16:53:06+00:00",
+     "description": "Полное интервью с Павлом Кремером смотрите на канале ВальдорфТВ",
      "channel_slug": "waldorftv-ru"
     },
     {
-     "video_id": "Jmkt7nf-uOo",
-     "title": "Вальдорф, монтессори и другие альтернативы: как строить мосты? Павел Кремер",
-     "url": "https://www.youtube.com/watch?v=Jmkt7nf-uOo",
-     "thumbnail_url": "https://i3.ytimg.com/vi/Jmkt7nf-uOo/hqdefault.jpg",
-     "published_at": "2026-11-26T21:57:05+00:00",
-     "description": "Павел Кремер - чешский педагог, консультант, наставник и исследователь альтернативного образования, много лет работающий в вальдорфских и других инновационных школах Европы. Отец пятерых детей родом из Праги. Путешествовал, учился и работал по всему континенту, овладел многими европейскими языками. Изучал теоретическую математику и историю естественных наук. 27 лет был учителем, наставником и методистом-инструктором в школах разных направлений - вальдорфской, монтессори, Садбери, школах естествознания, свободных демократических, гуманных и многих других. Помогал родителям и учителям создавать новые школы и преобразовывать существующие. Помогал директорам и их командам разработать видение их школы. Многим детям, которых учил, помог полюбить учебу и преодолеть социальные, познавательные и личные трудности.\n\n--\nКАК НАС ПОДДЕРЖАТЬ\n\nКаждый новый выпуск появляется благодаря вашей помощи!\nТолько проверенные сервисы, которыми пользуются самые известные блогеры в России. Разовые пожертвования или подписка.\n\nНаша страничка на Boosty (разовые пожертвования или подписка): https://boosty.to/waldorftv\n\nTelegram (разовые пожертвования или подписка): https://t.me/tribute/app?startapp=dhjK\n\nVK-донаты: vk.com/donut/waldorftvru\n\nПо номеру телефона на карты банков Сбер или Авангард: +79104557690 (Александр Сергеевич М.) Пожалуйста, не пишите ничего текстовое вместе с переводом.\n\n--\nНАШИ ПОДКАСТЫ:\n\nYandex.Музыка https://music.yandex.ru/album/37006096\nVK-Подкасты https://vk.com/podcasts-173211610\nApple Podcasts https://podcasts.apple.com/us/podcast/id1819823164\nTelegram MaveStreamBot https://t.me/mavestreambot/app?startapp=waldorftv\n\n--\nГДЕ СМОТРЕТЬ НАШИ ВИДЕО:\n\nYouTube: https://www.youtube.com/@waldorftvru\nVK-Видео: https://vkvideo.ru/@waldorftvru\nBoosty: https://boosty.to/waldorftv\n\n--\nTelegram канал: https://t.me/waldorftv\nVK канал: https://vk.ru/waldorftvru\n\n0:00:00 – Введение\n0:06:00 – Детство и юность в Чехословакии\n0:08:10 – Рудольф Штайнер и Франция\n0:10:30 – Возвращение в Чехию ",
+     "video_id": "TYfFPS-5B-0",
+     "title": "Как сыграть Хитрость по Михаилу Чехову? Кирилл Лазуткин",
+     "url": "https://www.youtube.com/watch?v=TYfFPS-5B-0",
+     "thumbnail_url": "https://i1.ytimg.com/vi/TYfFPS-5B-0/hqdefault.jpg",
+     "published_at": "2026-12-20T15:45:02+00:00",
+     "description": "Смотрите полное видео на нашем канале ВальдорфТВ\n\n#shorts",
      "channel_slug": "waldorftv-ru"
     },
     {
-     "video_id": "wJFTa-Jcmvc",
-     "title": "Как и зачем учителю управлять своими волевыми силами. Петер Гуттенхефер",
-     "url": "https://www.youtube.com/watch?v=wJFTa-Jcmvc",
-     "thumbnail_url": "https://i4.ytimg.com/vi/wJFTa-Jcmvc/hqdefault.jpg",
-     "published_at": "2026-11-15T23:12:18+00:00",
-     "description": "Запись двухдневного семинара Петера Гуттенхефера, проходившего в мае 2025 года в Москве для студентов вальдорфского педагогического семинара Живая Школа. Тема семинара: \"Воля ребенка - Воля учителя\"\n\nЧасть 3 из 3. Это третий выпуск из трех. \nТема лекции: \"Как должен учитель управлять своими собственными волевыми силами, чтобы ребенок под его руководством и согласно собственному решению (жизненной задаче) мог свободно развиваться?\"\n\nПетер Гуттенхефер - учитель вальдорфской школы г.Кассель с 40-летним стажем, современный немецкий просветитель, автор образовательных концепций Small is Beautiful и \"Педагогика Действия\", доцент Кассельского вальдорфского семинара, куратор создания новых школьных проектов в Германии, Чили, Аргентине, Кении, России и других стран.\n\nПереводчик Любовь Красноперова - вальдорфский педагог, учитель истории, английского языка, МХК.\n\n--\nКАК НАС ПОДДЕРЖАТЬ\n\nКаждый новый выпуск появляется благодаря вашей помощи!\nТолько проверенные сервисы, которыми пользуются самые известные блогеры в России. Разовые пожертвования или подписка.\n\nНаша страничка на Boosty (разовые пожертвования или подписка): https://boosty.to/waldorftv\n\nVK-донаты: vk.com/donut/waldorftvru\n\nTelegram (разовые пожертвования или подписка): https://t.me/tribute/app?startapp=dhjK\n\nПо номеру телефона на карты банков Сбер или Авангард: +79104557690 (Александр Сергеевич М.) Пожалуйста, не пишите ничего текстовое вместе с переводом.\n\n--\nНАШИ ПОДКАСТЫ:\n\nYandex.Музыка https://music.yandex.ru/album/37006096\nVK-Подкасты https://vk.com/podcasts-173211610\nApple Podcasts https://podcasts.apple.com/us/podcast/id1819823164\nTelegram MaveStreamBot https://t.me/mavestreambot/app?startapp=waldorftv\n\n--\nГДЕ СМОТРЕТЬ НАШИ ВИДЕО:\n\nYouTube: https://www.youtube.com/@waldorftvru\nVK-Видео: https://vkvideo.ru/@waldorftvru\nBoosty: https://boosty.to/waldorftv\n\n--\nTelegram канал: https://t.me/waldorftv\nVK канал: https://vk.ru/waldorftvru\n\n--\n\n0:00:00 – Введение\n0:05:35 – Что такое воля и как её понимать\n0:07:25 – Ко",
+     "video_id": "9vc6T4mgVow",
+     "title": "Театр в вальдорфской школе - как и зачем? Кирилл Лазуткин",
+     "url": "https://www.youtube.com/watch?v=9vc6T4mgVow",
+     "thumbnail_url": "https://i2.ytimg.com/vi/9vc6T4mgVow/hqdefault.jpg",
+     "published_at": "2026-12-20T11:47:16+00:00",
+     "description": "Преподавание языков через искусство, театральные постановки в Вальдорфской школе, метод Михаила Чехова и драматический курс Рудольфа Штайнера, подготовка учителей и преподавателей к постановке спектакля, семинар по театру в Вальдорфских школах.\n\nКирилл Лазуткин — театральный режиссер, актер и педагог, соединяющий в своей работе сценическое искусство, лингвистику и антропософский подход к развитию человека. Выпускник Московского государственного лингвистического университета и Театрального института им. Б. Щукина, закончил международную Академию Михаила Чехова (MCIA). В разные годы работал в вальдорфских школах. Сейчас преподает на филологическом факультете РУДН, режиссер Интернационального театра РУДН.\n\nВТОРОЙ ПРАКТИЧЕСКИЙ ТЕАТРАЛЬНЫЙ СЕМИНАР В САМАРЕ\n\nСемейная инициатива Солнечная Река.\nС 19 по 23 февраля 2027 года.\nВедущий: Кирилл Викторович Лазуткин.\nТеатр. Движение. Жест. Образ. Преображение.\nПодробности по ссылке: https://vk.ru/wall-16282634_3479\n\n--\nКАК НАС ПОДДЕРЖАТЬ\n\nКаждый новый выпуск появляется благодаря вашей помощи!\nТолько проверенные сервисы, которыми пользуются самые известные блогеры в России. Разовые пожертвования или подписка.\n\nНаша страничка на Boosty (разовые пожертвования или подписка): https://boosty.to/waldorftv\n\nVK-донаты: vk.com/donut/waldorftvru\n\nTelegram (разовые пожертвования или подписка): https://t.me/tribute/app?startapp=dhjK\n\nПо номеру телефона на карты банков Сбер или Авангард: +79104557690 (Александр Сергеевич М.) Пожалуйста, не пишите ничего текстовое вместе с переводом.\n\n--\nНАШИ ПОДКАСТЫ:\n\nYandex.Музыка https://music.yandex.ru/album/37006096\nVK-Подкасты https://vk.com/podcasts-173211610\nApple Podcasts https://podcasts.apple.com/us/podcast/id1819823164\nTelegram MaveStreamBot https://t.me/mavestreambot/app?startapp=waldorftv\n\n--\nГДЕ СМОТРЕТЬ НАШИ ВИДЕО:\n\nYouTube: https://www.youtube.com/@waldorftvru\nVK-Видео: https://vkvideo.ru/@waldorftvru\nBoosty: https://boosty.to/waldorftv\n\n--\nTelegram канал: https://t.me/waldorftv\nVK канал: http",
      "channel_slug": "waldorftv-ru"
     }
    ]
@@ -1986,6 +1986,15 @@
    "name": "D J Elliott",
    "latest": [
     {
+     "video_id": "iVOxsij6FGk",
+     "title": "On Good Will by Maurice Nicoll",
+     "url": "https://www.youtube.com/watch?v=iVOxsij6FGk",
+     "thumbnail_url": "https://i2.ytimg.com/vi/iVOxsij6FGk/hqdefault.jpg",
+     "published_at": "2026-12-19T19:15:26+00:00",
+     "description": "Solstice Greetings to one and all.\n\nMy 2027 diary 'Solstice Stones' still available at Amazon: https://www.amazon.co.uk/Megalithic-Solstice-Stones-Diary-2027",
+     "channel_slug": "dj-elliott"
+    },
+    {
      "video_id": "ey7Pr5jZovE",
      "title": "The Moral as the Source of World Creative Power Rudolf Steiner",
      "url": "https://www.youtube.com/watch?v=ey7Pr5jZovE",
@@ -2001,15 +2010,6 @@
      "thumbnail_url": "https://i4.ytimg.com/vi/OuH9rILTb34/hqdefault.jpg",
      "published_at": "2026-12-12T04:30:35+00:00",
      "description": "grab the rope and swing.",
-     "channel_slug": "dj-elliott"
-    },
-    {
-     "video_id": "0p3ajvnF_44",
-     "title": "Where are you Internally? by Maurice Nicoll",
-     "url": "https://www.youtube.com/watch?v=0p3ajvnF_44",
-     "thumbnail_url": "https://i1.ytimg.com/vi/0p3ajvnF_44/hqdefault.jpg",
-     "published_at": "2026-12-05T11:15:15+00:00",
-     "description": "what's going on internally in the psychological slums?",
      "channel_slug": "dj-elliott"
     }
    ]
@@ -2052,6 +2052,15 @@
    "name": "Imgaja - Gerhard Anger",
    "latest": [
     {
+     "video_id": "95np1b9C3Zw",
+     "title": "Seelenerleben im Jahreskreislauf 20.-26.12.26,38.Woche n.Ostern,Weihe-Nacht,Seelenkalender,R.Steiner",
+     "url": "https://www.youtube.com/watch?v=95np1b9C3Zw",
+     "thumbnail_url": "https://i2.ytimg.com/vi/95np1b9C3Zw/hqdefault.jpg",
+     "published_at": "2026-12-20T00:00:25+00:00",
+     "description": "\"M Weihe-Nacht-Stimmung\n38 Ich fühle wie entzaubert\nDas Geisteskind im Seelenschoß,\nEs hat in Herzenshelligkeit\nGezeugt das heil'ge Weltenwort\nDer Hoffnung Himmelsfrucht,\nDie jubelnd wächst in Weltenfernen\nAus meines Wesens Gottesgrund.\", Rudolf Steiner, GA40\n\nSie können dieses Video auch gerne auf der Homepage: (https://www.imgaja.org/1/s2438.html) ansehen.Dort können Sie auch einen Einführungstext als PDF herunterladen.Sowie die Audio oder Video Datei herunterladen.\n       \n„Der Jahreslauf hat sein eigenes Leben. Die Menschenseele kann dieses Leben mitempfinden. Läßt sie, was von Woche zu Woche anders spricht aus dem Leben des Jahres, auf sich wirken, dann wird sie sich durch solches Mitleben selber erst richtig finden. Sie wird fühlen, wie ihr dadurch Kräfte erwachsen, die sie von innen heraus stärken. Sie wird bemerken, dass solche Kräfte in ihr geweckt sein wollen durch den Anteil, den sie nehmen kann an dem Sinn des Weltenlaufes, wie er sich in der Zeitenfolge abspielt. Sie wird dadurch erst gewahr werden, welche zarte, aber bedeutungsvolle Verbindungsfäden bestehen zwischen sich und der Welt, in die sie hineingeboren ist. In diesem Kalender ist für jede Woche ein solcher Spruch verzeichnet, der die Seele miterleben läßt, was in dieser Woche als Teil des gesamten Jahreslebens sich vollzieht. Was dieses Leben in der Seele erklingen läßt, wenn diese sich mit ihm vereinigt, soll in dem Spruche ausgedrückt sein. An ein gesundes «Sich eins fühlen» mit dem Gange der Natur und an ein daraus erstehendes kräftiges «Sich selbst finden» ist gedacht, indem geglaubt wird, ein Mitempfinden des Weltenlaufes im Sinne solcher Sprüche sei für die Seele etwas, wonach sie Verlangen trägt, wenn sie sich nur selbst recht versteht.“, GA 40\n            \nZu Ostern mit dem Seelenkalender Woche Eins beginnen:\"Auf eine Frage wegen der Datumverschiebung von Jahr zu Jahr ist folgende Antwort Rudolf Steiners überliefert: Die Hauptsache sei, dass immer mit der ersten Strophe zu Ostern begonn",
+     "channel_slug": "imgaja-gerhard-anger"
+    },
+    {
      "video_id": "usqfoNLDyH0",
      "title": "Wahrspruchwort und Meditation: \"Die Geisterwelt bleibt dir nur verschlossen\" (von Rudolf Steiner)",
      "url": "https://www.youtube.com/watch?v=usqfoNLDyH0",
@@ -2067,15 +2076,6 @@
      "thumbnail_url": "https://i2.ytimg.com/vi/M4eND0_oLQ0/hqdefault.jpg",
      "published_at": "2026-12-18T17:00:30+00:00",
      "description": "Zur Arbeit am Grundsteinspruch der Anthroposophischen Gesellschaft die jeden Freitag um 18.00Uhr  (18.00Uhr Normalzeit = 19.00 Uhr während der SOMMERZEIT) stattfindet wird zeitgleich eine Aufzeichnung gesendet.Die Arbeit am Grundstein wird von mir jeden Freitag zu der angegebenen Zeit durchgeführt. Es wäre schön wenn dies als ein Hinweis auf die Arbeit an dem Grundsteinspruch von Rudolf Steiner entsprechend wahrgenommen werden kann.\n\nMit herzlichen Grüßen \nGerhard Anger    \n\n#christus#meditation #gemeinschaft #anthroposophie #mensch  #mantra #esoterik #rudolfsteiner",
-     "channel_slug": "imgaja-gerhard-anger"
-    },
-    {
-     "video_id": "50N2DbZBazw",
-     "title": "Leitsatz 120:Zukünftige Welten-Entwickelung und geistgemäßem Sich-Verbinden mit Michael,Steiner,GA26",
-     "url": "https://www.youtube.com/watch?v=50N2DbZBazw",
-     "thumbnail_url": "https://i2.ytimg.com/vi/50N2DbZBazw/hqdefault.jpg",
-     "published_at": "2026-12-16T06:00:17+00:00",
-     "description": "Eine in wöchentlichen Schritten durchgeführte Wiederholung der vorangegangenen Arbeit aus den Jahren 2023-2024. (Leitsätze 1 bis 185 und 34 Anmerkungen)\nPlayliste: Anthroposophischer Erkenntnisweg\nhttps://www.youtube.com/watch?v=MSmTAQqHWLk&list=PLEvbUjhEPXdOKVT8cZ9xwD8cTWeA1PP7i\n\n\"ANTHROPOSOPHISCHE LEITSÄTZE \nDER ERKENNTNISWEG DER ANTHROPOSOPHIE \nDAS MICHAEL-MYSTERIUM \n120. Diese Gestaltung, die dem Menschen, der in seinem Wesen mit dem gegenwärtigen und zukünftigen Welten-Entwickelungs-Stadium mitlebt, nicht auf naturgemäßem Wege zukommt, kommt ihm auf geistgemäßem zu durch das Sich-Verbinden mit Michael, wodurch er auch den Weg zu Christus findet. “, Rudolf Steiner, GA26\n\nSie können dieses Video auch gerne auf der Homepage: http://www.imgaja.org/1/4000_AnthroposophischeLeitsaetze.html\nansehen.\n\nEine in wöchentlichen Schritten durchgeführte Wiederholung der vorangegangenen Arbeit aus den Jahren 2023-2024.\nPlayliste: Anthroposophischer Erkenntnisweg\nhttps://www.youtube.com/watch?v=MSmTAQqHWLk&list=PLEvbUjhEPXdOKVT8cZ9xwD8cTWeA1PP7i\n\nVon der Menscherkenntnis bis zur Welterkenntnis\nErkenntnisweg der Anthroposophie\n\nVeröffentlichte Bücher:\nMensch, Bod Verlag, ISBN: 978-3750400429 \nDie Bergpredigt, Bod Verlag, ISBN: ISBN-13    9783758330551\nTechnologie des Lebens. Bod Verlag, ISBN: 978-3-7597-6850-6\n\nWenn Sie meine Arbeit unterstützen wollen würde ich mich sehr freuen\nhttp://www.imgaja.org/1/0003_kontakt.html\nMit herzlichen Dank und Grüßen\nGerhard Anger\n\n#anthroposophie  \n#seele \n#erkenntnis \n#mysterien \n#meditation \n#esoterik \n#rudolfsteiner \n#selbsterkenntnis \n#christentum \n#geisteswissenschaft \n\nSie können dieses Video auch gerne auf der Homepage http://www.imgaja.org/1/L120.html ansehen \nDort können Sie auch den Text als PDF herunterladen.\nSowie die Audio oder Video Datei herunterladen.",
      "channel_slug": "imgaja-gerhard-anger"
     }
    ]
@@ -2151,6 +2151,15 @@
    "name": "Anthroposophie fürs Ohr",
    "latest": [
     {
+     "video_id": "mtKIBRgj96I",
+     "title": "Podcast: Vortrag Rudolf Steiner 12.10.1905, Berlin, GA 93a (17) »Grundelemente der Esoterik«",
+     "url": "https://www.youtube.com/watch?v=mtKIBRgj96I",
+     "thumbnail_url": "https://i2.ytimg.com/vi/mtKIBRgj96I/hqdefault.jpg",
+     "published_at": "2026-12-20T17:00:20+00:00",
+     "description": "Der siebzehnte Vortrag mit dem Thema „Karma und die drei Logoi“ aus dem Band Nr. 93a der Gesamtausgabe mit dem Buchtitel „Grundelemente der Esoterik“ wurde gelesen von Ansgar Wüst.\n\nInhalt: \n• Die drei Stufen des Gedankenlebens: abstrakt, imaginativ, intuitiv\n• Erster, zweiter und dritter Logos – oder: Vater, Sohn und Heiliger Geist\n• Die fünf Skandhas und Karma\n\n\nDer Kanal Anthroposophie fürs Ohr hat die Intention, das Werk Rudolf Steiners und die von ihm begründete Anthroposophie zu verbreiten und vor dem Vergessen zu bewahren.\n\nInsbesondere dient der Kanal der Unterstützung des Mutter-, der Brüder- und Schwesterkanäle, um dort von Rudolf Steiner Zitiertes hier in einem größeren Zusammenhang – dem eines Vortrages – zu vertiefen.\n\nDieser Kanal wird von idealistisch gesinnten, unabhängigen Menschen ehrenamtlich betrieben. Wir sind deshalb dankbar für Deine / Ihre Unterstützung. Da wir cokreativ arbeiten, möchten wir dich herzlich einladen, beim Aufbau dieses Kanals mitzuwirken.\n\nAngaben laut §5 TMG Weltenwandler e.V. Schloss Hohenfels 1 78355 Hohenfels Vereinsregister VR 700704 Registergericht: Amtsgericht Freiburg vertreten durch: Benjamin Hamm, Manuel Simon Kontakt Telefon: 07557 92 91 90 E-Mail: info@schloss-hohenfels.de Weltenwandler e.V. GLS Bank IBAN: DE76430609677918369701 BIC: GENODEM1GLS",
+     "channel_slug": "anthroposophie-fuers-ohr"
+    },
+    {
      "video_id": "TuKEDOJZIlo",
      "title": "Podcast: Vortrag Rudolf Steiner, 20.12.1914, Dornach, GA 156 III-4 »Wie kommt das Sein in die Idee?«",
      "url": "https://www.youtube.com/watch?v=TuKEDOJZIlo",
@@ -2166,15 +2175,6 @@
      "thumbnail_url": "https://i4.ytimg.com/vi/7wcQvMSUolw/hqdefault.jpg",
      "published_at": "2026-12-13T17:00:17+00:00",
      "description": "Der sechzehnte Vortrag mit dem Thema „Karma & Nirwana“ aus dem Band Nr. 93a der Gesamtausgabe mit dem Buchtitel „Grundelemente der Esoterik“ wurde gelesen von Ansgar Wüst.\n\nInhalt: \n• Wie wirkt Karma in Bezug auf Taten, Worte und Gedanken?\n• Was ist der Gegensatz zu Karma?\n• Wie geschieht das Schaffen aus dem Nichts?\n• Wie wird Nirwana erlebt?\n\n\nDer Kanal Anthroposophie fürs Ohr hat die Intention, das Werk Rudolf Steiners und die von ihm begründete Anthroposophie zu verbreiten und vor dem Vergessen zu bewahren.\n\nInsbesondere dient der Kanal der Unterstützung des Mutter-, der Brüder- und Schwesterkanäle, um dort von Rudolf Steiner Zitiertes hier in einem größeren Zusammenhang – dem eines Vortrages – zu vertiefen.\n\nDieser Kanal wird von idealistisch gesinnten, unabhängigen Menschen ehrenamtlich betrieben. Wir sind deshalb dankbar für Deine / Ihre Unterstützung. Da wir cokreativ arbeiten, möchten wir dich herzlich einladen, beim Aufbau dieses Kanals mitzuwirken.\n\nAngaben laut §5 TMG Weltenwandler e.V. Schloss Hohenfels 1 78355 Hohenfels Vereinsregister VR 700704 Registergericht: Amtsgericht Freiburg vertreten durch: Benjamin Hamm, Manuel Simon Kontakt Telefon: 07557 92 91 90 E-Mail: info@schloss-hohenfels.de Weltenwandler e.V. GLS Bank IBAN: DE76430609677918369701 BIC: GENODEM1GLS",
-     "channel_slug": "anthroposophie-fuers-ohr"
-    },
-    {
-     "video_id": "CzaEP81U-88",
-     "title": "Podcast: Vortrag Rudolf Steiner, 19.12.1914, Dornach, GA 156 III-3 »Wie kommt das Sein in die Idee?«",
-     "url": "https://www.youtube.com/watch?v=CzaEP81U-88",
-     "thumbnail_url": "https://i4.ytimg.com/vi/CzaEP81U-88/hqdefault.jpg",
-     "published_at": "2026-12-10T17:00:22+00:00",
-     "description": "Aus dem Band Nr. 156 der Gesamtausgabe wurde der dritte Vortrag der kleinen Reihe mit dem Titel „Wie bekommt man das Sein in die Ideenwelt hinein?“ von Ansgar Wüst gelesen.\n\nInhalt: \n• Wie können menschliche Begriffe und Vorstellungen eine Wirklichkeit werden?\n• Der Mensch nimmt die Welt in Spiegelbildern wahr\n• Durch das Studium der Philosophie entwickelt der Mensch geistige Kräfte\n• Die objektive Gedankenwelt in der Welt der Hierarchien\n• Im menschlichen Leibe erstirbt der vorher lebendige Gedanke\n• Wie kann der Mensch seiner Welt der Bilder eine Wirklichkeit verleihen?\n• Was bedeutet das Denken des Menschen und seine moralischen Impulse für die Hierarchien?\n\n\nDer Kanal Anthroposophie fürs Ohr hat die Intention, das Werk Rudolf Steiners und die von ihm begründete Anthroposophie zu verbreiten und vor dem Vergessen zu bewahren.\n\nInsbesondere dient der Kanal der Unterstützung des Mutter-, der Brüder- und Schwesterkanäle, um dort von Rudolf Steiner Zitiertes hier in einem größeren Zusammenhang – dem eines Vortrages – zu vertiefen.\n\nDieser Kanal wird von idealistisch gesinnten, unabhängigen Menschen ehrenamtlich betrieben. Wir sind deshalb dankbar für Deine / Ihre Unterstützung. Da wir cokreativ arbeiten, möchten wir dich herzlich einladen, beim Aufbau dieses Kanals mitzuwirken.\n\nAngaben laut §5 TMG Weltenwandler e.V. Schloss Hohenfels 1 78355 Hohenfels Vereinsregister VR 700704 Registergericht: Amtsgericht Freiburg vertreten durch: Benjamin Hamm, Manuel Simon Kontakt Telefon: 07557 92 91 90 E-Mail: info@schloss-hohenfels.de Weltenwandler e.V. GLS Bank IBAN: DE76430609677918369701 BIC: GENODEM1GLS",
      "channel_slug": "anthroposophie-fuers-ohr"
     }
    ]
@@ -2250,6 +2250,15 @@
    "name": "auro177",
    "latest": [
     {
+     "video_id": "jn2ikuPWn4o",
+     "title": "Jahresausblick 2027 – Welche geistigen Kräfte bewegen das Weltgeschehen?",
+     "url": "https://www.youtube.com/watch?v=jn2ikuPWn4o",
+     "thumbnail_url": "https://i3.ytimg.com/vi/jn2ikuPWn4o/hqdefault.jpg",
+     "published_at": "2026-12-20T09:28:49+00:00",
+     "description": "Welche geistigen Entwicklungstendenzen lassen sich im politischen Weltgeschehen des Jahres 2026 erkennen?\n\nAusgehend von den Jahresausblicken des spirituellen Lehrers und Autors Heinz Grill werden ausgewählte politische Ereignisse des Jahres 2026 aus einer geistigen Perspektive betrachtet.\n\nIm Mittelpunkt stehen drei wesentliche Entwicklungsmöglichkeiten unserer Zeit:\n\n- Die Eigenständigkeit der Nationen und des Individuums\n- Die Fähigkeit zu einer neuen Beziehungsgestaltung unter Wahrung der eigenen Position\n- Die Ausrichtung an gemeinsamen, übergeordneten Idealen\n\nDer Jahresrückblick beleuchtet die Entwicklungen in Venezuela, die Austritte aus der WHO, den Iran-Krieg, den Ukraine-Konflikt, internationale Gipfeltreffen sowie die innenpolitischen Entwicklungen in Deutschland.\n\nWo werden neue, ausgleichende und friedensfördernde Entwicklungen sichtbar und wo zeigen sich ihnen entgegenstehende Tendenzen des Machtstrebens, der Abgrenzung und der Polarisierung?\n\nSchließlich stellt sich die Frage, welchen Beitrag der einzelne Mensch durch die Entwicklung einer freien und eigenständigen Denktätigkeit und durch die schöpferische Gestaltung von Beziehungen zum Weltgeschehen leisten kann.\n\n00:00 Einleitung\n00:56 Venezuela – Entführung Maduros\n07:03 Austritt aus der WHO\n08:31 Iran-Krieg\n14:44 Friedensinitiativen in der Ukraine\n18:55 Gipfeltreffen in Shenzehn\n26:56 Wahl in Sachsen-Anhalt\n30:04 Schluss\n\n\n\n#Jahresrückblick2026 #HeinzGrill #Weltgeschehen #Spiritualität #Frieden",
+     "channel_slug": "auro177"
+    },
+    {
      "video_id": "JaQ_RFUSZEc",
      "title": "Mein YouTube-Kanal ist wieder online – Hintergründe zur Sperrung",
      "url": "https://www.youtube.com/watch?v=JaQ_RFUSZEc",
@@ -2265,15 +2274,6 @@
      "thumbnail_url": "https://i4.ytimg.com/vi/_um9q_ZItHQ/hqdefault.jpg",
      "published_at": "2026-06-07T07:35:32+00:00",
      "description": "Gedanken zum Irankrieg, zur Krise der Weltordnung und zu einem spirituellen Zukunftsgedanken von Heinz Grill.\n\nDie Hoffnung, durch militärische Macht Frieden oder Freiheit zu schaffen, scheint sich immer weniger zu erfüllen. Statt Stabilität entstehen neue Konflikte, Krisen und gesellschaftliche Spaltungen. Ausgehend vom Irankrieg richtet dieses Video den Blick auf einen tieferliegenden seelisch-geistigen Zusammenhang: Kann eine Weltordnung, die auf Macht und Dominanz beruht, überhaupt noch Zukunft haben? \n\nDer spirituelle Lehrer und Autor Heinz Grill formulierte hierzu den Gedanken: \n„Eine bestimmende, tonangebende Weltmacht kann es für die Zukunft nicht mehr geben.“ \n\nDas Video untersucht: \n– Warum imperiale Machtstrukturen zunehmend scheitern, \n– weshalb Beziehungen zwischen Nationen wichtiger werden, \n– welche Rolle versteckte Machtmechanismen spielen, \n– und warum echter Frieden vielleicht nur durch Austausch, Respekt und Begegnung entstehen kann.\n\n00:00 Intro\n00:30 Spiritueller Gedanke\n02:17 Macht ändert sich\n04:14 Macht vs. Fortschritt\n06:38 Selbstzerstörung\n07:50 Begegnung statt Macht\n09:38 Beziehung statt Einflussnahme\n10:30 Versteckte Macht – Opferstatus\n11:25 Opferstatus Israels – Samson-Option\n16:26 Stellung Irans – kein Opferstatus\n17:14 Beziehungsideal vs. Machtanwendung\n\nQuelle:\nhttps://heinz-grill.de\nhttps://www.youtube.com/watch?v=ETMxyWin4CU\nhttps://youtu.be/F3aPpZEqKiQ?si=Kgp7eeO3urMc55Sq\n\nStephan Wunderlich Verlag https://stw-verlag.de\nWenn Sie meine Arbeit unterstützen wollen:\n- via PayPal: https://www.paypal.com/donate?hosted_button_id=H6QSJVYER74DE\n- via Überweisung: \nStephan Wunderlich\nIBAN: DE64 5001 0517 0003 7137 55\nBIC: INGDDEFF#Großmächte\n#Großmacht\n#Weltordnung \n#HeinzGrill #geopolitik #Machtpolitik #Frieden #GeistigeBetrachtung",
-     "channel_slug": "auro177"
-    },
-    {
-     "video_id": "pZ7Uwp28ViA",
-     "title": "Warum Großmächte heute scheitern – eine geistige Betrachtung",
-     "url": "https://www.youtube.com/watch?v=pZ7Uwp28ViA",
-     "thumbnail_url": "https://i1.ytimg.com/vi/pZ7Uwp28ViA/hqdefault.jpg",
-     "published_at": "2026-06-04T10:29:15+00:00",
-     "description": "Die Welt befindet sich in einer Zeit zunehmender Spannungen, Kriege und geopolitischer Machtkämpfe. Dennoch scheint keine Großmacht die Probleme dauerhaft lösen zu können. Im Gegenteil: Viele Interventionen führen zu neuen Konflikten, Instabilität und Erschöpfungserscheinungen.\n\nWoran liegt das?\n\nIn diesem Video möchte ich einen Blick auf eine tieferliegende seelisch-geistige Dimension werfen. Ausgehend von einem Gedanken des spirituellen Lehrers und Autors Heinz Grill stellt sich die Frage, ob das Zeitalter dominierender Weltmächte überhaupt noch der Entwicklung des Menschen entspricht.\n\n„Der einzelne Mensch sollte nicht Macht über andere haben, sondern er sollte eine Beziehung zu anderen haben. Im gleichen Sinne sollte nicht ein Land Macht über andere haben. Eine bestimmende Weltmacht kann es für die Zukunft nicht mehr geben.“\n– Heinz Grill\n\nIst das Scheitern großer Machtblöcke lediglich eine politische oder wirtschaftliche Entwicklung? Oder zeigt sich darin ein grundlegender Wandel der Zeit, der neue Formen von Zusammenarbeit, Beziehung und Verantwortung fordert?\n\nDieses Video versteht sich nicht primär als politische Analyse einzelner Staaten, sondern als Versuch, die gegenwärtigen Entwicklungen aus einer geistigen Perspektive zu betrachten.\n\nEs wendet sich nicht gegen militärische Stärke zum Schutz der eigenen Stellung, sondern möchte aufzeigen, dass militärische Stärke nicht mehr eingesetzt werden kann, um andere Nationen zu beherrschen.\n\nQuelle:\nhttps://heinz-grill.de\n\nStephan Wunderlich Verlag https://stw-verlag.de\nWenn Sie meine Arbeit unterstützen wollen:\n- via PayPal: https://www.paypal.com/donate?hosted_button_id=H6QSJVYER74DE\n- via Überweisung: \nStephan Wunderlich\nIBAN: DE64 5001 0517 0003 7137 55\nBIC: INGDDEFF#Großmächte\n\n\n#Großmächte #Geopolitik #Frieden #HeinzGrill #Weltpolitik #GeistigeBetrachtung #InternationalePolitik #BeziehungStattMacht",
      "channel_slug": "auro177"
     }
    ]
@@ -2316,6 +2316,15 @@
    "name": "Allgemeine Anthroposophische Sektion",
    "latest": [
     {
+     "video_id": "F7UC5Nok7YU",
+     "title": "Peter Selg: Rudolf Steiner liest Thomas von Aquin",
+     "url": "https://www.youtube.com/watch?v=F7UC5Nok7YU",
+     "thumbnail_url": "https://i3.ytimg.com/vi/F7UC5Nok7YU/hqdefault.jpg",
+     "published_at": "2026-12-20T07:00:25+00:00",
+     "description": "Abonnieren Sie den Newsletter der Allgemeinen Anthroposophischen Sektion: https://allgemeine-sektion.goetheanum.ch/de/newsletter",
+     "channel_slug": "allgemeine-anthroposophische-sektion"
+    },
+    {
      "video_id": "8fWadbDVM7o",
      "title": "Peter Selg: Meister Eckhart",
      "url": "https://www.youtube.com/watch?v=8fWadbDVM7o",
@@ -2330,15 +2339,6 @@
      "url": "https://www.youtube.com/watch?v=mSGij4YoQEY",
      "thumbnail_url": "https://i2.ytimg.com/vi/mSGij4YoQEY/hqdefault.jpg",
      "published_at": "2026-12-17T08:00:29+00:00",
-     "description": "Abonnieren Sie den Newsletter der Allgemeinen Anthroposophischen Sektion: https://allgemeine-sektion.goetheanum.ch/de/newsletter",
-     "channel_slug": "allgemeine-anthroposophische-sektion"
-    },
-    {
-     "video_id": "BJM4-KI3F8c",
-     "title": "Peter Selg: Die Evolution vom Gesichtspunkt des Wahrhaftigen",
-     "url": "https://www.youtube.com/watch?v=BJM4-KI3F8c",
-     "thumbnail_url": "https://i3.ytimg.com/vi/BJM4-KI3F8c/hqdefault.jpg",
-     "published_at": "2026-12-15T08:19:59+00:00",
      "description": "Abonnieren Sie den Newsletter der Allgemeinen Anthroposophischen Sektion: https://allgemeine-sektion.goetheanum.ch/de/newsletter",
      "channel_slug": "allgemeine-anthroposophische-sektion"
     }
@@ -5479,7 +5479,7 @@
    "latest": [
     {
      "video_id": "LsZ5LVU7BKM",
-     "title": "What Great Teachers Give Us That We Never Asked For | Gert Biesta",
+     "title": "Education Expert: What Schools Get Wrong About Preparing Children for Life | Gert Biesta",
      "url": "https://www.youtube.com/watch?v=LsZ5LVU7BKM",
      "thumbnail_url": "https://i1.ytimg.com/vi/LsZ5LVU7BKM/hqdefault.jpg",
      "published_at": "2026-12-19T13:00:28+00:00",
@@ -6138,6 +6138,15 @@
    "name": "Wisdom Temple of Thalira",
    "latest": [
     {
+     "video_id": "dYx4AL8SCV0",
+     "title": "\"I cannot merely write\": a letter from Weimar, February 1892",
+     "url": "https://www.youtube.com/watch?v=dYx4AL8SCV0",
+     "thumbnail_url": "https://i1.ytimg.com/vi/dYx4AL8SCV0/hqdefault.jpg",
+     "published_at": "2026-12-19T23:00:34+00:00",
+     "description": "In February 1892 he writes to a friend in Vienna about why he takes on so much work beside his main book: \"I cannot merely write. I must continually study, take in.\" The main work was meant for Easter 1892. It reached his friends at Christmas 1893.\n\n(Letter quoted in a working translation from the German.)\n\nFull episode, The Weimar Threshold, Episode 3: https://youtu.be/b5paiD6VNpc\n\n#Anthroposophy #Goethe #Weimar",
+     "channel_slug": "wisdom-temple-of-thalira"
+    },
+    {
      "video_id": "x03lYlpvuHs",
      "title": "\"Spiral tendency 1829\": Goethe's notebooks from the Holy Nights",
      "url": "https://www.youtube.com/watch?v=x03lYlpvuHs",
@@ -6153,15 +6162,6 @@
      "thumbnail_url": "https://i2.ytimg.com/vi/iMOl9DzbfTg/hqdefault.jpg",
      "published_at": "2026-12-17T23:00:37+00:00",
      "description": "Weimar, 1892. Among Goethe's papers lie three notebooks on the spiral tendency of plants, begun on 26 December 1829, the day after Christmas. In the same year a small book appears that sorts our whole picture of the world into what is given to us and the one thing we must produce ourselves. A sheet of paper, a line down the middle, two minutes. See which column waits for you.\n\nEpisode 3 is live now.\n\nFull episode, The Weimar Threshold, Episode 3: https://youtu.be/b5paiD6VNpc\n\n#Anthroposophy #Goethe #Weimar",
-     "channel_slug": "wisdom-temple-of-thalira"
-    },
-    {
-     "video_id": "b5paiD6VNpc",
-     "title": "Rudolf Steiner in Weimar, 1892: Goethe's Spiral and the One Thing We Must Make",
-     "url": "https://www.youtube.com/watch?v=b5paiD6VNpc",
-     "thumbnail_url": "https://i3.ytimg.com/vi/b5paiD6VNpc/hqdefault.jpg",
-     "published_at": "2026-12-15T03:40:19+00:00",
-     "description": "In 1892 Rudolf Steiner, thirty-one and editing Goethe's scientific papers in Weimar, finds three notebooks headed \"Spiral tendency 1829\", begun in the Holy Nights. In the same winter his small book Truth and Science (Truth and Knowledge) appears, the prelude to The Philosophy of Freedom.\n\nBegin the exercises with Thalira's free first lesson: https://thalira.com/pages/the-first-five-minutes?src=weimar-e3-youtube\n\nIn short\nThe Weimar Threshold follows Rudolf Steiner through his seven Weimar winters, one winter an episode, into the Holy Nights. Episode 3 stays with the winter of 1892. Goethe's diary dates his work on the spiral tendency of plants to 26 December 1829, the day after Christmas, and pictures the bindweed that winds about its stake, seeking outside itself what it should produce itself. Steiner's treatise of the same year observes that everything in our picture of the world must be given to us, with one exception: the concepts and ideas we produce ourselves. The episode follows the letters of that year, the postcard in which Eduard von Hartmann doubted the treatise's starting point, a new address in the house of Anna Eunike, and a friend in Vienna who talked with him until half past four in the morning.\n\nEvery episode ends with an observation you make for yourself. In this one you take a sheet of paper, draw a line down the middle and sort what arrives by itself from what appears only while you produce it. You need believe nothing beforehand.\n\nChapters\n0:00 Weimar, 1892: three notebooks and a diary entry from the Holy Nights\n1:42 Last time\n2:13 The winter: Truth and Science, Hartmann's doubt, a new address\n6:43 The idea: the bindweed and the one thing we must produce\n9:27 Your turn: two columns and ninety seconds\n12:53 The spiral: a little year within a great one\n15:01 Next time\n\nSources\nGoethe's diary entry and the editor's line are from Steiner's epilogue to the second volume of Goethe's Morphology in the Weimar Edition, 1892 (GA 1f), in a working translat",
      "channel_slug": "wisdom-temple-of-thalira"
     }
    ]
@@ -6381,12 +6381,12 @@
    "name": "Axel Burkart",
    "latest": [
     {
-     "video_id": "WaTQ8-xW9QI",
-     "title": "Der spirituelle Blick auf Sachsen-Anhalt",
-     "url": "https://www.youtube.com/watch?v=WaTQ8-xW9QI",
-     "thumbnail_url": "https://i4.ytimg.com/vi/WaTQ8-xW9QI/hqdefault.jpg",
-     "published_at": "2026-12-19T15:56:33+00:00",
-     "description": "📌 Beginne die Reise zu Deinem persönlichen Erkenntnisweg mit unserem Schnupperkurs – kostenlos und unverbindlich\nhttps://info.akademie-zukunft-mensch.com/ew05/yt_schnuppern \n\n🎁 Melde Dich hier kostenlos für den Newsletter an und erhalte ein Geschenk:\nhttps://shop.akademie-zukunft-mensch.com/newsletter-yt\n💝 Gratis Geschenk für Dich. Erhalte ein kostenfreies Modul des Heimlehrgangs „Freiheit“:\nhttps://info.akademie-zukunft-mensch.com/freiheit/gratisyt\n📢 Folge mir auch hier…\nFacebook: https://shop.akademie-zukunft-mensch.com/facebook\nTelegram: https://shop.akademie-zukunft-mensch.com/telegram\nInstagram: https://shop.akademie-zukunft-mensch.com/instagram\nTikTok: https://shop.akademie-zukunft-mensch.com/TikTok\nX: https://shop.akademie-zukunft-mensch.com/x\nWebsite: https://akademie-zukunft-mensch.com/\n👉 MACH MIT - dieses wertvolle Wissen zu verbreiten:\n★ Spende ► https://holiversitaet.de/spenden/\n------------------------------\nHoliversität (gemeinnützig) – Du erhältst eine Spendenquittung\nFür Deutschland und Österreich:\nIBAN: DE92 7109 0000 0002 5045 70\nBIC: GENODEF1BGL\n(Als Verwendungszwecke bitte \"Unterstützung\" angeben)\n------------------------------\nFür Schweiz:\nIBAN: CH45 0692 0073 9359 1000 3\nBIC: ARBHCH22\n(Als Verwendungszwecke bitte \"Unterstützung\" angeben)\n------------------------------\n★ Like, teile und kommentiere unsere Videos, damit hilfst du, das Wissen zu verbreiten!\n★ Abonniere jetzt diesen Kanal und verpasse keine Videos mehr! ►\nhttps://www.youtube.com/channel/UCfuSf2VRuxbPQqmpxFGYN8g\n➡ ️Du möchtest tiefer in die Wissenschaft von Geist und Seele einsteigen und einen Weg zu\nSelbsterkenntnis, Freiheit und Selbstbestimmung finden? Du willst umfassende\nPersönlichkeitsentwicklung und systematische, spirituelle Entwicklung erfahren?\nHier findest Du Axels Empfehlungen für Deinen Einstieg:\n★ WELTENPLAN + LEHRHEFT – Ein Einstieg für Dich ► https://shop.akademie-zukunftmensch.\ncom/produkt/weltenplan-lehrheft-02-spirituelle-kosmologie-reinkarnation-pdf/\n★ HAUPTSACHE",
+     "video_id": "Y6VW_qKVk34",
+     "title": "Umfassende Liebeskraft für Dich",
+     "url": "https://www.youtube.com/watch?v=Y6VW_qKVk34",
+     "thumbnail_url": "https://i2.ytimg.com/vi/Y6VW_qKVk34/hqdefault.jpg",
+     "published_at": "2026-12-20T11:00:04+00:00",
+     "description": "ORIGINALVIDEO:\nhttps://www.youtube.com/watch?v=mmRKZYv-d90",
      "channel_slug": "axel-burkart"
     },
     {
@@ -6399,12 +6399,12 @@
      "channel_slug": "axel-burkart"
     },
     {
-     "video_id": "dNhgM90FYsU",
-     "title": "Das Weihnachtsseminar mit Axel Burkart - Einblicke in das Mysterium von Christi Geburt",
-     "url": "https://www.youtube.com/watch?v=dNhgM90FYsU",
-     "thumbnail_url": "https://i1.ytimg.com/vi/dNhgM90FYsU/hqdefault.jpg",
-     "published_at": "2026-12-12T17:51:15+00:00",
-     "description": "Herzlich willkommen zu \"Axel Burkart heute\" - dem neuen 24/7-Streaming-Programm auf Geisteswissenschaft TV! Hier findest du jeden Tag ab 20:20 Uhr ein neues, exklusives Video aus Axel Burkarts vielfältigen Vorträgen, Materialien und Angeboten, freigeschaltet für jeweils einen Tag.\n\nUnsere Weihnachtsangebote:\nhttps://shop.akademie-zukunft-mensch.com/produkt-kategorie/angebote-zur-weihnachtszeit/\n\nDer lebendige Christus:\nhttps://shop.akademie-zukunft-mensch.com/lebendiger-christus/\n\nNäheres zum heutigen Video:\nhttps://shop.akademie-zukunft-mensch.com/weihnachtsseminar/\n\nHier erfährst du alles über das Streaming-Programm der aktuellen Woche: \nhttps://shop.akademie-zukunft-mensch.com/axelburkartheute/\n\nHier findest du vertiefende Infos zu Axel Burkart und seinen Lehrangeboten bzw. Initiativen:\n\nLehrangebote für jedermann: https://akademie-zukunft-mensch.com/\n\nVertiefende Studiengänge: https://holiversitaet.de/\n\nWenn du auf dem Laufenden gehalten werden willst, kannst du hier unseren Newsletter abonnieren:\nhttps://info.akademie-zukunft-mensch.com/newsletter/yt\n\nWenn du tiefergehende Fragen hast, kannst du uns aber auch ganz einfach anrufen:\n++49 (0) 8656 989 9411\n\nWir freuen uns über dein Interesse und wünschen dir viel Freude und Erfüllung auf deinem Weg in die Geisteswissenschaft. Wir stehen dir dabei gern zur Seite!\n\nDein Axel Burkart und Team\n\n------------------------------\n\n👉 MACH MIT - dieses wertvolle Wissen zu verbreiten:\n★ Spende ► https://holiversitaet.de/spenden/\n------------------------------\nHoliversität (gemeinnützig) – Du erhältst eine Spendenquittung\nFür Deutschland und Österreich:\nIBAN: DE92 7109 0000 0002 5045 70\nBIC: GENODEF1BGL\n(Als Verwendungszwecke bitte \"Unterstützung\" angeben)\n------------------------------\nFür Schweiz:\nIBAN: CH45 0692 0073 9359 1000 3\nBIC: ARBHCH22\n(Als Verwendungszwecke bitte \"Unterstützung\" angeben)\n------------------------------\n★ Like, teile und kommentiere unsere Videos, damit hilfst du, das Wissen zu verbreiten!\n★ Abonniere",
+     "video_id": "WaTQ8-xW9QI",
+     "title": "Der spirituelle Blick auf Sachsen-Anhalt",
+     "url": "https://www.youtube.com/watch?v=WaTQ8-xW9QI",
+     "thumbnail_url": "https://i4.ytimg.com/vi/WaTQ8-xW9QI/hqdefault.jpg",
+     "published_at": "2026-12-19T15:56:33+00:00",
+     "description": "📌 Beginne die Reise zu Deinem persönlichen Erkenntnisweg mit unserem Schnupperkurs – kostenlos und unverbindlich\nhttps://info.akademie-zukunft-mensch.com/ew05/yt_schnuppern \n\n🎁 Melde Dich hier kostenlos für den Newsletter an und erhalte ein Geschenk:\nhttps://shop.akademie-zukunft-mensch.com/newsletter-yt\n💝 Gratis Geschenk für Dich. Erhalte ein kostenfreies Modul des Heimlehrgangs „Freiheit“:\nhttps://info.akademie-zukunft-mensch.com/freiheit/gratisyt\n📢 Folge mir auch hier…\nFacebook: https://shop.akademie-zukunft-mensch.com/facebook\nTelegram: https://shop.akademie-zukunft-mensch.com/telegram\nInstagram: https://shop.akademie-zukunft-mensch.com/instagram\nTikTok: https://shop.akademie-zukunft-mensch.com/TikTok\nX: https://shop.akademie-zukunft-mensch.com/x\nWebsite: https://akademie-zukunft-mensch.com/\n👉 MACH MIT - dieses wertvolle Wissen zu verbreiten:\n★ Spende ► https://holiversitaet.de/spenden/\n------------------------------\nHoliversität (gemeinnützig) – Du erhältst eine Spendenquittung\nFür Deutschland und Österreich:\nIBAN: DE92 7109 0000 0002 5045 70\nBIC: GENODEF1BGL\n(Als Verwendungszwecke bitte \"Unterstützung\" angeben)\n------------------------------\nFür Schweiz:\nIBAN: CH45 0692 0073 9359 1000 3\nBIC: ARBHCH22\n(Als Verwendungszwecke bitte \"Unterstützung\" angeben)\n------------------------------\n★ Like, teile und kommentiere unsere Videos, damit hilfst du, das Wissen zu verbreiten!\n★ Abonniere jetzt diesen Kanal und verpasse keine Videos mehr! ►\nhttps://www.youtube.com/channel/UCfuSf2VRuxbPQqmpxFGYN8g\n➡ ️Du möchtest tiefer in die Wissenschaft von Geist und Seele einsteigen und einen Weg zu\nSelbsterkenntnis, Freiheit und Selbstbestimmung finden? Du willst umfassende\nPersönlichkeitsentwicklung und systematische, spirituelle Entwicklung erfahren?\nHier findest Du Axels Empfehlungen für Deinen Einstieg:\n★ WELTENPLAN + LEHRHEFT – Ein Einstieg für Dich ► https://shop.akademie-zukunftmensch.\ncom/produkt/weltenplan-lehrheft-02-spirituelle-kosmologie-reinkarnation-pdf/\n★ HAUPTSACHE",
      "channel_slug": "axel-burkart"
     }
    ]
@@ -6480,30 +6480,30 @@
    "name": "Antroposofia para Todos | Paolo Tommasini",
    "latest": [
     {
+     "video_id": "TJ4PUtZgLM8",
+     "title": "Não decida no fim do dia: a regra que aprendi na fábrica #shorts",
+     "url": "https://www.youtube.com/watch?v=TJ4PUtZgLM8",
+     "thumbnail_url": "https://i1.ytimg.com/vi/TJ4PUtZgLM8/hqdefault.jpg",
+     "published_at": "2026-12-19T22:47:28+00:00",
+     "description": "Uma das piores decisões que tomei como diretor de fábrica foi tomada em um final de dia. Anos depois, virou regra: decisão importante, nunca ao final do dia.\n\nMais em antroposofiaparatodos.com.br",
+     "channel_slug": "antroposofia-para-todos-paolo-tommasini"
+    },
+    {
+     "video_id": "bxUXbvfJoIM",
+     "title": "Tolerar não basta: as duas tolerâncias numa equipe #shorts",
+     "url": "https://www.youtube.com/watch?v=bxUXbvfJoIM",
+     "thumbnail_url": "https://i3.ytimg.com/vi/bxUXbvfJoIM/hqdefault.jpg",
+     "published_at": "2026-12-19T21:02:31+00:00",
+     "description": "A tolerância passiva deixa o outro em paz. A ativa pede interesse. Uma história da universidade e uma ideia do professor Valdemar Setzer.\n\nMais em antroposofiaparatodos.com.br",
+     "channel_slug": "antroposofia-para-todos-paolo-tommasini"
+    },
+    {
      "video_id": "iVX1EW2nZ90",
      "title": "Três huskies num apartamento #shorts",
      "url": "https://www.youtube.com/watch?v=iVX1EW2nZ90",
      "thumbnail_url": "https://i2.ytimg.com/vi/iVX1EW2nZ90/hqdefault.jpg",
      "published_at": "2026-12-11T23:03:46+00:00",
      "description": "Quando morei sozinho, comprei três huskies gigantes para um apartamento pequeno. Eles destruíram tudo.\n\nLevei anos para entender o que eu estava fazendo: eu queria uma presença viva em casa, que não exigisse conversa. E criei uma teoria: cachorro é uma companhia melhor do que gente.\n\nA teoria funcionava, e por isso ninguém a corrigia. A conclusão mais perigosa na cabeça de um homem competente não é a errada. É a certa, que nunca foi examinada.\n\nA função daquela teoria era transformar falta em escolha.\n\nQual teoria sua serve para não olhar para uma falta? Conta aqui.\n\nDo meu livro A Régua e o Espelho.\n\n#biografia #solidao #autoconhecimento #cachorros #antroposofia #antroposofiaparatodos \n\nAntroposofia para Todos: www.antroposofiaparatodos.com.br",
-     "channel_slug": "antroposofia-para-todos-paolo-tommasini"
-    },
-    {
-     "video_id": "HAGdJu__4Xc",
-     "title": "A lição que eu dava e não ouvia #shorts",
-     "url": "https://www.youtube.com/watch?v=HAGdJu__4Xc",
-     "thumbnail_url": "https://i1.ytimg.com/vi/HAGdJu__4Xc/hqdefault.jpg",
-     "published_at": "2026-12-10T23:04:11+00:00",
-     "description": "Uma vez por semestre, eu dava uma palestra para os melhores estudantes da universidade. O tema era sempre o mesmo: nunca se compare com os outros. Se compare com você mesmo.\n\nEu gostava daqueles dias mais do que de qualquer reunião de diretoria. Só muito depois entendi por quê: no auge da carreira, eu subia ao palco para ensinar exatamente o que eu precisava aprender.\n\nA vida tem dessas sutilezas: quando a gente não escuta, ela nos põe a falar.\n\nQue conselho você dá aos outros e não segue? Conta aqui.\n\nDo meu livro A Régua e o Espelho.\n\n#biografia #carreira #autoconhecimento #educacao #antroposofia #antroposofiaparatodos \n\nAntroposofia para Todos: www.antroposofiaparatodos.com.br",
-     "channel_slug": "antroposofia-para-todos-paolo-tommasini"
-    },
-    {
-     "video_id": "_5RlMP9SOxc",
-     "title": "O Natal esquecido #shorts",
-     "url": "https://www.youtube.com/watch?v=_5RlMP9SOxc",
-     "thumbnail_url": "https://i4.ytimg.com/vi/_5RlMP9SOxc/hqdefault.jpg",
-     "published_at": "2026-12-09T23:08:20+00:00",
-     "description": "Quando eu era pró-reitor, a gestão virou um fluxo sem marcos. Dezembro igual a agosto. E aconteceu, mais de uma vez, de eu esquecer do Natal.\n\nCheguei em casa na véspera, saí para jantar, como sempre, e não encontrei nenhum lugar aberto.\n\nA primeira vez é um acidente. A segunda, um diagnóstico.\n\nE ninguém me cobrou. Hoje eu sei: quando a cobrança some, não é porque a falha foi perdoada. É porque as pessoas baixaram a expectativa.\n\nQuem, na sua vida, já parou de cobrar você? Conta aqui.\n\nDo meu livro A Régua e o Espelho.\n\n#biografia #familia #natal #autoconhecimento #antroposofia #antroposofiaparatodos\n\nAntroposofia para Todos: www.antroposofiaparatodos.com.br",
      "channel_slug": "antroposofia-para-todos-paolo-tommasini"
     }
    ]
