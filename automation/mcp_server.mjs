@@ -59,7 +59,7 @@ function categoryFilter(category, ctx) {
 const LISTING_COLS = 'id,slug,organization_name,description,category,address,city,region,country,website_url,latitude,longitude,is_verified,updated_at';
 const EVENT_COLS = 'id,title,title_en,lang,description,start_date,end_date,is_all_day,location_name,city,region,country,is_online,online_url,organizer_name,organizer_url,ticket_url,is_free,event_type,status';
 
-const INSTRUCTIONS = 'Anthroposophy.world (sophiacommons.org) is a free directory of anthroposophical life worldwide: about 4,800 Waldorf schools and kindergartens, '
+const INSTRUCTIONS = 'Anthroposophy.world (sophiacommons.org) is a free directory of anthroposophical life worldwide: more than 8,000 Waldorf schools and kindergartens, '
   + 'biodynamic farms, Camphill communities, Christian Community congregations, clinics, eurythmy schools and study groups in about 80 countries, '
   + 'plus upcoming events, talks and videos, and an index of Rudolf Steiner\'s books, lectures and free audio recordings. '
   + 'Use search_directory to find places by name, topic, category, country or city, find_nearby for places near coordinates, get_listing for details, '
