@@ -1,4 +1,5 @@
-// AI chat prices (owner, 2026-12-09): 10 free questions in total, then $5.99 a month or $49.99 a year.
+// AI chat prices (owner, 2026-12-13, was $5.99 / $49.99): 10 free questions in total, then $7.99 a month or
+// $69.99 a year (Save 27%), up to 100 questions a month.
 // No free trial: the free questions are the trial. Store prices are set in App Store Connect and
 // Google Play; these US prices show until the store's own (local) price loads.
 
@@ -12,8 +13,8 @@ export interface ChatPlan {
 }
 
 export const CHAT_PLANS: readonly ChatPlan[] = [
-  { id: 'yearly', price: 49.99, period: 'year' },
-  { id: 'monthly', price: 5.99, period: 'month' },
+  { id: 'yearly', price: 69.99, period: 'year' },
+  { id: 'monthly', price: 7.99, period: 'month' },
 ];
 
 export const usd = (n: number): string => `$${n.toFixed(2)}`;

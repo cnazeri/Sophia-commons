@@ -1,5 +1,5 @@
 // AI chat plan through RevenueCat (App Store and Google Play). One entitlement, "chat", sold as two
-// packages in the current offering: monthly ($5.99) and annual ($49.99), no free trial (the 10 free
+// packages in the current offering: monthly ($7.99) and annual ($69.99), no free trial (the 10 free
 // questions are the trial). Off until the public SDK keys are set as EAS environment variables:
 // EXPO_PUBLIC_RC_IOS_KEY (appl_...) and EXPO_PUBLIC_RC_ANDROID_KEY (goog_...). Public keys only.
 // The server decides how many questions are left (ai-chat); this only shows and sells the plan.

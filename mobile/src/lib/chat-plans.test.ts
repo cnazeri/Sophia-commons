@@ -8,16 +8,16 @@ test('10 free questions in total', () => {
   assert.equal(FREE_QUESTIONS, 10);
 });
 
-test('yearly $49.99 first, then monthly $5.99', () => {
-  assert.deepEqual(CHAT_PLANS.map((p) => [p.id, p.price, p.period]), [['yearly', 49.99, 'year'], ['monthly', 5.99, 'month']]);
+test('yearly $69.99 first, then monthly $7.99', () => {
+  assert.deepEqual(CHAT_PLANS.map((p) => [p.id, p.price, p.period]), [['yearly', 69.99, 'year'], ['monthly', 7.99, 'month']]);
 });
 
-test('yearly saves 30%', () => {
-  assert.equal(savingsPercent(5.99, 49.99), 30);
+test('yearly saves 27%', () => {
+  assert.equal(savingsPercent(7.99, 69.99), 27);
 });
 
-test('yearly works out to $4.16 a month', () => {
-  assert.equal(perMonth(49.99), '$4.16');
+test('yearly works out to $5.83 a month', () => {
+  assert.equal(perMonth(69.99), '$5.83');
 });
 
 test('with store prices, every line uses the store currency and the saving comes from store prices', async () => {
@@ -28,7 +28,7 @@ test('with store prices, every line uses the store currency and the saving comes
 
 test('before the store answers, US prices show and nothing mixes currencies', async () => {
   const { planLines } = await import('./chat-plans.ts');
-  assert.deepEqual(planLines({}), { yearly: '$49.99', monthly: '$5.99', perMonth: '$4.16', save: 30 });
+  assert.deepEqual(planLines({}), { yearly: '$69.99', monthly: '$7.99', perMonth: '$5.83', save: 27 });
   const half = planLines({ yearly: { price: 54.99, priceString: '54,99 €', pricePerMonthString: '4,58 €' } });
   assert.deepEqual(half, planLines({}));
 });

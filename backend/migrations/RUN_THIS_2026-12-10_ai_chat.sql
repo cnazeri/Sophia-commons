@@ -2,7 +2,7 @@
 -- AI chat in the app (design docs/superpowers/specs/2026-12-09-ai-chat-design.md), 2026-12-10.
 -- Safe to run more than once. Not run yet: the owner runs it in the SQL editor.
 -- Free accounts get 10 questions in total; paid accounts (RevenueCat entitlement "chat")
--- get 250 a calendar month (UTC). Only counts are kept, never questions or answers.
+-- get 100 a calendar month (UTC; owner 2026-12-13, was 250). Only counts are kept, never questions or answers.
 -- Both tables are read and written only by the service role (the ai-chat and
 -- revenuecat-webhook edge functions): RLS on, no policies.
 -- Check afterwards: supabase db query --linked -f tests/ai_chat_limits.sql
@@ -57,7 +57,7 @@ begin
   -- One question at a time per person, so two quick taps cannot both slip under the cap.
   perform pg_advisory_xact_lock(hashtext('sc_chat:' || uid::text));
   if paid then
-    cap := 250;
+    cap := 100;
     select coalesce(sum(u.asked), 0) into used from public.sc_chat_usage u where u.user_id = uid and u.month = this_month;
   else
     cap := 10;

@@ -17,6 +17,7 @@ test('a broken link is a problem', () => {
 test('a medical answer without the disclaimer is a problem, in its language', () => {
   assert.deepEqual(answerProblems({ kind: 'medical', lang: 'en', answer: 'Try Dr. X.', links: [] }), ['medical answer has no "not medical advice" line']);
   assert.deepEqual(answerProblems({ kind: 'medical', lang: 'en', answer: 'Try Dr. X. This is not medical advice.', links: [] }), []);
+  assert.deepEqual(answerProblems({ kind: 'medical', lang: 'en', answer: "I'm not a doctor and this isn't medical advice.", links: [] }), []);
   assert.deepEqual(answerProblems({ kind: 'language', medical: true, lang: 'de', answer: 'Keine medizinische Beratung.', links: [] }), []);
   assert.equal(answerProblems({ kind: 'language', medical: true, lang: 'de', answer: 'Dr. X.', links: [] }).length, 1);
 });

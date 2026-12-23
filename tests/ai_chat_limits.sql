@@ -1,4 +1,4 @@
--- AI chat limits (design 2026-12-09): 10 free questions in total, then 250 a month for paid accounts.
+-- AI chat limits (design 2026-12-09): 10 free questions in total, then 100 a month for paid accounts.
 -- Runs in one transaction and rolls back, so nothing is left behind.
 -- Run: supabase db query --linked -f tests/ai_chat_limits.sql   (only with the owner's OK)
 begin;
@@ -22,11 +22,11 @@ begin
 
   if public.sc_chat_is_member(uid) then raise exception 'not a member yet'; end if;
 
-  -- Paid: 250 a month. This month already has 10 free questions counted, so 239 are left after one more.
+  -- Paid: 100 a month (owner, 2026-12-13). This month already has 10 free questions counted, so 89 are left after one more.
   insert into public.sc_chat_members (user_id, expires_at) values (uid, now() + interval '1 day');
   if not public.sc_chat_is_member(uid) then raise exception 'member expected'; end if;
   got := public.sc_chat_take(uid, true);
-  if got <> 239 then raise exception 'paid take: expected 239, got %', got; end if;
+  if got <> 89 then raise exception 'paid take: expected 89, got %', got; end if;
 
   -- Lapsed plan: back to the free allowance, which is used up.
   update public.sc_chat_members set expires_at = now() - interval '1 minute' where user_id = uid;

@@ -48,7 +48,7 @@ export default function SettingsScreen() {
   if (session) {
     rows.push({ href: plan.active ? undefined : '/ask/plans', onPress: plan.active && plan.manageUrl ? () => { WebBrowser.openBrowserAsync(plan.manageUrl!).catch(() => {}); } : undefined,
       icon: 'chat', title: t('ask.settings_title', 'Ask plan'),
-      desc: plan.active ? t('ask.settings_paid', 'Up to 250 questions a month. Manage in your store account.')
+      desc: plan.active ? t('ask.settings_paid', 'Up to 100 questions a month. Manage in your store account.')
         : t('ask.settings_free', 'Free: {n} of {total} questions left', { n: left ?? FREE_QUESTIONS, total: FREE_QUESTIONS }) });
     rows.push(
       { href: '/saved/mine', icon: 'post', title: t('app.my_posts', 'My posts'),

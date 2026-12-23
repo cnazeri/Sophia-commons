@@ -1,7 +1,7 @@
 // Ask (AI chat in the Sophia Commons app, design 2026-12-09): practical questions about
 // anthroposophical life, answered by Claude from the site's own public MCP tools
 // (https://sophiacommons.org/mcp: directory, events, videos, Rudolf Steiner's works), with links.
-// Free accounts get 10 questions in total, paid accounts 250 a month (sc_chat_take).
+// Free accounts get 10 questions in total, paid accounts 100 a month (sc_chat_take).
 // Questions and answers are not stored. Adapted from SpiritualScience.app's chat function.
 //
 // Deploy: supabase functions deploy ai-chat

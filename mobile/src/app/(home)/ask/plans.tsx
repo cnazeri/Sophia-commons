@@ -1,5 +1,5 @@
-// The Ask plan (paywall, design 2026-12-09): shown when the 10 free questions are used. Yearly $49.99
-// (Save 30%) or monthly $5.99, up to 250 questions a month, auto-renewing. Store prices replace the
+// The Ask plan (paywall, design 2026-12-09): shown when the 10 free questions are used. Yearly $69.99
+// (Save 27%) or monthly $7.99, up to 100 questions a month, auto-renewing. Store prices replace the
 // US prices once they load. Restore purchases, Terms and Privacy as the stores require.
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -86,7 +86,7 @@ export default function PlansScreen() {
       <View style={styles.inner}>
         <Text style={[styles.kicker, { color: c.goldText }]}>{t('ask.plans_kicker', "You've used your {n} free questions", { n: FREE_QUESTIONS })}</Text>
         <H1>{t('ask.plans_title', 'Keep asking')}</H1>
-        <Body>{t('ask.plans_body', 'Up to 250 questions a month about schools, farms, events, doctors and books, each answer with links to its sources.')}</Body>
+        <Body>{t('ask.plans_body', 'Up to 100 questions a month about schools, farms, events, doctors and books, each answer with links to its sources.')}</Body>
 
         {option('yearly')}
         {option('monthly')}

@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LINK = /\[[^\]\n]+\]\((https:\/\/\S*?)\)(?=$|[\s.,;:!?])/gm;
-const DISCLAIMER = /not medical advice|keine medizinische beratung|no (es|constituye) (un )?consejo m[eé]dico|не (является )?медицинск/i;
+const DISCLAIMER = /(not|n't) medical advice|keine medizinische beratung|no (es|constituye) (un )?consejo m[eé]dico|не (является )?медицинск/i;
 
 export function extractLinks(text) {
   return [...new Set([...text.matchAll(LINK)].map((m) => m[1]))];
