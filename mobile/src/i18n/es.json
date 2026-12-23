@@ -2060,7 +2060,7 @@
   "ask.card_title": "Hacer una pregunta",
   "ask.confirming": "Tu plan se está confirmando. Vuelve a intentarlo en un minuto.",
   "ask.consent_agree": "Aceptar y continuar",
-  "ask.consent_body": "Tus preguntas se envían a Anthropic, cuya IA escribe las respuestas. No se usan para entrenarla y solo guardamos cuántas preguntas haces.",
+  "ask.consent_body": "Tus preguntas se envían a un servicio de IA que escribe las respuestas. No se usan para entrenarlo y solo guardamos cuántas preguntas haces.",
   "ask.consent_later": "Ahora no",
   "ask.consent_title": "Antes de preguntar",
   "ask.continue": "Continuar",

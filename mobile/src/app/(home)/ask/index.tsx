@@ -166,11 +166,11 @@ export default function AskScreen() {
   if (step === 'wait') return <View style={{ flex: 1, backgroundColor: c.background }} />;
 
   if (step === 'ask') {
-    // Apple 5.1.2(i): name the AI company and get a clear yes before the first question leaves the phone
+    // Apple 5.1.2(i): say an AI service gets the question (owner, 2026-12-23: no company name here; the privacy page names it) and get a clear yes before the first question leaves the phone
     return (
       <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.signedOut}>
         <H1>{t('ask.consent_title', 'Before you ask')}</H1>
-        <Body>{t('ask.consent_body', 'Your questions are sent to Anthropic, whose AI writes the answers. They are not used to train it, and we keep only a count of your questions.')}</Body>
+        <Body>{t('ask.consent_body', 'Your questions are sent to an AI service that writes the answers. They are not used to train it, and we keep only a count of your questions.')}</Body>
         <Button label={t('ask.consent_agree', 'Agree and continue')} onPress={() => { agreeToAi(session.user.id); track('chat_consent_given'); }} />
         <Pressable onPress={() => (router.canDismiss() ? router.dismiss() : router.back())} accessibilityRole="button" hitSlop={8} style={styles.newChat}>
           <Text style={[styles.link, { color: c.goldText }]}>{t('ask.consent_later', 'Not now')}</Text>

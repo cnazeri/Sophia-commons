@@ -2060,7 +2060,7 @@
   "ask.card_title": "Eine Frage stellen",
   "ask.confirming": "Ihr Abo wird noch bestätigt. Versuchen Sie es in einer Minute erneut.",
   "ask.consent_agree": "Zustimmen und weiter",
-  "ask.consent_body": "Ihre Fragen gehen an Anthropic, dessen KI die Antworten schreibt. Sie werden nicht zum Training verwendet, und wir speichern nur die Zahl Ihrer Fragen.",
+  "ask.consent_body": "Ihre Fragen gehen an einen KI-Dienst, der die Antworten schreibt. Sie werden nicht zum Training verwendet, und wir speichern nur die Zahl Ihrer Fragen.",
   "ask.consent_later": "Nicht jetzt",
   "ask.consent_title": "Bevor Sie fragen",
   "ask.continue": "Weiter",

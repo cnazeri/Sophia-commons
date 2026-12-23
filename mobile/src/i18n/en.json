@@ -1999,7 +1999,7 @@
   "ask.card_title": "Ask a question",
   "ask.confirming": "Your plan is being confirmed. Try again in a minute.",
   "ask.consent_agree": "Agree and continue",
-  "ask.consent_body": "Your questions are sent to Anthropic, whose AI writes the answers. They are not used to train it, and we keep only a count of your questions.",
+  "ask.consent_body": "Your questions are sent to an AI service that writes the answers. They are not used to train it, and we keep only a count of your questions.",
   "ask.consent_later": "Not now",
   "ask.consent_title": "Before you ask",
   "ask.continue": "Continue",
