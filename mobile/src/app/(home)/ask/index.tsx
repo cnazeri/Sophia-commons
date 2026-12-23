@@ -6,7 +6,7 @@
 // fresh k for each submit; it slides up over Home (presentation: modal in the layout).
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -20,7 +20,9 @@ import { setConversation, useConversation } from '@/lib/ask-bar';
 import { askChat, type ChatErrorCode } from '@/lib/ai-chat';
 import { track } from '@/lib/analytics';
 import { setQuestionsLeft, useQuestionsLeft } from '@/lib/ask-count';
+import { reportMessage } from '@/lib/ask-report';
 import { useAuth } from '@/lib/auth';
+import { sendFeedback } from '@/lib/feedback';
 import { FREE_QUESTIONS } from '@/lib/chat-plans';
 import { t } from '@/lib/i18n';
 import { useChatPlan } from '@/lib/purchases';
@@ -39,9 +41,30 @@ function leaveTo(href: Href): void {
   router.push(href);
 }
 
-function Answer({ text }: { text: string }) {
+function Answer({ text, question }: { text: string; question: string }) {
   const c = useTheme();
+  const { session } = useAuth();
+  const [reported, setReported] = useState(false);
   const { body, links } = splitAnswer(text);
+  // Google Play's AI-generated content policy: a way to flag an answer without leaving the app (owner, 2026-12-23)
+  const report = () => Alert.alert(
+    t('ask.report_title', 'Report this answer?'),
+    t('ask.report_body', 'Your question and this answer will be sent to us so we can look at what went wrong.'),
+    [
+      { text: t('ask.report_cancel', 'Cancel'), style: 'cancel' },
+      {
+        text: t('ask.report_send', 'Report'), style: 'destructive', onPress: async () => {
+          try {
+            await sendFeedback(reportMessage(question, text), '', session);
+            setReported(true);
+            track('chat_reported');
+          } catch {
+            Alert.alert(t('ask.report_failed', 'The report could not be sent. Try again in a moment.'));
+          }
+        },
+      },
+    ],
+  );
   return (
     <View style={styles.answer}>
       {body ? <Text style={[styles.answerText, { color: c.text }]} selectable>{body}</Text> : null}
@@ -50,6 +73,13 @@ function Answer({ text }: { text: string }) {
           <View style={{ marginBottom: -1 }}>{links.map((l) => <LinkRow key={l.url} title={l.title} meta={l.url.replace(/^https:\/\/(www\.)?/, '').split('/')[0]} url={l.url} />)}</View>
         </Card>
       ) : null}
+      {reported ? (
+        <Text style={[styles.small, styles.report, { color: c.textMuted }]}>{t('ask.reported', 'Reported. Thank you.')}</Text>
+      ) : (
+        <Pressable onPress={report} accessibilityRole="button" accessibilityLabel={t('ask.report_title', 'Report this answer?')} hitSlop={12} style={styles.reportTap}>
+          <Text style={[styles.small, { color: c.textMuted, textDecorationLine: 'underline' }]}>{t('ask.report', 'Report')}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -154,7 +184,7 @@ export default function AskScreen() {
               <View key={i} style={[styles.mine, { backgroundColor: c.surface, borderColor: c.border }]}>
                 <Text style={[styles.mineText, { color: c.text }]} selectable>{m.content}</Text>
               </View>
-            ) : <Answer key={i} text={m.content} />))}
+            ) : <Answer key={i} text={m.content} question={msgs[i - 1]?.content ?? ''} />))}
             {busy ? (
               <View style={styles.busy} accessibilityLiveRegion="polite">
                 <ActivityIndicator color={c.goldText} />
@@ -227,4 +257,6 @@ const styles = StyleSheet.create({
   send: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   meta: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.sm, marginTop: -4 },
   small: { fontFamily: Fonts.body, fontSize: 12.5 },
+  report: { alignSelf: 'flex-end' },
+  reportTap: { alignSelf: 'flex-end', minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' },
 });

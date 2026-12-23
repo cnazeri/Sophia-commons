@@ -34,7 +34,8 @@ export type AppEvent =
   | 'store_page_opened'
   | 'chat_asked'
   | 'chat_paywall_shown'
-  | 'chat_subscribed';
+  | 'chat_subscribed'
+  | 'chat_reported';
 
 type Props = Record<string, string | number | boolean | null>;
 

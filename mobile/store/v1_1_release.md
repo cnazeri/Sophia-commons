@@ -87,7 +87,7 @@ Sophia Commons is now Anthroposophy.world. New: Ask. Type a question about schoo
    - Anthropic receives the questions as our service provider, which Google does not count as sharing.
 
 ### App content
-- Generative AI: the app makes AI text answers. Declare it where Play asks about AI-generated content. Google requires an in-app way to report an offensive answer (see the open items below).
+- Generative AI: the app makes AI text answers. Declare it where Play asks about AI-generated content. Google's required in-app report: every answer has a Report link (sent to Admin > app feedback, marked [Ask report]).
 - Content rating: answer the questionnaire again if Play asks; the answers do not change (no chat between users, AI answers only about listings, events and books).
 
 ---------------------------------------------------------------------------
@@ -97,7 +97,7 @@ The descriptions in descriptions/de.txt, es.txt and ru.txt already use the new n
 ---------------------------------------------------------------------------
 ## Open items before submitting 1.1.0
 1. Apple 5.1.2(i): ask for permission in the app before the first question is sent to Anthropic.
-2. Google AI-generated content policy: a way to report an answer inside Ask.
+2. DONE 2026-12-23: Google AI-generated content policy, a Report link under each Ask answer.
 3. Payments: deploy revenuecat-webhook, set RC_WEBHOOK_AUTH, set up RevenueCat (entitlement "chat") and the store products above.
 4. Merge feat/ai-chat, set CHAT_PAYWALL=1, then build: eas build --platform all --profile production (EAS raises the build numbers).
 5. New screenshots: Home with the Ask card, an Ask answer with links, the plan screen.
