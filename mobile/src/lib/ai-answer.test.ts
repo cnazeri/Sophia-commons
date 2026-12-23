@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { askOrPaywall, splitAnswer } from './ai-answer.ts';
+import { askOrPaywall, consentStep, splitAnswer } from './ai-answer.ts';
 
 test('source links after the answer become cards, the text stays', () => {
   const out = splitAnswer('Two are close by.\n\n- [Sacramento Waldorf School](https://sophiacommons.org/listing/a1)\n- [Rudolf Steiner\'s works](https://sophiacommons.org/library)');
@@ -42,4 +42,10 @@ test('a 429 shows the month limit, the confirming note or the paywall', async ()
   assert.equal(limitAction({ member: true, localActive: false }), 'month_limit');
   assert.equal(limitAction({ member: false, localActive: true }), 'confirming');
   assert.equal(limitAction({ member: false, localActive: false }), 'paywall');
+});
+
+test('Apple 5.1.2(i): nothing goes to the AI before the person agrees', () => {
+  assert.equal(consentStep(null), 'wait', 'still reading the saved answer: show nothing yet');
+  assert.equal(consentStep(false), 'ask', 'never agreed: show the permission screen');
+  assert.equal(consentStep(true), 'ok');
 });

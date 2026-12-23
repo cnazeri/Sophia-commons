@@ -15,7 +15,8 @@ import { LinkRow } from '@/components/link-row';
 import { Body, Card, H1 } from '@/components/ui';
 import { Fonts, MaxContentWidth, Radius, Spacing, isIOS } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { askOrPaywall, limitAction, splitAnswer } from '@/lib/ai-answer';
+import { askOrPaywall, consentStep, limitAction, splitAnswer } from '@/lib/ai-answer';
+import { agreeToAi, useAiConsent } from '@/lib/ai-consent';
 import { setConversation, useConversation } from '@/lib/ask-bar';
 import { askChat, type ChatErrorCode } from '@/lib/ai-chat';
 import { track } from '@/lib/analytics';
@@ -90,6 +91,7 @@ export default function AskScreen() {
   const plan = useChatPlan();
   const left = useQuestionsLeft();
   const msgs = useConversation();
+  const step = consentStep(useAiConsent());
   const setMsgs = setConversation;
   const params = useLocalSearchParams<{ q?: string; k?: string }>();
   const handled = useRef<string | undefined>(undefined);
@@ -111,7 +113,7 @@ export default function AskScreen() {
 
   const send = async (text: string) => {
     const q = text.trim();
-    if (!q || sending.current || !session) return;
+    if (!q || sending.current || !session || step !== 'ok') return;
     if (mode === 'paywall') { openPlans(); return; }
     sending.current = true;
     const before = msgs;
@@ -144,11 +146,12 @@ export default function AskScreen() {
 
   useEffect(() => {
     // A question typed in the Home bar: send it once per submit (k), after sign-in if needed
-    if (!params.q || !params.k || handled.current === params.k || !session) return;
+    // ...and only after the person has agreed to send questions to the AI (Apple 5.1.2(i))
+    if (!params.q || !params.k || handled.current === params.k || !session || step !== 'ok') return;
     handled.current = params.k;
     void send(params.q);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.q, params.k, session]);
+  }, [params.q, params.k, session, step]);
 
   if (!session) {
     return (
@@ -156,6 +159,22 @@ export default function AskScreen() {
         <H1>{t('ask.title_long', 'Ask a question')}</H1>
         <Body>{t('ask.signin_body', 'Ask about schools, farms, events, doctors or books, and get an answer with links. Sign in or create a free account to start. Your first {n} questions are free.', { n: FREE_QUESTIONS })}</Body>
         <Button label={t('ask.signin_button', 'Sign in to ask')} onPress={() => leaveTo('/saved/sign-in')} />
+      </ScrollView>
+    );
+  }
+
+  if (step === 'wait') return <View style={{ flex: 1, backgroundColor: c.background }} />;
+
+  if (step === 'ask') {
+    // Apple 5.1.2(i): name the AI company and get a clear yes before the first question leaves the phone
+    return (
+      <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.signedOut}>
+        <H1>{t('ask.consent_title', 'Before you ask')}</H1>
+        <Body>{t('ask.consent_body', 'Your questions are sent to Anthropic, whose AI writes the answers. They are not used to train it, and we keep only a count of your questions.')}</Body>
+        <Button label={t('ask.consent_agree', 'Agree and continue')} onPress={() => { agreeToAi(session.user.id); track('chat_consent_given'); }} />
+        <Pressable onPress={() => (router.canDismiss() ? router.dismiss() : router.back())} accessibilityRole="button" hitSlop={8} style={styles.newChat}>
+          <Text style={[styles.link, { color: c.goldText }]}>{t('ask.consent_later', 'Not now')}</Text>
+        </Pressable>
       </ScrollView>
     );
   }

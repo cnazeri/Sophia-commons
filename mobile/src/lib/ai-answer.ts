@@ -41,3 +41,9 @@ export function limitAction({ member, localActive }: { member: boolean; localAct
   if (member) return 'month_limit';
   return localActive ? 'confirming' : 'paywall';
 }
+
+/** Apple guideline 5.1.2(i) (owner, 2026-12-23): ask before any question goes to Anthropic. null = not loaded yet. */
+export function consentStep(agreed: boolean | null): 'wait' | 'ask' | 'ok' {
+  if (agreed === null) return 'wait';
+  return agreed ? 'ok' : 'ask';
+}

@@ -61,7 +61,7 @@ And change every "Sophia Commons" in the description to "Anthroposophy.world".
 Questions are sent to Anthropic, the AI company that writes the answers, and are not used to train its models. The app keeps only a count of questions per account. This matches the privacy page and Settings > Privacy in the app.
 
 ### Notes for the reviewer: add
-"New in 1.1: Ask (Home > Ask a question). It needs a free account; the test account above has questions left. Questions go to Anthropic's AI, which answers from our own directory and events and links to each source. The first 10 questions per account are free; after that the Ask plan (auto-renewing subscription, sc_chat_monthly or sc_chat_yearly) can be bought with a sandbox account. Restore purchases is on the plan screen."
+"New in 1.1: Ask (Home > Ask a question). It needs a free account; the test account above has questions left. Before the first question it shows a "Before you ask" screen that names Anthropic and asks for permission (guideline 5.1.2(i)); nothing is sent until the person taps Agree and continue. To see it again, use a new test account or reinstall the app. Questions go to Anthropic's AI, which answers from our own directory and events and links to each source. The first 10 questions per account are free; after that the Ask plan (auto-renewing subscription, sc_chat_monthly or sc_chat_yearly) can be bought with a sandbox account. Restore purchases is on the plan screen."
 
 Before submitting: give the test account a fresh set of free questions so the reviewer does not hit the plan screen at once.
 
@@ -96,7 +96,7 @@ The descriptions in descriptions/de.txt, es.txt and ru.txt already use the new n
 
 ---------------------------------------------------------------------------
 ## Open items before submitting 1.1.0
-1. Apple 5.1.2(i): ask for permission in the app before the first question is sent to Anthropic.
+1. DONE 2026-12-23: Apple 5.1.2(i), a "Before you ask" screen asks for permission before the first question goes to Anthropic.
 2. DONE 2026-12-23: Google AI-generated content policy, a Report link under each Ask answer.
 3. Payments: deploy revenuecat-webhook, set RC_WEBHOOK_AUTH, set up RevenueCat (entitlement "chat") and the store products above.
 4. Merge feat/ai-chat, set CHAT_PAYWALL=1, then build: eas build --platform all --profile production (EAS raises the build numbers).
