@@ -10,6 +10,8 @@ export interface Season {
   name: string;      // "Advent"
   moment: string;    // "the second week of Advent, with the second Advent Sunday on December 6"
   text: string;      // two to four checked sentences
+  headline?: string; // "Second week of Advent": the season box's heading when it is more exact than name
+  focus?: string;    // one line for this week, from the checked text above
 }
 
 const DAY = 86400000;
@@ -57,9 +59,13 @@ const NAME: Record<string, string> = {
   summer: "High summer", schoolyear: "A new school year", michaelmas: "Michaelmas", martinmas: "Martinmas and All Souls",
 };
 
-function make(key: string, moment: string): Season {
-  return { key, name: NAME[key], moment, text: TEXT[key] };
+function make(key: string, moment: string, extra: Partial<Season> = {}): Season {
+  return { key, name: NAME[key], moment, text: TEXT[key], ...extra };
 }
+
+// The four Advent weeks and their kingdoms of nature, as in the Advent text above (owner, 2026-12-10)
+const KINGDOM = ["stones", "plants", "animals", "human beings"];
+const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
 // The season of the day the issue is read (the day after the Thursday draft)
 export function seasonOf(day: Date): Season {
@@ -74,7 +80,8 @@ export function seasonOf(day: Date): Season {
     const moment = week < 3
       ? `the ${ORD[week]} week of Advent, with the ${ORD[week + 1]} Advent Sunday on ${md(next)}`
       : "the fourth and last week of Advent, with Christmas Eve on December 24";
-    return make("advent", moment);
+    return make("advent", moment, { headline: `${cap(ORD[week])} week of Advent`,
+      focus: `In the ${ORD[week]} week, the light of the ${KINGDOM[week]}.` });
   }
   if (d.getUTCMonth() === 0 && d.getUTCDate() <= 6) return make("holynights", "the last of the Holy Nights, with Epiphany on January 6");
   const e = easter(y);

@@ -5,6 +5,10 @@ eq(forReader(html, 'na'), 'A<h3>NA</h3>B', 'US reader keeps only North America')
 eq(forReader(html, 'oc'), 'A<h3>OC</h3>B', 'AU reader keeps only Oceania');
 eq(forReader(html, null), 'AB', 'no country: no regional block');
 eq(forReader(html, 'eu'), 'AB', 'region with no events: nothing');
+const away = '<p>A</p><!--away:na--><p>US event</p><!--/away:na--><p>B</p>';
+eq(forReader(away, 'na'), '<p>A</p><p>B</p>', 'away block hidden from readers of its region');
+eq(forReader(away, 'eu'), '<p>A</p><p>US event</p><p>B</p>', 'away block shown to other regions');
+eq(forReader(away, null), '<p>A</p><p>US event</p><p>B</p>', 'away block shown with no country');
 eq([regionOfCode('US'), regionOfCode('gb'), regionOfCode('AU'), regionOfCode('DE'), regionOfCode('ZA'), regionOfCode('XX'), regionOfCode(undefined)], ['na', 'uk', 'oc', 'eu', 'af', null, null], 'codes');
 eq([regionOfCountry('USA'), regionOfCountry('UK'), regionOfCountry('Switzerland'), regionOfCountry('Australia'), regionOfCountry('India'), regionOfCountry('Narnia')], ['na', 'uk', 'eu', 'oc', 'as', null], 'event country names');
 process.exit(bad ? 1 : 0);

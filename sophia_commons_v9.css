@@ -5405,8 +5405,14 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 
 /* Directory on phones: the search and Near me bar from Home, at the top (owner, 2026-11-30) */
 .dir-near { margin: 0 0 24px; scroll-margin-top: 96px; }
+/* The results box shares .dir-near with the events search bar (a flex row), which put the heading beside the
+   list (owner, 2026-12-16): the results are a block, heading on top, list across the page, two columns when wide */
+#dir-near { display: block; }
 .dir-near-h { font-size: 20px; margin: 0 0 10px; }
-.dir-near-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.dir-near-list { list-style: none; margin: 0; padding: 0; }
+/* Five places in view, the rest scroll inside the box (owner, 2026-12-16) */
+.dir-near-scroll { position: relative; max-height: 360px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--surface); overflow-anchor: none; }
+.dir-near-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .dir-near-list li { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-top: 1px solid var(--border-subtle); }
 .dir-near-list li:first-child { border-top: 0; }
 .dir-near-list a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 0; min-height: 44px; color: var(--text-primary); text-decoration: none; }
@@ -5414,6 +5420,8 @@ body:not(:has(#sec-home.active)) .advent-banner-wrap { display: none; }
 .dn-name { font-weight: 700; }
 .dn-meta { font-size: 13.5px; color: var(--text-secondary); }
 .dn-km { font-size: 13.5px; color: var(--text-secondary); white-space: nowrap; }
+.dir-near-foot { display: flex; justify-content: center; padding: 14px 0 4px; min-height: 44px; overflow-anchor: none; }
+#dir-near-list { overflow-anchor: none; }
 .dir-topbar { display: none; }
 @media (max-width: 768px) { .dir-topbar { display: block; margin: 4px 0 20px; } }
 .lp-photo-now { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }

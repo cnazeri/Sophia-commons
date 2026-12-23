@@ -1,8 +1,8 @@
-# MistletoeIQ editorial rules (blog articles)
+# Mistletoe IQ editorial rules (blog articles)
 
 Status: DRAFT for the owner's approval, 2026-12-09.
 Applies to every article on mistletoeiq.com/learn/ and /de/learn/, and to Reddit posts made from them.
-Claude checks each draft against this list before it goes into Sophia Commons > Admin > MistletoeIQ articles.
+Claude checks each draft against this list before it goes into Sophia Commons > Admin > Mistletoe IQ articles.
 The owner approves or sends back. Nothing is published without the owner's click.
 
 ## 1. We explain, we never advise
@@ -27,9 +27,9 @@ The owner approves or sends back. Nothing is published without the owner's click
 ## 4. Every article has
 - An English and a German version, published together. German uses formal "Sie" and is checked by a German speaker before the first ten articles go out.
 - A plain title (the question people actually search), a one-line lead, and a short table of contents for longer pieces.
-- Byline "the MistletoeIQ team", a "Medical review" line (reviewer's name, or "pending" until a reviewer is in place), and the date.
+- Byline "the Mistletoe IQ team", a "Medical review" line (reviewer's name, or "pending" until a reviewer is in place), and the date.
 - 3 to 6 hashtags from the agreed list (#MistletoeTherapy #Misteltherapie #ViscumAlbum #AnthroposophicMedicine #IntegrativeOncology #Compresses #SupportiveCare).
-- 2 to 4 links to other MistletoeIQ articles ("Read next") and at least one outside link to a trusted source or to the Sophia Commons doctor directory.
+- 2 to 4 links to other Mistletoe IQ articles ("Read next") and at least one outside link to a trusted source or to the Sophia Commons doctor directory.
 - A Sources list at the end.
 - At most one short mention of the app, at the end, phrased as "if it helps". Never in the first half of the article.
 
@@ -72,5 +72,5 @@ The owner approves or sends back. Nothing is published without the owner's click
 ## 10. Reddit (r/MistletoeTherapies)
 - Share an article only after it is live, posted by the owner (or with the owner's OK on the exact text).
 - Each article gets a Reddit post, due when the article goes live (owner, 2026-12-09). The monthly job writes the Reddit version together with the article; it waits in the Admin tab under the English version. The owner copies or posts it by hand and clicks "Mark as posted". The rest of the community is discussion, questions and research.
-- Reddit format: a real question as the title; 3 to 5 plain sentences with the main points; one link ("Longer write-up with sources"); one open question inviting experiences; the founder line "(I run MistletoeIQ, the site this comes from.)".
-- The founder note stays honest: the owner runs MistletoeIQ.
+- Reddit format: a real question as the title; 3 to 5 plain sentences with the main points; one link ("Longer write-up with sources"); one open question inviting experiences; the founder line "(I run Mistletoe IQ, the site this comes from.)".
+- The founder note stays honest: the owner runs Mistletoe IQ.

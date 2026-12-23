@@ -38,8 +38,11 @@ export function regionOfCountry(name: unknown): string | null {
 }
 
 const BLOCK = /<!--near:([a-z]{2})-->[\s\S]*?<!--\/near:\1-->/g;
+const AWAY = /<!--away:([a-z]{2})-->[\s\S]*?<!--\/away:\1-->/g;
 
 // The reader's own block stays (markers removed); every other region's block goes
 export function forReader(html: string, region: string | null): string {
-  return html.replace(BLOCK, (m, key) => key === region ? m.replace(/<!--\/?near:[a-z]{2}-->/g, "") : "");
+  return html.replace(BLOCK, (m, key) => key === region ? m.replace(/<!--\/?near:[a-z]{2}-->/g, "") : "")
+    // "Around the world" items from a region the reader already sees under "Near you" (2026-12-10)
+    .replace(AWAY, (m, key) => key === region ? "" : m.replace(/<!--\/?away:[a-z]{2}-->/g, ""));
 }

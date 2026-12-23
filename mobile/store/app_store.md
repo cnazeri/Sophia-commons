@@ -39,7 +39,7 @@ waldorf,steiner,biodynamic,camphill,eurythmy,festivals,events,lectures,christian
 Description (4000 max):
 Sophia Commons is a free directory and events calendar for the anthroposophic community worldwide.
 
-Find what's near you. Search over 4,800 Waldorf and Steiner schools, kindergartens, biodynamic farms, Camphill communities, Christian Community congregations, study groups, clinics, eurythmists and initiatives in 79 countries. Tap "Near me" to see the closest places, then call, email, visit the website or get directions.
+Find what's near you. Search more than 8,000 Waldorf and Steiner schools, kindergartens, biodynamic farms, Camphill communities, Christian Community congregations, study groups, clinics, eurythmists and initiatives in 79 countries. Tap "Near me" to see the closest places, then call, email, visit the website or get directions.
 
 See what's happening. The calendar brings together conferences, courses, festivals, lectures and study groups, in person and online. Each event shows the time where you are and the local time where it takes place. Add an event to your calendar, share it, or save it and get a reminder the day before.
 

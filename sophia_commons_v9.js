@@ -5727,7 +5727,7 @@ function renderHomeCC() {
   var box = document.getElementById('home-cc');
   if (!block || !box) return;
   var today = _localDay(new Date());
-  var ev = calEvents.filter(function(e) { return e.id && e.date >= today && (HOME_CC.test(e.org || '') || HOME_CC.test(e.title || '')) && /gathering/i.test(e.title || ''); })
+  var ev = calEvents.filter(function(e) { return e.id && e.date >= today && (HOME_CC.test(e.org || '') || HOME_CC.test(e.title || '')) && /gathering|wider circle/i.test(e.title || ''); })   // 'The Wider Circle' series (owner, 2026-12-16)
     .sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; })[0];
   block.hidden = !ev;
   if (!ev) { box.innerHTML = ''; return; }
@@ -8562,6 +8562,29 @@ function _likelyBotView(v) {
 }
 var _VIEW_FILTER_COLS = 'language, referrer, device, browser, is_member';
 
+// Email security scanners (school and company mail filters) open every newsletter link as it arrives:
+// one page, no referrer, within minutes of the send (Dec 11, 2026: 344 such visits in 5 minutes, which
+// pushed the 7-day bounce rate to 40%). Leave out one-page, no-referrer visits that start in the
+// 15 minutes after a newsletter went out (owner, 2026-12-17).
+var _SCANNER_WINDOW_MS = 15 * 60000;
+function _dropScannerVisits(views, sendTimes) {
+  if (!sendTimes.length) return { views: views, dropped: 0 };
+  var count = {};
+  views.forEach(function(v) { count[v.session_id] = (count[v.session_id] || 0) + 1; });
+  var sends = sendTimes.map(function(t) { return new Date(t).getTime(); });
+  var kept = views.filter(function(v) {
+    if (count[v.session_id] !== 1 || v.referrer) return true;
+    var t = new Date(v.timestamp).getTime();
+    return !sends.some(function(s) { return t >= s && t < s + _SCANNER_WINDOW_MS; });
+  });
+  return { views: kept, dropped: views.length - kept.length };
+}
+async function _newsletterSendTimes(sinceISO) {
+  var r = await _sb.from('news').select('emailed_at').contains('tags', ['weekly-digest'])
+    .not('emailed_at', 'is', null).gte('emailed_at', sinceISO);
+  return (r.data || []).map(function(n) { return n.emailed_at; });
+}
+
 // Daily visitors for the last 30 days: unique browsers (visitor_id, or the visit id for older rows) per local day
 async function loadDailyVisitors() {
   var cards = document.getElementById('daily-cards'), chart = document.getElementById('daily-chart');
@@ -8632,14 +8655,20 @@ async function refreshDashboard() {
     if (_own) views = views.filter(function(v) { return v.visitor_id !== _own; });
     var botViews = views.filter(_likelyBotView).length;
     views = views.filter(function(v) { return !_likelyBotView(v); });
+    var sendTimes = await _newsletterSendTimes(prevSinceISO);
+    var scan = _dropScannerVisits(views, sendTimes);
+    views = scan.views;
     var botNote = document.getElementById('dash-bot-note');
-    if (botNote) botNote.textContent = botViews ? 'Left out ' + botViews.toLocaleString() + ' automated page views (a scraper with a Chinese browser setting, blocked since Dec 1, 2026).' : '';
+    var notes = [];
+    if (botViews) notes.push('Left out ' + botViews.toLocaleString() + ' automated page views (a scraper with a Chinese browser setting, blocked since Dec 1, 2026).');
+    if (scan.dropped) notes.push('Left out ' + scan.dropped.toLocaleString() + ' email scanner visits (mail filters opening newsletter links in the 15 minutes after a send).');
+    if (botNote) botNote.textContent = notes.join(' ');
     var prevViews = await _fetchAllRows(function(from, to) {
       return _sb.from('page_views').select('session_id, page, timestamp, ' + _VIEW_FILTER_COLS)
         .gte('timestamp', prevSinceISO).lt('timestamp', sinceISO)
         .order('timestamp', { ascending: true }).range(from, to);
     });
-    prevViews = prevViews.filter(function(v) { return !_likelyBotView(v); });
+    prevViews = _dropScannerVisits(prevViews.filter(function(v) { return !_likelyBotView(v); }), sendTimes).views;
 
     var liveThreshold = new Date(Date.now() - 60000).toISOString();
     var { data: liveData } = await _sb
@@ -9178,9 +9207,10 @@ function _digestStatus(msg, color) {
 }
 
 // The email is shown in a sandboxed frame: exactly what subscribers will see, with no scripts.
+// Links open in a new tab so they can be checked from the preview (owner, 2026-12-17: "links should be clickable").
 function _digestFrame(html) {
-  return '<iframe class="digest-frame" sandbox="" title="Digest preview" srcdoc="'
-    + esc('<!doctype html><meta charset="utf-8"><body style="margin:12px;background:#fff">' + html) + '"></iframe>';
+  return '<iframe class="digest-frame" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Digest preview" srcdoc="'
+    + esc('<!doctype html><meta charset="utf-8"><base target="_blank"><body style="margin:12px;background:#fff">' + html) + '"></iframe>';
 }
 
 async function previewWeeklyDigest() {
@@ -9254,10 +9284,28 @@ function _digestNoteText(body) {
   if (!m) return '';
   var paras = (m[0].match(/<p[^>]*>[\s\S]*?<\/p>/g) || []).map(function (p) {
     var div = document.createElement('div');
-    div.innerHTML = p.replace(/<br\s*\/?>/gi, '\n');
+    div.innerHTML = _noteMarkup(p).replace(/<br\s*\/?>/gi, '\n');
     return div.textContent.trim();
   });
   return paras.filter(function (t) { return t && t !== 'Dear Friends,' && !/^Warmly,/.test(t) && t !== 'Cameron'; }).join('\n\n');
+}
+
+// The note's little markup (owner, 2026-12-10), same as weekly-digest/letter.ts: **bold** and
+// [words](https link). _noteMarkup turns stored HTML into it for the editor; _noteInline turns it back.
+function _noteMarkup(p) {
+  return String(p)
+    .replace(/<strong>([\s\S]*?)<\/strong>/gi, '**$1**')
+    .replace(/<a [^>]*href="(https:[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, function (_m, href, words) {
+      return '[' + words + '](' + href.replace(/&amp;/g, '&') + ')';
+    });
+}
+function _noteInline(p) {
+  return esc(p)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^()\s]+(?:\([^()\s]*\))?)\)/g, function (_m, words, target) {
+      var raw = target.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      return /^https:\/\//.test(raw) ? '<a href="' + esc(raw) + '" style="color:#7A5C12;font-weight:700">' + words + '</a>' : words;
+    });
 }
 
 function _digestNoteHtml(text) {
@@ -9265,7 +9313,7 @@ function _digestNoteHtml(text) {
   if (!paras.length) return '';
   return '<!--note--><div style="margin:0 0 28px;padding:0 0 22px;border-bottom:1px solid #E8E2DA">'
     + '<p ' + DIGEST_NOTE_P + '>Dear Friends,</p>'
-    + paras.map(function (p) { return '<p ' + DIGEST_NOTE_P + '>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('')
+    + paras.map(function (p) { return '<p ' + DIGEST_NOTE_P + '>' + _noteInline(p).replace(/\n/g, '<br>') + '</p>'; }).join('')
     + '<p style="margin:0;color:#1E1810">Warmly,<br>Cameron</p></div><!--/note-->';
 }
 
@@ -11083,41 +11131,119 @@ function heroNear(statusId) {
   }, { timeout: 10000, maximumAge: 600000 });
 }
 
-// Nearest approved listings within about 150 km (a box around the point, then sorted by distance), as the app does
+// Nearest approved listings, closest first. Scrolling to the end of the list adds the next 12 (owner, 2026-12-16):
+// the search area starts at about 150 km and doubles whenever it runs out, until it covers the whole world.
+// A place is shown only once every nearer place is known: within a box of half-height s degrees, that is any place
+// closer than the box's inner circle, about s x 111 km.
+var _near = null;
+var NEAR_STEP = 12, NEAR_SPANS = [1.4, 2.8, 5.6, 11, 22, 45, 90, 180];
+
+async function _nearFetch(n) {
+  var dLat = Math.min(90, n.span), dLng = n.span / Math.max(0.2, Math.cos(n.lat * Math.PI / 180));
+  // Longitude bands, split where the box crosses the date line (180 degrees); a box this wide takes every longitude
+  var lo = n.lng - dLng, hi = n.lng + dLng, bands = dLng >= 180 ? [null] : [[Math.max(lo, -180), Math.min(hi, 180)]];
+  if (dLng < 180 && lo < -180) bands.push([lo + 360, 180]);
+  if (dLng < 180 && hi > 180) bands.push([-180, hi - 360]);
+  var rad = Math.PI / 180, seen = {}, out = [];
+  n.rows.forEach(function (x) { seen[x.d.id] = 1; });
+  for (var b = 0; b < bands.length; b++) {
+    for (var page = 0; page < 12; page++) {
+      var q = _sb.from('directory_entries').select('id, slug, organization_name, category, city, country, latitude, longitude')
+        .eq('status', 'approved').not('category', 'in', '(social_media,online)').not('latitude', 'is', null)
+        .gte('latitude', n.lat - dLat).lte('latitude', n.lat + dLat);
+      if (bands[b]) q = q.gte('longitude', bands[b][0]).lte('longitude', bands[b][1]);
+      var r = await q.order('id').range(page * 1000, page * 1000 + 999);
+      if (r.error) throw r.error;
+      (r.data || []).forEach(function (d) {
+        if (seen[d.id]) return;
+        seen[d.id] = 1;
+        var a = Math.pow(Math.sin((d.latitude - n.lat) * rad / 2), 2) + Math.cos(n.lat * rad) * Math.cos(d.latitude * rad) * Math.pow(Math.sin((d.longitude - n.lng) * rad / 2), 2);
+        out.push({ d: d, km: 12742 * Math.asin(Math.sqrt(a)) });
+      });
+      if (!r.data || r.data.length < 1000) break;
+    }
+  }
+  n.rows = n.rows.concat(out).sort(function (a, b) { return a.km - b.km; });
+  n.safeKm = n.span >= 180 ? Infinity : dLat * 111;
+}
+
+function _nearItem(x) {
+  var d = x.d, place = [d.city, d.country].filter(Boolean).join(', ');
+  return '<li><a href="' + _listingPath(d) + '" onclick="showDetail(\'directory\',\'' + escJs(d.id) + '\');return false;">'
+    + '<span class="dn-name">' + esc(d.organization_name) + '</span>'
+    + '<span class="dn-meta">' + esc(_catLabel(d.category)) + (place ? ' · ' + esc(place) : '') + '</span></a>'
+    + '<span class="dn-km">' + _fmtDist(x.km) + '</span></li>';
+}
+
+// Adds the next 12 places, widening the search area first if the known places run out
+async function _nearMore() {
+  var n = _near;
+  if (!n || n.busy || n.done) return;
+  n.busy = true;
+  var foot = document.getElementById('dir-near-foot');
+  if (foot) foot.innerHTML = '<span class="hh-status">' + esc(t('dir.near_more_loading', 'Finding more places...')) + '</span>';
+  try {
+    while (n.shown + NEAR_STEP > n.rows.filter(function (x) { return x.km <= n.safeKm; }).length && n.spanIx < NEAR_SPANS.length - 1) {
+      n.span = NEAR_SPANS[++n.spanIx];
+      await _nearFetch(n);
+      if (_near !== n) return;
+    }
+    var ready = n.rows.filter(function (x) { return x.km <= n.safeKm; });
+    var next = ready.slice(n.shown, n.shown + NEAR_STEP);
+    var list = document.getElementById('dir-near-list');
+    if (list && next.length) list.insertAdjacentHTML('beforeend', next.map(_nearItem).join(''));
+    n.shown += next.length;
+    n.done = n.shown >= ready.length && n.spanIx >= NEAR_SPANS.length - 1;
+  } catch (e) {
+    if (foot) foot.innerHTML = '<span class="hh-status">' + esc(t('dir.near_error', 'Could not load nearby places. Try again in a moment.')) + '</span>';
+    n.busy = false;
+    return;
+  }
+  n.busy = false;
+  if (!foot) return;
+  foot.innerHTML = n.done
+    ? '<span class="hh-status">' + esc(t('dir.near_end', 'That is every listing with a location.')) + '</span>'
+    : '<button type="button" class="dir-near-btn dir-near-geo" onclick="_nearMore()">' + esc(t('dir.near_more', 'Show more places')) + '</button>';
+  // The observer only reports changes: if the end of the list is still in view after a load, watching it afresh
+  // reports it again, and the next 12 come in. Places load only as far as the visitor scrolls.
+  if (n.io) { n.io.unobserve(foot); if (!n.done) n.io.observe(foot); }
+}
+
 async function _renderNearList(lat, lng) {
   var box = document.getElementById('dir-near');
   if (!box) return;
+  if (_near && _near.io) _near.io.disconnect();
   box.hidden = false;
   box.innerHTML = '<p class="hh-status">' + esc(t('dir.near_loading', 'Finding places near you...')) + '</p>';
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (!sbReady()) { box.innerHTML = ''; return; }
-  var dLat = 1.4, dLng = 1.4 / Math.max(0.2, Math.cos(lat * Math.PI / 180));
+  var n = _near = { lat: lat, lng: lng, rows: [], shown: 0, spanIx: 0, span: NEAR_SPANS[0], safeKm: 0, busy: false, done: false, io: null };
   try {
-    var r = await _sb.from('directory_entries').select('id, slug, organization_name, category, city, country, latitude, longitude')
-      .eq('status', 'approved').not('category', 'in', '(social_media,online)')
-      .gte('latitude', lat - dLat).lte('latitude', lat + dLat).gte('longitude', lng - dLng).lte('longitude', lng + dLng).limit(1000);
-    if (r.error) throw r.error;
-    var rad = Math.PI / 180;
-    var rows = (r.data || []).map(function (d) {
-      var a = Math.pow(Math.sin((d.latitude - lat) * rad / 2), 2) + Math.cos(lat * rad) * Math.cos(d.latitude * rad) * Math.pow(Math.sin((d.longitude - lng) * rad / 2), 2);
-      return { d: d, km: 12742 * Math.asin(Math.sqrt(a)) };
-    }).sort(function (a, b) { return a.km - b.km; }).slice(0, 12);
-    if (!rows.length) {
-      box.innerHTML = '<p class="hh-status">' + esc(t('dir.near_none', 'No listings within about 150 km yet. Zoom out on the map below, or search by town.')) + '</p>';
-      return;
-    }
-    box.innerHTML = '<h3 class="dir-near-h">' + esc(t('dir.near_title', 'Places near you')) + '</h3><ul class="dir-near-list">'
-      + rows.map(function (x) {
-        var d = x.d, place = [d.city, d.country].filter(Boolean).join(', ');
-        var dist = x.km < 1 ? '< 1 km' : Math.round(x.km) + ' km';
-        return '<li><a href="' + _listingPath(d) + '" onclick="showDetail(\'directory\',\'' + escJs(d.id) + '\');return false;">'
-          + '<span class="dn-name">' + esc(d.organization_name) + '</span>'
-          + '<span class="dn-meta">' + esc(_catLabel(d.category)) + (place ? ' · ' + esc(place) : '') + '</span></a>'
-          + '<span class="dn-km">' + dist + '</span></li>';
-      }).join('') + '</ul>';
+    await _nearFetch(n);
   } catch (e) {
     box.innerHTML = '<p class="hh-status">' + esc(t('dir.near_error', 'Could not load nearby places. Try again in a moment.')) + '</p>';
+    return;
   }
+  if (_near !== n) return;
+  // The nearest 5 show at once; the rest scroll inside the box, and more load as the box is scrolled (owner, 2026-12-16)
+  box.innerHTML = '<h3 class="dir-near-h">' + esc(t('dir.near_title', 'Places near you')) + '</h3>'
+    + '<div class="dir-near-scroll" id="dir-near-scroll" tabindex="0" aria-label="' + esc(t('dir.near_title', 'Places near you')) + '">'
+    + '<ul class="dir-near-list" id="dir-near-list"></ul><div class="dir-near-foot" id="dir-near-foot"></div></div>';
+  await _nearMore();
+  _nearFitFive();
+  var foot = document.getElementById('dir-near-foot'), scroller = document.getElementById('dir-near-scroll');
+  if (foot && scroller && 'IntersectionObserver' in window && !n.done) {
+    n.io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) _nearMore(); }, { root: scroller, rootMargin: '0px 0px 150px 0px' });
+    n.io.observe(foot);
+  }
+}
+
+// Sets the box height to the first 5 places, so the 6th onward sit below and scroll into view
+function _nearFitFive() {
+  var scroller = document.getElementById('dir-near-scroll'), items = scroller ? scroller.querySelectorAll('li') : [];
+  if (!items.length) return;
+  var last = items[Math.min(5, items.length) - 1];
+  scroller.style.maxHeight = (last.offsetTop + last.offsetHeight - scroller.firstElementChild.offsetTop + (items.length > 5 ? 2 : 60)) + 'px';
 }
 
 // The header's search button: Home's search box (on phones the menu's search when Home is not open)

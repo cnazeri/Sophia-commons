@@ -34,4 +34,9 @@
 /country/germany/ha-furt  /country/germany/hassfurt  301
 /de/country/germany/ha-furt  /de/country/germany/hassfurt  301
 /admin/ai-app  /ai_stats.html  200
+# Unknown /.well-known/ addresses must be a real 404, not the home page: Claude's connector reads
+# /.well-known/oauth-protected-resource and oauth-authorization-server, and a 200 HTML answer made its
+# review find "no tools" (2026-12-17). Real files there (assetlinks.json, openai-apps-challenge,
+# mcp-registry-auth) are still served, since files win over rules without "!".
+/.well-known/*  /.well-known/not-found  404
 /*    /index.html   200

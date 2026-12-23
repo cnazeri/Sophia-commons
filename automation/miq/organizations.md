@@ -1,4 +1,4 @@
-# Organizations to link and tag in MistletoeIQ articles
+# Organizations to link and tag in Mistletoe IQ articles
 
 Website links checked 2026-12-09 (status shown). Social handles: add only after confirming them on the organization's own website. Never guess.
 Sophia Commons listings found 2026-12-09 through the Sophia Commons directory. Link the listing next to the website when the article names the organization (rule 4a).

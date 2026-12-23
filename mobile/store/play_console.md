@@ -17,7 +17,7 @@ Waldorf schools, biodynamic farms, Camphill and anthroposophic events near you
 Full description (4000 max):
 Sophia Commons is a free directory and events calendar for the anthroposophic community worldwide.
 
-Find what's near you. Search over 4,800 Waldorf and Steiner schools, kindergartens, biodynamic farms, Camphill communities, Christian Community congregations, study groups, clinics, eurythmists and initiatives in 79 countries. Tap "Near me" to see the closest places, then call, email, visit the website or get directions.
+Find what's near you. Search more than 8,000 Waldorf and Steiner schools, kindergartens, biodynamic farms, Camphill communities, Christian Community congregations, study groups, clinics, eurythmists and initiatives in 79 countries. Tap "Near me" to see the closest places, then call, email, visit the website or get directions.
 
 See what's happening. The calendar brings together conferences, courses, festivals, lectures and study groups, in person and online. Each event shows the time where you are and the local time where it takes place. Add an event to your calendar, share it, or save it and get a reminder the day before.
 
@@ -45,7 +45,7 @@ Waldorfschulen, Demeter-Höfe, Camphill und Termine der anthroposophischen Welt
 Vollständige Beschreibung:
 Sophia Commons ist ein kostenloses Verzeichnis und ein Veranstaltungskalender für die anthroposophische Bewegung weltweit.
 
-Finden, was in Ihrer Nähe ist. Über 4.800 Waldorf- und Steinerschulen, Kindergärten, biodynamische Höfe, Camphill-Gemeinschaften, Gemeinden der Christengemeinschaft, Arbeitsgruppen, Kliniken, Eurythmisten und Initiativen in 79 Ländern. Tippen Sie auf "In meiner Nähe", um die nächsten Orte zu sehen, und rufen Sie an, schreiben Sie eine E-Mail, besuchen Sie die Website oder lassen Sie sich den Weg zeigen.
+Finden, was in Ihrer Nähe ist. Über 8.000 Waldorf- und Steinerschulen, Kindergärten, biodynamische Höfe, Camphill-Gemeinschaften, Gemeinden der Christengemeinschaft, Arbeitsgruppen, Kliniken, Eurythmisten und Initiativen in 79 Ländern. Tippen Sie auf "In meiner Nähe", um die nächsten Orte zu sehen, und rufen Sie an, schreiben Sie eine E-Mail, besuchen Sie die Website oder lassen Sie sich den Weg zeigen.
 
 Sehen, was geschieht. Der Kalender bringt Tagungen, Kurse, Feste, Vorträge und Arbeitsgruppen zusammen, vor Ort und online. Jede Veranstaltung zeigt Ihre Uhrzeit und die Ortszeit. Fügen Sie eine Veranstaltung Ihrem Kalender hinzu, teilen Sie sie oder merken Sie sie sich mit einer Erinnerung am Vortag.
 
@@ -73,7 +73,7 @@ Escuelas Waldorf, granjas biodinámicas, Camphill y eventos antroposóficos
 Descripción completa:
 Sophia Commons es un directorio y un calendario de eventos gratuitos para la comunidad antroposófica de todo el mundo.
 
-Encuentre lo que tiene cerca. Más de 4.800 escuelas Waldorf y Steiner, jardines de infancia, granjas biodinámicas, comunidades Camphill, congregaciones de la Comunidad de Cristianos, grupos de estudio, clínicas, euritmistas e iniciativas en 79 países. Toque "Cerca de mí" para ver los lugares más cercanos y llame, escriba, visite su web o pida indicaciones.
+Encuentre lo que tiene cerca. Más de 8.000 escuelas Waldorf y Steiner, jardines de infancia, granjas biodinámicas, comunidades Camphill, congregaciones de la Comunidad de Cristianos, grupos de estudio, clínicas, euritmistas e iniciativas en 79 países. Toque "Cerca de mí" para ver los lugares más cercanos y llame, escriba, visite su web o pida indicaciones.
 
 Vea lo que está pasando. El calendario reúne congresos, cursos, fiestas, conferencias y grupos de estudio, presenciales y en línea. Cada evento muestra su hora y la hora local del lugar. Añada un evento a su calendario, compártalo o guárdelo con un recordatorio el día anterior.
 
@@ -101,7 +101,7 @@ Sophia Commons
 Полное описание:
 Sophia Commons: бесплатный каталог и календарь событий для антропософского сообщества во всем мире.
 
-Найдите, что рядом. Более 4800 вальдорфских школ и детских садов, биодинамических ферм, общин Кэмпхилл, общин Христианской общины, учебных групп, клиник, эвритмистов и инициатив в 79 странах. Нажмите "Рядом со мной", чтобы увидеть ближайшие места, позвонить, написать, открыть сайт или проложить маршрут.
+Найдите, что рядом. Более 8000 вальдорфских школ и детских садов, биодинамических ферм, общин Кэмпхилл, общин Христианской общины, учебных групп, клиник, эвритмистов и инициатив в 79 странах. Нажмите "Рядом со мной", чтобы увидеть ближайшие места, позвонить, написать, открыть сайт или проложить маршрут.
 
 Узнайте, что происходит. В календаре собраны конференции, курсы, праздники, лекции и учебные группы, очно и онлайн. Для каждого события показано ваше время и местное время. Добавьте событие в календарь, поделитесь им или сохраните с напоминанием накануне.
 

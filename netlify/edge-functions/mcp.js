@@ -27,4 +27,4 @@ export default (request) => {
   return handleHttp(request, () => supabase(origin), rest, loadJson(origin), logCall(origin));
 };
 
-export const config = { path: '/mcp', cache: 'manual' };
+export const config = { path: ['/mcp', '/mcp/claude', '/mcp/chatgpt'], cache: 'manual' };

@@ -51,7 +51,7 @@ The owner approves or sends back. Nothing is published without the owner's click
 - No invented people, students, testimonials or anecdotes. No reader stories without written consent.
 
 ## 9. Rhythm and review
-- Two articles a week, each in English and German, published Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany), the same slots as MistletoeIQ (owner, 2026-12-09).
+- Two articles a week, each in English and German, published Tuesday and Friday at 6:00 am Pacific (3:00 pm in Germany), the same slots as Mistletoe IQ (owner, 2026-12-09).
 - One weekend a month (owner, 2026-12-09): on the first Saturday of each month the ss-drafts job writes all of next month's Tuesday and Friday articles at once, each with its planned time, its rule checks and its Reddit draft. They wait in the Admin tab. "Approve this month's batch" approves them all; each goes live on its own at its planned time. A single article's time can be moved before approving. An article with a flagged problem stays waiting until the owner looks at it.
 - The owner approves, schedules, or sends back with a note. The next run revises from the note.
 
