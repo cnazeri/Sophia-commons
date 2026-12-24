@@ -2342,6 +2342,28 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "shishyaa-a-waldorf-school",
+      "name": "Shishyaa - A Waldorf School",
+      "url": "https://www.youtube.com/channel/UCEpsG5xvzXEVqV8q-MQ5dWA",
+      "channel_id": "UCEpsG5xvzXEVqV8q-MQ5dWA",
+      "language": null,
+      "category": "waldorf",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "maine-coast-waldorf-school",
+      "name": "Maine Coast Waldorf School",
+      "url": "https://www.youtube.com/channel/UC30u9wW1PhuEHRX9ZiiaZWA",
+      "channel_id": "UC30u9wW1PhuEHRX9ZiiaZWA",
+      "language": null,
+      "category": "waldorf",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
