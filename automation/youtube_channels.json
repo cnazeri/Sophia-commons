@@ -2364,6 +2364,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "bright-water-eurythmy",
+      "name": "Bright Water Eurythmy",
+      "url": "https://www.youtube.com/channel/UC13JSsNImqWSaTxQU_wZNmQ",
+      "channel_id": "UC13JSsNImqWSaTxQU_wZNmQ",
+      "language": null,
+      "category": "eurythmy",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
