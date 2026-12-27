@@ -1,15 +1,15 @@
 {
- "date": "2026-12-20",
- "checked": 5604,
- "broken": 432,
- "redirected": 543,
+ "date": "2026-12-27",
+ "checked": 5607,
+ "broken": 429,
+ "redirected": 540,
  "broken_links": [
   {
    "url": "https://www.scusd.edu/school/am-winn-public-waldorf",
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 262,
+   "ms": 275,
    "soft": false,
    "source": "directory: AM Winn EK-8 School"
   },
@@ -17,7 +17,7 @@
    "url": "https://fermelarock.be",
    "status": "SSL",
    "ok": false,
-   "ms": 494,
+   "ms": 298,
    "soft": false,
    "source": "directory: Acceuil Waldorf à la ferme"
   },
@@ -25,7 +25,7 @@
    "url": "https://www.agrilatina.com/",
    "status": "SSL",
    "ok": false,
-   "ms": 984,
+   "ms": 1411,
    "soft": false,
    "source": "directory: Agrilatina Soc Agr. Semplice"
   },
@@ -42,7 +42,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://alicebirney.scusd.edu/",
-   "ms": 220,
+   "ms": 353,
    "soft": false,
    "source": "directory: Alice Birney Pre-K-8 School"
   },
@@ -83,7 +83,7 @@
    "status": 520,
    "ok": false,
    "final_url": "https://anthrosonoma.com/",
-   "ms": 146,
+   "ms": 249,
    "soft": false,
    "source": "directory: AnthroSonoma Integrative Medicine"
   },
@@ -108,7 +108,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 1006,
+   "ms": 863,
    "soft": false,
    "source": "directory: Anthroposophische Arbeitsgruppe Baden-Baden"
   },
@@ -145,11 +145,20 @@
    "source": "directory: Antroposofisk selskap, Nesoddgruppen"
   },
   {
+   "url": "https://www.antropozofija.hr",
+   "status": 500,
+   "ok": false,
+   "final_url": "https://www.antropozofija.hr/",
+   "ms": 4297,
+   "soft": false,
+   "source": "directory: Antropozofsko društvo Hrvatske \"Marija Sofija\""
+  },
+  {
    "url": "https://www.apedagogiaimuhely.hu",
    "status": 403,
    "ok": false,
    "final_url": "https://www.apedagogiaimuhely.hu/",
-   "ms": 1233,
+   "ms": 1408,
    "soft": false,
    "source": "directory: Antropozófiai Pedagógiai Műhely"
   },
@@ -173,7 +182,7 @@
    "url": "https://camphill.org.uk",
    "status": "SSL",
    "ok": false,
-   "ms": 299,
+   "ms": 304,
    "soft": false,
    "source": "directory: Association of Camphill Communities UK & Ireland"
   },
@@ -182,7 +191,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 806,
+   "ms": 664,
    "soft": false,
    "source": "directory: Auckland University of Technology"
   },
@@ -199,7 +208,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.austinwaldorf.org/",
-   "ms": 201,
+   "ms": 248,
    "soft": false,
    "source": "directory: Austin Waldorf School"
   },
@@ -223,7 +232,7 @@
    "url": "https://verger-eden.fr",
    "status": "SSL",
    "ok": false,
-   "ms": 474,
+   "ms": 343,
    "soft": false,
    "source": "directory: Baltenweck Raymond et Fils"
   },
@@ -232,26 +241,9 @@
    "status": 404,
    "ok": false,
    "final_url": "https://mikaelskolan.fi/om-rosengarden/hem",
-   "ms": 5139,
+   "ms": 5714,
    "soft": false,
    "source": "directory: Barnträdgården Rosengården"
-  },
-  {
-   "url": "https://www.tiliander.nl",
-   "status": 500,
-   "ok": false,
-   "final_url": "https://www.tiliander.nl/",
-   "ms": 2214,
-   "soft": false,
-   "source": "directory: Basisschool Tiliander"
-  },
-  {
-   "url": "https://www.zilverlinde.nu",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Basisschool Zilverlinde"
   },
   {
    "url": "https://www.bernardlievegoedcollege.nl",
@@ -274,7 +266,7 @@
    "status": 429,
    "ok": false,
    "final_url": "https://www.lebenskeimbrot.de/",
-   "ms": 1317,
+   "ms": 1122,
    "soft": false,
    "source": "directory: Bettinas Keimbackstube"
   },
@@ -283,7 +275,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.bio-eichwaldhof.ch/",
-   "ms": 756,
+   "ms": 494,
    "soft": false,
    "source": "directory: Bio-Eichwaldhof"
   },
@@ -291,7 +283,7 @@
    "url": "https://www.bioböhler.ch",
    "status": "SSL",
    "ok": false,
-   "ms": 507,
+   "ms": 499,
    "soft": false,
    "source": "directory: Bioböhler"
   },
@@ -308,7 +300,7 @@
    "status": 418,
    "ok": false,
    "final_url": "https://www.biofarm.ch/",
-   "ms": 470,
+   "ms": 420,
    "soft": false,
    "source": "directory: Biofarm Genossenschaft"
   },
@@ -317,7 +309,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.biohof-wachinger.de/",
-   "ms": 590,
+   "ms": 376,
    "soft": false,
    "source": "directory: Biohof Wachinger"
   },
@@ -325,7 +317,7 @@
    "url": "https://www.biokwekerijpoldervaart.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 381,
+   "ms": 352,
    "soft": false,
    "source": "directory: Biokwekerij Poldervaart BV"
   },
@@ -334,7 +326,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 6051,
+   "ms": 4759,
    "soft": false,
    "source": "directory: Biolandbau Guggenbüel"
   },
@@ -343,7 +335,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.nz27.nl/",
-   "ms": 271,
+   "ms": 166,
    "soft": false,
    "source": "directory: Biologisch Landbouwbedrijf NZ27"
   },
@@ -351,7 +343,7 @@
    "url": "https://www.bionier-richli.ch",
    "status": "SSL",
    "ok": false,
-   "ms": 777,
+   "ms": 725,
    "soft": false,
    "source": "directory: Bionier Richli"
   },
@@ -364,18 +356,10 @@
    "source": "directory: Bo-Warra Beef"
   },
   {
-   "url": "https://www.boernbuffel.nl/",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Boer 'n Buffel Keizersrande VOF"
-  },
-  {
    "url": "https://www.opdengoedeweg.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 2506,
+   "ms": 1693,
    "soft": false,
    "source": "directory: Boerderij Op den Goede Weg"
   },
@@ -384,18 +368,9 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 221,
+   "ms": 172,
    "soft": false,
    "source": "directory: Boreal Sun Charter School"
-  },
-  {
-   "url": "http://blog.sina.com.cn/aolinchuntianmmh",
-   "status": 404,
-   "ok": false,
-   "final_url": "https://blog.sina.com.cn/aolinchuntianmmh",
-   "ms": 3772,
-   "soft": false,
-   "source": "directory: Brooks Natural Kindergarten"
   },
   {
    "url": "https://brownintegrative.com",
@@ -410,7 +385,7 @@
    "status": 502,
    "ok": false,
    "final_url": null,
-   "ms": 228,
+   "ms": 184,
    "soft": false,
    "source": "directory: CEI Flamboaynt"
   },
@@ -443,7 +418,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://camphill.riverdeemedicalgroup.co.uk/",
-   "ms": 1249,
+   "ms": 271,
    "soft": false,
    "source": "directory: Camphill Medical Practice"
   },
@@ -459,7 +434,7 @@
    "url": "https://camphillscotland.org.uk",
    "status": "SSL",
    "ok": false,
-   "ms": 80,
+   "ms": 78,
    "soft": false,
    "source": "directory: Camphill Scotland"
   },
@@ -468,7 +443,7 @@
    "status": 403,
    "ok": false,
    "final_url": "http://www.camphill-steinfurt.de/",
-   "ms": 882,
+   "ms": 738,
    "soft": false,
    "source": "directory: Camphill Sellen gGmbH"
   },
@@ -479,14 +454,6 @@
    "ms": 0,
    "soft": false,
    "source": "directory: Camphill The Hatch"
-  },
-  {
-   "url": "https://www.campisitalia.com/",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Campisi Italia Soc. Semplice Agricola"
   },
   {
    "url": "https://https://www.facebook.com/CasaBellota.cw",
@@ -517,15 +484,15 @@
    "status": 403,
    "ok": false,
    "final_url": "http://www.domaine-pignier.com/",
-   "ms": 149,
+   "ms": 139,
    "soft": false,
    "source": "directory: Cellier des Chartreux"
   },
   {
    "url": "https://www.loiseaudor.com",
-   "status": "SSL",
+   "status": "ERR ConnectionError",
    "ok": false,
-   "ms": 212,
+   "ms": 0,
    "soft": false,
    "source": "directory: Centre de la Petite Enfance L'Oiseau d'Or"
   },
@@ -541,25 +508,9 @@
    "url": "https://antroposofiamexico.org/",
    "status": "SSL",
    "ok": false,
-   "ms": 162,
+   "ms": 174,
    "soft": false,
    "source": "directory: Centro de Desarrollo Antroposófico"
-  },
-  {
-   "url": "https://prietenia.org",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Centrul Pilot de Pedagogie Curativa si Terapie Sociala \"Corabia\""
-  },
-  {
-   "url": "http://www.champagne-fleury.fr",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Champagne Fleury"
   },
   {
    "url": "http://www.chateaubeausejour-bio.fr",
@@ -574,7 +525,7 @@
    "status": 503,
    "ok": false,
    "final_url": "https://www.lemasdegouredon.fr/",
-   "ms": 1650,
+   "ms": 1447,
    "soft": false,
    "source": "directory: Chazelle Lionel"
   },
@@ -583,7 +534,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 4123,
+   "ms": 3215,
    "soft": false,
    "source": "directory: Chengdu Waldorf School Training Center"
   },
@@ -596,27 +547,36 @@
    "source": "directory: Christchurch Rudolf Steiner School"
   },
   {
-   "url": "http://www.closdujaugueyron.com/",
-   "status": "SSL",
-   "ok": false,
-   "ms": 1094,
-   "soft": false,
-   "source": "directory: Clos du Jaugueyron"
-  },
-  {
-   "url": "https://elcolibri.edu.pe",
+   "url": "https://www.christophorus-schule.ch",
    "status": "TIMEOUT",
    "ok": false,
    "ms": 20000,
    "soft": false,
-   "source": "directory: Colegio Waldorf Arequipa El Colibrí"
+   "source": "directory: Christophorus Schule Bern"
+  },
+  {
+   "url": "https://christophor.ch",
+   "status": 500,
+   "ok": false,
+   "final_url": "https://christophor.ch/",
+   "ms": 1090,
+   "soft": false,
+   "source": "directory: Christophorus-Schule Basel"
+  },
+  {
+   "url": "http://www.closdujaugueyron.com/",
+   "status": "SSL",
+   "ok": false,
+   "ms": 791,
+   "soft": false,
+   "source": "directory: Clos du Jaugueyron"
   },
   {
    "url": "https://waldorfcantabria.es",
    "status": 403,
    "ok": false,
    "final_url": "https://waldorfcantabria.es/",
-   "ms": 1488,
+   "ms": 1333,
    "soft": false,
    "source": "directory: Colegio Waldorf Cantabria"
   },
@@ -640,7 +600,7 @@
    "url": "https://www.csillagszemwaldorf.hu",
    "status": "SSL",
    "ok": false,
-   "ms": 804,
+   "ms": 1102,
    "soft": false,
    "source": "directory: Csillagszem Waldorf Óvoda"
   },
@@ -649,7 +609,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://itawegman.org.br/cursos.htm",
-   "ms": 1016,
+   "ms": 973,
    "soft": false,
    "source": "directory: Curso Livre de Fundamentação em Pedagogia Waldorf"
   },
@@ -658,7 +618,7 @@
    "status": 401,
    "ok": false,
    "final_url": null,
-   "ms": 1466,
+   "ms": 1147,
    "soft": false,
    "source": "directory: Curso de Formação em Pedagogia Waldorf de Bauru"
   },
@@ -667,24 +627,16 @@
    "status": 403,
    "ok": false,
    "final_url": "https://waldorfalicante.com/",
-   "ms": 1495,
+   "ms": 1395,
    "soft": false,
    "source": "directory: Cursos Pedagogía Waldorf"
-  },
-  {
-   "url": "https://www.dsbiodinamica.com/it/",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: D.s. Bio di Danilo Scenna"
   },
   {
    "url": "https://domainedesrouillats.com/",
    "status": 429,
    "ok": false,
    "final_url": null,
-   "ms": 788,
+   "ms": 645,
    "soft": false,
    "source": "directory: Daniele Coq"
   },
@@ -697,18 +649,10 @@
    "source": "directory: De Kraanvogel"
   },
   {
-   "url": "https://www.stadshoeve.nl",
-   "status": "ERR ConnectionError",
-   "ok": false,
-   "ms": 0,
-   "soft": false,
-   "source": "directory: De Stadshoeve"
-  },
-  {
    "url": "https://www.water-tuin.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 847,
+   "ms": 746,
    "soft": false,
    "source": "directory: De Watertuin"
   },
@@ -716,7 +660,7 @@
    "url": "https://www.zonnehorst.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 600,
+   "ms": 531,
    "soft": false,
    "source": "directory: De Zonnehorst"
   },
@@ -725,7 +669,7 @@
    "status": 500,
    "ok": false,
    "final_url": null,
-   "ms": 2872,
+   "ms": 2530,
    "soft": false,
    "source": "directory: Demeter Espana"
   },
@@ -734,7 +678,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.demeter-hof-kaindl.de/",
-   "ms": 394,
+   "ms": 413,
    "soft": false,
    "source": "directory: Demeter Hof Kaindl"
   },
@@ -774,7 +718,7 @@
    "url": "https://www.dijkgatshoeve.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 418,
+   "ms": 413,
    "soft": false,
    "source": "directory: Dijkgatshoeve, Raphaelstichting"
   },
@@ -783,7 +727,7 @@
    "status": 522,
    "ok": false,
    "final_url": "http://www.vinsdalsaceahurst.com/",
-   "ms": 19742,
+   "ms": 19545,
    "soft": false,
    "source": "directory: Domaine Armand Hurst"
   },
@@ -794,6 +738,15 @@
    "ms": 0,
    "soft": false,
    "source": "directory: Domaine Bechtold"
+  },
+  {
+   "url": "http://www.coiffy-florence-pelletier.com",
+   "status": 403,
+   "ok": false,
+   "final_url": "http://www.coiffy-florence-pelletier.com/",
+   "ms": 657,
+   "soft": false,
+   "source": "directory: Domaine Florence Pelletier"
   },
   {
    "url": "http://www.domainegrobois.fr",
@@ -824,7 +777,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://www.herrebouc.fr/",
-   "ms": 867,
+   "ms": 1081,
    "soft": false,
    "source": "directory: Domaine de Herrebouc"
   },
@@ -849,7 +802,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 733,
+   "ms": 750,
    "soft": false,
    "source": "directory: Domaine des Nibas"
   },
@@ -858,7 +811,7 @@
    "status": 410,
    "ok": false,
    "final_url": null,
-   "ms": 734,
+   "ms": 696,
    "soft": false,
    "source": "directory: Domaine des Ronces"
   },
@@ -883,7 +836,7 @@
    "status": 403,
    "ok": false,
    "final_url": "http://www.domaineustiliccionu.com/",
-   "ms": 1002,
+   "ms": 955,
    "soft": false,
    "source": "directory: Domaine u Stiliccionu"
   },
@@ -899,7 +852,7 @@
    "url": "https://www.gmwe.hu",
    "status": "SSL",
    "ok": false,
-   "ms": 752,
+   "ms": 560,
    "soft": false,
    "source": "directory: Dr. Göllner Mária Waldorf Óvoda"
   },
@@ -916,7 +869,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 91,
+   "ms": 115,
    "soft": false,
    "source": "directory: EduCareDo – Speech and Drama as Living Arts"
   },
@@ -948,7 +901,7 @@
    "url": "https://www.champagne-emile-grados.fr",
    "status": "SSL",
    "ok": false,
-   "ms": 1053,
+   "ms": 392,
    "soft": false,
    "source": "directory: Emile Grados"
   },
@@ -961,14 +914,6 @@
    "source": "directory: Erbe di Brai Loi di Meier Hans Peter"
   },
   {
-   "url": "https://fewb.org.br",
-   "status": "SSL",
-   "ok": false,
-   "ms": 679,
-   "soft": false,
-   "source": "directory: Escola Waldorf Brasil Novo"
-  },
-  {
    "url": "https://escolawaldorfguarulhos.com.br",
    "status": "ERR ConnectionError",
    "ok": false,
@@ -977,19 +922,11 @@
    "source": "directory: Escola Waldorf Guarulhos"
   },
   {
-   "url": "https://www.fewb.org.br",
-   "status": "SSL",
-   "ok": false,
-   "ms": 1177,
-   "soft": false,
-   "source": "directory: Escola de Arte e Educação Dendê"
-  },
-  {
    "url": "https://www.elfarol-waldorf.org",
    "status": 403,
    "ok": false,
    "final_url": "https://www.elfarol-waldorf.org/",
-   "ms": 1810,
+   "ms": 1623,
    "soft": false,
    "source": "directory: Escuela Internacional Waldorf El Farol"
   },
@@ -998,23 +935,15 @@
    "status": 502,
    "ok": false,
    "final_url": null,
-   "ms": 99,
+   "ms": 229,
    "soft": false,
    "source": "directory: Escuela Waldorf Micael"
-  },
-  {
-   "url": "https://www.escuelawaldorf.edu.mx/",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Escuela Waldorf de Cuernavaca"
   },
   {
    "url": "https://ww.prohumanus.org",
    "status": "SSL",
    "ok": false,
-   "ms": 658,
+   "ms": 737,
    "soft": false,
    "source": "directory: Especialización en Pedagogía Waldorf Pro Humanus"
   },
@@ -1063,7 +992,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 3844,
+   "ms": 3848,
    "soft": false,
    "source": "directory: Florent HERITIER"
   },
@@ -1076,19 +1005,10 @@
    "source": "directory: Fondugues-Pradugues"
   },
   {
-   "url": "https://www.fpas.ch",
-   "status": 503,
-   "ok": false,
-   "final_url": "https://www.fpas.ch/",
-   "ms": 1358,
-   "soft": false,
-   "source": "directory: Formation pédagogique anthroposophique de Suisse romande"
-  },
-  {
    "url": "https://www.jardimaurorasjc.org.br/",
    "status": "SSL",
    "ok": false,
-   "ms": 1060,
+   "ms": 691,
    "soft": false,
    "source": "directory: Formação em Pedagogia Waldorf Vale do Paraíba"
   },
@@ -1096,7 +1016,7 @@
    "url": "https://www.waldorfkindergartenseminar.de",
    "status": "SSL",
    "ok": false,
-   "ms": 852,
+   "ms": 634,
    "soft": false,
    "source": "directory: Freie Fachschule für Sozialpädagogik Akademie für Erziehungskunst e.V."
   },
@@ -1104,34 +1024,17 @@
    "url": "http://www.waldorfschule-dachsberg.de",
    "status": "SSL",
    "ok": false,
-   "ms": 900,
+   "ms": 850,
    "soft": false,
    "source": "directory: Freie Waldorfschule Dachsberg"
-  },
-  {
-   "url": "https://fwsgoe.edupage.org",
-   "status": "ERR ConnectionError",
-   "ok": false,
-   "ms": 0,
-   "soft": false,
-   "source": "directory: Freie Waldorfschule Göttingen"
   },
   {
    "url": "https://waldorfschule-saarbruecken.de",
    "status": "SSL",
    "ok": false,
-   "ms": 679,
+   "ms": 584,
    "soft": false,
    "source": "directory: Freie Waldorfschule Saarbrücken"
-  },
-  {
-   "url": "http://www.fridhemsbarntradgard.se",
-   "status": 403,
-   "ok": false,
-   "final_url": "https://www.fridhemsbarntradgard.se/",
-   "ms": 1090,
-   "soft": false,
-   "source": "directory: Fridhems Barnträdgård"
   },
   {
    "url": "https://pflegeheim-rittelmeyer.de",
@@ -1153,7 +1056,7 @@
    "url": "https://it.frulana.com/der-biohof-1",
    "status": "SSL",
    "ok": false,
-   "ms": 252,
+   "ms": 277,
    "soft": false,
    "source": "directory: Frulana Az. Agr. di Leonhard Lösch S.s."
   },
@@ -1162,7 +1065,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://feszekiskola.hu/",
-   "ms": 1900,
+   "ms": 1642,
    "soft": false,
    "source": "directory: Fészek Waldorf Általános Iskola, Gimnázium és AMI"
   },
@@ -1210,9 +1113,18 @@
    "url": "https://www.greenmountainbranch.org/",
    "status": "SSL",
    "ok": false,
-   "ms": 553,
+   "ms": 530,
    "soft": false,
    "source": "directory: Green Mountain Branch of the Anthroposophical Society"
+  },
+  {
+   "url": "http://www.greenwoodorchards.com.au",
+   "status": 503,
+   "ok": false,
+   "final_url": "http://www.greenwoodorchards.com.au/",
+   "ms": 5946,
+   "soft": false,
+   "source": "directory: Greenwood, Lynton & Joel"
   },
   {
    "url": "http://www.bodynature.fr",
@@ -1234,7 +1146,7 @@
    "url": "https://www.haugtussasteinerbarnehage.no",
    "status": "SSL",
    "ok": false,
-   "ms": 1040,
+   "ms": 1070,
    "soft": false,
    "source": "directory: Haugtussa Steinerbarnehage"
   },
@@ -1243,7 +1155,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.haus-mignon.de/",
-   "ms": 473,
+   "ms": 318,
    "soft": false,
    "source": "directory: Haus Mignon e.V."
   },
@@ -1252,7 +1164,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 136,
+   "ms": 167,
    "soft": false,
    "source": "directory: Heartwood Charter School"
   },
@@ -1269,7 +1181,7 @@
    "status": 500,
    "ok": false,
    "final_url": null,
-   "ms": 6546,
+   "ms": 3342,
    "soft": false,
    "source": "directory: Heywang Jh"
   },
@@ -1278,7 +1190,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 171,
+   "ms": 314,
    "soft": false,
    "source": "directory: High Mowing School"
   },
@@ -1287,7 +1199,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.hof-herten.de/",
-   "ms": 376,
+   "ms": 444,
    "soft": false,
    "source": "directory: Hof Herten GbR"
   },
@@ -1306,14 +1218,6 @@
    "ms": 0,
    "soft": false,
    "source": "directory: Hohepa"
-  },
-  {
-   "url": "https://hokkaido-steiner.org",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Hokkaido Steiner School Izumi no Gakko"
   },
   {
    "url": "http://www.emerson.org.uk/holistic-baby-and-child-care",
@@ -1352,7 +1256,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.intamores.org.br/",
-   "ms": 810,
+   "ms": 952,
    "soft": false,
    "source": "directory: Intamorés Curso de Fundamentação em Pedagogia Waldorf de Botucatu"
   },
@@ -1373,19 +1277,11 @@
    "source": "directory: Irkutskaya Waldorfskaya Shkola"
   },
   {
-   "url": "https://j-paam.org/",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Japan Physician's Association of Anthroposophic Medicine (JPAAM)"
-  },
-  {
    "url": "http://www.quintaldosol.com.br",
    "status": 403,
    "ok": false,
    "final_url": "http://www.quintaldosol.com.br/",
-   "ms": 1891,
+   "ms": 1461,
    "soft": false,
    "source": "directory: Jardim de Infância Quintal do Sol"
   },
@@ -1393,7 +1289,7 @@
    "url": "https://www.chateaulacanorgue.com",
    "status": "SSL",
    "ok": false,
-   "ms": 493,
+   "ms": 407,
    "soft": false,
    "source": "directory: Jean-Pierre et Nathalie MARGAN"
   },
@@ -1401,7 +1297,7 @@
    "url": "https://www.argerhof.de",
    "status": "SSL",
    "ok": false,
-   "ms": 627,
+   "ms": 551,
    "soft": false,
    "source": "directory: Johann und Gabriele Modlmair"
   },
@@ -1410,7 +1306,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://waldorf-haz.hu/",
-   "ms": 3250,
+   "ms": 2577,
    "soft": false,
    "source": "directory: Katicabogár Waldorf Óvoda"
   },
@@ -1429,6 +1325,14 @@
    "ms": 0,
    "soft": false,
    "source": "directory: Keeler Estate Vineyard"
+  },
+  {
+   "url": "https://www.kiah.org.il/en",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Kerem Institute (in colaboration with the David Yellin college)"
   },
   {
    "url": "https://www.kialicomunidad.com",
@@ -1451,7 +1355,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 3968,
+   "ms": 3707,
    "soft": false,
    "source": "directory: Kindergarten Bienenkorb"
   },
@@ -1459,7 +1363,7 @@
    "url": "https://www.waldorfschule-dachsberg.de",
    "status": "SSL",
    "ok": false,
-   "ms": 421,
+   "ms": 428,
    "soft": false,
    "source": "directory: Kindergarten Klappermühle"
   },
@@ -1467,7 +1371,7 @@
    "url": "https://www.kinderhaus.li",
    "status": "SSL",
    "ok": false,
-   "ms": 743,
+   "ms": 777,
    "soft": false,
    "source": "directory: Kindergarten Regenbogen der Liechtensteinischen Waldorfschule Schaan"
   },
@@ -1483,24 +1387,16 @@
    "url": "https://www.starkerwanja.ch",
    "status": "SSL",
    "ok": false,
-   "ms": 825,
+   "ms": 677,
    "soft": false,
    "source": "directory: Kinderhaus „Der Starke Wanja\", Birsfelden"
-  },
-  {
-   "url": "https://kiga-haid.de",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Kinderkrippe Birkennest"
   },
   {
    "url": "http://www.kinderkrippe-chaeferli.ch",
    "status": 403,
    "ok": false,
    "final_url": "https://www.kinderkrippe-chaeferli.ch/",
-   "ms": 488,
+   "ms": 398,
    "soft": false,
    "source": "directory: Kinderkrippe Chäferli"
   },
@@ -1509,7 +1405,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 275,
+   "ms": 253,
    "soft": false,
    "source": "directory: Kinderkrippe Chäferli, Zug"
   },
@@ -1518,23 +1414,15 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 1831,
+   "ms": 1661,
    "soft": false,
    "source": "directory: Kindertagesstätte an der Freien Waldorfschule Heidelberg"
-  },
-  {
-   "url": "https://kisgoncol.hu",
-   "status": "ERR ConnectionError",
-   "ok": false,
-   "ms": 0,
-   "soft": false,
-   "source": "directory: Kisgöncöl Waldorf Általános Iskola és AMI"
   },
   {
    "url": "https://www.kleinkindgruppezwergenstuebchen.de",
    "status": "SSL",
    "ok": false,
-   "ms": 822,
+   "ms": 631,
    "soft": false,
    "source": "directory: Kleinkindgruppe Zwergenstübchen"
   },
@@ -1547,19 +1435,28 @@
    "source": "directory: Knechtle Permakultur"
   },
   {
+   "url": "https://kokoda-mali-kucni-vrtic.hr",
+   "status": 500,
+   "ok": false,
+   "final_url": "https://kokoda-mali-kucni-vrtic.hr/",
+   "ms": 4210,
+   "soft": false,
+   "source": "directory: Kokoda Mali Kućni Vrtić"
+  },
+  {
    "url": "https://kongelyset.net",
    "status": "SSL",
    "ok": false,
-   "ms": 494,
+   "ms": 422,
    "soft": false,
    "source": "directory: Kongelyset"
   },
   {
    "url": "https://www.loreedusabia.com/fr/",
-   "status": 404,
+   "status": 503,
    "ok": false,
    "final_url": null,
-   "ms": 3448,
+   "ms": 1274,
    "soft": false,
    "source": "directory: L'Oree du Sabia"
   },
@@ -1576,15 +1473,15 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 912,
+   "ms": 881,
    "soft": false,
    "source": "directory: La Fiaba - Associazione per la pedagogia steineriana"
   },
   {
    "url": "http://www.lavidaschool.org/",
-   "status": "TIMEOUT",
+   "status": "ERR ConnectionError",
    "ok": false,
-   "ms": 20000,
+   "ms": 0,
    "soft": false,
    "source": "directory: La Vida Charter School"
   },
@@ -1592,7 +1489,7 @@
    "url": "http://vignedesignols.jimdo.com/",
    "status": "SSL",
    "ok": false,
-   "ms": 153,
+   "ms": 155,
    "soft": false,
    "source": "directory: La Vigne de Signols"
   },
@@ -1609,7 +1506,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.landbienenhof.de/",
-   "ms": 261,
+   "ms": 247,
    "soft": false,
    "source": "directory: Landbienenhof"
   },
@@ -1626,7 +1523,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.laurelfarmkindergarten.co.uk/",
-   "ms": 708,
+   "ms": 620,
    "soft": false,
    "source": "directory: Laurel Farm Kindergarten"
   },
@@ -1643,7 +1540,7 @@
    "status": 500,
    "ok": false,
    "final_url": "https://vins-geiger-koenig.com/",
-   "ms": 6936,
+   "ms": 6831,
    "soft": false,
    "source": "directory: Le Felsberg"
   },
@@ -1664,10 +1561,18 @@
    "source": "directory: Libera Scuola Janua"
   },
   {
+   "url": "https://lacruna.it",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Libera Scuola Steiner-Waldorf Novalis"
+  },
+  {
    "url": "https://lindenmuehle.ch",
    "status": "SSL",
    "ok": false,
-   "ms": 734,
+   "ms": 682,
    "soft": false,
    "source": "directory: Lindenmühle Naturprodukte"
   },
@@ -1678,6 +1583,14 @@
    "ms": 0,
    "soft": false,
    "source": "directory: Lischerematt-hofenmuehle.ch"
+  },
+  {
+   "url": "https://lyss.vic.edu.au",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Little Yarra Steiner School"
   },
   {
    "url": "https://locharthur.org.uk",
@@ -1704,19 +1617,11 @@
    "source": "directory: Lorien Novalis School for Rudolf Steiner Education"
   },
   {
-   "url": "https://waldorfparavachasca.org.ar",
-   "status": "ERR ConnectionError",
-   "ok": false,
-   "ms": 0,
-   "soft": false,
-   "source": "directory: Luces del Valle"
-  },
-  {
    "url": "https://scuolaarcodoro.it/",
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 453,
+   "ms": 434,
    "soft": false,
    "source": "directory: L’arco d’oro"
   },
@@ -1741,7 +1646,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 146,
+   "ms": 198,
    "soft": false,
    "source": "directory: Maine Coast Waldorf School"
   },
@@ -1750,7 +1655,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.maismuehle.ch/",
-   "ms": 632,
+   "ms": 657,
    "soft": false,
    "source": "directory: Maismühle Landolt GmbH"
   },
@@ -1767,7 +1672,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.mariposaglobal.org/",
-   "ms": 178,
+   "ms": 242,
    "soft": false,
    "source": "directory: Mariposa School for Global Education"
   },
@@ -1800,7 +1705,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.maysara.com/",
-   "ms": 143,
+   "ms": 155,
    "soft": false,
    "source": "directory: Maysara Winery"
   },
@@ -1816,7 +1721,7 @@
    "url": "https://www.meulwaeter.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 422,
+   "ms": 380,
    "soft": false,
    "source": "directory: Meulwaeter"
   },
@@ -1833,7 +1738,7 @@
    "status": 520,
    "ok": false,
    "final_url": "https://www.michaelhall.co.uk/",
-   "ms": 862,
+   "ms": 227,
    "soft": false,
    "source": "directory: Michael Hall School"
   },
@@ -1865,7 +1770,7 @@
    "url": "http://www.mouriesse-vinum.com",
    "status": "SSL",
    "ok": false,
-   "ms": 1309,
+   "ms": 1020,
    "soft": false,
    "source": "directory: Mouriesse Serge"
   },
@@ -1873,7 +1778,7 @@
    "url": "https://www.kunstzinnigetherapie.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 574,
+   "ms": 398,
    "soft": false,
    "source": "directory: NVV-AG, Kunstzinnige Therapie"
   },
@@ -1898,7 +1803,7 @@
    "status": 403,
    "ok": false,
    "final_url": "http://www.lespapillonsverts.com/",
-   "ms": 856,
+   "ms": 612,
    "soft": false,
    "source": "directory: Nora Lassemblee"
   },
@@ -1906,7 +1811,7 @@
    "url": "https://www.novalisskolan.se",
    "status": "SSL",
    "ok": false,
-   "ms": 845,
+   "ms": 439,
    "soft": false,
    "source": "directory: Novalisgymnasiet"
   },
@@ -1923,7 +1828,7 @@
    "status": 520,
    "ok": false,
    "final_url": null,
-   "ms": 581,
+   "ms": 492,
    "soft": false,
    "source": "directory: Nowack"
   },
@@ -1932,7 +1837,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 1540,
+   "ms": 1574,
    "soft": false,
    "source": "directory: Obec křesťanů České Budějovice"
   },
@@ -1941,7 +1846,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.weilersobsthof.de/",
-   "ms": 414,
+   "ms": 469,
    "soft": false,
    "source": "directory: Obstbau Weiler und Naturpädagogik"
   },
@@ -1962,20 +1867,11 @@
    "source": "directory: Organic Fresh Australia Pty Ltd"
   },
   {
-   "url": "https://waldorf-rijeka.hr",
-   "status": 503,
-   "ok": false,
-   "final_url": "https://waldorf-rijeka.hr/",
-   "ms": 3356,
-   "soft": false,
-   "source": "directory: Osnovna Waldorfska Skola"
-  },
-  {
    "url": "http://www.ouma-plantes.fr",
    "status": 526,
    "ok": false,
    "final_url": "https://www.ouma-plantes.fr/",
-   "ms": 461,
+   "ms": 406,
    "soft": false,
    "source": "directory: Ouma"
   },
@@ -1983,7 +1879,7 @@
    "url": "https://www.vroente.be",
    "status": "SSL",
    "ok": false,
-   "ms": 539,
+   "ms": 513,
    "soft": false,
    "source": "directory: Ourobouros cv"
   },
@@ -1996,11 +1892,28 @@
    "source": "directory: PARIS Cécile"
   },
   {
+   "url": "https://palazzotronconi.com",
+   "status": 500,
+   "ok": false,
+   "final_url": "https://palazzotronconi.com/",
+   "ms": 20177,
+   "soft": false,
+   "source": "directory: Palazzo Tronconi Srl"
+  },
+  {
+   "url": "https://panyotai.com/en/welcome-en.html",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Panyotai Waldorf School"
+  },
+  {
    "url": "https://parsifalcollege.org.au/",
    "status": 520,
    "ok": false,
    "final_url": null,
-   "ms": 626,
+   "ms": 727,
    "soft": false,
    "source": "directory: Parsifal College"
   },
@@ -2008,9 +1921,17 @@
    "url": "https://www.officinali.com/",
    "status": "SSL",
    "ok": false,
-   "ms": 971,
+   "ms": 563,
    "soft": false,
    "source": "directory: Pavan Luigi - Az. Agr. le Querce"
+  },
+  {
+   "url": "https://waldorf-bolzano.it",
+   "status": "SSL",
+   "ok": false,
+   "ms": 541,
+   "soft": false,
+   "source": "directory: Pedagogia Waldorf Bolzano - Giardino d'infanzia"
   },
   {
    "url": "https://pericles.org.uk",
@@ -2024,9 +1945,25 @@
    "url": "https://www.waldorfskie.ehost.pl",
    "status": "SSL",
    "ok": false,
-   "ms": 595,
+   "ms": 504,
    "soft": false,
    "source": "directory: Przedszkole Waldorfskie"
+  },
+  {
+   "url": "https://www.rainbowridge.nsw.edu.au",
+   "status": "SSL",
+   "ok": false,
+   "ms": 1093,
+   "soft": false,
+   "source": "directory: Rainbow Ridge Steiner School"
+  },
+  {
+   "url": "https://www.panyotai.com/courses.html",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Ratayakom"
   },
   {
    "url": "http://www.redgum.vic.edu.au",
@@ -2041,7 +1978,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 146,
+   "ms": 195,
    "soft": false,
    "source": "directory: Roederer Estate Domaine Anderson"
   },
@@ -2054,10 +1991,18 @@
    "source": "directory: Rosefolk"
   },
   {
+   "url": "https://www.rovaniemensteinerkoulu.fi",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Rovaniemen Steinerkoulu"
+  },
+  {
    "url": "https://www.rudolfsteiner.org/annarbor/",
    "status": "SSL",
    "ok": false,
-   "ms": 323,
+   "ms": 407,
    "soft": false,
    "source": "directory: Rudolf Steiner House Ann Arbor"
   },
@@ -2066,9 +2011,25 @@
    "status": 404,
    "ok": false,
    "final_url": "https://www.steinerkindergartenliestal.ch/",
-   "ms": 617,
+   "ms": 422,
    "soft": false,
    "source": "directory: Rudolf Steiner Kindergarten und Spielgruppe Liestal"
+  },
+  {
+   "url": "https://www.steinerschule-aargau.ch",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Rudolf Steiner Schule Aargau"
+  },
+  {
+   "url": "http://www.rss8660.dk",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Rudolf Steiner Skolen i Skanderborg"
   },
   {
    "url": "http://www.rshoyskolen.no",
@@ -2077,14 +2038,6 @@
    "ms": 20000,
    "soft": false,
    "source": "directory: Rudolf Steinerhöyskolen - Rudolf Steiner University College"
-  },
-  {
-   "url": "https://rudolfsteinerschule-bielefeld.de",
-   "status": "ERR ConnectionError",
-   "ok": false,
-   "ms": 0,
-   "soft": false,
-   "source": "directory: Rudolf-Steiner-Schule Bielefeld"
   },
   {
    "url": "https://rmt.org/",
@@ -2106,7 +2059,7 @@
    "url": "https://www.safrandujorat.ch",
    "status": "SSL",
    "ok": false,
-   "ms": 838,
+   "ms": 636,
    "soft": false,
    "source": "directory: Safran du Jorat"
   },
@@ -2115,7 +2068,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 231,
+   "ms": 189,
    "soft": false,
    "source": "directory: Saltkällans Gård KB"
   },
@@ -2124,7 +2077,7 @@
    "status": 418,
    "ok": false,
    "final_url": null,
-   "ms": 851,
+   "ms": 755,
    "soft": false,
    "source": "directory: Samarskij seminar valdorfskoj pedagogiki"
   },
@@ -2133,7 +2086,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 177,
+   "ms": 329,
    "soft": false,
    "source": "directory: San Francisco Waldorf School"
   },
@@ -2150,7 +2103,7 @@
    "status": 403,
    "ok": false,
    "final_url": "http://sasana.edu.my/",
-   "ms": 115,
+   "ms": 138,
    "soft": false,
    "source": "directory: Sasana International School"
   },
@@ -2159,7 +2112,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 272,
+   "ms": 449,
    "soft": false,
    "source": "directory: Saupstad Gård/Lofoten Gårdsysteri"
   },
@@ -2188,20 +2141,20 @@
    "source": "directory: Scoala Gimnaziala Waldorf \"Hans Spalinger\" Rosia"
   },
   {
-   "url": "https://www.scoalacaragiale.eu",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Scoala Gimnaziala „I. L. Caragiale\" Baia Mare"
-  },
-  {
    "url": "https://www.scuolasteinermilano.it",
    "status": "SSL",
    "ok": false,
-   "ms": 1132,
+   "ms": 725,
    "soft": false,
    "source": "directory: Scuola Rudolf Steiner"
+  },
+  {
+   "url": "https://www.waldorf-bolzano.it",
+   "status": "SSL",
+   "ok": false,
+   "ms": 539,
+   "soft": false,
+   "source": "directory: Scuola Waldorf \"Il piccolo principe\""
   },
   {
    "url": "http://www.seasidecharter.org/",
@@ -2224,7 +2177,7 @@
    "status": 520,
    "ok": false,
    "final_url": null,
-   "ms": 181,
+   "ms": 170,
    "soft": false,
    "source": "directory: Sebastopol Charter School"
   },
@@ -2232,7 +2185,7 @@
    "url": "https://www.chateaudebayle.com/",
    "status": "SSL",
    "ok": false,
-   "ms": 509,
+   "ms": 414,
    "soft": false,
    "source": "directory: Selene de Bayle"
   },
@@ -2249,7 +2202,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://mh-zh.de/seminar",
-   "ms": 2729,
+   "ms": 2314,
    "soft": false,
    "source": "directory: Seminar am Michaelshof"
   },
@@ -2258,18 +2211,9 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.waldorfseminar.de/",
-   "ms": 673,
+   "ms": 366,
    "soft": false,
    "source": "directory: Seminar für Waldorfpädagogik Hamburg"
-  },
-  {
-   "url": "https://linktr.ee/associacaosolarium",
-   "status": 406,
-   "ok": false,
-   "final_url": null,
-   "ms": 601,
-   "soft": false,
-   "source": "directory: Seminário Cuiabá de Fundamentação em Pedagogia Waldorf"
   },
   {
    "url": "https://stgeorgeschool.ru",
@@ -2315,7 +2259,7 @@
    "url": "https://www.sonnenhalde.paritaet-bw.de",
    "status": "SSL",
    "ok": false,
-   "ms": 788,
+   "ms": 537,
    "soft": false,
    "source": "directory: Sonnenhalde gGmbH für Menschen mit Assistenzbedarf"
   },
@@ -2324,7 +2268,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 1008,
+   "ms": 854,
    "soft": false,
    "source": "directory: Sophia-Zweig Ottersberg"
   },
@@ -2332,7 +2276,7 @@
    "url": "https://www.steinerskolen-kbh.dk",
    "status": "SSL",
    "ok": false,
-   "ms": 653,
+   "ms": 599,
    "soft": false,
    "source": "directory: Soria Moria"
   },
@@ -2357,7 +2301,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.spielgruppe-im-atelier.ch/",
-   "ms": 182,
+   "ms": 278,
    "soft": false,
    "source": "directory: Spielgruppe im Atelier, Aarau"
   },
@@ -2366,7 +2310,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 196,
+   "ms": 136,
    "soft": false,
    "source": "directory: Spiritual Evolution (Discord)"
   },
@@ -2377,6 +2321,15 @@
    "ms": 0,
    "soft": false,
    "source": "directory: St. Paul's Steiner School"
+  },
+  {
+   "url": "https://blog.sina.com.cn/waldorfxinjiang",
+   "status": 404,
+   "ok": false,
+   "final_url": null,
+   "ms": 1921,
+   "soft": false,
+   "source": "directory: Star Heart Kindergarten"
   },
   {
    "url": "https://steigerhof-moosegg.ch",
@@ -2403,34 +2356,26 @@
    "source": "directory: Steiner Early Childhood Association"
   },
   {
-   "url": "https://steiner-ryouiku.net",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Steiner Ryouiku Center Hikari Kodomoen"
-  },
-  {
-   "url": "https://www.towncorp.jp/steinerurawahoikuen",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Steiner Urawa Hoikuen"
-  },
-  {
    "url": "https://www.steinerbarnehagenila.no",
    "status": "SSL",
    "ok": false,
-   "ms": 449,
+   "ms": 385,
    "soft": false,
    "source": "directory: Steinerbarnehagen i Trondheim"
+  },
+  {
+   "url": "https://www.steinerpaivakotisirius.fi",
+   "status": "ERR ConnectionError",
+   "ok": false,
+   "ms": 0,
+   "soft": false,
+   "source": "directory: Steinerpäiväkoti Sirius"
   },
   {
    "url": "https://www.tahtitarha.fi",
    "status": "SSL",
    "ok": false,
-   "ms": 750,
+   "ms": 572,
    "soft": false,
    "source": "directory: Steinerpäiväkoti Tähtitarha"
   },
@@ -2438,7 +2383,7 @@
    "url": "https://steinerschoolantwerpen.be",
    "status": "SSL",
    "ok": false,
-   "ms": 1322,
+   "ms": 624,
    "soft": false,
    "source": "directory: Steinerschool Antwerpen Basisscholen Skellig Michaël"
   },
@@ -2447,7 +2392,7 @@
    "status": 500,
    "ok": false,
    "final_url": null,
-   "ms": 2092,
+   "ms": 1164,
    "soft": false,
    "source": "directory: Steinerskolens Barnehage Bukkene Bruse"
   },
@@ -2463,16 +2408,24 @@
    "url": "https://www.amc-sterre-der-zee.nl/",
    "status": "SSL",
    "ok": false,
-   "ms": 935,
+   "ms": 553,
    "soft": false,
    "source": "directory: Sterre der Zee"
+  },
+  {
+   "url": "https://www.humanushaus.ch",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Stiftung Humanus-Haus"
   },
   {
    "url": "http://www.sunridgeschool.org/",
    "status": 403,
    "ok": false,
    "final_url": "https://www.sunridgeschool.org/",
-   "ms": 251,
+   "ms": 371,
    "soft": false,
    "source": "directory: Sun Ridge Charter School"
   },
@@ -2480,7 +2433,7 @@
    "url": "https://www.freeschool.ru",
    "status": "SSL",
    "ok": false,
-   "ms": 1648,
+   "ms": 1717,
    "soft": false,
    "source": "directory: Svobodnaya shkola"
   },
@@ -2497,7 +2450,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 327,
+   "ms": 284,
    "soft": false,
    "source": "directory: Taiwan Anthroposophic Medicine & Health Care Platform (TAMHCP)"
   },
@@ -2506,16 +2459,24 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.tallinn.waldorf.ee/",
-   "ms": 2513,
+   "ms": 2203,
    "soft": false,
    "source": "directory: Tallinna Vaba Waldorfkool"
+  },
+  {
+   "url": "http://www.taralee.com.au",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Taralee Orchard"
   },
   {
    "url": "https://www.tarremah.tas.edu.au",
    "status": 520,
    "ok": false,
    "final_url": "https://www.tarremah.tas.edu.au/",
-   "ms": 634,
+   "ms": 760,
    "soft": false,
    "source": "directory: Tarremah Steiner School"
   },
@@ -2532,7 +2493,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 2259,
+   "ms": 1433,
    "soft": false,
    "source": "directory: Tenuta Edenberg Soc. Semplice Agr."
   },
@@ -2548,7 +2509,7 @@
    "url": "https://www.theccaustin.org",
    "status": "SSL",
    "ok": false,
-   "ms": 547,
+   "ms": 595,
    "soft": false,
    "source": "directory: The Christian Community in Austin (affiliate of Denver)"
   },
@@ -2645,7 +2606,7 @@
    "status": 502,
    "ok": false,
    "final_url": "https://www.marinmountainschool.org/",
-   "ms": 219,
+   "ms": 185,
    "soft": false,
    "source": "directory: The Marin Mountain School"
   },
@@ -2669,7 +2630,7 @@
    "url": "https://tonalismusic.co.uk",
    "status": "SSL",
    "ok": false,
-   "ms": 360,
+   "ms": 332,
    "soft": false,
    "source": "directory: Tonalis Music"
   },
@@ -2678,7 +2639,7 @@
    "status": 401,
    "ok": false,
    "final_url": "https://www.islandforestkinder.com/",
-   "ms": 305,
+   "ms": 200,
    "soft": false,
    "source": "directory: Toronto Island Forest Kindergarten"
   },
@@ -2703,7 +2664,7 @@
    "status": 403,
    "ok": false,
    "final_url": "http://tridha.com/",
-   "ms": 323,
+   "ms": 360,
    "soft": false,
    "source": "directory: Tridha"
   },
@@ -2711,7 +2672,7 @@
    "url": "https://www.triemenhof.ch",
    "status": "SSL",
    "ok": false,
-   "ms": 469,
+   "ms": 620,
    "soft": false,
    "source": "directory: Triemenhof Landwirtschaft GmbH"
   },
@@ -2720,18 +2681,9 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 133,
+   "ms": 160,
    "soft": false,
    "source": "directory: Trillium Waldorf School"
-  },
-  {
-   "url": "https://www.tuburaninstitute.org",
-   "status": 520,
-   "ok": false,
-   "final_url": "https://www.tuburaninstitute.org/",
-   "ms": 727,
-   "soft": false,
-   "source": "directory: Tuburan Institute, Inc. A Steiner/ Waldorf School"
   },
   {
    "url": "https://www.kraaybeekerhof.nl",
@@ -2750,18 +2702,10 @@
    "source": "directory: Tündérkert Waldorf Óvoda"
   },
   {
-   "url": "https://umenomori.org",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Umenomori Waldorf Kodomoen"
-  },
-  {
    "url": "https://www.vallersund.no",
    "status": "SSL",
    "ok": false,
-   "ms": 765,
+   "ms": 644,
    "soft": false,
    "source": "directory: Vallersund Gaard"
   },
@@ -2770,7 +2714,7 @@
    "status": 502,
    "ok": false,
    "final_url": "https://vancouverwaldorfschool.ca/",
-   "ms": 275,
+   "ms": 167,
    "soft": false,
    "source": "directory: Vancouver Waldorf School"
   },
@@ -2779,7 +2723,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.domainehautventenac.fr/",
-   "ms": 181,
+   "ms": 175,
    "soft": false,
    "source": "directory: Vignoble B&c"
   },
@@ -2787,7 +2731,7 @@
    "url": "https://olio.villapontina.it",
    "status": "SSL",
    "ok": false,
-   "ms": 943,
+   "ms": 563,
    "soft": false,
    "source": "directory: Villa Pontina di Pontecorvi Lucio"
   },
@@ -2803,7 +2747,7 @@
    "url": "https://www.vrijeschooldeberkel.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 422,
+   "ms": 489,
    "soft": false,
    "source": "directory: Vrije School De Berkel"
   },
@@ -2811,16 +2755,24 @@
    "url": "https://www.schooldelans.nl",
    "status": "SSL",
    "ok": false,
-   "ms": 418,
+   "ms": 391,
    "soft": false,
    "source": "directory: Vrijeschool De Lans"
+  },
+  {
+   "url": "https://www.destrijene.nl",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Vrijeschool De Strijene"
   },
   {
    "url": "http://www.hsleiden.nl/vrijeschool-pabo-deeltijd/kennismaken-met-de-opleiding.html",
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 413,
+   "ms": 395,
    "soft": false,
    "source": "directory: Vrijeschool Pabo Hogeschool Leiden"
   },
@@ -2828,7 +2780,7 @@
    "url": "https://vaciwaldorf.hu",
    "status": "SSL",
    "ok": false,
-   "ms": 466,
+   "ms": 428,
    "soft": false,
    "source": "directory: Váci Waldorf Általános Iskola és AMI"
   },
@@ -2853,7 +2805,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.waldorferzieher.de/",
-   "ms": 417,
+   "ms": 418,
    "soft": false,
    "source": "directory: Waldorf Fach- und Berufsfachschule für Sozialpädagogik"
   },
@@ -2862,7 +2814,7 @@
    "status": 520,
    "ok": false,
    "final_url": "https://waldorflearning.com/",
-   "ms": 568,
+   "ms": 703,
    "soft": false,
    "source": "directory: Waldorf Learning Foundation"
   },
@@ -2871,7 +2823,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 2221,
+   "ms": 613,
    "soft": false,
    "source": "directory: Waldorf School of Baltimore"
   },
@@ -2888,15 +2840,15 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 169,
+   "ms": 336,
    "soft": false,
    "source": "directory: Waldorf School of Princeton"
   },
   {
    "url": "https://www.vrijeschoolweert.nl",
-   "status": "SSL",
+   "status": "ERR ConnectionError",
    "ok": false,
-   "ms": 605,
+   "ms": 0,
    "soft": false,
    "source": "directory: Waldorf Wertha"
   },
@@ -2905,7 +2857,7 @@
    "status": 403,
    "ok": false,
    "final_url": "http://www.nyiregyhaziwaldorf.hu/",
-   "ms": 977,
+   "ms": 1347,
    "soft": false,
    "source": "directory: Waldorf Óvoda, Általános Iskola, Gimnázium és AMI"
   },
@@ -2913,7 +2865,7 @@
    "url": "https://www.waldorfkindergarten-iserlohn.de",
    "status": "SSL",
    "ok": false,
-   "ms": 758,
+   "ms": 734,
    "soft": false,
    "source": "directory: WaldorfKindergarten Iserlohn"
   },
@@ -2921,9 +2873,17 @@
    "url": "https://waldorfkindergarten-aurich.de",
    "status": "SSL",
    "ok": false,
-   "ms": 438,
+   "ms": 403,
    "soft": false,
    "source": "directory: Waldorfkindergarten Aurich"
+  },
+  {
+   "url": "https://www.waldorfkindergarten-bad-schussenried.de",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Waldorfkindergarten Bad Schussenried"
   },
   {
    "url": "https://www.waldorfkindergarten-badsegeberg.de",
@@ -2942,6 +2902,15 @@
    "source": "directory: Waldorfkindergarten Bayreuth"
   },
   {
+   "url": "https://www.waldorfkindergarten-lahr.de",
+   "status": 403,
+   "ok": false,
+   "final_url": "https://www.waldorfkindergarten-lahr.de/",
+   "ms": 1382,
+   "soft": false,
+   "source": "directory: Waldorfkindergarten Christophorus"
+  },
+  {
    "url": "https://www.waldorfkindergarten-eckernfoerde.de",
    "status": "ERR ConnectionError",
    "ok": false,
@@ -2953,7 +2922,7 @@
    "url": "https://www.waldorfkindergarten-grabow.de",
    "status": "SSL",
    "ok": false,
-   "ms": 734,
+   "ms": 628,
    "soft": false,
    "source": "directory: Waldorfkindergarten Grabow"
   },
@@ -2961,7 +2930,7 @@
    "url": "https://www.waldorfkindergarten-itzehoe.de",
    "status": "SSL",
    "ok": false,
-   "ms": 537,
+   "ms": 586,
    "soft": false,
    "source": "directory: Waldorfkindergarten Itzehoe"
   },
@@ -2969,7 +2938,7 @@
    "url": "https://www.waldorfkindergarten-klagenfurt.at",
    "status": "SSL",
    "ok": false,
-   "ms": 687,
+   "ms": 514,
    "soft": false,
    "source": "directory: Waldorfkindergarten Klagenfurt"
   },
@@ -2986,7 +2955,7 @@
    "status": 500,
    "ok": false,
    "final_url": null,
-   "ms": 3156,
+   "ms": 2479,
    "soft": false,
    "source": "directory: Waldorfkindergarten Minden"
   },
@@ -2995,7 +2964,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.waldorfkindergarten-nordhorn.de/",
-   "ms": 709,
+   "ms": 583,
    "soft": false,
    "source": "directory: Waldorfkindergarten Nordhorn"
   },
@@ -3003,24 +2972,42 @@
    "url": "https://waldorfkindergarten-nollingen.de",
    "status": "SSL",
    "ok": false,
-   "ms": 542,
+   "ms": 417,
    "soft": false,
    "source": "directory: Waldorfkindergarten Rheinfelden"
+  },
+  {
+   "url": "https://www.waldorfkindergarten-rheinsheim.de",
+   "status": 403,
+   "ok": false,
+   "final_url": "https://www.waldorfkindergarten-rheinsheim.de/",
+   "ms": 1647,
+   "soft": false,
+   "source": "directory: Waldorfkindergarten Rheinsheim"
   },
   {
    "url": "https://www.kindergartensonnenbogen.de",
    "status": 403,
    "ok": false,
    "final_url": "https://www.kindergartensonnenbogen.de/",
-   "ms": 364,
+   "ms": 395,
    "soft": false,
    "source": "directory: Waldorfkindergarten Sonnenbogen"
+  },
+  {
+   "url": "https://www.waldorfkindergarten-barrien.de",
+   "status": 503,
+   "ok": false,
+   "final_url": "https://www.waldorfkindergarten-barrien.de/",
+   "ms": 1870,
+   "soft": false,
+   "source": "directory: Waldorfkindergarten Sünnenbarg"
   },
   {
    "url": "https://www.villa-federleicht.de",
    "status": "SSL",
    "ok": false,
-   "ms": 514,
+   "ms": 421,
    "soft": false,
    "source": "directory: Waldorfkindergarten Villa Federleicht"
   },
@@ -3028,7 +3015,7 @@
    "url": "https://www.waldorfkindergarten-mauer.at",
    "status": "SSL",
    "ok": false,
-   "ms": 609,
+   "ms": 783,
    "soft": false,
    "source": "directory: Waldorfkindergarten Wien-Mauer"
   },
@@ -3036,7 +3023,7 @@
    "url": "https://www.waldorfkindergarten-siegen.de",
    "status": "SSL",
    "ok": false,
-   "ms": 1661,
+   "ms": 447,
    "soft": false,
    "source": "directory: Waldorfkindergarten am Häusling"
   },
@@ -3045,7 +3032,7 @@
    "status": 403,
    "ok": false,
    "final_url": "https://www.waldorfkindergartenengeln.de/",
-   "ms": 264,
+   "ms": 403,
    "soft": false,
    "source": "directory: Waldorfkindergarten in Engeln"
   },
@@ -3053,7 +3040,7 @@
    "url": "https://www.waldorfkindergartenseminar.at",
    "status": "SSL",
    "ok": false,
-   "ms": 686,
+   "ms": 543,
    "soft": false,
    "source": "directory: Waldorfkindergartenseminar Wien"
   },
@@ -3066,63 +3053,45 @@
    "source": "directory: Waldorfschule Landshut, Schulgenossenschaft Landshut"
   },
   {
-   "url": "https://www.waldorfschule-marchfeld.at",
+   "url": "https://www.waldorf-weinviertel.at",
    "status": 403,
    "ok": false,
    "final_url": "https://www.waldorf-weinviertel.at/",
-   "ms": 1588,
+   "ms": 399,
    "soft": false,
    "source": "directory: Waldorfschule Marchfeld"
-  },
-  {
-   "url": "https://waldorfschule-in-ostholstein.de",
-   "status": "ERR ConnectionError",
-   "ok": false,
-   "ms": 0,
-   "soft": false,
-   "source": "directory: Waldorfschule in Ostholstein"
   },
   {
    "url": "http://www.waldorkzsh.dnepredu.com",
    "status": 403,
    "ok": false,
    "final_url": "http://www.waldorkzsh.dnepredu.com/",
-   "ms": 117,
+   "ms": 151,
    "soft": false,
    "source": "directory: Waldorfska Schkola Kryvyi Rih"
-  },
-  {
-   "url": "https://waldorf-rijeka.hr/",
-   "status": 503,
-   "ok": false,
-   "final_url": null,
-   "ms": 3371,
-   "soft": false,
-   "source": "directory: Waldorfski dječji vrtić \"Mala vila\""
-  },
-  {
-   "url": "https://waldorf.is",
-   "status": 503,
-   "ok": false,
-   "final_url": "https://waldorf.is/",
-   "ms": 1578,
-   "soft": false,
-   "source": "directory: Waldorfskólinn Solstafír"
   },
   {
    "url": "https://www.walshandsons.com.au/",
    "status": 502,
    "ok": false,
    "final_url": null,
-   "ms": 732,
+   "ms": 850,
    "soft": false,
    "source": "directory: Walsh, R"
+  },
+  {
+   "url": "https://www.weggemeinschaft-ev.de",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "directory: Weggemeinschaft Vulkaneifel e.V."
   },
   {
    "url": "https://anthroposophy.org.nz",
    "status": "SSL",
    "ok": false,
-   "ms": 487,
+   "ms": 552,
    "soft": false,
    "source": "directory: Wellington Branch"
   },
@@ -3131,7 +3100,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 163,
+   "ms": 184,
    "soft": false,
    "source": "directory: Whistler Waldorf School"
   },
@@ -3156,16 +3125,24 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 202,
+   "ms": 190,
    "soft": false,
    "source": "directory: Winterberry Charter School"
   },
   {
-   "url": "https://www.wuerglenhof.ch",
-   "status": 403,
+   "url": "https://woodhousefarmorganics.co.nz",
+   "status": 526,
    "ok": false,
-   "final_url": "https://wuerglenhof.ch/",
-   "ms": 2256,
+   "final_url": "https://woodhousefarmorganics.co.nz/",
+   "ms": 465,
+   "soft": false,
+   "source": "directory: Woodhouse Farm Organic"
+  },
+  {
+   "url": "https://www.wuerglenhof.ch",
+   "status": "ERR ConnectionError",
+   "ok": false,
+   "ms": 0,
    "soft": false,
    "source": "directory: Würglenhof Ortwin Schönholzer"
   },
@@ -3174,7 +3151,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 3933,
+   "ms": 2243,
    "soft": false,
    "source": "directory: Xiao Song shu (Little Pine Tree Kindergarten)"
   },
@@ -3182,7 +3159,7 @@
    "url": "https://www.babydreamfarm.pixnet.net/blog",
    "status": "SSL",
    "ok": false,
-   "ms": 437,
+   "ms": 493,
    "soft": false,
    "source": "directory: Yi Mu Tian Farm Kindergarten"
   },
@@ -3190,17 +3167,9 @@
    "url": "https://www.yohanan.cl",
    "status": "SSL",
    "ok": false,
-   "ms": 266,
+   "ms": 264,
    "soft": false,
    "source": "directory: Yohanan therapeutes"
-  },
-  {
-   "url": "https://www.y-donguri.org",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: Yokohama Steiner Dongrino Ouchi"
   },
   {
    "url": "https://demeter.si/",
@@ -3211,11 +3180,20 @@
    "source": "directory: Zdruzenje Demeter Slovenija"
   },
   {
+   "url": "https://blog.sina.com.cn/waldorfmianyang",
+   "status": 404,
+   "ok": false,
+   "final_url": null,
+   "ms": 6374,
+   "soft": false,
+   "source": "directory: Zhong sheng Academy (Mian yang)"
+  },
+  {
    "url": "https://www.naoberhoeve.nl",
-   "status": 403,
+   "status": 500,
    "ok": false,
    "final_url": "https://www.naoberhoeve.nl/",
-   "ms": 3968,
+   "ms": 3183,
    "soft": false,
    "source": "directory: Zorgboerderij Naoberhoeve"
   },
@@ -3231,40 +3209,16 @@
    "url": "https://www.abvs.lv",
    "status": "SSL",
    "ok": false,
-   "ms": 749,
+   "ms": 844,
    "soft": false,
    "source": "directory: Ādažu Brīvā Valdorfa skola"
-  },
-  {
-   "url": "https://www.kirisutoshakyodotai.org/osaka.html",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: キリスト者共同体 大阪集会 (阿倍野集会所)"
-  },
-  {
-   "url": "https://www.kirisutoshakyodotai.org/sapporo.html",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: キリスト者共同体 札幌準集会"
-  },
-  {
-   "url": "https://www.kirisutoshakyodotai.org/tokyo.html",
-   "status": "TIMEOUT",
-   "ok": false,
-   "ms": 20000,
-   "soft": false,
-   "source": "directory: キリスト者共同体 東京集会"
   },
   {
    "url": "http://www.anthromed.net/",
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 949,
+   "ms": 857,
    "soft": false,
    "source": "index.html"
   },
@@ -3272,7 +3226,7 @@
    "url": "http://www.philosophyoffreedom.com/",
    "status": "SSL",
    "ok": false,
-   "ms": 681,
+   "ms": 817,
    "soft": false,
    "source": "index.html"
   },
@@ -3305,7 +3259,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 152,
+   "ms": 138,
    "soft": false,
    "source": "index.html"
   },
@@ -3314,7 +3268,16 @@
    "status": 404,
    "ok": false,
    "final_url": "https://www.anthroposophy.org/podcast",
-   "ms": 1151,
+   "ms": 866,
+   "soft": false,
+   "source": "index.html"
+  },
+  {
+   "url": "https://eurythmie.net/",
+   "status": 500,
+   "ok": false,
+   "final_url": null,
+   "ms": 1410,
    "soft": false,
    "source": "index.html"
   },
@@ -3323,7 +3286,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 140,
+   "ms": 145,
    "soft": false,
    "source": "index.html"
   },
@@ -3332,7 +3295,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 118,
+   "ms": 150,
    "soft": false,
    "source": "index.html"
   },
@@ -3341,7 +3304,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 132,
+   "ms": 153,
    "soft": false,
    "source": "index.html"
   },
@@ -3350,7 +3313,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 120,
+   "ms": 167,
    "soft": false,
    "source": "index.html"
   },
@@ -3375,7 +3338,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 135,
+   "ms": 153,
    "soft": false,
    "source": "index.html"
   },
@@ -3392,7 +3355,7 @@
    "status": 520,
    "ok": false,
    "final_url": null,
-   "ms": 623,
+   "ms": 733,
    "soft": false,
    "source": "index.html"
   },
@@ -3401,7 +3364,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 113,
+   "ms": 125,
    "soft": false,
    "source": "index.html"
   },
@@ -3414,11 +3377,19 @@
    "source": "index.html"
   },
   {
+   "url": "https://www.anthromedics.org/",
+   "status": "TIMEOUT",
+   "ok": false,
+   "ms": 20000,
+   "soft": false,
+   "source": "index.html"
+  },
+  {
    "url": "https://www.educaredo.org/",
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 130,
+   "ms": 213,
    "soft": false,
    "source": "index.html"
   },
@@ -3427,7 +3398,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 144,
+   "ms": 179,
    "soft": false,
    "source": "index.html"
   },
@@ -3436,7 +3407,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 93,
+   "ms": 127,
    "soft": false,
    "source": "index.html"
   },
@@ -3445,7 +3416,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 92,
+   "ms": 128,
    "soft": false,
    "source": "index.html"
   },
@@ -3470,7 +3441,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 218,
+   "ms": 1927,
    "soft": true,
    "source": "index.html"
   },
@@ -3495,7 +3466,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 245,
+   "ms": 176,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3504,7 +3475,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 232,
+   "ms": 229,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3513,7 +3484,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 236,
+   "ms": 157,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3522,7 +3493,15 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 47,
+   "ms": 92,
+   "soft": false,
+   "source": "sophia_commons_v9.js"
+  },
+  {
+   "url": "https://orgprints.org/38176/1/Paull2020.Koberwitzers.IJEPM.pdf",
+   "status": "ERR ConnectionError",
+   "ok": false,
+   "ms": 0,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3531,7 +3510,7 @@
    "status": 500,
    "ok": false,
    "final_url": null,
-   "ms": 204,
+   "ms": 264,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3540,7 +3519,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 208,
+   "ms": 247,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3549,7 +3528,7 @@
    "status": 404,
    "ok": false,
    "final_url": null,
-   "ms": 203,
+   "ms": 254,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3558,7 +3537,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://rsarchive.org/Articles/EduChild/EduChi_index.html",
-   "ms": 343,
+   "ms": 382,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3567,7 +3546,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://rsarchive.org/Education/_pdf/Foundations_of_Human_Experience.pdf",
-   "ms": 391,
+   "ms": 414,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3576,7 +3555,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://rsarchive.org/Education/_pdf/Practical_Advice_to_Teachers.pdf",
-   "ms": 401,
+   "ms": 328,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3585,7 +3564,7 @@
    "status": 404,
    "ok": false,
    "final_url": "https://rsarchive.org/Education/_pdf/The_Kingdom_of_Childhood.pdf",
-   "ms": 389,
+   "ms": 436,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3594,7 +3573,7 @@
    "status": 403,
    "ok": false,
    "final_url": null,
-   "ms": 89,
+   "ms": 117,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -3613,7 +3592,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://reigershof.be/",
-   "ms": 2453,
+   "ms": 2322,
    "soft": false,
    "source": "directory: 't Reigershof CV"
   },
@@ -3622,7 +3601,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://acquadifriso.it/",
-   "ms": 1179,
+   "ms": 988,
    "soft": false,
    "source": "directory: AGOSTINI CARLA - Fattoria fonte acqua di Friso"
   },
@@ -3631,7 +3610,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://arte-sana.be/",
-   "ms": 468,
+   "ms": 779,
    "soft": false,
    "source": "directory: ARTESANA"
   },
@@ -3640,7 +3619,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vignobledes2lunes.fr/",
-   "ms": 1366,
+   "ms": 1044,
    "soft": false,
    "source": "directory: Acs Vignoble des 2 Lunes"
   },
@@ -3649,7 +3628,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfskapedagogika.cz/studium",
-   "ms": 2184,
+   "ms": 2145,
    "soft": false,
    "source": "directory: Akademie sociálního umění TABOR z.s."
   },
@@ -3658,7 +3637,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://alberthertz.com/",
-   "ms": 2330,
+   "ms": 2521,
    "soft": false,
    "source": "directory: Albert Hertz"
   },
@@ -3667,7 +3646,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophie-aachen.de/",
-   "ms": 1606,
+   "ms": 1665,
    "soft": false,
    "source": "directory: Alcuin Zweig Aachen"
   },
@@ -3676,7 +3655,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://almostre.no/",
-   "ms": 2122,
+   "ms": 15916,
    "soft": false,
    "source": "directory: Alm Østre"
   },
@@ -3685,7 +3664,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://viljans.se/amanda/",
-   "ms": 3137,
+   "ms": 2057,
    "soft": false,
    "source": "directory: Amanda waldorfförskola"
   },
@@ -3694,7 +3673,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://americanregen.com/",
-   "ms": 742,
+   "ms": 674,
    "soft": false,
    "source": "directory: American Regenerative Clinic"
   },
@@ -3703,7 +3682,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://gesundmitakupunktur.ch/",
-   "ms": 2430,
+   "ms": 2354,
    "soft": false,
    "source": "directory: Annett Kopp"
   },
@@ -3712,7 +3691,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://library.anthromed.org/",
-   "ms": 522,
+   "ms": 402,
    "soft": false,
    "source": "directory: AnthroMed Library"
   },
@@ -3721,7 +3700,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://aharegistration.wildapricot.org/",
-   "ms": 574,
+   "ms": 557,
    "soft": false,
    "source": "directory: Anthroposophic Health Association (AHA)"
   },
@@ -3730,7 +3709,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.anthroposophy.org/",
-   "ms": 488,
+   "ms": 416,
    "soft": false,
    "source": "directory: Anthroposophical Society in America"
   },
@@ -3739,7 +3718,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophyhawaii.org/",
-   "ms": 488,
+   "ms": 545,
    "soft": false,
    "source": "directory: Anthroposophical Society in Hawai'i"
   },
@@ -3748,7 +3727,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://agberlin.de/",
-   "ms": 3692,
+   "ms": 3142,
    "soft": false,
    "source": "directory: Anthroposophische Gesellschaft Arbeitszentrum Berlin"
   },
@@ -3757,7 +3736,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophie-ru.org/",
-   "ms": 3999,
+   "ms": 1966,
    "soft": false,
    "source": "directory: Anthroposophische Gesellschaft in Russland"
   },
@@ -3766,7 +3745,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophie-bayreuth.de/",
-   "ms": 3276,
+   "ms": 3177,
    "soft": false,
    "source": "directory: Anthroposophischer Zweig Bayreuth"
   },
@@ -3775,7 +3754,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://antroposofie.nl/",
-   "ms": 3207,
+   "ms": 1799,
    "soft": false,
    "source": "directory: Antroposofische Vereniging in Nederland"
   },
@@ -3784,7 +3763,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://apricotlanefarms.com/",
-   "ms": 393,
+   "ms": 427,
    "soft": false,
    "source": "directory: Apricot Lane Farms"
   },
@@ -3793,7 +3772,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://arnicakwekerij.nl/",
-   "ms": 2244,
+   "ms": 2066,
    "soft": false,
    "source": "directory: Arnica Kwekerij"
   },
@@ -3802,7 +3781,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.aronia-vom-langlebenhof.de/",
-   "ms": 337,
+   "ms": 415,
    "soft": false,
    "source": "directory: Aronia vom Langlebenhof GmbH"
   },
@@ -3811,7 +3790,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eurythmie-therapie.fr/",
-   "ms": 3439,
+   "ms": 3350,
    "soft": false,
    "source": "directory: Association de l'Eurythmie Thérapie France (AET-F)"
   },
@@ -3820,7 +3799,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.healingeducation.org/",
-   "ms": 729,
+   "ms": 3773,
    "soft": false,
    "source": "directory: Association for a Healing Education"
   },
@@ -3829,7 +3808,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.auroratamariki.co.nz/",
-   "ms": 1999,
+   "ms": 2458,
    "soft": false,
    "source": "directory: Aurora tamariki Early Years Care"
   },
@@ -3838,7 +3817,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://desteklelystad.nl/",
-   "ms": 2977,
+   "ms": 1670,
    "soft": false,
    "source": "directory: BD tuinderij De Stek"
   },
@@ -3847,7 +3826,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainepartagegillesberlioz.fr/",
-   "ms": 2028,
+   "ms": 2288,
    "soft": false,
    "source": "directory: BERLIOZ Gilles"
   },
@@ -3856,7 +3835,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biohoftrottengarten.ch/",
-   "ms": 579,
+   "ms": 596,
    "soft": false,
    "source": "directory: BIOHOF TROTTENGARTEN Stammheim"
   },
@@ -3865,7 +3844,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bakkedalen.dk/",
-   "ms": 1552,
+   "ms": 2338,
    "soft": false,
    "source": "directory: Bakkedalens Biodynamikere"
   },
@@ -3874,7 +3853,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bannwarth.fr/",
-   "ms": 2166,
+   "ms": 2007,
    "soft": false,
    "source": "directory: Bannwarth Laurent et Fils - Domaine du Rank"
   },
@@ -3883,7 +3862,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.bathspa.ac.uk:443/",
-   "ms": 1405,
+   "ms": 1178,
    "soft": false,
    "source": "directory: Bath Spa University - PG Waldorf Education"
   },
@@ -3892,7 +3871,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.xn--hofbckerei-steingraber-34b.de/",
-   "ms": 1125,
+   "ms": 970,
    "soft": false,
    "source": "directory: Bayuwarenhof"
   },
@@ -3901,7 +3880,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://be-leaf.nl/",
-   "ms": 3654,
+   "ms": 2950,
    "soft": false,
    "source": "directory: Be-Leaf"
   },
@@ -3910,7 +3889,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.bearriverfarms.org/",
-   "ms": 1574,
+   "ms": 1799,
    "soft": false,
    "source": "directory: Bear River Farm"
   },
@@ -3919,7 +3898,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.martinpohlwines.com/",
-   "ms": 700,
+   "ms": 855,
    "soft": false,
    "source": "directory: Beaver Creek Vineyards"
   },
@@ -3928,7 +3907,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://kliniken-heidenheim.de/klinikum/",
-   "ms": 1832,
+   "ms": 1570,
    "soft": false,
    "source": "directory: Belegklinik Anthroposophische Medizin Heidenheim"
   },
@@ -3937,7 +3916,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://benowashs.eq.edu.au/",
-   "ms": 6284,
+   "ms": 5252,
    "soft": false,
    "source": "directory: Benowa State High School"
   },
@@ -3946,7 +3925,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://circulvitalis.ch/",
-   "ms": 2554,
+   "ms": 2540,
    "soft": false,
    "source": "directory: Bergimkerei Guarda"
   },
@@ -3955,7 +3934,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.ulmenhof-unterlengenhardt.de/",
-   "ms": 1603,
+   "ms": 851,
    "soft": false,
    "source": "directory: Betriebsgemeinschaft Ulmenhof KG"
   },
@@ -3964,7 +3943,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bettina-von-arnim-schule.de/home/",
-   "ms": 2196,
+   "ms": 1800,
    "soft": false,
    "source": "directory: Bettina-von-Arnim-Schule"
   },
@@ -3973,7 +3952,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bioblaser.ch/",
-   "ms": 2866,
+   "ms": 2431,
    "soft": false,
    "source": "directory: Bio Blaser"
   },
@@ -3982,7 +3961,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://westerwoldslandleven.nl/",
-   "ms": 1342,
+   "ms": 732,
    "soft": false,
    "source": "directory: Bio-boerderij Landleven"
   },
@@ -3991,7 +3970,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biobouquet.ch/",
-   "ms": 1843,
+   "ms": 1805,
    "soft": false,
    "source": "directory: BioBouquet - Gemüse im Abo"
   },
@@ -4000,7 +3979,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bioengros.ch/",
-   "ms": 1920,
+   "ms": 2746,
    "soft": false,
    "source": "directory: BioEngros"
   },
@@ -4009,7 +3988,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bio-feld.ch/",
-   "ms": 1639,
+   "ms": 1338,
    "soft": false,
    "source": "directory: BioFeld"
   },
@@ -4018,7 +3997,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biodynamicagriculture.ie/",
-   "ms": 4150,
+   "ms": 2406,
    "soft": false,
    "source": "directory: Biodynamic Agricultural Association of Ireland"
   },
@@ -4027,7 +4006,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biodynamicgrower.com/",
-   "ms": 765,
+   "ms": 1196,
    "soft": false,
    "source": "directory: Biodynamic Growing"
   },
@@ -4036,7 +4015,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biohof-chrutig.ch/",
-   "ms": 374,
+   "ms": 609,
    "soft": false,
    "source": "directory: Biohof Chrutig"
   },
@@ -4045,7 +4024,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biohofdusch.ch",
-   "ms": 4414,
+   "ms": 3225,
    "soft": false,
    "source": "directory: Biohof Dusch"
   },
@@ -4054,7 +4033,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biohof-hiss.de",
-   "ms": 1562,
+   "ms": 1438,
    "soft": false,
    "source": "directory: Biohof Hiss Matthias Hiß"
   },
@@ -4063,7 +4042,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://zueri-unterland.ch/",
-   "ms": 2787,
+   "ms": 1390,
    "soft": false,
    "source": "directory: Biohof Rüebisberg"
   },
@@ -4072,7 +4051,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://kaasboerderij-noorderlicht.nl/",
-   "ms": 3371,
+   "ms": 3068,
    "soft": false,
    "source": "directory: Biologische kaasboerderij Noorderlicht C.V."
   },
@@ -4081,7 +4060,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biorio.com/en/",
-   "ms": 3547,
+   "ms": 2059,
    "soft": false,
    "source": "directory: Biorio Soc. Agr. S.s."
   },
@@ -4090,7 +4069,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://blackthorn.org.uk/",
-   "ms": 472,
+   "ms": 992,
    "soft": false,
    "source": "directory: Blackthorn Trust"
   },
@@ -4099,7 +4078,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bluemountainssteiner.nsw.edu.au/",
-   "ms": 3554,
+   "ms": 3704,
    "soft": false,
    "source": "directory: Blue Mountains Steiner School"
   },
@@ -4108,7 +4087,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://blueoakcharterschool.org/",
-   "ms": 361,
+   "ms": 617,
    "soft": false,
    "source": "directory: Blue Oak Charter School"
   },
@@ -4117,7 +4096,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://jaringbrunia.nl/",
-   "ms": 1404,
+   "ms": 1156,
    "soft": false,
    "source": "directory: Boer Brunia"
   },
@@ -4126,7 +4105,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://blisveld.nl/",
-   "ms": 1471,
+   "ms": 1120,
    "soft": false,
    "source": "directory: Boerderij Blisveld"
   },
@@ -4135,7 +4114,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://boerderijruimzicht.nl/",
-   "ms": 880,
+   "ms": 1101,
    "soft": false,
    "source": "directory: Boerderij Ruimzicht"
   },
@@ -4144,7 +4123,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://loverendaleterlinde.nl/",
-   "ms": 3032,
+   "ms": 2548,
    "soft": false,
    "source": "directory: Boomgaard Ter Linde"
   },
@@ -4153,7 +4132,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bornhof-taunusstein.de",
-   "ms": 1572,
+   "ms": 1382,
    "soft": false,
    "source": "directory: Bornhof GbR"
   },
@@ -4162,7 +4141,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://boulderwaldorf.com/",
-   "ms": 3054,
+   "ms": 1820,
    "soft": false,
    "source": "directory: Boulder Waldorf Kindergarten"
   },
@@ -4171,7 +4150,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bourgeois-diaz.com/",
-   "ms": 3942,
+   "ms": 4343,
    "soft": false,
    "source": "directory: Bourgeois Diaz"
   },
@@ -4180,7 +4159,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainebrand.fr/",
-   "ms": 971,
+   "ms": 894,
    "soft": false,
    "source": "directory: Brand Charles"
   },
@@ -4189,7 +4168,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bremer-lebensgemeinschaft.de/",
-   "ms": 1699,
+   "ms": 7070,
    "soft": false,
    "source": "directory: Bremer Lebensgemeinschaft für Seelenpflege-bedürftige Menschen e.V."
   },
@@ -4198,7 +4177,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bruderholzhof.ch/",
-   "ms": 1791,
+   "ms": 1623,
    "soft": false,
    "source": "directory: Bruderholzhof"
   },
@@ -4207,7 +4186,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://buchmann-weine.ch/",
-   "ms": 884,
+   "ms": 970,
    "soft": false,
    "source": "directory: Buchmann Weine"
   },
@@ -4216,7 +4195,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://camphill.ie/communities-olddd/dingle/",
-   "ms": 2042,
+   "ms": 2298,
    "soft": false,
    "source": "directory: Camphill Community Dingle"
   },
@@ -4225,7 +4204,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.camphillholywood.co.uk/",
-   "ms": 1793,
+   "ms": 1686,
    "soft": false,
    "source": "directory: Camphill Community Holywood"
   },
@@ -4234,7 +4213,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.koenigsmuehle.info",
-   "ms": 1598,
+   "ms": 1273,
    "soft": false,
    "source": "directory: Camphill Lebensgemeinschaft Königsmühle"
   },
@@ -4243,7 +4222,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FCasa-Brakumi-Iniciativa-Waldorf-100093678055482%2F",
-   "ms": 598,
+   "ms": 293,
    "soft": true,
    "source": "directory: Casa Brakumi"
   },
@@ -4252,7 +4231,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://la-torre.ch/",
-   "ms": 1987,
+   "ms": 2047,
    "soft": false,
    "source": "directory: Casa Vinicola La Torre"
   },
@@ -4261,7 +4240,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biofarmer.ch/",
-   "ms": 1566,
+   "ms": 1345,
    "soft": false,
    "source": "directory: Casaulta Martin"
   },
@@ -4270,7 +4249,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.cascadiasociety.org/",
-   "ms": 1528,
+   "ms": 1097,
    "soft": false,
    "source": "directory: Cascadia Society for Social Working"
   },
@@ -4279,7 +4258,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biocantinaorsogna.it/",
-   "ms": 3948,
+   "ms": 6136,
    "soft": false,
    "source": "directory: Centanni Nicola"
   },
@@ -4288,7 +4267,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biographysocialart.org/",
-   "ms": 420,
+   "ms": 274,
    "soft": false,
    "source": "directory: Center for Biography and Social Art"
   },
@@ -4297,7 +4276,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://cma.com.pe/",
-   "ms": 1306,
+   "ms": 1424,
    "soft": false,
    "source": "directory: Centro Médico Antroposófico en el Perú"
   },
@@ -4306,7 +4285,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://archivo.drtatianasosa.com/",
-   "ms": 1435,
+   "ms": 1152,
    "soft": false,
    "source": "directory: Centro Médico Sanando"
   },
@@ -4315,7 +4294,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://philippelancelot.com/fr/",
-   "ms": 1681,
+   "ms": 1126,
    "soft": false,
    "source": "directory: Champagne Lancelot Wanner"
   },
@@ -4324,7 +4303,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://champagne-schreiber.fr/en/our-universe/",
-   "ms": 2112,
+   "ms": 1730,
    "soft": false,
    "source": "directory: Champagne Schreiber"
   },
@@ -4333,7 +4312,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaucarpediem.com/",
-   "ms": 790,
+   "ms": 705,
    "soft": false,
    "source": "directory: Chateau Carpe Diem"
   },
@@ -4342,7 +4321,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://cazebonne.fr/",
-   "ms": 4373,
+   "ms": 3411,
    "soft": false,
    "source": "directory: Chateau Cazebonne"
   },
@@ -4351,7 +4330,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateau-duplessy.fr/",
-   "ms": 936,
+   "ms": 793,
    "soft": false,
    "source": "directory: Chateau Duplessy"
   },
@@ -4360,7 +4339,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.gc-lurton-estates.com/chateau-ferriere.html",
-   "ms": 1216,
+   "ms": 1215,
    "soft": false,
    "source": "directory: Chateau Ferriere"
   },
@@ -4369,7 +4348,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.gc-lurton-estates.com/en/chateau-haut-bages-liberal.html",
-   "ms": 1312,
+   "ms": 1121,
    "soft": false,
    "source": "directory: Chateau Haut Bages Liberal"
   },
@@ -4378,7 +4357,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaupesquie.com/en/welcome/",
-   "ms": 3569,
+   "ms": 3525,
    "soft": false,
    "source": "directory: Chateau Pesquie"
   },
@@ -4387,7 +4366,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://roland-la-garde.com/",
-   "ms": 5085,
+   "ms": 3787,
    "soft": false,
    "source": "directory: Chateau Roland la Garde"
   },
@@ -4396,7 +4375,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaudeverreux.com/",
-   "ms": 2642,
+   "ms": 1951,
    "soft": true,
    "source": "directory: Chateau de Verreux"
   },
@@ -4405,7 +4384,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lesvignals.fr/",
-   "ms": 3297,
+   "ms": 3065,
    "soft": false,
    "source": "directory: Chateau les Vignals"
   },
@@ -4414,7 +4393,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wordpress.innerestadt.de/interim/",
-   "ms": 1418,
+   "ms": 1483,
    "soft": false,
    "source": "directory: Christian Morgenstern Kindergarten"
   },
@@ -4423,7 +4402,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wordpress.innerestadt.de/interim/",
-   "ms": 2001,
+   "ms": 1805,
    "soft": false,
    "source": "directory: Christian Morgenstern Schule"
   },
@@ -4432,7 +4411,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wurzerhof.at/",
-   "ms": 1696,
+   "ms": 1532,
    "soft": false,
    "source": "directory: Christian Oeser-Zweig am Wurzerhof Sankt Veit an der Glan"
   },
@@ -4441,7 +4420,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://christophorus-gemeinschaft.de/",
-   "ms": 2187,
+   "ms": 1521,
    "soft": false,
    "source": "directory: Christophorus-Gemeinschaft e.V."
   },
@@ -4450,7 +4429,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://christophorus-schule-muehltal.de/",
-   "ms": 1951,
+   "ms": 2071,
    "soft": false,
    "source": "directory: Christophorus-Schule Mühltal e.V."
   },
@@ -4459,7 +4438,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.chateau-couronneau.fr/",
-   "ms": 3222,
+   "ms": 2899,
    "soft": false,
    "source": "directory: Château Couronneau"
   },
@@ -4468,7 +4447,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateau-gasqui.com/",
-   "ms": 2060,
+   "ms": 2709,
    "soft": false,
    "source": "directory: Château Gasqui"
   },
@@ -4477,7 +4456,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vignoble-simian.com/",
-   "ms": 1421,
+   "ms": 3241,
    "soft": false,
    "source": "directory: Château Simian"
   },
@@ -4486,7 +4465,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaudevaux.com/",
-   "ms": 1281,
+   "ms": 1909,
    "soft": true,
    "source": "directory: Château de Vaux"
   },
@@ -4495,7 +4474,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateau-bachelards.com/",
-   "ms": 1399,
+   "ms": 2526,
    "soft": false,
    "source": "directory: Château des Bachelards"
   },
@@ -4504,7 +4483,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lerosey.ch/",
-   "ms": 1883,
+   "ms": 1689,
    "soft": false,
    "source": "directory: Château le Rosey - Maisonforte SA"
   },
@@ -4513,7 +4492,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://terredebrunetiere.com/",
-   "ms": 2654,
+   "ms": 2157,
    "soft": false,
    "source": "directory: Citrulus"
   },
@@ -4522,7 +4501,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://lefaydhomme.fr/",
-   "ms": 2626,
+   "ms": 2009,
    "soft": false,
    "source": "directory: Clarisse et Emmanuelle Caille"
   },
@@ -4531,7 +4510,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://claudenell.fr/",
-   "ms": 3032,
+   "ms": 1278,
    "soft": false,
    "source": "directory: Clau de Nell"
   },
@@ -4540,7 +4519,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.clos-systey.com/",
-   "ms": 822,
+   "ms": 619,
    "soft": false,
    "source": "directory: Clos Systey"
   },
@@ -4549,7 +4528,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.appleritif.com/?umzug=1",
-   "ms": 2486,
+   "ms": 1929,
    "soft": false,
    "source": "directory: Clostermann Organics GmbH (Obstplantage Clostermann Neuhollandshof)"
   },
@@ -4558,7 +4537,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://communityhomestead.org/index.html",
-   "ms": 647,
+   "ms": 648,
    "soft": false,
    "source": "directory: Community Homestead"
   },
@@ -4567,7 +4546,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bienenfamilie.ch/",
-   "ms": 1517,
+   "ms": 1244,
    "soft": false,
    "source": "directory: Conny Jost"
   },
@@ -4576,7 +4555,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://costeplane.com/",
-   "ms": 6031,
+   "ms": 3276,
    "soft": false,
    "source": "directory: Costeplane"
   },
@@ -4585,7 +4564,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.phcosyns.com",
-   "ms": 967,
+   "ms": 516,
    "soft": false,
    "source": "directory: Cosyns"
   },
@@ -4594,7 +4573,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://croix-gratiot.com/",
-   "ms": 853,
+   "ms": 705,
    "soft": false,
    "source": "directory: Croix Gratiot"
   },
@@ -4603,7 +4582,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ovoda.csillagberek.hu/",
-   "ms": 2114,
+   "ms": 6217,
    "soft": false,
    "source": "directory: Csillagberek Waldorf Óvoda"
   },
@@ -4612,7 +4591,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://csillagbolcso.hu/",
-   "ms": 4026,
+   "ms": 4355,
    "soft": false,
    "source": "directory: Csillagbölcső Gyermekközpontú Óvoda, Általános Iskola és AMI"
   },
@@ -4621,7 +4600,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.escolawaldorfanaba.com.br/",
-   "ms": 742,
+   "ms": 549,
    "soft": false,
    "source": "directory: Curso de Fundamentação em Pedagogia Waldorf Florianópolis"
   },
@@ -4629,8 +4608,8 @@
    "url": "http://www.traginer.fr",
    "status": 200,
    "ok": true,
-   "final_url": "https://amazingfactscanadaministries.com/nODgq/fCa.html",
-   "ms": 3507,
+   "final_url": "https://ebentrovato.com/iZMNbB/igPf.html",
+   "ms": 2494,
    "soft": false,
    "source": "directory: DEU Jean François, Pierre - DOMAINE DU TRAGINER"
   },
@@ -4639,7 +4618,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.dakaiserhof.de/",
-   "ms": 1196,
+   "ms": 817,
    "soft": false,
    "source": "directory: Da Kaiserhof"
   },
@@ -4648,7 +4627,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://gandines.com/",
-   "ms": 1338,
+   "ms": 1203,
    "soft": false,
    "source": "directory: Dananchet"
   },
@@ -4657,7 +4636,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.chateau-le-payral.com/en/chateau-le-payral-sale-of-biodynamic-wines-in-saussignac/",
-   "ms": 2055,
+   "ms": 2163,
    "soft": false,
    "source": "directory: Daulhiac Thierry et Isabelle"
   },
@@ -4666,7 +4645,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bablut.fr/",
-   "ms": 3687,
+   "ms": 3590,
    "soft": false,
    "source": "directory: Daviau"
   },
@@ -4675,7 +4654,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://passavant.net/",
-   "ms": 2448,
+   "ms": 2228,
    "soft": false,
    "source": "directory: David-Lecomte"
   },
@@ -4684,7 +4663,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eemstuin.nl/",
-   "ms": 2769,
+   "ms": 1724,
    "soft": false,
    "source": "directory: De Eemstuin"
   },
@@ -4693,7 +4672,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://dehondspol.nl/",
-   "ms": 3363,
+   "ms": 3307,
    "soft": false,
    "source": "directory: De Hondspol VOF"
   },
@@ -4702,7 +4681,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://oosterwaarde.nl/",
-   "ms": 2607,
+   "ms": 2303,
    "soft": false,
    "source": "directory: De Oosterwaarde C.V."
   },
@@ -4711,7 +4690,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://deposhoof.nl/",
-   "ms": 6583,
+   "ms": 2825,
    "soft": false,
    "source": "directory: De Poshoof"
   },
@@ -4720,7 +4699,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.levergerbiodequinsac.com/",
-   "ms": 1530,
+   "ms": 1281,
    "soft": false,
    "source": "directory: De Quinsac"
   },
@@ -4729,7 +4708,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://devijfsprong.nl/",
-   "ms": 1400,
+   "ms": 1241,
    "soft": false,
    "source": "directory: De Vijfsprong"
   },
@@ -4738,7 +4717,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://delikatessen-fleisch.ch/",
-   "ms": 1432,
+   "ms": 1250,
    "soft": false,
    "source": "directory: Delikatessen-Fleisch André Bühler"
   },
@@ -4747,7 +4726,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://piluweri.de/",
-   "ms": 1480,
+   "ms": 1236,
    "soft": false,
    "source": "directory: Demeter Gärtnerei Piluweri"
   },
@@ -4756,7 +4735,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.der-bienenfreund.de/",
-   "ms": 2131,
+   "ms": 3150,
    "soft": false,
    "source": "directory: Demeter-Imkerei Der Bienenfreund"
   },
@@ -4765,7 +4744,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://demois.fr/",
-   "ms": 4373,
+   "ms": 3314,
    "soft": false,
    "source": "directory: Demois"
   },
@@ -4774,7 +4753,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://accoles.fr/",
-   "ms": 1106,
+   "ms": 1027,
    "soft": false,
    "source": "directory: Des Accoles"
   },
@@ -4783,7 +4762,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ortola.fr/",
-   "ms": 2604,
+   "ms": 2249,
    "soft": false,
    "source": "directory: Des Domaines Georges Ortola"
   },
@@ -4792,7 +4771,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaudesgimarets.fr/",
-   "ms": 799,
+   "ms": 952,
    "soft": false,
    "source": "directory: Des Gimarets"
   },
@@ -4801,7 +4780,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaulesmiaudoux.com/",
-   "ms": 5489,
+   "ms": 5292,
    "soft": true,
    "source": "directory: Des Miaudoux"
   },
@@ -4810,7 +4789,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.desertmarigold.org/",
-   "ms": 391,
+   "ms": 318,
    "soft": false,
    "source": "directory: Desert Marigold School"
   },
@@ -4819,7 +4798,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.achillee.alsace/en",
-   "ms": 1396,
+   "ms": 1171,
    "soft": false,
    "source": "directory: Dietrich Yves - Achillee"
   },
@@ -4828,7 +4807,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.arlaud.com/en_US/",
-   "ms": 1660,
+   "ms": 1262,
    "soft": false,
    "source": "directory: Domaine Arlaud Pere et Fils"
   },
@@ -4836,8 +4815,8 @@
    "url": "http://www.montchovet.fr",
    "status": 200,
    "ok": true,
-   "final_url": "https://betify-connexion-france.com/",
-   "ms": 3463,
+   "final_url": "https://aquabiking-lyon9.fr/nos-formules/",
+   "ms": 5856,
    "soft": false,
    "source": "directory: Domaine Boris Champy"
   },
@@ -4846,7 +4825,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://burckel-jung.com",
-   "ms": 1114,
+   "ms": 897,
    "soft": false,
    "source": "directory: Domaine Burckel-Jung"
   },
@@ -4855,7 +4834,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.aupilhac.net/",
-   "ms": 2836,
+   "ms": 2501,
    "soft": false,
    "source": "directory: Domaine D'Aupilhac"
   },
@@ -4864,7 +4843,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-giachino.fr/",
-   "ms": 2198,
+   "ms": 2321,
    "soft": false,
    "source": "directory: Domaine Giachino"
   },
@@ -4873,7 +4852,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-gramenon.fr/",
-   "ms": 3417,
+   "ms": 6460,
    "soft": false,
    "source": "directory: Domaine Gramenon"
   },
@@ -4882,7 +4861,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://henricruchon.ch/",
-   "ms": 2649,
+   "ms": 2067,
    "soft": false,
    "source": "directory: Domaine Henri Cruchon SA"
   },
@@ -4891,7 +4870,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainejohannacecillon.com/",
-   "ms": 3813,
+   "ms": 5296,
    "soft": false,
    "source": "directory: Domaine Johanna Cecillon"
   },
@@ -4900,7 +4879,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lacapitaine.ch/",
-   "ms": 2581,
+   "ms": 2680,
    "soft": false,
    "source": "directory: Domaine La Capitaine"
   },
@@ -4909,7 +4888,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaineleccia.com/",
-   "ms": 2092,
+   "ms": 1677,
    "soft": false,
    "source": "directory: Domaine Leccia"
   },
@@ -4918,7 +4897,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaineboesch.fr/",
-   "ms": 1371,
+   "ms": 3913,
    "soft": false,
    "source": "directory: Domaine Leon Boesch"
   },
@@ -4927,7 +4906,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaineloew.fr/",
-   "ms": 1876,
+   "ms": 1759,
    "soft": false,
    "source": "directory: Domaine Loew Etienne"
   },
@@ -4936,7 +4915,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-ostertag.fr/",
-   "ms": 2981,
+   "ms": 1497,
    "soft": false,
    "source": "directory: Domaine Ostertag"
   },
@@ -4945,7 +4924,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://quenard-chignin-bergeron.com/",
-   "ms": 3259,
+   "ms": 3256,
    "soft": false,
    "source": "directory: Domaine Pascal, Annick & Noe Quenard"
   },
@@ -4954,7 +4933,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://rossignol-trapet.com/",
-   "ms": 2590,
+   "ms": 1728,
    "soft": false,
    "source": "directory: Domaine Rossignol-Trapet"
   },
@@ -4963,7 +4942,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.familleferrando.com",
-   "ms": 2059,
+   "ms": 2041,
    "soft": false,
    "source": "directory: Domaine Saint Prefert"
   },
@@ -4972,7 +4951,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://brocard.fr/en/",
-   "ms": 3226,
+   "ms": 3718,
    "soft": false,
    "source": "directory: Domaine Sainte Claire"
   },
@@ -4980,8 +4959,8 @@
    "url": "https://www.gerard-bertrand.com/",
    "status": 200,
    "ok": true,
-   "final_url": "https://www.gerard-bertrand.co.uk/?shpxid=a4d435e2-17bc-4c19-8c9d-3d9377ba6151",
-   "ms": 953,
+   "final_url": "https://www.gerard-bertrand.co.uk/?shpxid=c99f49ec-aa1e-4318-8378-15dac9e5e094",
+   "ms": 793,
    "soft": false,
    "source": "directory: Domaine Sidera"
   },
@@ -4990,7 +4969,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chaintres.fr/",
-   "ms": 3614,
+   "ms": 3479,
    "soft": false,
    "source": "directory: Domaine Vinicole de Chaintres"
   },
@@ -4999,7 +4978,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wannaz.ch/",
-   "ms": 3022,
+   "ms": 2909,
    "soft": false,
    "source": "directory: Domaine Wannaz"
   },
@@ -5008,7 +4987,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainedechevillard.com",
-   "ms": 1759,
+   "ms": 1265,
    "soft": false,
    "source": "directory: Domaine de Chevillard"
   },
@@ -5017,7 +4996,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://fontvert.com/",
-   "ms": 425,
+   "ms": 482,
    "soft": false,
    "source": "directory: Domaine de Fontvert"
   },
@@ -5026,7 +5005,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.domainedelaumonier.fr/",
-   "ms": 4468,
+   "ms": 5117,
    "soft": false,
    "source": "directory: Domaine de L'Aumonier"
   },
@@ -5035,7 +5014,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.vignoble-ecu.com/",
-   "ms": 2736,
+   "ms": 2634,
    "soft": false,
    "source": "directory: Domaine de L'Ecu"
   },
@@ -5044,7 +5023,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-malavieille.fr/",
-   "ms": 2066,
+   "ms": 2797,
    "soft": false,
    "source": "directory: Domaine de Malavieille"
   },
@@ -5053,7 +5032,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://champagnedumont.com/",
-   "ms": 1597,
+   "ms": 1294,
    "soft": false,
    "source": "directory: Domaine de Mondeville"
   },
@@ -5062,7 +5041,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://morties.com/en",
-   "ms": 1645,
+   "ms": 990,
    "soft": false,
    "source": "directory: Domaine de Morties"
   },
@@ -5071,7 +5050,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://saint-ser.com/",
-   "ms": 1040,
+   "ms": 771,
    "soft": false,
    "source": "directory: Domaine de Saint Ser"
   },
@@ -5080,7 +5059,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainedelachevalerie.fr/",
-   "ms": 2784,
+   "ms": 1868,
    "soft": false,
    "source": "directory: Domaine de la Chevalerie"
   },
@@ -5089,7 +5068,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://fontdesormes.fr/",
-   "ms": 993,
+   "ms": 849,
    "soft": false,
    "source": "directory: Domaine de la Font des Ormes"
   },
@@ -5098,7 +5077,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lapinte.fr/",
-   "ms": 2420,
+   "ms": 2294,
    "soft": false,
    "source": "directory: Domaine de la Pinte"
   },
@@ -5107,7 +5086,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lapoussedor.fr",
-   "ms": 1710,
+   "ms": 2575,
    "soft": false,
    "source": "directory: Domaine de la Pousse D'Or"
   },
@@ -5116,7 +5095,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-touraize.fr/",
-   "ms": 3701,
+   "ms": 3022,
    "soft": false,
    "source": "directory: Domaine de la Touraize"
   },
@@ -5125,7 +5104,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://clos-constantin.com/",
-   "ms": 2386,
+   "ms": 2497,
    "soft": false,
    "source": "directory: Domaine du Clos Constantin"
   },
@@ -5134,7 +5113,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://fouques-bio.com/",
-   "ms": 1518,
+   "ms": 1338,
    "soft": false,
    "source": "directory: Domaine les Fouques"
   },
@@ -5143,7 +5122,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hofgut-pulsitz.de/",
-   "ms": 1371,
+   "ms": 869,
    "soft": false,
    "source": "directory: Dr. Sabine Reichardt"
   },
@@ -5152,7 +5131,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://boutique.masfoulaquier.fr/",
-   "ms": 1310,
+   "ms": 805,
    "soft": false,
    "source": "directory: Du Domaine de Foulaquier"
   },
@@ -5161,7 +5140,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://serrals.com/",
-   "ms": 2230,
+   "ms": 2152,
    "soft": false,
    "source": "directory: EI BARTHET Chloé"
   },
@@ -5170,7 +5149,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eblin-fuchs.com/",
-   "ms": 4013,
+   "ms": 3501,
    "soft": false,
    "source": "directory: Eblin-Fuchs"
   },
@@ -5179,7 +5158,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://ecoledelaprovidence.be",
-   "ms": 1752,
+   "ms": 1608,
    "soft": false,
    "source": "directory: Ecole Steiner de la Providence"
   },
@@ -5188,7 +5167,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://antroposoofia.ee/",
-   "ms": 2022,
+   "ms": 1737,
    "soft": false,
    "source": "directory: Eesti Antroposoofiline Selts"
   },
@@ -5197,7 +5176,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://jean-max.org/",
-   "ms": 2582,
+   "ms": 2227,
    "soft": false,
    "source": "directory: Ei Barrot Maxime"
   },
@@ -5206,7 +5185,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mascareil.com/",
-   "ms": 3151,
+   "ms": 2985,
    "soft": false,
    "source": "directory: Ei Chateau David"
   },
@@ -5215,7 +5194,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://herberaie.fr/",
-   "ms": 988,
+   "ms": 812,
    "soft": false,
    "source": "directory: Ei L'Herberaie"
   },
@@ -5224,7 +5203,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://venustotoa.top/result-togel/",
-   "ms": 6462,
+   "ms": 3903,
    "soft": false,
    "source": "directory: Ei le Mas de la Lune"
   },
@@ -5233,7 +5212,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eichenhof-alveslohe.de/",
-   "ms": 3127,
+   "ms": 3532,
    "soft": false,
    "source": "directory: Eichenhof Sozialtherapeutische Lebensgemeinschaft e.V."
   },
@@ -5242,7 +5221,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ekoboerderijdelingehof.nl/",
-   "ms": 5263,
+   "ms": 4134,
    "soft": false,
    "source": "directory: Ekoboerderij de Lingehof"
   },
@@ -5251,7 +5230,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.elysiacentre.org/",
-   "ms": 372,
+   "ms": 367,
    "soft": false,
    "source": "directory: Elysia Centre"
   },
@@ -5260,25 +5239,25 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eminenceorganics.com/us/",
-   "ms": 504,
+   "ms": 476,
    "soft": false,
    "source": "directory: Eminence Organic Skin Care"
   },
   {
-   "url": "https://www.escolalivremanaca.com.br",
+   "url": "https://www.ewfa.com.br",
    "status": 200,
    "ok": true,
-   "final_url": "https://escolalivremanaca.com.br/portal/",
-   "ms": 3859,
+   "final_url": "https://ewfa.com.br/",
+   "ms": 8365,
    "soft": false,
-   "source": "directory: Escola Manacá"
+   "source": "directory: Escola Waldorf Francisco de Assis"
   },
   {
    "url": "https://www.escuelacaracol.org",
    "status": 200,
    "ok": true,
    "final_url": "http://escuelacaracol.org/en/home/",
-   "ms": 628,
+   "ms": 1002,
    "soft": false,
    "source": "directory: Escuela Caracol"
   },
@@ -5287,7 +5266,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfciudadreal.com/en/association/",
-   "ms": 3391,
+   "ms": 2690,
    "soft": false,
    "source": "directory: Escuela Internacional Waldorf Madreselva"
   },
@@ -5296,7 +5275,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://espoonsteinerkoulu.fi/",
-   "ms": 2351,
+   "ms": 1568,
    "soft": false,
    "source": "directory: Espoon Steinerkoulu"
   },
@@ -5305,7 +5284,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eurythmie-verband.ch/",
-   "ms": 1305,
+   "ms": 1401,
    "soft": false,
    "source": "directory: Eurythmie Verband Schweiz (EVS)"
   },
@@ -5314,7 +5293,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eurythmieumkreis.ch/",
-   "ms": 1849,
+   "ms": 1596,
    "soft": false,
    "source": "directory: Eurythmie.Umkreis"
   },
@@ -5323,7 +5302,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://eurytmiutbildning.se/",
-   "ms": 1062,
+   "ms": 640,
    "soft": false,
    "source": "directory: Eurytmiutbildningen Järna"
   },
@@ -5332,7 +5311,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://barilier.ch/",
-   "ms": 3050,
+   "ms": 2917,
    "soft": false,
    "source": "directory: Famille Barilier"
   },
@@ -5341,7 +5320,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://coulee-de-serrant.com/en/home-en/",
-   "ms": 2782,
+   "ms": 2263,
    "soft": false,
    "source": "directory: Famille Joly"
   },
@@ -5350,7 +5329,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://boisgenoud.ch/",
-   "ms": 2813,
+   "ms": 1510,
    "soft": false,
    "source": "directory: Ferme de Bois Genoud"
   },
@@ -5359,7 +5338,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ferme-de-la-chenau.ch/",
-   "ms": 2488,
+   "ms": 1972,
    "soft": false,
    "source": "directory: Ferme de la Chenau"
   },
@@ -5368,7 +5347,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://xn--fltan-hra.se/",
-   "ms": 2195,
+   "ms": 2800,
    "soft": false,
    "source": "directory: Flätan"
   },
@@ -5377,7 +5356,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://fokhol.no/nb/",
-   "ms": 4822,
+   "ms": 4896,
    "soft": false,
    "source": "directory: Fokhol Gård"
   },
@@ -5386,7 +5365,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaufontbarriele.fr/",
-   "ms": 4900,
+   "ms": 6300,
    "soft": false,
    "source": "directory: Font Barriele"
   },
@@ -5395,7 +5374,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://formacioneuritmia.es/",
-   "ms": 1557,
+   "ms": 1534,
    "soft": false,
    "source": "directory: Formación de Euritmia España"
   },
@@ -5404,7 +5383,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://forstbauerfarm.square.site/",
-   "ms": 498,
+   "ms": 708,
    "soft": false,
    "source": "directory: Forstbauer Family Natural Food Farm"
   },
@@ -5413,7 +5392,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://fanthromed.de",
-   "ms": 1498,
+   "ms": 2246,
    "soft": false,
    "source": "directory: Foundation for Anthroposophical Medicine"
   },
@@ -5422,7 +5401,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://francoisschmitt.fr/",
-   "ms": 6899,
+   "ms": 9146,
    "soft": false,
    "source": "directory: Francois Schmitt"
   },
@@ -5431,7 +5410,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://drbloem.com/",
-   "ms": 2843,
+   "ms": 3066,
    "soft": false,
    "source": "directory: Fred Bloem, MD"
   },
@@ -5440,7 +5419,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mochel.alsace/",
-   "ms": 2504,
+   "ms": 1682,
    "soft": false,
    "source": "directory: Frederic Mochel et Fils"
   },
@@ -5449,7 +5428,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.freecolumbia.org/",
-   "ms": 493,
+   "ms": 276,
    "soft": false,
    "source": "directory: Free Columbia"
   },
@@ -5458,7 +5437,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfsuedost.de/en",
-   "ms": 2068,
+   "ms": 1622,
    "soft": false,
    "source": "directory: Freie Waldorfschule Berlin-Südost"
   },
@@ -5467,7 +5446,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf-eckernfoerde.de/site/",
-   "ms": 1374,
+   "ms": 1404,
    "soft": false,
    "source": "directory: Freie Waldorfschule Eckernförde"
   },
@@ -5476,7 +5455,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfschule-oberursel.de/",
-   "ms": 3164,
+   "ms": 4081,
    "soft": false,
    "source": "directory: Freie Waldorfschule Oberursel"
   },
@@ -5485,16 +5464,25 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfschule-ostfriesland.de/",
-   "ms": 3995,
+   "ms": 8233,
    "soft": false,
    "source": "directory: Freie Waldorfschule Ostfriesland"
+  },
+  {
+   "url": "http://www.fridhemsbarntradgard.se",
+   "status": 200,
+   "ok": true,
+   "final_url": "https://solceller-eskilstuna.se/",
+   "ms": 1494,
+   "soft": false,
+   "source": "directory: Fridhems Barnträdgård"
   },
   {
    "url": "https://www.Friedrich-Robbe-Institut.de",
    "status": 200,
    "ok": true,
    "final_url": "https://friedrich-robbe-institut.de/",
-   "ms": 1783,
+   "ms": 1778,
    "soft": false,
    "source": "directory: Friedrich-Robbe-Institut e.V."
   },
@@ -5503,7 +5491,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://fruittuinvanwest.nl/",
-   "ms": 3502,
+   "ms": 2112,
    "soft": false,
    "source": "directory: Fruittuinvanwest"
   },
@@ -5512,7 +5500,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biofruitweelde.nl/",
-   "ms": 4347,
+   "ms": 3264,
    "soft": false,
    "source": "directory: Fruitweelde BV"
   },
@@ -5521,7 +5509,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://intihuasi.org/",
-   "ms": 233,
+   "ms": 193,
    "soft": false,
    "source": "directory: Fundación Inti Huasi Casa del Sol"
   },
@@ -5530,7 +5518,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://thegardenmarietta.org/",
-   "ms": 476,
+   "ms": 237,
    "soft": false,
    "source": "directory: Garden School of Marietta, The"
   },
@@ -5539,7 +5527,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.champagnegastoncollard.org/",
-   "ms": 1677,
+   "ms": 1442,
    "soft": false,
    "source": "directory: Gaston Collard"
   },
@@ -5548,7 +5536,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bioco.ch/",
-   "ms": 3866,
+   "ms": 2723,
    "soft": false,
    "source": "directory: Geisshof"
   },
@@ -5557,7 +5545,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://gemeinschaft-altenschlirf.de/",
-   "ms": 2241,
+   "ms": 1976,
    "soft": false,
    "source": "directory: Gemeinschaft Altenschlirf"
   },
@@ -5566,7 +5554,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaumaris.com/",
-   "ms": 803,
+   "ms": 648,
    "soft": false,
    "source": "directory: Grands Vignobles En Mediterranee"
   },
@@ -5575,7 +5563,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://camphill.ie/communities-olddd/grangemockler/",
-   "ms": 2258,
+   "ms": 2413,
    "soft": false,
    "source": "directory: Grangemockler Camphill Community"
   },
@@ -5584,7 +5572,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.santaduc.fr/",
-   "ms": 1787,
+   "ms": 1125,
    "soft": false,
    "source": "directory: Gras Edmond et Fils"
   },
@@ -5593,7 +5581,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://secure.anthroposophy.org:443/neon-page/121",
-   "ms": 279,
+   "ms": 267,
    "soft": false,
    "source": "directory: Great Lakes Branch"
   },
@@ -5602,25 +5590,16 @@
    "status": 200,
    "ok": true,
    "final_url": "https://greenwichwaldorfschool.com/",
-   "ms": 379,
+   "ms": 215,
    "soft": false,
    "source": "directory: Greenwich Waldorf School"
-  },
-  {
-   "url": "http://www.greenwoodorchards.com.au",
-   "status": 200,
-   "ok": true,
-   "final_url": "http://greenwoodorchards.com.au/",
-   "ms": 4781,
-   "soft": false,
-   "source": "directory: Greenwood, Lynton & Joel"
   },
   {
    "url": "https://gruenhoefler.ch",
    "status": 200,
    "ok": true,
    "final_url": "https://www.gruenhoefler.ch/",
-   "ms": 697,
+   "ms": 505,
    "soft": false,
    "source": "directory: Grünhof"
   },
@@ -5629,7 +5608,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://gutrheinau.ch/",
-   "ms": 2128,
+   "ms": 1798,
    "soft": false,
    "source": "directory: Gut Rheinau GmbH"
   },
@@ -5638,7 +5617,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.gysihof.ch/",
-   "ms": 332,
+   "ms": 337,
    "soft": false,
    "source": "directory: GysiHof"
   },
@@ -5647,7 +5626,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vins-haegelin.fr/",
-   "ms": 2135,
+   "ms": 1814,
    "soft": false,
    "source": "directory: Haegelin Bernard"
   },
@@ -5656,7 +5635,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.haldenhof-hallwil.ch/",
-   "ms": 304,
+   "ms": 327,
    "soft": false,
    "source": "directory: Haldenhof Hallwil"
   },
@@ -5665,7 +5644,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hausmichael-wuppertal.de/",
-   "ms": 1376,
+   "ms": 1213,
    "soft": false,
    "source": "directory: Haus Michael - Präventive Dienste im sozialen Bereich e.V."
   },
@@ -5674,7 +5653,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.thehavenpreschool.com/",
-   "ms": 135,
+   "ms": 142,
    "soft": false,
    "source": "directory: Haven Preschool, The"
   },
@@ -5683,7 +5662,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.anthrohb.nz/",
-   "ms": 1202,
+   "ms": 2081,
    "soft": false,
    "source": "directory: Hawke's Bay Branch"
   },
@@ -5692,7 +5671,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://kinderheim-heidjerhof.de/",
-   "ms": 2569,
+   "ms": 1834,
    "soft": false,
    "source": "directory: Heidjerhof e.V."
   },
@@ -5701,7 +5680,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://schule-am-bergpark.de",
-   "ms": 2811,
+   "ms": 2566,
    "soft": false,
    "source": "directory: Heil- und Erziehungsinstitut Lauterbad für Seelenpflege-bedürftige Kinder und Jugendliche Lauterbad e.V."
   },
@@ -5710,7 +5689,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://institut-eckwaelden.de/willkommen/",
-   "ms": 8635,
+   "ms": 20465,
    "soft": false,
    "source": "directory: Heil- und Erziehungsinstitut für Seelenpflege-bedürftige Kinder e.V."
   },
@@ -5719,7 +5698,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://heilpaedagogische-gemeinschaft.de/home/",
-   "ms": 1601,
+   "ms": 1423,
    "soft": false,
    "source": "directory: Heilpädagogische Gemeinschaft"
   },
@@ -5728,7 +5707,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://werkgemeinschaften.de/",
-   "ms": 1211,
+   "ms": 1084,
    "soft": false,
    "source": "directory: Hermann-Jülich-Werkgemeinschaft e.V."
   },
@@ -5737,7 +5716,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.hesperus.ca/",
-   "ms": 251,
+   "ms": 332,
    "soft": false,
    "source": "directory: Hesperus Village"
   },
@@ -5746,7 +5725,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.hetderdeerf.nl/",
-   "ms": 872,
+   "ms": 732,
    "soft": false,
    "source": "directory: Het Derde Erf"
   },
@@ -5755,7 +5734,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://groengilde.com/",
-   "ms": 2827,
+   "ms": 2878,
    "soft": false,
    "source": "directory: Het Nieuwe Erf B.V."
   },
@@ -5764,7 +5743,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.sculpturestudios-hh.com/",
-   "ms": 332,
+   "ms": 373,
    "soft": false,
    "source": "directory: Hoathly Hill Sculpture Studio"
   },
@@ -5773,7 +5752,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hofladen-gais.ch/",
-   "ms": 1665,
+   "ms": 1945,
    "soft": false,
    "source": "directory: Hof Bommes"
   },
@@ -5782,7 +5761,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://solawi-ruetiwies.ch/",
-   "ms": 2390,
+   "ms": 2086,
    "soft": false,
    "source": "directory: Hof Rütiwies"
   },
@@ -5791,7 +5770,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hofvorberg.de/",
-   "ms": 1914,
+   "ms": 1693,
    "soft": false,
    "source": "directory: Hof Vorberg GmbH + Co. KG"
   },
@@ -5800,7 +5779,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://pgpraettigau.ch/",
-   "ms": 3295,
+   "ms": 2150,
    "soft": false,
    "source": "directory: Hof Walder"
   },
@@ -5809,7 +5788,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.xn--hof-ziegelhtte-qsb.de/",
-   "ms": 1246,
+   "ms": 1528,
    "soft": false,
    "source": "directory: Hof Ziegelhütte GbR"
   },
@@ -5818,7 +5797,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.hofzumchumen.ch/",
-   "ms": 2345,
+   "ms": 2270,
    "soft": false,
    "source": "directory: Hof zum Chumen"
   },
@@ -5827,7 +5806,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hof-bauern-hof.de/",
-   "ms": 1644,
+   "ms": 1427,
    "soft": false,
    "source": "directory: Hofbauernhof GbR"
   },
@@ -5836,7 +5815,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ratzenbergli.ch/",
-   "ms": 1738,
+   "ms": 1534,
    "soft": false,
    "source": "directory: Hofgemeinschaft Ratzenbergli"
   },
@@ -5845,7 +5824,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://neu.hofgut-hochburg.de/",
-   "ms": 5749,
+   "ms": 2607,
    "soft": false,
    "source": "directory: Hofgut Domäne Hochburg"
   },
@@ -5854,7 +5833,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.doctoredenfromberg.com/",
-   "ms": 652,
+   "ms": 403,
    "soft": false,
    "source": "directory: Holistic Gynecology New York"
   },
@@ -5863,7 +5842,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://horaholm.weebly.com/",
-   "ms": 994,
+   "ms": 957,
    "soft": false,
    "source": "directory: Horaholm Maatschap Westers"
   },
@@ -5872,7 +5851,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vinhausherr.fr/",
-   "ms": 1058,
+   "ms": 892,
    "soft": false,
    "source": "directory: Hubert et Heidi HAUSHERR HUBERT ET HEIDI"
   },
@@ -5881,7 +5860,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.apricotcentre.co.uk/",
-   "ms": 496,
+   "ms": 262,
    "soft": false,
    "source": "directory: Huxhams Cross Farm (Apricot Centre)"
   },
@@ -5890,7 +5869,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.xn--hkassen-q1a.dk/",
-   "ms": 1875,
+   "ms": 1660,
    "soft": false,
    "source": "directory: Høkassen"
   },
@@ -5899,7 +5878,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://impulshaus-engen.de/",
-   "ms": 2898,
+   "ms": 2967,
    "soft": false,
    "source": "directory: Impulshaus Engen"
   },
@@ -5908,7 +5887,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://institut-artenova.ch/",
-   "ms": 1270,
+   "ms": 1028,
    "soft": false,
    "source": "directory: Institut ArteNova"
   },
@@ -5917,7 +5896,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hausdergesundheit-heidenheim.de/",
-   "ms": 2397,
+   "ms": 2086,
    "soft": false,
    "source": "directory: Integratives Haus der Gesundheit"
   },
@@ -5926,7 +5905,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://initiative-johanni.de/",
-   "ms": 2004,
+   "ms": 2079,
    "soft": false,
    "source": "directory: Interdisziplinäre Frühförderstelle Bamberg"
   },
@@ -5935,7 +5914,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://iaswece.org/home/",
-   "ms": 622,
+   "ms": 937,
    "soft": false,
    "source": "directory: International Association for Steiner/Waldorf Early Childhood Education"
   },
@@ -5944,7 +5923,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.internationalconcertseries.com/",
-   "ms": 1830,
+   "ms": 2026,
    "soft": false,
    "source": "directory: International Concert Series"
   },
@@ -5953,7 +5932,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://jetwein.ch/",
-   "ms": 1285,
+   "ms": 662,
    "soft": false,
    "source": "directory: JET"
   },
@@ -5962,7 +5941,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf.jp/",
-   "ms": 1392,
+   "ms": 1512,
    "soft": false,
    "source": "directory: Japan Waldorf Schools Association"
   },
@@ -5971,7 +5950,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://jardins-enfants-steiner.ch/",
-   "ms": 2600,
+   "ms": 1132,
    "soft": false,
    "source": "directory: Jardin d'enfants La Tourmaline"
   },
@@ -5980,7 +5959,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.goisot.fr",
-   "ms": 1073,
+   "ms": 906,
    "soft": false,
    "source": "directory: Jean-Hugues et Guilhem Goisot"
   },
@@ -5989,7 +5968,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://jdricemd.net/",
-   "ms": 171,
+   "ms": 281,
    "soft": false,
    "source": "directory: Jeffrey Rice, MD"
   },
@@ -5998,7 +5977,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://homjolk.se/",
-   "ms": 3749,
+   "ms": 2174,
    "soft": false,
    "source": "directory: Job och Cecile's Lantbruk"
   },
@@ -6007,7 +5986,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://agberlin.de/",
-   "ms": 3263,
+   "ms": 3066,
    "soft": false,
    "source": "directory: Johannes-Zweig Berlin (Kreuzberg)"
   },
@@ -6016,7 +5995,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.h-och.ch/integrative-medizin/",
-   "ms": 5510,
+   "ms": 4847,
    "soft": false,
    "source": "directory: Kantonsspital St. Gallen, Zentrum für Integrative Medizin"
   },
@@ -6025,7 +6004,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://karl-schubert-schule.at/de/",
-   "ms": 3464,
+   "ms": 2294,
    "soft": false,
    "source": "directory: Karl Schubert Schule Wien"
   },
@@ -6034,7 +6013,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.karl-koenig-schule.de/",
-   "ms": 1593,
+   "ms": 2795,
    "soft": false,
    "source": "directory: Karl-König-Schule gGmbH"
   },
@@ -6043,7 +6022,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://karlavagnen.nu/forskola",
-   "ms": 2630,
+   "ms": 1969,
    "soft": false,
    "source": "directory: Karlavagnens Barnträdgård"
   },
@@ -6052,7 +6031,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://kernzlhof.de/",
-   "ms": 3057,
+   "ms": 13173,
    "soft": false,
    "source": "directory: Kernzlhof - Benedikt Korntheuer"
   },
@@ -6061,7 +6040,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://kikeletwaldorfovi.hu/",
-   "ms": 1913,
+   "ms": 1590,
    "soft": false,
    "source": "directory: Kikelet Waldorf Óvoda"
   },
@@ -6070,7 +6049,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://freie-georgschule.de/",
-   "ms": 1247,
+   "ms": 1037,
    "soft": false,
    "source": "directory: Kindergarten an der Freie Georgschule"
   },
@@ -6079,7 +6058,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://spielend-entfalten.ch/",
-   "ms": 4659,
+   "ms": 1856,
    "soft": false,
    "source": "directory: Kinderstube Bienengold Rudolf Steiner Schule Basel"
   },
@@ -6088,7 +6067,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.christopherus-haus.de/kita-innenstadt-west/",
-   "ms": 4083,
+   "ms": 1846,
    "soft": false,
    "source": "directory: Kinderstube Ährenkorn"
   },
@@ -6097,7 +6076,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.buchinger.com/de",
-   "ms": 361,
+   "ms": 703,
    "soft": false,
    "source": "directory: Klinik Buchinger Wilhelmi GmbH"
   },
@@ -6106,7 +6085,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.xn--knsligen-75a.ch/",
-   "ms": 150,
+   "ms": 154,
    "soft": false,
    "source": "directory: Knüsligen"
   },
@@ -6115,7 +6094,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lahnhoehe.de/",
-   "ms": 1637,
+   "ms": 1314,
    "soft": false,
    "source": "directory: Krankenhaus Lahnhöhe"
   },
@@ -6124,7 +6103,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bostedetkronhjorten.dk/",
-   "ms": 2095,
+   "ms": 1604,
    "soft": false,
    "source": "directory: Kronhjorten"
   },
@@ -6133,7 +6112,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.rosenhof-taubertal.de/",
-   "ms": 784,
+   "ms": 902,
    "soft": false,
    "source": "directory: Kräuter- Obst- und Rosenhof Reinhold Schneider"
   },
@@ -6142,7 +6121,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.facebook.com/ekologisch",
-   "ms": 595,
+   "ms": 533,
    "soft": false,
    "source": "directory: Kwekerij Eko Logisch"
   },
@@ -6151,7 +6130,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lentredeuxmondes.fr/",
-   "ms": 5897,
+   "ms": 2996,
    "soft": false,
    "source": "directory: L'Entre Deux Mondes"
   },
@@ -6160,7 +6139,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.mamajah.org/en",
-   "ms": 595,
+   "ms": 1263,
    "soft": false,
    "source": "directory: La Ferme De Mamajah"
   },
@@ -6169,7 +6148,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lafermedesplaisirssimples.com/",
-   "ms": 4222,
+   "ms": 3730,
    "soft": false,
    "source": "directory: La Ferme des Plaisirs Simples"
   },
@@ -6178,7 +6157,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://grandemaison-monbazillac.com/",
-   "ms": 2404,
+   "ms": 2082,
    "soft": false,
    "source": "directory: La Grande Maison"
   },
@@ -6187,7 +6166,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-lafond.com/",
-   "ms": 1893,
+   "ms": 2292,
    "soft": false,
    "source": "directory: Lafond et Fils"
   },
@@ -6196,7 +6175,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lakechamplainwaldorfschool.org/",
-   "ms": 415,
+   "ms": 247,
    "soft": false,
    "source": "directory: Lake Champlain Waldorf School"
   },
@@ -6205,7 +6184,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://landenboschzigt.nl/",
-   "ms": 2114,
+   "ms": 1790,
    "soft": false,
    "source": "directory: Land en Boschzigt Vers van het land"
   },
@@ -6214,7 +6193,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://landofthelivingheart.com/",
-   "ms": 1853,
+   "ms": 1642,
    "soft": false,
    "source": "directory: Land of the Living Heart"
   },
@@ -6223,7 +6202,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://landenhof.com/",
-   "ms": 1594,
+   "ms": 1997,
    "soft": false,
    "source": "directory: Landenhof"
   },
@@ -6232,7 +6211,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://herteren.ch/",
-   "ms": 1620,
+   "ms": 1220,
    "soft": false,
    "source": "directory: Landwirtschaft Herterenhof"
   },
@@ -6241,7 +6220,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.schafkaese.com/",
-   "ms": 435,
+   "ms": 182,
    "soft": false,
    "source": "directory: Langenburger Schafkäserei GbR"
   },
@@ -6250,7 +6229,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lauristonfarm.co.uk/",
-   "ms": 683,
+   "ms": 889,
    "soft": false,
    "source": "directory: Lauriston Farm"
   },
@@ -6259,7 +6238,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lavenderhillpreschool.com/",
-   "ms": 319,
+   "ms": 735,
    "soft": false,
    "source": "directory: Lavender Hill Preschool"
   },
@@ -6268,7 +6247,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lemurmure.ch/",
-   "ms": 829,
+   "ms": 714,
    "soft": false,
    "source": "directory: Le Murmure"
   },
@@ -6277,7 +6256,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://laguicharde.fr/fr/",
-   "ms": 1719,
+   "ms": 1439,
    "soft": false,
    "source": "directory: Le Pere Eole"
   },
@@ -6286,7 +6265,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lautenbach-ev.de/",
-   "ms": 2588,
+   "ms": 2485,
    "soft": false,
    "source": "directory: Lebens- und Arbeitsgemeinschaft Lautenbach e.V."
   },
@@ -6295,7 +6274,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lgrv.de/",
-   "ms": 1864,
+   "ms": 1696,
    "soft": false,
    "source": "directory: LebensGemeinschaft Rohrlack-Vichel gGmbH"
   },
@@ -6304,7 +6283,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lebenswerkgemeinschaft.de/",
-   "ms": 2494,
+   "ms": 2305,
    "soft": false,
    "source": "directory: LebensWerkgemeinschaft gGmbH"
   },
@@ -6313,7 +6292,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://birkenhof-neetze.de/",
-   "ms": 1945,
+   "ms": 2188,
    "soft": false,
    "source": "directory: Lebensgemeinschaft Birkenhof e.V."
   },
@@ -6322,7 +6301,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://champagnelelarge-pugeot.com/en/home/",
-   "ms": 3140,
+   "ms": 1766,
    "soft": false,
    "source": "directory: Lelarge-Pugeot et Fils"
   },
@@ -6331,7 +6310,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-usseglio.fr/",
-   "ms": 4768,
+   "ms": 4648,
    "soft": false,
    "source": "directory: Les Amandiers"
   },
@@ -6340,7 +6319,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lesamesheureuses.com/",
-   "ms": 831,
+   "ms": 604,
    "soft": false,
    "source": "directory: Les Ames Heureuses"
   },
@@ -6349,7 +6328,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://balisiers.ch/en/",
-   "ms": 2540,
+   "ms": 2229,
    "soft": false,
    "source": "directory: Les Baillets SA"
   },
@@ -6358,7 +6337,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://altair-plantes.com/",
-   "ms": 5325,
+   "ms": 3674,
    "soft": false,
    "source": "directory: Les Jardins D'Altair"
   },
@@ -6367,7 +6346,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://jardinsdejammes.fr/",
-   "ms": 4217,
+   "ms": 6144,
    "soft": false,
    "source": "directory: Les Jardins de Jammes"
   },
@@ -6376,7 +6355,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainedelauzieres.com/",
-   "ms": 4405,
+   "ms": 4084,
    "soft": false,
    "source": "directory: Les Laillets - Domaine de Lauzieres"
   },
@@ -6385,7 +6364,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainedesvigneaux.com/",
-   "ms": 3219,
+   "ms": 2016,
    "soft": true,
    "source": "directory: Les Vigneaux"
   },
@@ -6394,7 +6373,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://liceulwaldorfiasi.ro/",
-   "ms": 2487,
+   "ms": 2108,
    "soft": false,
    "source": "directory: Liceul Teoretic Waldorf Iasi"
   },
@@ -6403,7 +6382,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lichtblick-hof-wahlde.de/",
-   "ms": 2359,
+   "ms": 2211,
    "soft": false,
    "source": "directory: Lichtblick Wahlde gGmbH"
   },
@@ -6412,7 +6391,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://glashausfrankfurt.de/",
-   "ms": 863,
+   "ms": 787,
    "soft": false,
    "source": "directory: Lichtwurzel GLASHAUS Frankfurt - Hans-Martin Aurich (Büroadresse)"
   },
@@ -6421,7 +6400,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://linden-gut.eu/de/",
-   "ms": 1400,
+   "ms": 1343,
    "soft": false,
    "source": "directory: LindenGut"
   },
@@ -6430,7 +6409,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.littlegardenbythesea.com/",
-   "ms": 311,
+   "ms": 370,
    "soft": false,
    "source": "directory: Little Garden by the Sea"
   },
@@ -6439,7 +6418,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://littlesophiakindergarten.org.au/",
-   "ms": 990,
+   "ms": 2488,
    "soft": false,
    "source": "directory: Little Sophia Inc"
   },
@@ -6448,7 +6427,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ljabruskolen.no",
-   "ms": 1403,
+   "ms": 1850,
    "soft": false,
    "source": "directory: Ljabruskolen"
   },
@@ -6457,7 +6436,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.loberger.fr/",
-   "ms": 1785,
+   "ms": 806,
    "soft": false,
    "source": "directory: Loberger Joseph et Fils"
   },
@@ -6466,7 +6445,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lobaehof.ch/",
-   "ms": 2598,
+   "ms": 2121,
    "soft": false,
    "source": "directory: Lobähof"
   },
@@ -6475,7 +6454,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophie-tuebingen.de/",
-   "ms": 1496,
+   "ms": 1328,
    "soft": false,
    "source": "directory: Ludwig-Uhland-Zweig Tübingen"
   },
@@ -6484,7 +6463,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://luegetenhof.ch/index.html",
-   "ms": 1391,
+   "ms": 1033,
    "soft": false,
    "source": "directory: Luegetenhof"
   },
@@ -6493,7 +6472,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://luisenhof-gemeinschaft.de/",
-   "ms": 2034,
+   "ms": 5432,
    "soft": false,
    "source": "directory: Luisenhof-Gemeinschaft"
   },
@@ -6502,7 +6481,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://lukas-schule-muehltal.de/",
-   "ms": 2919,
+   "ms": 1638,
    "soft": false,
    "source": "directory: Lukas-Schule"
   },
@@ -6511,7 +6490,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://goudenboaiem.nl/",
-   "ms": 3433,
+   "ms": 9867,
    "soft": false,
    "source": "directory: Maatschap Klaas Bokma"
   },
@@ -6520,7 +6499,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://redemaz.org.br/",
-   "ms": 2655,
+   "ms": 2692,
    "soft": false,
    "source": "directory: Mainumby Horizonte Azul - Formação Continuada"
   },
@@ -6529,7 +6508,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://margaretagarden.se/",
-   "ms": 2495,
+   "ms": 1915,
    "soft": false,
    "source": "directory: Margaretagården"
   },
@@ -6538,7 +6517,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mariagarden.se/",
-   "ms": 1431,
+   "ms": 1893,
    "soft": false,
    "source": "directory: Mariagården"
   },
@@ -6547,7 +6526,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://marjatta.dk/",
-   "ms": 1752,
+   "ms": 1898,
    "soft": false,
    "source": "directory: Marjatta Sofiegården"
   },
@@ -6556,7 +6535,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.ferienhofer.de/",
-   "ms": 1734,
+   "ms": 1577,
    "soft": false,
    "source": "directory: Martin Hofer"
   },
@@ -6565,7 +6544,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://masonesime.com/",
-   "ms": 2750,
+   "ms": 2768,
    "soft": false,
    "source": "directory: Mas Onesime"
   },
@@ -6574,7 +6553,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://masdecynanque.com/en/home/",
-   "ms": 1898,
+   "ms": 1650,
    "soft": false,
    "source": "directory: Mas de Cynanque"
   },
@@ -6583,7 +6562,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaudoyac.fr/en/",
-   "ms": 2618,
+   "ms": 2731,
    "soft": false,
    "source": "directory: Max de Pourtales"
   },
@@ -6592,7 +6571,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://terapeuticum.ru/",
-   "ms": 5943,
+   "ms": 5232,
    "soft": false,
    "source": "directory: Medical Center \"Terapeuticum\" Saint Petersburg"
   },
@@ -6601,7 +6580,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://michael-schule-frankfurt.de/",
-   "ms": 4286,
+   "ms": 2801,
    "soft": false,
    "source": "directory: Michael-Schule"
   },
@@ -6610,7 +6589,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mh-zh.de/",
-   "ms": 1411,
+   "ms": 830,
    "soft": false,
    "source": "directory: Michaelshof Hepsisau"
   },
@@ -6619,7 +6598,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://millspringfarm.com.au/index.htm",
-   "ms": 301,
+   "ms": 465,
    "soft": false,
    "source": "directory: Mill Spring Farm"
   },
@@ -6628,7 +6607,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mbayschool.org/",
-   "ms": 655,
+   "ms": 465,
    "soft": false,
    "source": "directory: Monterey Bay Charter School"
   },
@@ -6637,7 +6616,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mountainphoenix.org/",
-   "ms": 2349,
+   "ms": 2972,
    "soft": false,
    "source": "directory: Mountain Phoenix Community School"
   },
@@ -6646,7 +6625,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://katzhof.ch/",
-   "ms": 5086,
+   "ms": 3279,
    "soft": false,
    "source": "directory: NaturGut Katzhof"
   },
@@ -6655,7 +6634,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.naturkreislauf.ch/",
-   "ms": 2175,
+   "ms": 1338,
    "soft": false,
    "source": "directory: Naturkreislauf"
   },
@@ -6664,7 +6643,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://natuurlijkgenoegen.nl/",
-   "ms": 789,
+   "ms": 499,
    "soft": false,
    "source": "directory: Natuurlijk Genoegen vof"
   },
@@ -6673,7 +6652,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://natuerlich-schwarz.ch/",
-   "ms": 3070,
+   "ms": 2856,
    "soft": false,
    "source": "directory: Natürlich Schwarz"
   },
@@ -6682,7 +6661,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://euritmietherapie.nl/",
-   "ms": 1693,
+   "ms": 1062,
    "soft": false,
    "source": "directory: Nederlandse Vereniging voor Euritmietherapie (NVET)"
   },
@@ -6691,7 +6670,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://Neuhof-Menzingen.ch/",
-   "ms": 2381,
+   "ms": 3852,
    "soft": false,
    "source": "directory: Neuhof"
   },
@@ -6700,7 +6679,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.nibbletradgard.se/",
-   "ms": 2665,
+   "ms": 1323,
    "soft": false,
    "source": "directory: Nibble Trädgård"
   },
@@ -6709,7 +6688,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://moritz-prado.com/",
-   "ms": 3168,
+   "ms": 3158,
    "soft": false,
    "source": "directory: Nous Sommes Libres"
   },
@@ -6718,7 +6697,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.nutleyhall.org/",
-   "ms": 3527,
+   "ms": 2395,
    "soft": false,
    "source": "directory: Nutley Hall"
   },
@@ -6727,7 +6706,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.nutrientdensefarms.net/",
-   "ms": 303,
+   "ms": 392,
    "soft": false,
    "source": "directory: Nutrient Dense Farms"
   },
@@ -6736,7 +6715,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://obio.nl/nl/",
-   "ms": 2371,
+   "ms": 1900,
    "soft": false,
    "source": "directory: Obio"
   },
@@ -6745,7 +6724,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://cseb.ch/betriebe/ospidal/",
-   "ms": 1439,
+   "ms": 1303,
    "soft": false,
    "source": "directory: Ospidal Engiadina Bassa"
   },
@@ -6754,7 +6733,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ourobouros.be/",
-   "ms": 2630,
+   "ms": 2258,
    "soft": false,
    "source": "directory: Ourobouros"
   },
@@ -6763,7 +6742,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://overesch.nl/",
-   "ms": 5071,
+   "ms": 5351,
    "soft": false,
    "source": "directory: Overesch Ecologische Landbouw"
   },
@@ -6772,7 +6751,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.pacificaeurythmy.com.au/",
-   "ms": 1091,
+   "ms": 565,
    "soft": false,
    "source": "directory: Pacifica College of Eurythmy"
   },
@@ -6781,7 +6760,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://parcivalschool.vrijescholenathena.nl",
-   "ms": 1555,
+   "ms": 1492,
    "soft": false,
    "source": "directory: Parcivalschool Zuid"
   },
@@ -6790,7 +6769,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://parkervillesteiner.wa.edu.au/",
-   "ms": 2539,
+   "ms": 2551,
    "soft": false,
    "source": "directory: Parkerville Steiner College"
   },
@@ -6799,7 +6778,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://beaurenard.fr/",
-   "ms": 4520,
+   "ms": 3835,
    "soft": false,
    "source": "directory: Paul Coulon"
   },
@@ -6808,7 +6787,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.dunaujvarosiwaldorf.hu/",
-   "ms": 1000,
+   "ms": 1288,
    "soft": false,
    "source": "directory: Pentelei Waldorf Általános Iskola és AMI"
   },
@@ -6817,7 +6796,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.pepinieredesfoulis.ch/",
-   "ms": 338,
+   "ms": 425,
    "soft": false,
    "source": "directory: Pepiniere des Foulis"
   },
@@ -6826,7 +6805,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.waldorf.education/",
-   "ms": 908,
+   "ms": 821,
    "soft": false,
    "source": "directory: Periodic Seminar for Waldorf Teachers St. Petersburg"
   },
@@ -6835,7 +6814,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaineluneaupapin.com/",
-   "ms": 2400,
+   "ms": 2332,
    "soft": false,
    "source": "directory: Pierre Luneau-Papin"
   },
@@ -6844,7 +6823,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.portlandvillageschool.org/",
-   "ms": 599,
+   "ms": 748,
    "soft": false,
    "source": "directory: Portland Village School"
   },
@@ -6853,7 +6832,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://stalten.de/",
-   "ms": 2820,
+   "ms": 2777,
    "soft": false,
    "source": "directory: Privatklinik Haus am Stalten"
   },
@@ -6862,7 +6841,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf-campus-nuernberg.de",
-   "ms": 1957,
+   "ms": 1795,
    "soft": false,
    "source": "directory: Pädagogisches Seminar a. d. Rudolf Steiner Schule Nürnberg"
   },
@@ -6871,7 +6850,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://theherbalgardener.com.au/",
-   "ms": 1192,
+   "ms": 1189,
    "soft": false,
    "source": "directory: Racine, Lise"
   },
@@ -6880,7 +6859,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.raphaelsrooms.com.au/",
-   "ms": 1070,
+   "ms": 1529,
    "soft": false,
    "source": "directory: Raphael's Rooms"
   },
@@ -6889,7 +6868,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://raphaelschule-pforzheim.de/",
-   "ms": 1643,
+   "ms": 1326,
    "soft": false,
    "source": "directory: Raphael-Schule"
   },
@@ -6898,7 +6877,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://raphael-schule.info/",
-   "ms": 2196,
+   "ms": 1925,
    "soft": false,
    "source": "directory: Raphael-Schule Bad Aibling"
   },
@@ -6907,7 +6886,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://raphael-schule-hamburg.de/",
-   "ms": 1927,
+   "ms": 2730,
    "soft": false,
    "source": "directory: Raphael-Schule Schule für Seelenpflege-bedürftige Kinder und Jugendliche e.V."
   },
@@ -6916,7 +6895,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://raphael-schule-gelsenkirchen.de/",
-   "ms": 4654,
+   "ms": 4296,
    "soft": false,
    "source": "directory: Raphael-Schule e.V. Waldorf-Förderschule mit den Schwerpunkten Lernen und Emotionale und Soziale Entwicklung"
   },
@@ -6925,7 +6904,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.redgranitecharter.org/",
-   "ms": 429,
+   "ms": 630,
    "soft": false,
    "source": "directory: Red Granite Charter School"
   },
@@ -6934,7 +6913,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfcampus-hn.de/",
-   "ms": 4335,
+   "ms": 6627,
    "soft": false,
    "source": "directory: Regiswindis-Waldorfkindergarten"
   },
@@ -6943,7 +6922,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://schloss-hamborn.net/site/reha-klinik/home.html",
-   "ms": 1309,
+   "ms": 1202,
    "soft": false,
    "source": "directory: Reha-Klinik Schloss Hamborn"
   },
@@ -6952,7 +6931,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vincent-fleith.fr/",
-   "ms": 1775,
+   "ms": 3157,
    "soft": false,
    "source": "directory: René Fleith-Eschard"
   },
@@ -6961,7 +6940,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://artisan-vigneron.ch/",
-   "ms": 4718,
+   "ms": 2822,
    "soft": false,
    "source": "directory: Reto Mueller - Artisan Vigneron.ch"
   },
@@ -6970,7 +6949,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.rhythmicalmassagetherapy.co.uk/",
-   "ms": 240,
+   "ms": 333,
    "soft": false,
    "source": "directory: Rhythmical Massage Therapy Training and Association"
   },
@@ -6979,7 +6958,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://rosarubra.it/",
-   "ms": 3531,
+   "ms": 3142,
    "soft": false,
    "source": "directory: Rosarubra Soc. Agr. Srl"
   },
@@ -6988,7 +6967,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.roserainbowkindy.com.au/",
-   "ms": 543,
+   "ms": 627,
    "soft": false,
    "source": "directory: Rose Rainbow Preschool and Kindergarten"
   },
@@ -6997,7 +6976,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://discord.com/invite/ym8TsYwPm8",
-   "ms": 534,
+   "ms": 532,
    "soft": false,
    "source": "directory: Rosefolk"
   },
@@ -7006,7 +6985,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://rosengardenwaldorf.se/",
-   "ms": 1814,
+   "ms": 1543,
    "soft": false,
    "source": "directory: Rosengårdens Waldorfförskola"
   },
@@ -7015,7 +6994,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainedes2anes.com/",
-   "ms": 678,
+   "ms": 1191,
    "soft": false,
    "source": "directory: Roux Terrier"
   },
@@ -7024,7 +7003,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://steinerhealth.org/",
-   "ms": 2590,
+   "ms": 2258,
    "soft": false,
    "source": "directory: Rudolf Steiner Health Center"
   },
@@ -7033,25 +7012,16 @@
    "status": 200,
    "ok": true,
    "final_url": "https://der-garten.ch/",
-   "ms": 882,
+   "ms": 784,
    "soft": false,
    "source": "directory: Rudolf Steiner Kindergarten Rheinfelden"
-  },
-  {
-   "url": "http://www.rss8660.dk",
-   "status": 200,
-   "ok": true,
-   "final_url": "https://rss8660.m.skoleintra.dk:443/Account/IdpLogin?role=Teacher&partnerSp=urn%3Aitslearning%3Ansi%3Asaml%3A2.0%3Arss8660.skoleintra.dk",
-   "ms": 5091,
-   "soft": false,
-   "source": "directory: Rudolf Steiner Skolen i Skanderborg"
   },
   {
    "url": "https://www.waldorfschule-groebenzell.de",
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfschule-groebenzell.de/home",
-   "ms": 2514,
+   "ms": 2032,
    "soft": false,
    "source": "directory: Rudolf-Steiner-Schule Gröbenzell, UNESCO-Projektschule"
   },
@@ -7060,7 +7030,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://steinerschule-bergstedt.com",
-   "ms": 2245,
+   "ms": 1493,
    "soft": false,
    "source": "directory: Rudolf-Steiner-Schule Hamburg-Bergstedt"
   },
@@ -7069,7 +7039,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://rudolf-steiner-schule-kiel.de/",
-   "ms": 2610,
+   "ms": 2575,
    "soft": false,
    "source": "directory: Rudolf-Steiner-Schule Kiel"
   },
@@ -7078,7 +7048,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfschule-vs.de/",
-   "ms": 2605,
+   "ms": 2374,
    "soft": false,
    "source": "directory: Rudolf-Steiner-Schule, Freie Waldorfschule VS"
   },
@@ -7087,7 +7057,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mail.rszk.de/",
-   "ms": 2057,
+   "ms": 1848,
    "soft": false,
    "source": "directory: Rudolf-Steiner-Zweig Köln"
   },
@@ -7096,7 +7066,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.thefieldcentre.org.uk/",
-   "ms": 703,
+   "ms": 466,
    "soft": false,
    "source": "directory: Ruskin Mill Biodynamic Training (Field Centre)"
   },
@@ -7105,7 +7075,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://energia.rozsahaz.hu/public/",
-   "ms": 1841,
+   "ms": 1550,
    "soft": false,
    "source": "directory: Rózsaház Gyógypedagógiai Waldorf Általános Iskola és AMI"
   },
@@ -7114,7 +7084,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://dev.skid-ggmbh.de",
-   "ms": 1760,
+   "ms": 1858,
    "soft": false,
    "source": "directory: SKID gGmbH"
   },
@@ -7123,7 +7093,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-st-apollinaire.com/",
-   "ms": 3721,
+   "ms": 2861,
    "soft": false,
    "source": "directory: Saint Apollinaire"
   },
@@ -7132,7 +7102,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.salamanderschool.com/",
-   "ms": 314,
+   "ms": 1585,
    "soft": false,
    "source": "directory: Salamander Nature Awareness School"
   },
@@ -7141,7 +7111,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://saltaby.se/",
-   "ms": 1365,
+   "ms": 1284,
    "soft": false,
    "source": "directory: Saltå By"
   },
@@ -7150,7 +7120,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.steinercenternm.org/",
-   "ms": 465,
+   "ms": 267,
    "soft": false,
    "source": "directory: Sangre de Cristo Group (Steiner Center NM)"
   },
@@ -7158,8 +7128,8 @@
    "url": "https://sites.google.com/site/villagepreschoolsantacruz",
    "status": 200,
    "ok": true,
-   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/villagepreschoolsantacruz&followup=https://sites.google.com/site/villagepreschoolsantacruz&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-382889638:1797789579695731",
-   "ms": 270,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/villagepreschoolsantacruz&followup=https://sites.google.com/site/villagepreschoolsantacruz&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-1825612649:1798397158502242",
+   "ms": 239,
    "soft": false,
    "source": "directory: Santa Cruz Village Preschool"
   },
@@ -7168,7 +7138,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://schaefflerbach-werkstaetten.de/",
-   "ms": 3928,
+   "ms": 3279,
    "soft": false,
    "source": "directory: Schäfflerbach-Werkstätten gemeinnützige GmbH"
   },
@@ -7177,7 +7147,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://masdesjustes.com/",
-   "ms": 6349,
+   "ms": 5414,
    "soft": false,
    "source": "directory: Scic Sur le Chemin des Cevennes"
   },
@@ -7186,7 +7156,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.raphaelstichting.nl/locaties/scorlewald",
-   "ms": 899,
+   "ms": 895,
    "soft": false,
    "source": "directory: Scorlewald, Raphaelstichting"
   },
@@ -7195,25 +7165,16 @@
    "status": 200,
    "ok": true,
    "final_url": "https://binet-jacquet.com/",
-   "ms": 2112,
+   "ms": 1958,
    "soft": false,
    "source": "directory: Scs Domaine Binet- Jacquet"
-  },
-  {
-   "url": "https://www.waldorf-bolzano.it",
-   "status": 200,
-   "ok": true,
-   "final_url": "https://waldorf-bolzano.it/",
-   "ms": 2406,
-   "soft": false,
-   "source": "directory: Scuola Waldorf \"Il piccolo principe\""
   },
   {
    "url": "https://www.antroposofickamedicina.cz",
    "status": 200,
    "ok": true,
    "final_url": "https://antroposofickamedicina.cz/",
-   "ms": 3940,
+   "ms": 3365,
    "soft": false,
    "source": "directory: Sdružení pro antroposofickou medicínu"
   },
@@ -7222,7 +7183,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sekem.com/en/home/",
-   "ms": 510,
+   "ms": 680,
    "soft": false,
    "source": "directory: Sekem"
   },
@@ -7231,7 +7192,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://inclusivesocial.goetheanum.ch/en",
-   "ms": 3869,
+   "ms": 3595,
    "soft": false,
    "source": "directory: Sektion für Heilpädagogik und inklusive soziale Entwicklung"
   },
@@ -7240,7 +7201,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.semilleroeducativo.com/en",
-   "ms": 1426,
+   "ms": 1062,
    "soft": false,
    "source": "directory: Semillero Comunalidad Educativa"
   },
@@ -7249,7 +7210,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfseminar-dortmund.de/",
-   "ms": 1344,
+   "ms": 1253,
    "soft": false,
    "source": "directory: Seminar für Waldorfpädagogik Dortmund"
   },
@@ -7258,7 +7219,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf-hitzacker.de/",
-   "ms": 10161,
+   "ms": 20552,
    "soft": false,
    "source": "directory: Seminar für Waldorfpädagogik Hitzacker"
   },
@@ -7267,7 +7228,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.fbw-rheinland.de/seminar-fuer-waldorfpaedagogik-koeln/",
-   "ms": 1238,
+   "ms": 1080,
    "soft": false,
    "source": "directory: Seminar für Waldorfpädagogik Köln"
   },
@@ -7276,7 +7237,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://seoulwaldorf.org/",
-   "ms": 2194,
+   "ms": 2391,
    "soft": false,
    "source": "directory: Seoul Free Waldorf School"
   },
@@ -7285,7 +7246,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.shadecanyon.org/",
-   "ms": 339,
+   "ms": 476,
    "soft": false,
    "source": "directory: Shade Canyon School"
   },
@@ -7294,7 +7255,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://shanti-leprahilfe.de/de/verein",
-   "ms": 3908,
+   "ms": 4066,
    "soft": false,
    "source": "directory: Shanti Sewa Griha (Waldorf inspired)"
   },
@@ -7303,7 +7264,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sheffieldsteinergroup.co.uk/",
-   "ms": 1467,
+   "ms": 1365,
    "soft": false,
    "source": "directory: Sheffield Steiner Centre"
   },
@@ -7312,7 +7273,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://slaterfarms.com.au/",
-   "ms": 906,
+   "ms": 1137,
    "soft": false,
    "source": "directory: Slater Farms"
   },
@@ -7321,7 +7282,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://antropozofia.sk/",
-   "ms": 4782,
+   "ms": 4233,
    "soft": false,
    "source": "directory: Slovenská antropozofická spoločnost'"
   },
@@ -7330,7 +7291,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://antroposofie.ro/",
-   "ms": 3036,
+   "ms": 2631,
    "soft": false,
    "source": "directory: Societatea Antroposofică din România"
   },
@@ -7339,7 +7300,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateau-climens.com",
-   "ms": 3665,
+   "ms": 3553,
    "soft": false,
    "source": "directory: Societe Fermiere du Chateau Climens"
   },
@@ -7348,7 +7309,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.solawizollernalb.de/",
-   "ms": 1675,
+   "ms": 1273,
    "soft": false,
    "source": "directory: Solawi Zollernalb e.V."
   },
@@ -7357,7 +7318,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://solmarka.se/",
-   "ms": 3294,
+   "ms": 7930,
    "soft": false,
    "source": "directory: Solmarka Gård"
   },
@@ -7366,7 +7327,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://solveigshof.de/",
-   "ms": 2232,
+   "ms": 1453,
    "soft": false,
    "source": "directory: Solveigs Hof Rulle e.V."
   },
@@ -7375,7 +7336,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://solakrabyn.se/",
-   "ms": 1519,
+   "ms": 1407,
    "soft": false,
    "source": "directory: Solåkrabyn"
   },
@@ -7384,7 +7345,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.southbrook.com/",
-   "ms": 692,
+   "ms": 688,
    "soft": false,
    "source": "directory: Southbrook Organic Vineyards"
   },
@@ -7393,7 +7354,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mysa.de/",
-   "ms": 1742,
+   "ms": 2018,
    "soft": false,
    "source": "directory: Sozialtherapeutische Gemeinschaft MYSA e. V."
   },
@@ -7402,7 +7363,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.jh-gh.de",
-   "ms": 2292,
+   "ms": 2056,
    "soft": false,
    "source": "directory: Sozialtherapeutische Jugendarbeit e.V."
   },
@@ -7411,7 +7372,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://stn-sozialtherapie.de/",
-   "ms": 5267,
+   "ms": 12277,
    "soft": false,
    "source": "directory: Sozialtherapeutisches Netzwerk e.V."
   },
@@ -7420,7 +7381,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sparrowschool.org/",
-   "ms": 397,
+   "ms": 231,
    "soft": false,
    "source": "directory: Sparrow Academy"
   },
@@ -7429,7 +7390,7 @@
    "status": 200,
    "ok": true,
    "final_url": "http://lf-oelsted.dk/boern/specialklasserne/",
-   "ms": 1245,
+   "ms": 1073,
    "soft": false,
    "source": "directory: Specialklasserne i Ølsted"
   },
@@ -7438,7 +7399,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://stadtlandwinti.ch/",
-   "ms": 3472,
+   "ms": 1770,
    "soft": false,
    "source": "directory: StadtLand Winti"
   },
@@ -7447,7 +7408,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://steinerbarnehagen-moss.no/",
-   "ms": 821,
+   "ms": 619,
    "soft": false,
    "source": "directory: Steinerbarnehagen i Moss"
   },
@@ -7456,7 +7417,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://steinerskolen.no/",
-   "ms": 1273,
+   "ms": 1088,
    "soft": false,
    "source": "directory: Steinerskolen i Bærum"
   },
@@ -7465,7 +7426,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://grobunn-no.webnode.page/",
-   "ms": 1483,
+   "ms": 1344,
    "soft": false,
    "source": "directory: Stiftelsen Grobunn"
   },
@@ -7474,7 +7435,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.lundswaldorf.se/",
-   "ms": 259,
+   "ms": 322,
    "soft": false,
    "source": "directory: Stiftelsen Rudolf Steinerlekskolan i Hardeberga"
   },
@@ -7483,7 +7444,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.stiftung-leben-arbeiten.de/",
-   "ms": 3289,
+   "ms": 2532,
    "soft": false,
    "source": "directory: Stiftung Leben und Arbeiten"
   },
@@ -7492,7 +7453,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://ovelgoenner-muehle.de/",
-   "ms": 7535,
+   "ms": 23260,
    "soft": false,
    "source": "directory: Stiftung Lebensräume Ovelgönner Mühle"
   },
@@ -7501,7 +7462,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sunnegarte-muri.ch/",
-   "ms": 5054,
+   "ms": 4392,
    "soft": false,
    "source": "directory: Stiftung Sunnegarte"
   },
@@ -7510,7 +7471,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.stroudcommunityagriculture.org/",
-   "ms": 1640,
+   "ms": 1340,
    "soft": false,
    "source": "directory: Stroud Community Agriculture"
   },
@@ -7519,7 +7480,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sunmountaincommunityschool.org/",
-   "ms": 2478,
+   "ms": 2564,
    "soft": false,
    "source": "directory: Sun Mountain Community School"
   },
@@ -7528,7 +7489,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://bentelson.de/",
-   "ms": 1168,
+   "ms": 1075,
    "soft": false,
    "source": "directory: Sven Armbruster"
   },
@@ -7537,7 +7498,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sverdstad.no/",
-   "ms": 2013,
+   "ms": 2969,
    "soft": false,
    "source": "directory: Sverdstad Gård"
   },
@@ -7546,7 +7507,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sycamorecreekcharter.org/",
-   "ms": 940,
+   "ms": 1170,
    "soft": false,
    "source": "directory: Sycamore Creek Community Charter School"
   },
@@ -7555,7 +7516,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.anthroposophyau.org.au/",
-   "ms": 1033,
+   "ms": 684,
    "soft": false,
    "source": "directory: Sydney Branch / St John's Group"
   },
@@ -7564,7 +7525,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sorbrogard.com/",
-   "ms": 484,
+   "ms": 292,
    "soft": false,
    "source": "directory: Sörbro gård"
   },
@@ -7573,7 +7534,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-wattenscheid.de/",
-   "ms": 7666,
+   "ms": 3966,
    "soft": false,
    "source": "directory: Tagesstätte Michaelgarten"
   },
@@ -7581,8 +7542,8 @@
    "url": "https://www.sites.google.com/site/waldorfshefaraam/home",
    "status": 200,
    "ok": true,
-   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/waldorfshefaraam/home&followup=https://sites.google.com/site/waldorfshefaraam/home&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1393268067:1797789609174835",
-   "ms": 462,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/waldorfshefaraam/home&followup=https://sites.google.com/site/waldorfshefaraam/home&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S253169835:1798397189187320",
+   "ms": 388,
    "soft": false,
    "source": "directory: Tamrat-El Zeitun"
   },
@@ -7591,7 +7552,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://telleby.com/",
-   "ms": 1602,
+   "ms": 981,
    "soft": false,
    "source": "directory: Telleby Verkstäder"
   },
@@ -7600,7 +7561,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.tenutamasonemannu.it/",
-   "ms": 3342,
+   "ms": 2282,
    "soft": false,
    "source": "directory: Tenuta Masone Mannu Srl"
   },
@@ -7609,7 +7570,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.santaluciabiodinamica.it/en/home/",
-   "ms": 5106,
+   "ms": 5664,
    "soft": false,
    "source": "directory: Tenuta Santa Lucia di Benedetti Paride"
   },
@@ -7618,7 +7579,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.terredeschardons.fr/",
-   "ms": 3634,
+   "ms": 4008,
    "soft": false,
    "source": "directory: Terre des Chardons"
   },
@@ -7627,7 +7588,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.thechristiancommunity.co.uk/",
-   "ms": 4195,
+   "ms": 6729,
    "soft": false,
    "source": "directory: The Christian Community in Great Britain and Ireland"
   },
@@ -7636,7 +7597,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.christiancommunitysv.org/",
-   "ms": 319,
+   "ms": 271,
    "soft": false,
    "source": "directory: The Christian Community – Spring Valley"
   },
@@ -7645,7 +7606,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://thedinghsweert.nl/",
-   "ms": 3419,
+   "ms": 15680,
    "soft": false,
    "source": "directory: Thedinghsweert Stichting"
   },
@@ -7654,7 +7615,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://thomas-zweig-dortmund.de/",
-   "ms": 1777,
+   "ms": 1381,
    "soft": false,
    "source": "directory: Thomas-Zweig Dortmund"
   },
@@ -7663,7 +7624,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://thorsmoerk.de/",
-   "ms": 2528,
+   "ms": 2106,
    "soft": false,
    "source": "directory: Thorsmoerk - Wohn- und Sozialgemeinschaft e.V."
   },
@@ -7672,7 +7633,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://titirangi.steiner.school.nz/",
-   "ms": 2828,
+   "ms": 2596,
    "soft": false,
    "source": "directory: Titirangi Rudolf Steiner School"
   },
@@ -7681,7 +7642,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://tornsbjerggaard.dk/",
-   "ms": 4537,
+   "ms": 1393,
    "soft": false,
    "source": "directory: Tornsbjerggård"
   },
@@ -7690,7 +7651,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.tragende-gemeinschaft.de/",
-   "ms": 842,
+   "ms": 774,
    "soft": false,
    "source": "directory: Tragende Gemeinschaft gGmbH"
   },
@@ -7699,7 +7660,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://tryllefloyten.barnehage.no/",
-   "ms": 772,
+   "ms": 1454,
    "soft": false,
    "source": "directory: Tryllefløyten Steinerbarnehage"
   },
@@ -7708,7 +7669,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://amelishof.nl/",
-   "ms": 4198,
+   "ms": 4151,
    "soft": false,
    "source": "directory: Tuinderij Amelis'hof"
   },
@@ -7717,7 +7678,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://tunapack.se/",
-   "ms": 1505,
+   "ms": 1025,
    "soft": false,
    "source": "directory: Tunapack"
   },
@@ -7726,7 +7687,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://uddannelsemarjatta.dk/",
-   "ms": 2314,
+   "ms": 1917,
    "soft": false,
    "source": "directory: Uddannelsescenter Marjatta"
   },
@@ -7735,7 +7696,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://unternehmen-eurythmie.ch/",
-   "ms": 1291,
+   "ms": 1144,
    "soft": false,
    "source": "directory: Unternehmen Eurythmie"
   },
@@ -7744,7 +7705,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://urtegartneriet.dk/",
-   "ms": 1532,
+   "ms": 1228,
    "soft": false,
    "source": "directory: Urtegartneriet"
   },
@@ -7753,7 +7714,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hagaskolan.se/",
-   "ms": 841,
+   "ms": 5308,
    "soft": false,
    "source": "directory: Vanadislundens Waldorfförskola"
   },
@@ -7762,7 +7723,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://spacialdynamics.eu/",
-   "ms": 1455,
+   "ms": 1189,
    "soft": false,
    "source": "directory: Verband für Spacial Dynamics"
   },
@@ -7771,7 +7732,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.vstmichael.ch/",
-   "ms": 3548,
+   "ms": 2866,
    "soft": false,
    "source": "directory: Vereinigung St. Michael"
   },
@@ -7780,7 +7741,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.vianova-jugendhilfe.de/",
-   "ms": 1480,
+   "ms": 1358,
    "soft": false,
    "source": "directory: Via Nova Kinderwohnhaus Aurum"
   },
@@ -7789,7 +7750,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domaine-colin.fr/",
-   "ms": 3352,
+   "ms": 7266,
    "soft": false,
    "source": "directory: Vignoble Colin"
   },
@@ -7798,7 +7759,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.vignoblepellerin.com/",
-   "ms": 437,
+   "ms": 532,
    "soft": false,
    "source": "directory: Vignoble Pellerin"
   },
@@ -7807,7 +7768,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://chateaudebastet.fr/",
-   "ms": 1092,
+   "ms": 1376,
    "soft": false,
    "source": "directory: Vignoble de Bastet"
   },
@@ -7816,7 +7777,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mouthes-le-bihan.fr/",
-   "ms": 6792,
+   "ms": 4054,
    "soft": false,
    "source": "directory: Vignoble le Bihan"
   },
@@ -7825,7 +7786,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vignobleslevrier.wixsite.com/marquisat-laperouse",
-   "ms": 726,
+   "ms": 636,
    "soft": false,
    "source": "directory: Vignobles Levrier"
   },
@@ -7834,7 +7795,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://villasterrebos.nl/",
-   "ms": 964,
+   "ms": 1938,
    "soft": false,
    "source": "directory: Villa Sterrebos"
   },
@@ -7843,7 +7804,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://zinck.fr/",
-   "ms": 640,
+   "ms": 558,
    "soft": false,
    "source": "directory: Vins Zinck"
   },
@@ -7852,7 +7813,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://leclosdesjarres.fr/",
-   "ms": 1006,
+   "ms": 1169,
    "soft": false,
    "source": "directory: Vivien HEMELSDAEL"
   },
@@ -7861,7 +7822,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://limalu.ch/",
-   "ms": 7032,
+   "ms": 3173,
    "soft": false,
    "source": "directory: Vogel's Imkerei"
   },
@@ -7870,7 +7831,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vogthof.de/",
-   "ms": 2509,
+   "ms": 8383,
    "soft": false,
    "source": "directory: Vogthof e.V. - Lebens- und Arbeitsgemeinschaft"
   },
@@ -7879,7 +7840,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://broekhin.nl/vrijeschool",
-   "ms": 4483,
+   "ms": 6343,
    "soft": false,
    "source": "directory: Vrijeschool Broekhin"
   },
@@ -7888,7 +7849,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://dezeeridder.nl/",
-   "ms": 2130,
+   "ms": 1619,
    "soft": false,
    "source": "directory: Vrijeschool De Zeeridder"
   },
@@ -7897,7 +7858,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.almaskolan.org/",
-   "ms": 1157,
+   "ms": 728,
    "soft": false,
    "source": "directory: Västerås Steinerbarnträdgård"
   },
@@ -7906,7 +7867,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://vardingeby.se/rudolf-steinerstiftelsen/",
-   "ms": 2142,
+   "ms": 2430,
    "soft": false,
    "source": "directory: Vårdinge by"
   },
@@ -7915,7 +7876,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.drhauschka.it/",
-   "ms": 2261,
+   "ms": 2021,
    "soft": false,
    "source": "directory: WALA Italia"
   },
@@ -7924,7 +7885,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.wala.world/en/",
-   "ms": 2440,
+   "ms": 2283,
    "soft": false,
    "source": "directory: WALA Österreich"
   },
@@ -7933,7 +7894,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfhaz.hu/",
-   "ms": 4452,
+   "ms": 11108,
    "soft": false,
    "source": "directory: Waldorf Ház Pedagógiai Szolgáltató Intézet"
   },
@@ -7942,7 +7903,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-kristalllicht.de/vorschau",
-   "ms": 3553,
+   "ms": 2841,
    "soft": false,
    "source": "directory: Waldorfkindergarten \"Kristalllicht\""
   },
@@ -7951,7 +7912,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://alterabenstrasse.de/",
-   "ms": 5274,
+   "ms": 8765,
    "soft": false,
    "source": "directory: Waldorfkindergarten Alte Rabenstraße"
   },
@@ -7960,7 +7921,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf-badvoeslau.at/",
-   "ms": 251,
+   "ms": 490,
    "soft": false,
    "source": "directory: Waldorfkindergarten Bad Vöslau"
   },
@@ -7969,7 +7930,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.waldorfschule-bergedorf.de/",
-   "ms": 3455,
+   "ms": 2829,
    "soft": false,
    "source": "directory: Waldorfkindergarten Bergedorf Betriebsstätte 2"
   },
@@ -7978,25 +7939,16 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf-bregenz.at/",
-   "ms": 1345,
+   "ms": 553,
    "soft": false,
    "source": "directory: Waldorfkindergarten Bregenz"
-  },
-  {
-   "url": "https://www.waldorfkindergarten-lahr.de",
-   "status": 200,
-   "ok": true,
-   "final_url": "https://waldorfkindergarten-lahr.de/",
-   "ms": 4925,
-   "soft": false,
-   "source": "directory: Waldorfkindergarten Christophorus"
   },
   {
    "url": "https://www.waldorfkindergarten-fuerth.de",
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-fuerth.de/",
-   "ms": 4612,
+   "ms": 1977,
    "soft": false,
    "source": "directory: Waldorfkindergarten Fürth"
   },
@@ -8005,7 +7957,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.waldorf-graz.at/",
-   "ms": 5075,
+   "ms": 2078,
    "soft": false,
    "source": "directory: Waldorfkindergarten Graz"
   },
@@ -8014,7 +7966,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-muehldorf.de/",
-   "ms": 4803,
+   "ms": 4909,
    "soft": false,
    "source": "directory: Waldorfkindergarten Mühldorf"
   },
@@ -8023,7 +7975,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://kiga-schwalbennest.de/",
-   "ms": 5005,
+   "ms": 4897,
    "soft": false,
    "source": "directory: Waldorfkindergarten Schwalbennest"
   },
@@ -8032,7 +7984,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-hude.de/startseite",
-   "ms": 2125,
+   "ms": 1844,
    "soft": false,
    "source": "directory: Waldorfkindergarten Sonnenweg"
   },
@@ -8041,7 +7993,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-wedel.de/",
-   "ms": 3416,
+   "ms": 3353,
    "soft": false,
    "source": "directory: Waldorfkindergarten Wedel"
   },
@@ -8050,7 +8002,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.waldorfkiga-cg.de/",
-   "ms": 612,
+   "ms": 572,
    "soft": false,
    "source": "directory: Waldorfkindergarten der Christengemeinschaft"
   },
@@ -8059,7 +8011,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfkindergarten-chemnitz.de/startseite-waldorfkindergarten.html",
-   "ms": 2147,
+   "ms": 1936,
    "soft": false,
    "source": "directory: Waldorfkindergarten und Hort \"Morgensonne\""
   },
@@ -8068,7 +8020,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.waldorfkindergarten-rheintal.at/",
-   "ms": 1763,
+   "ms": 1200,
    "soft": false,
    "source": "directory: Waldorfkindergarten und Spielgruppe Rheintal"
   },
@@ -8077,7 +8029,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://hollerbusch-berlin.de/",
-   "ms": 4340,
+   "ms": 4270,
    "soft": false,
    "source": "directory: Waldorfkinderladen Hollerbusch"
   },
@@ -8086,7 +8038,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sofia.school/",
-   "ms": 4341,
+   "ms": 2595,
    "soft": false,
    "source": "directory: Waldorfschule Sophia (Lyceum #14)"
   },
@@ -8095,7 +8047,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://tatatuck.ch/2021/",
-   "ms": 1836,
+   "ms": 981,
    "soft": false,
    "source": "directory: Waldspielgruppe und Eltern Kind Gruppe Tatatuck, Ringgenberg"
   },
@@ -8104,25 +8056,16 @@
    "status": 200,
    "ok": true,
    "final_url": "https://websterfp.com/",
-   "ms": 315,
+   "ms": 620,
    "soft": false,
    "source": "directory: Webster Family Physicians"
-  },
-  {
-   "url": "https://www.weggemeinschaft-ev.de",
-   "status": 200,
-   "ok": true,
-   "final_url": "https://weggemeinschaft-ev.de/",
-   "ms": 3395,
-   "soft": false,
-   "source": "directory: Weggemeinschaft Vulkaneifel e.V."
   },
   {
    "url": "https://www.bioweingut-häussermann.de",
    "status": 200,
    "ok": true,
    "final_url": "https://www.xn--bioweingut-hussermann-h2b.de/",
-   "ms": 2287,
+   "ms": 5739,
    "soft": false,
    "source": "directory: Weingut Albert Häußermann"
   },
@@ -8131,7 +8074,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://weingut-leiner.de/en/",
-   "ms": 2144,
+   "ms": 1989,
    "soft": false,
    "source": "directory: Weingut Leiner"
   },
@@ -8140,7 +8083,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://weingut-fries.com/en-us",
-   "ms": 1153,
+   "ms": 996,
    "soft": false,
    "source": "directory: Weingut Markus Fries"
   },
@@ -8149,7 +8092,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://melsheimer-riesling.de/en/",
-   "ms": 1863,
+   "ms": 2463,
    "soft": false,
    "source": "directory: Weingut Melsheimer"
   },
@@ -8158,16 +8101,25 @@
    "status": 200,
    "ok": true,
    "final_url": "https://obrecht.ch/",
-   "ms": 1385,
+   "ms": 1376,
    "soft": false,
    "source": "directory: Weingut Obrecht AG"
+  },
+  {
+   "url": "https://www.weingut-seyberth.de",
+   "status": 200,
+   "ok": true,
+   "final_url": "https://weingut-seyberth.com/",
+   "ms": 612,
+   "soft": false,
+   "source": "directory: Weingut Seyberth"
   },
   {
    "url": "https://www.sprechervonbernegg.ch",
    "status": 200,
    "ok": true,
    "final_url": "https://sprechervonbernegg.ch/de/",
-   "ms": 10279,
+   "ms": 5355,
    "soft": false,
    "source": "directory: Weingut Sprecher von Bernegg"
   },
@@ -8176,7 +8128,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.wub-kiel.de/",
-   "ms": 3221,
+   "ms": 1992,
    "soft": false,
    "source": "directory: Werk- und Betreuungsgemeinschaft Kiel e.V."
   },
@@ -8185,7 +8137,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.werkgemeinschaft-bahrenhof.org/",
-   "ms": 306,
+   "ms": 481,
    "soft": false,
    "source": "directory: Werkgemeinschaft Bahrenhof e.V."
   },
@@ -8194,7 +8146,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://westfluegel-syke.de/",
-   "ms": 2242,
+   "ms": 1980,
    "soft": false,
    "source": "directory: Westflügel Lebens- und Arbeitsgemeinschaft"
   },
@@ -8203,7 +8155,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://whws.org/",
-   "ms": 403,
+   "ms": 243,
    "soft": false,
    "source": "directory: Whatcom Hills Waldorf School"
   },
@@ -8212,7 +8164,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://widar.be/",
-   "ms": 5043,
+   "ms": 3398,
    "soft": false,
    "source": "directory: Widar Fonds VZW"
   },
@@ -8221,7 +8173,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://dassemus.nl/",
-   "ms": 1745,
+   "ms": 1787,
    "soft": false,
    "source": "directory: Wijngaard Dassemus"
   },
@@ -8230,7 +8182,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wild-honey.de/",
-   "ms": 1335,
+   "ms": 1469,
    "soft": false,
    "source": "directory: Wild Honey"
   },
@@ -8239,7 +8191,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wein.ch/",
-   "ms": 2709,
+   "ms": 2222,
    "soft": false,
    "source": "directory: Winzerkeller Strasser - das Weingut am Rheinfall"
   },
@@ -8248,7 +8200,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://sunnerain.com/",
-   "ms": 1943,
+   "ms": 1595,
    "soft": false,
    "source": "directory: Wohn- und Werkheim Sunnerain"
   },
@@ -8257,7 +8209,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://woodlandstarschool.org/",
-   "ms": 696,
+   "ms": 644,
    "soft": false,
    "source": "directory: Woodland Star Charter School"
   },
@@ -8266,7 +8218,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.puppetryandstorytelling.org/",
-   "ms": 524,
+   "ms": 259,
    "soft": false,
    "source": "directory: World Association of Puppetry and Storytelling Arts"
   },
@@ -8275,7 +8227,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://wygarte.ch/",
-   "ms": 2580,
+   "ms": 1184,
    "soft": false,
    "source": "directory: Wygarte"
   },
@@ -8284,7 +8236,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://yubariverschool.org/",
-   "ms": 922,
+   "ms": 1374,
    "soft": false,
    "source": "directory: Yuba River Charter School"
   },
@@ -8293,7 +8245,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://domainedelacroix.ch/",
-   "ms": 3601,
+   "ms": 3473,
    "soft": false,
    "source": "directory: Yvan Parmelin, Domaine de la Croix"
   },
@@ -8302,7 +8254,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://zukunftswerkstatt-inklusion-leipzig.de/",
-   "ms": 1778,
+   "ms": 1666,
    "soft": false,
    "source": "directory: Zukunftswerkstatt Inklusion Leipzig"
   },
@@ -8311,7 +8263,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://zuuver.nu/",
-   "ms": 6575,
+   "ms": 6542,
    "soft": false,
    "source": "directory: Zuuver"
   },
@@ -8320,7 +8272,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorf-brno.cz/",
-   "ms": 3164,
+   "ms": 2951,
    "soft": false,
    "source": "directory: aterská škola Brno"
   },
@@ -8329,7 +8281,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://biogarten-lieli.ch/",
-   "ms": 1674,
+   "ms": 1587,
    "soft": false,
    "source": "directory: biogarten lieli GmbH"
   },
@@ -8338,7 +8290,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.danielamarty.ch/",
-   "ms": 1040,
+   "ms": 905,
    "soft": false,
    "source": "directory: martyhof"
   },
@@ -8347,7 +8299,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://mieschs.ch/",
-   "ms": 2181,
+   "ms": 2011,
    "soft": false,
    "source": "directory: miesch`s"
   },
@@ -8356,7 +8308,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://rodenburghoeve.nl/",
-   "ms": 6429,
+   "ms": 7812,
    "soft": false,
    "source": "directory: v.o.f. De Rodenburghoeve"
   },
@@ -8365,7 +8317,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophische-kunsttherapien.at/",
-   "ms": 2705,
+   "ms": 3389,
    "soft": false,
    "source": "directory: ÖVAOK, Austrian Association for Anthroposophic Art Therapies"
   },
@@ -8374,7 +8326,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.aelzina.com/",
-   "ms": 2704,
+   "ms": 2759,
    "soft": false,
    "source": "index.html"
   },
@@ -8383,7 +8335,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.biodynamics.com/",
-   "ms": 680,
+   "ms": 780,
    "soft": false,
    "source": "index.html"
   },
@@ -8392,7 +8344,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.florisbooks.co.uk/index.php",
-   "ms": 657,
+   "ms": 562,
    "soft": false,
    "source": "index.html"
   },
@@ -8401,7 +8353,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.geistesleben.de/",
-   "ms": 1450,
+   "ms": 1326,
    "soft": false,
    "source": "index.html"
   },
@@ -8410,7 +8362,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://waldorfanswers.org/",
-   "ms": 575,
+   "ms": 485,
    "soft": false,
    "source": "index.html"
   },
@@ -8419,7 +8371,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://www.waldorfeducation.org/",
-   "ms": 281,
+   "ms": 415,
    "soft": false,
    "source": "index.html"
   },
@@ -8428,7 +8380,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://anthroposophicmedicine.org/",
-   "ms": 383,
+   "ms": 265,
    "soft": false,
    "source": "index.html"
   },
@@ -8437,7 +8389,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://users.ime.usp.br/~vwsetzer/Setzer-Know-Higher-Worlds.pdf",
-   "ms": 5779,
+   "ms": 4299,
    "soft": false,
    "source": "index.html"
   },
@@ -8446,7 +8398,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://threefold.org/",
-   "ms": 288,
+   "ms": 244,
    "soft": false,
    "source": "index.html"
   },
@@ -8454,8 +8406,8 @@
    "url": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=",
    "status": 200,
    "ok": true,
-   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/render?action%3DTEMPLATE%26text&emr=1&followup=https://calendar.google.com/calendar/render?action%3DTEMPLATE%26text&osid=1&passive=1209600&service=cl&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S689488354:1797789346877474",
-   "ms": 278,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/render?action%3DTEMPLATE%26text&emr=1&followup=https://calendar.google.com/calendar/render?action%3DTEMPLATE%26text&osid=1&passive=1209600&service=cl&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S171317771:1798396936591503",
+   "ms": 246,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -8463,8 +8415,8 @@
    "url": "https://mail.google.com/mail/?authuser=",
    "status": 200,
    "ok": true,
-   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/?authuser&emr=1&followup=https://mail.google.com/mail/u/0/?authuser&osid=1&passive=1209600&service=mail&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S87041388:1797789347718268",
-   "ms": 235,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/?authuser&emr=1&followup=https://mail.google.com/mail/u/0/?authuser&osid=1&passive=1209600&service=mail&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1680763435:1798396937406883",
+   "ms": 245,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -8473,7 +8425,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://outlook.cloud.microsoft/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&",
-   "ms": 142,
+   "ms": 158,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -8482,7 +8434,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://rsarchive.org/Lectures/GA120/English/RSP1984/ManKar_index.html",
-   "ms": 152,
+   "ms": 194,
    "soft": false,
    "source": "sophia_commons_v9.js"
   },
@@ -8491,7 +8443,7 @@
    "status": 200,
    "ok": true,
    "final_url": "https://steinerbooks.org/",
-   "ms": 317,
+   "ms": 340,
    "soft": false,
    "source": "sophia_commons_v9.js"
   }
