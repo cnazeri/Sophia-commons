@@ -108,15 +108,16 @@ def main():
             checked += 1
             done.add(entry['id'])
             if feed:
+                # no 'active' here: a feed the admin switched off (spam) stays off when it is found again
                 found.append({'entry_id': entry['id'], 'feed_url': feed[:500], 'last_ok_at': datetime.now(timezone.utc).isoformat(),
-                              'fail_count': 0, 'active': True})
+                              'fail_count': 0})
                 print('  feed: %s -> %s' % (entry['organization_name'][:60], feed), flush=True)
             if checked % 200 == 0:
                 print('checked %d/%d, feeds %d (%.0f s)' % (checked, len(todo), len(found), time.time() - t0), flush=True)
                 if not args.dry_run:
-                    save(rest, H, found)
+                    save(rest, H, found); found = []
                     json.dump(sorted(done), open(DONE_FILE, 'w'))
-    print('done: checked %d, feeds found %d' % (checked, len(found)))
+    print('done: checked %d' % checked)
     if not args.dry_run:
         save(rest, H, found)
         os.makedirs(os.path.dirname(DONE_FILE), exist_ok=True)
