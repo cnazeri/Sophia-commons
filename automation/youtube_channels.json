@@ -2377,6 +2377,39 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "dornach-archive",
+      "name": "Dornach Archive",
+      "url": "https://www.youtube.com/channel/UCaIBjbgJTS2dnClvPPNVTbw",
+      "channel_id": "UCaIBjbgJTS2dnClvPPNVTbw",
+      "language": null,
+      "category": "steiner-lectures",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "marin-waldorf-school",
+      "name": "Marin Waldorf School",
+      "url": "https://www.youtube.com/channel/UCvnAb0-KnvpSj7vAeSZsvwg",
+      "channel_id": "UCvnAb0-KnvpSj7vAeSZsvwg",
+      "language": null,
+      "category": "waldorf",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
+    },
+    {
+      "slug": "eurythmy-vietnam",
+      "name": "Eurythmy Vietnam",
+      "url": "https://www.youtube.com/channel/UCQ7NjuvugVFWu9jF3cLJbTQ",
+      "channel_id": "UCQ7NjuvugVFWu9jF3cLJbTQ",
+      "language": null,
+      "category": "eurythmy",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
