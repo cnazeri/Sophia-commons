@@ -87,11 +87,35 @@ def parse_xml(raw):
     return ET.fromstring(_BAD_XML.sub(b'', raw))
 
 
+# Google News sometimes refuses GitHub's servers for a while (429/503: every search failed on 2026-12-27,
+# so no news came in). Space the searches out and retry with longer pauses before giving up on one.
+# After two searches fail even with retries, the rest get one try each, so a long block cannot stall the job.
+_gnews_last = [0.0]
+_gnews_dead = [0]
+
+
+def get_gnews(url):
+    import time
+    for wait in ((0,) if _gnews_dead[0] >= 2 else (0, 20, 60)):
+        if wait:
+            time.sleep(wait)
+        gap = time.time() - _gnews_last[0]
+        if gap < 2:
+            time.sleep(2 - gap)
+        _gnews_last[0] = time.time()
+        r = requests.get(url, headers=UA, timeout=25)
+        if r.status_code not in (429, 500, 502, 503, 504):
+            break
+    if not r.ok:
+        _gnews_dead[0] += 1
+        raise requests.HTTPError('HTTP %d' % r.status_code)
+    return r
+
+
 def read_gnews(src):
     from urllib.parse import urlencode
     url = GNEWS + '?' + urlencode({'q': src['query'] + ' when:30d', 'hl': src.get('hl', 'en-US'), 'gl': src.get('gl', 'US'), 'ceid': src.get('ceid', 'US:en')})
-    r = requests.get(url, headers=UA, timeout=25)
-    r.raise_for_status()
+    r = get_gnews(url)
     must = re.compile(src['must'], re.I)
     items = []
     for it in parse_xml(r.content).iter('item'):
@@ -149,7 +173,7 @@ def main():
         try:
             items = read_feed(src)
         except Exception as e:
-            report.append('%s: feed failed (%s)' % (src['name'], type(e).__name__)); continue
+            report.append('%s: feed failed (%s %s)' % (src['name'], type(e).__name__, str(e)[:60])); continue
         fresh = [i for i in items if i['link'].startswith('http') and i['title'] and i['date'] and i['date'] >= cutoff]
         if fresh:
             links = ','.join('"%s"' % i['link'].replace('"', '') for i in fresh)
