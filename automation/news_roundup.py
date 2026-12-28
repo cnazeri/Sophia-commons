@@ -10,6 +10,8 @@ Already-seen links are skipped (news.source_url is unique).
 Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.   Local test: python3 automation/news_roundup.py --dry-run
 """
 import argparse, html, json, os, re, sys
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
@@ -147,6 +149,53 @@ def read_feed(src):
     return items
 
 
+DIR_MAX_AGE_DAYS = 7      # a listing's post counts as news only in its first week
+DIR_MAX_PER_RUN = 30
+
+
+def safe_read(feed_url):
+    try:
+        return read_feed({'feed': feed_url})
+    except Exception:
+        return None
+
+
+def directory_feeds(rest, H):
+    """Active listing feeds with the listing's name; [] before the table exists."""
+    out = []
+    for start in range(0, 20000, 1000):
+        r = requests.get(rest + 'directory_feeds', headers={**H, 'Range': '%d-%d' % (start, start + 999)}, timeout=30,
+                         params={'select': 'entry_id,feed_url,fail_count,directory_entries(organization_name,category,status)', 'active': 'eq.true', 'order': 'entry_id'})
+        if r.status_code >= 300:
+            return out
+        page = r.json()
+        out += [f for f in page if (f.get('directory_entries') or {}).get('status') == 'approved']
+        if len(page) < 1000:
+            return out
+    return out
+
+
+def mark_feeds(rest, H, dead, recovered):
+    """Count failures; a feed that fails 14 runs in a row is switched off."""
+    now = datetime.now(timezone.utc).isoformat()
+    for f in dead:
+        n = (f.get('fail_count') or 0) + 1
+        requests.patch(rest + 'directory_feeds', headers=H, params={'entry_id': 'eq.' + f['entry_id']},
+                       data=json.dumps({'fail_count': n, 'active': n < 14}), timeout=20)
+    for f in recovered:
+        requests.patch(rest + 'directory_feeds', headers=H, params={'entry_id': 'eq.' + f['entry_id']},
+                       data=json.dumps({'fail_count': 0, 'last_ok_at': now}), timeout=20)
+
+
+def record_run(rest, H, found, from_directory, ok, failures):
+    """One row per scan for Admin > News queue (news_scan_runs); never stops the scan."""
+    try:
+        requests.post(rest + 'news_scan_runs', headers={**H, 'Prefer': 'return=minimal'}, timeout=20, data=json.dumps(
+            {'found': found, 'from_directory': from_directory, 'sources_ok': ok, 'sources_failed': len(failures), 'failures': failures[:60]}))
+    except requests.RequestException:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--days', type=int, default=MAX_AGE_DAYS, help='how far back to look (first run: 90)'); args = ap.parse_args()
@@ -169,11 +218,10 @@ def main():
     known = requests.get(rest + 'news', headers=H, params={'select': 'title', 'created_at': 'gte.' + since}, timeout=20).json()
     taken = {re.sub(r'\W+', ' ', (r.get('title') or '').lower()).strip() for r in known}
     titles = [r.get('title') or '' for r in known]
-    for src in cfg['sources']:
-        try:
-            items = read_feed(src)
-        except Exception as e:
-            report.append('%s: feed failed (%s %s)' % (src['name'], type(e).__name__, str(e)[:60])); continue
+    ok, failures = 0, []
+
+    def file_items(items, src, name_of=None):
+        """Drop what is already filed (same link, same title, same story), then queue the rest."""
         fresh = [i for i in items if i['link'].startswith('http') and i['title'] and i['date'] and i['date'] >= cutoff]
         if fresh:
             links = ','.join('"%s"' % i['link'].replace('"', '') for i in fresh)
@@ -187,16 +235,55 @@ def main():
             taken.add(re.sub(r'\W+', ' ', i['title'].lower()).strip())
             titles.append(i['title'])
             if JOB_TITLE.search(i['title']):
-                jobs.append(job_listing(clean(i['title'], 200), clean(i['summary'], 600), src['name'], i['link'], [src['topic'], src['lang'].lower()], owner))
+                jobs.append(job_listing(clean(i['title'], 200), clean(i['summary'], 600), src['name'], i['link'], src['tags'], owner))
                 continue
             name = i.get('publisher') or src['name']
             new.append({'title': clean(i['title'], 200), 'excerpt': clean(i['summary']), 'body': clean(i['summary'], 600) or clean(i['title'], 200), 'source_name': name, 'source_url': i['link'],
                         'published_at': i['date'].isoformat(), 'status': 'pending', 'featured': False, 'user_id': owner,
-                        'tags': ['roundup', src['topic'], src['lang'].lower()]})
-        report.append('%s: %d new' % (src['name'], len(fresh)))
+                        'tags': ['roundup'] + src['tags']})
+        return len(fresh)
+
+    for src in cfg['sources']:
+        try:
+            items = read_feed(src)
+        except Exception as e:
+            msg = '%s: feed failed (%s %s)' % (src['name'], type(e).__name__, str(e)[:60])
+            report.append(msg); failures.append(msg); continue
+        ok += 1
+        report.append('%s: %d new' % (src['name'], file_items(items, {**src, 'tags': [src['topic'], src['lang'].lower()]})))
+
+    # The listings' own websites (directory_feeds, found by find_directory_feeds.py): only recent posts, at most
+    # one per site, and at most DIR_MAX_PER_RUN a day so the review step (60 a run) keeps up.
+    dir_new = len(new)
+    feeds = directory_feeds(rest, H)
+    if feeds:
+        recent = datetime.now(timezone.utc) - timedelta(days=DIR_MAX_AGE_DAYS)
+        with ThreadPoolExecutor(16) as pool:
+            results = list(pool.map(lambda f: (f, safe_read(f['feed_url'])), feeds))
+        picks, dead = [], []
+        for f, items in results:
+            if items is None:
+                dead.append(f); continue
+            items = sorted([i for i in items if i.get('date') and i['date'] >= recent], key=lambda i: i['date'], reverse=True)
+            if items:
+                picks.append((f, items[0]))
+        picks.sort(key=lambda p: p[1]['date'], reverse=True)
+        filed = 0
+        for f, item in picks:
+            if filed >= DIR_MAX_PER_RUN:
+                break
+            entry = f.get('directory_entries') or {}
+            filed += file_items([item], {'name': entry.get('organization_name') or urlparse(f['feed_url']).netloc,
+                                         'tags': ['directory', (entry.get('category') or 'directory').lower().replace(' ', '-')[:40]]})
+        mark_feeds(rest, H, dead, [f for f, _ in results if _ is not None and f.get('fail_count')])
+        report.append('Listings\' own websites: %d feeds read, %d failed, %d with recent posts, %d new' % (len(feeds) - len(dead), len(dead), len(picks), filed))
+        ok += len(feeds) - len(dead)
+    dir_new = len(new) - dir_new
     print('\n'.join(report)); print('total new:', len(new), '| job ads for Jobs & Volunteering:', len(jobs))
     for j in jobs:
         print('  job:', j['title'])
+    if not args.dry_run:
+        record_run(rest, H, len(new), dir_new, ok, failures)
     if args.dry_run or not (new or jobs):
         return
     if jobs:

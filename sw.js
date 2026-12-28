@@ -1,4 +1,4 @@
-var CACHE_NAME = 'sophia-commons-v1.147.9';
+var CACHE_NAME = 'sophia-commons-v1.148.0';
 var STATIC_ASSETS = [
   '/',
   '/sophia_commons_v9.css',

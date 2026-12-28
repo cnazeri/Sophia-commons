@@ -26,7 +26,7 @@ MAX_AGE_DAYS = 30            # same window as the home page News slider
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'}
 LANG_NAME = {'de': 'German', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'nl': 'Dutch', 'it': 'Italian',
              'sv': 'Swedish', 'no': 'Norwegian', 'da': 'Danish', 'fi': 'Finnish', 'cs': 'Czech', 'hu': 'Hungarian', 'ja': 'Japanese', 'ru': 'Russian'}
-REASONS = ['on-topic', 'off-topic', 'duplicate', 'job-ad', 'obituary', 'sports', 'advert', 'not-english', 'too-thin']
+REASONS = ['on-topic', 'off-topic', 'duplicate', 'job-ad', 'obituary', 'sports', 'advert', 'not-english', 'too-thin', 'routine']
 
 PROMPT = """You review news for Sophia Commons, a directory and news site for the anthroposophical community:
 Waldorf / Steiner education, biodynamic farming and wine, anthroposophic medicine and therapies, Camphill
@@ -44,7 +44,7 @@ Reject when:
 Stories already published in the last 30 days:
 {published}
 
-The story:
+{source_note}The story:
 HEADLINE: {title}
 PUBLISHER: {publisher}
 URL: {url}
@@ -61,6 +61,17 @@ Also write a summary in English, in your own words, using only facts in the arti
 dates. If a time or number looks missing from the text ("from a. m. to p. m."), leave that detail out
 rather than writing it incomplete. Fewer words if the article says less; never pad. Do not copy sentences. No hype, no em or en dashes,
 straight quotes only."""
+
+# Posts from a listing's own website (news_roundup.py, tag "directory", owner 2026-12-28) are on-topic by
+# nature, so the question is whether readers elsewhere would care.
+DIRECTORY_NOTE = """This post comes from the website of an organization listed in the Sophia Commons directory. Its subject
+is on-topic by nature; publish it only when readers outside that community would find it worth reading: a
+public event, festival, performance, conference or course, an anniversary, a new building or project, an award,
+a publication, or a notable change. Reject as "routine" anything mainly for its own members or customers:
+holiday hours and closures, term dates, menus, newsletters to parents, fundraising appeals, shop offers and
+product posts, enrolment reminders, or a post with almost no text.
+
+"""
 
 SCHEMA = {
     'type': 'object', 'additionalProperties': False,
@@ -177,6 +188,19 @@ def tidy(s, limit):
     return s if len(s) <= limit else s[:limit].rsplit(' ', 1)[0].rstrip(',;:') + '...'
 
 
+def note_run(url, H, published, rejected):
+    """Add this review's counts to today's scan row (news_scan_runs) for Admin > News queue."""
+    rest = url.rstrip('/') + '/rest/v1/news_scan_runs'
+    try:
+        last = requests.get(rest, headers=H, timeout=20, params={'select': 'id,published,rejected', 'order': 'ran_at.desc', 'limit': '1'}).json()
+        if isinstance(last, list) and last:
+            row = last[0]
+            requests.patch(rest, headers=H, timeout=20, params={'id': 'eq.' + row['id']}, data=json.dumps(
+                {'published': (row.get('published') or 0) + published, 'rejected': (row.get('rejected') or 0) + rejected}))
+    except requests.RequestException:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true', help='decide and print, change nothing')
@@ -222,7 +246,8 @@ def main():
         else:
             verdict = ask_claude(akey, PROMPT.format(
                 published='\n'.join('- ' + t for t in published[-60:] if t != n['title']) or '(none)', title=n['title'],
-                publisher=n.get('source_name') or '', url=art['url'], text=art['text'] or '(the page could not be read)'))
+                publisher=n.get('source_name') or '', url=art['url'], text=art['text'] or '(the page could not be read)',
+                source_note=DIRECTORY_NOTE if 'directory' in (n.get('tags') or []) else ''))
         status = 'published' if verdict['publish'] else 'rejected'
         patch['status'] = 'pending' if args.keep_pending else status
         patch['tags'] = tags + ['review:' + ('published' if verdict['publish'] else verdict['reason'])]
@@ -253,6 +278,8 @@ def main():
             if r.status_code >= 300:
                 print('  update failed %s: %s' % (r.status_code, r.text[:200]))
     print('reviewed %d: %s%s' % (len(pending), ', '.join('%s %d' % kv for kv in counts.items()) or 'nothing waiting', ' (dry run)' if args.dry_run else ''))
+    if not args.dry_run and not args.keep_pending and args.status == 'pending':
+        note_run(url, H, counts.get('published', 0), counts.get('rejected', 0))
     summ = os.environ.get('GITHUB_STEP_SUMMARY')
     if summ and lines:
         open(summ, 'a').write('## News review\n\n' + '\n'.join('- ' + l for l in lines) + '\n')

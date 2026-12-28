@@ -3428,6 +3428,14 @@ footer li a { display: inline-block; padding: 10px 0; }
 .nv-rate:hover span:last-child { color: var(--gold-text); text-decoration: underline; }
 .home-events + hr.soft { display: none; }   /* events box and video card sit 12px apart */
 .newsq-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+/* News scan status (Admin > News queue, 2026-12-28) */
+.newsq-scan { margin: 0 0 var(--sp-2, 16px); padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 15px; }
+.newsq-scan p { margin: 0 0 8px; }
+.newsq-warn { color: #9B2C1F; font-weight: 600; }
+.newsq-runs { border-collapse: collapse; font-size: 14px; width: 100%; max-width: 560px; }
+.newsq-runs th, .newsq-runs td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--border-subtle, var(--border)); }
+.newsq-runs th { color: var(--text-secondary); font-weight: 600; }
+.newsq-bad { color: #9B2C1F; font-weight: 700; }
 .adm-post-head b a { color: var(--text-primary); }
 
 /* v1.30: Blue Card Holders link under Groups in the sidebar */

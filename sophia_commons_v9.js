@@ -8817,10 +8817,47 @@ function fillDashTable(tableId, countsObj, limit) {
 // ══════════════════════════════════════════
 //  NEWS QUEUE: roundup articles (automation/news_roundup.py) waiting for the admin
 // ══════════════════════════════════════════
+// News scan status (owner, 2026-12-28): the daily scan runs on GitHub, and an empty queue looked the same
+// whether it worked or failed (Google News refused every search on Dec 27). One row per run in news_scan_runs.
+async function loadNewsScanStatus(listEl) {
+  var box = document.getElementById('newsq-scan');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'newsq-scan';
+    box.className = 'newsq-scan';
+    listEl.parentNode.insertBefore(box, listEl);
+  }
+  var r = await _sb.from('news_scan_runs').select('ran_at, found, from_directory, sources_ok, sources_failed, failures, published, rejected')
+    .order('ran_at', { ascending: false }).limit(7);
+  if (r.error) { box.innerHTML = ''; return; }
+  var runs = r.data || [];
+  if (!runs.length) { box.innerHTML = '<p><b>News scan:</b> no runs recorded yet. The first one is tomorrow morning.</p>'; return; }
+  var last = runs[0];
+  var hours = (Date.now() - new Date(last.ran_at).getTime()) / 3600000;
+  var fails = last.failures || [];
+  var warn = [];
+  if (hours > 36) warn.push('The last scan was ' + Math.round(hours / 24) + ' days ago. The daily job may not be running.');
+  if (last.sources_failed) warn.push(last.sources_failed + (last.sources_failed === 1 ? ' news source' : ' news sources') + ' failed'
+    + (fails.length ? ': ' + fails.slice(0, 3).map(esc).join('; ') + (fails.length > 3 ? '; ...' : '') : '') + '.');
+  var when = new Date(last.ran_at).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  var rows = runs.map(function (x) {
+    var d = new Date(x.ran_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return '<tr><td>' + esc(d) + '</td><td>' + x.found + '</td><td>' + x.from_directory + '</td><td>'
+      + (x.published == null ? '-' : x.published) + '</td><td>' + (x.rejected == null ? '-' : x.rejected) + '</td><td'
+      + (x.sources_failed ? ' class="newsq-bad"' : '') + '>' + x.sources_failed + '</td></tr>';
+  }).join('');
+  box.innerHTML = '<p><b>News scan</b> last ran ' + esc(when) + ': ' + last.found + ' new stories (' + last.from_directory
+    + ' from listings\' own websites)' + (last.published == null ? '' : ', ' + last.published + ' published, ' + last.rejected + ' rejected') + '.</p>'
+    + (warn.length ? '<p class="newsq-warn">' + warn.join(' ') + '</p>' : '')
+    + '<table class="newsq-runs"><thead><tr><th>Day</th><th>Found</th><th>From listings</th><th>Published</th><th>Rejected</th><th>Failed sources</th></tr></thead><tbody>'
+    + rows + '</tbody></table>';
+}
+
 async function loadNewsQueue() {
   var el = document.getElementById('newsq-list');
   if (!el || !isAdmin() || !sbReady()) return;
   el.innerHTML = '<div class="admin-empty">Loading...</div>';
+  loadNewsScanStatus(el);
   var r = await _sb.from('news').select('id, title, excerpt, source_name, source_url, published_at, tags')
     .eq('status', 'pending').contains('tags', ['roundup']).order('published_at', { ascending: false }).limit(200);
   if (r.error) { el.innerHTML = '<div class="admin-empty">Could not load: ' + esc(r.error.message) + '</div>'; return; }
