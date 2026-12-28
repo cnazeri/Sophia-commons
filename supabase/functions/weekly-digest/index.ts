@@ -207,7 +207,10 @@ serve(async (req: Request) => {
     const excerpt = theme?.why ? `${theme.label}. ${theme.why}`.slice(0, 400) : `This week: ${counts}.`;
     // { replace: true } rebuilds the waiting draft in place instead of adding a second one
     if (existing && existing.length && replace) {
-      const { error } = await sb.from("news").update({ title, body: html, email_subject: title, excerpt, updated_at: new Date().toISOString() })
+      // a rebuilt draft counts as new, so send-newsletter's 3-day age limit starts again (2026-12-28: a Dec 24 draft
+      // rebuilt on Dec 28 was refused as too old)
+      const now = new Date().toISOString();
+      const { error } = await sb.from("news").update({ title, body: html, email_subject: title, excerpt, updated_at: now, created_at: now })
         .eq("id", existing[0].id).eq("status", "pending");
       if (error) throw new Error(error.message);
       return jsonResponse({ message: "Draft rebuilt", id: existing[0].id, title, counts });
