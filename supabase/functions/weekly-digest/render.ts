@@ -71,12 +71,12 @@ const GOLD_LIGHT = "#FBF3DE", SURFACE = "#F7F3EC";
 const HEAD = "'Baar Zeitgeist',Georgia,serif", TEXT = "'Nunito Sans',Arial,Helvetica,sans-serif";
 // Every section opens with a tinted band so it stands out when scrolling (owner, 2026-12-10: "each section should be prominent")
 const H3 = `style="font-family:${HEAD};font-size:28px;font-weight:normal;line-height:1.2;color:${INK};margin:40px 0 18px;padding:14px 18px;background:${GOLD_LIGHT};border-radius:10px"`;
-const H4 = `style="margin:0 0 12px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:${GOLD};font-weight:bold"`;
-const LABEL = `style="margin:0 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:${GOLD};font-weight:bold"`;
+const H4 = `style="margin:0 0 12px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:${GOLD};font-weight:bold"`;
+const LABEL = `style="margin:0 0 4px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:${GOLD};font-weight:bold"`;
 const ITEM = `style="margin:0 0 22px"`;
 const LINK = `style="color:${GOLD};font-weight:bold;text-decoration:none"`;
-const MUTED = `style="color:${MUTED_C};font-size:16px"`;
-const BODY = `style="font-size:17px;color:${INK2};margin-top:4px"`;
+const MUTED = `style="color:${MUTED_C};font-size:18px"`;
+const BODY = `style="font-size:19px;color:${INK2};margin-top:4px"`;
 // owner, 2026-12-17: 6 videos, and more events and news (the issue looked bare)
 const NEAR_EVENTS = 6;     // events near the reader (send-newsletter keeps only the reader's region); 5 until 2026-12-17
 const NEAR_EVENTS_NA = 12;  // North America, the main audience, gets more (owner, 2026-12-18)
@@ -215,7 +215,7 @@ function eventHtml(e: Digest["events"][number], thumb = true): string {
     : !has(e.country) && e.country ? [has(e.city) ? "" : e.city, e.country].filter(Boolean).join(", ") : "";
   return `<div ${ITEM}>`
     + `<span style="display:block;float:left;width:64px;margin-right:16px;padding:8px 0;text-align:center;border-radius:10px;background:${GOLD_LIGHT}">`
-    + `<span style="display:block;font-size:14px;letter-spacing:.06em;color:${GOLD};font-weight:bold">${month}</span>`
+    + `<span style="display:block;font-size:16px;letter-spacing:.06em;color:${GOLD};font-weight:bold">${month}</span>`
     + `<span style="display:block;font-family:${HEAD};font-size:26px;line-height:1.1;color:${INK}">${day}</span></span>`
     + (thumb ? picture(e.image_url, 84, 84, "float:right;margin:0 0 0 12px") : "")
     + `<span style="display:block;overflow:hidden">`
@@ -245,7 +245,7 @@ function newsHtml(n: Digest["news"][number]): string {
 function shareHtml(): string {
   const mail = `mailto:?subject=${encodeURIComponent("Sophia Commons: anthroposophy around the world")}`
     + `&body=${encodeURIComponent(`I thought you'd like this: a free directory of Waldorf schools, biodynamic farms, Camphill communities and other anthroposophical work around the world. ${SITE}`)}`;
-  return `<p style="margin:34px 0 0;padding:16px 20px;background:${SURFACE};border-radius:12px;text-align:center;font-size:17px;color:${INK2}">`
+  return `<p style="margin:34px 0 0;padding:16px 20px;background:${SURFACE};border-radius:12px;text-align:center;font-size:19px;color:${INK2}">`
     + `Enjoyed this? <a href="${mail}" ${LINK}>Forward this email</a> to a friend, your school or your study group.</p>`;
 }
 
@@ -271,7 +271,7 @@ function comingUpHtml(events: Digest["events"]): string {
     + (online ? eventHtml(online) : "");
   return `<h3 ${H3}>Coming up</h3>` + blocks
     + (world ? `<p ${H4}>Around the world</p>` + world : "")
-    + `<p style="margin:4px 0 0;font-size:17px"><a href="${SITE}/events" ${LINK}>See the full calendar &rarr;</a></p>`;
+    + `<p style="margin:4px 0 0;font-size:19px"><a href="${SITE}/events" ${LINK}>See the full calendar &rarr;</a></p>`;
 }
 
 // "New in the directory": its own section (owner, 2026-12-10), the count and three of them by name
@@ -281,13 +281,13 @@ function newPlacesHtml(listings: Digest["listings"]): string {
   return `<h3 ${H3}>New in the directory</h3><p style="margin:0 0 18px">${lead}</p>`
     // places with a photo first, then the newest
     + [...listings.filter((l) => l.photo_url), ...listings.filter((l) => !l.photo_url)].slice(0, NAMED_PLACES).map((l) => listingHtml(l)).join("")
-    + `<p style="margin:4px 0 0;font-size:17px"><a href="${SITE}/directory" ${LINK}>Browse the directory &rarr;</a></p>`;
+    + `<p style="margin:4px 0 0;font-size:19px"><a href="${SITE}/directory" ${LINK}>Browse the directory &rarr;</a></p>`;
 }
 
 // Under the personal note: where its quote and statistic come from
 function thoughtSources(day: Date): string {
   const t = thoughtOf(day);
-  return `<p style="margin:-12px 0 28px;font-size:15px;color:${MUTED_C}">Quote: ${esc(t.quoteSource)}. `
+  return `<p style="margin:-12px 0 28px;font-size:17px;color:${MUTED_C}">Quote: ${esc(t.quoteSource)}. `
     + `Statistic: <a href="${esc(t.statUrl)}" style="color:${MUTED_C};text-decoration:underline">${esc(t.statSource)}</a>.</p>`;
 }
 
@@ -296,10 +296,10 @@ function thoughtHtml(day: Date): string {
   const t = thoughtOf(day);
   return `<div style="margin:30px 0 0;padding:22px 22px 20px;background:${SURFACE};border:1px solid ${RULE};border-radius:12px">`
     + `<p ${LABEL}>A thought for the week: ${esc(t.theme)}</p>`
-    + `<p style="font-family:Lora,Georgia,serif;font-size:20px;line-height:1.55;margin:10px 0 6px;color:${INK}">"${esc(t.quote)}"</p>`
-    + `<p style="margin:0 0 16px;font-size:15px;color:${MUTED_C}">${esc(t.quoteSource)}</p>`
+    + `<p style="font-family:Lora,Georgia,serif;font-size:22px;line-height:1.55;margin:10px 0 6px;color:${INK}">"${esc(t.quote)}"</p>`
+    + `<p style="margin:0 0 16px;font-size:17px;color:${MUTED_C}">${esc(t.quoteSource)}</p>`
     + `<p style="margin:0 0 8px;color:${INK}"><strong>${esc(t.stat)}</strong> ${esc(t.bridge)}</p>`
-    + `<p style="margin:0;font-size:15px;color:${MUTED_C}">Source: <a href="${esc(t.statUrl)}" style="color:${MUTED_C};text-decoration:underline">${esc(t.statSource)}</a></p></div>`;
+    + `<p style="margin:0;font-size:17px;color:${MUTED_C}">Source: <a href="${esc(t.statUrl)}" style="color:${MUTED_C};text-decoration:underline">${esc(t.statSource)}</a></p></div>`;
 }
 
 // The event's own calendar day as "Nov 18", so Claude never reads a UTC date that is a day off
@@ -344,8 +344,8 @@ export function seasonHtml(s: Season, short = false): string {
   return `<div style="margin:30px 0 0;padding:20px 22px;background:${SURFACE};border:1px solid ${RULE};border-radius:12px">`
     + `<p ${LABEL}>The season</p>`
     + `<p style="font-family:${HEAD};font-size:28px;line-height:1.2;margin:2px 0 6px;color:${INK}">${esc(s.headline ?? s.name)}</p>`
-    + (s.focus ? `<p style="margin:0 0 10px;font-family:Lora,Georgia,serif;font-size:20px;font-style:italic;color:${GOLD}">${esc(s.focus)}</p>` : "")
-    + `<p style="margin:0${short ? "" : " 0 10px"};color:${MUTED_C};font-size:16px">We're in ${esc(s.moment)}.</p>`
+    + (s.focus ? `<p style="margin:0 0 10px;font-family:Lora,Georgia,serif;font-size:22px;font-style:italic;color:${GOLD}">${esc(s.focus)}</p>` : "")
+    + `<p style="margin:0${short ? "" : " 0 10px"};color:${MUTED_C};font-size:18px">We're in ${esc(s.moment)}.</p>`
     // the personal note tells the season's story, so the box doesn't repeat it (owner, 2026-12-10)
     + (short ? "" : `<p style="margin:0;color:${INK2}">${esc(s.text)}</p>`) + `</div>`;
 }
@@ -367,7 +367,7 @@ export function buildHtml(d: Digest, note = "", theme: Theme | null = fallbackTh
   const used = new Set(highlights.map((e) => e.id));
   const rest = { events: d.events.filter((e) => !used.has(e.id)), videos: d.videos.filter((v) => !SKIP_VIDEOS.has(v.video_id)), listings: d.listings, news: d.news };
   // the personal note on top, under its own small label (owner, 2026-12-10: "the top is a personal note"; label "Personal note")
-  let h = `<div style="font-family:${TEXT};font-size:18px;line-height:1.65;color:${INK}">`
+  let h = `<div style="font-family:${TEXT};font-size:20px;line-height:1.65;color:${INK}">`
     + (note ? `<p ${LABEL}>Personal note</p>` + note + thoughtSources(new Date()) : "");
   // high-impact news right under the note (owner, 2026-12-10): featured stories first, then the newest
   const news = distinctStories([...rest.news.filter((n) => n.featured), ...rest.news.filter((n) => !n.featured)]).slice(0, EMAIL_NEWS);
@@ -383,7 +383,7 @@ export function buildHtml(d: Digest, note = "", theme: Theme | null = fallbackTh
   }
   h += soulVerseHtml(new Date());   // at the bottom (owner, 2026-12-10)
   h += shareHtml();
-  h += `<div style="margin:30px 0 4px;text-align:center"><a href="${SITE}" style="display:inline-block;background:${GOLD_FILL};color:${INK};font-weight:bold;font-size:18px;text-decoration:none;padding:16px 32px;border-radius:999px">Explore Sophia Commons</a></div>`;
+  h += `<div style="margin:30px 0 4px;text-align:center"><a href="${SITE}" style="display:inline-block;background:${GOLD_FILL};color:${INK};font-weight:bold;font-size:20px;text-decoration:none;padding:16px 32px;border-radius:999px">Explore Sophia Commons</a></div>`;
   h += `</div>`;
   return h;
 }

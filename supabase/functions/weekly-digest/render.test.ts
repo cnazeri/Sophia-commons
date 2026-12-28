@@ -25,11 +25,11 @@ const digest = (): Digest => ({
 });
 const count = (html: string, re: RegExp) => (html.match(re) ?? []).length;
 
-test("no text smaller than 14px, main text 18px", () => {
+test("no text smaller than 16px, main text 20px", () => {
   const html = buildHtml(digest(), "", null);
   const sizes = [...html.matchAll(/font-size:(\d+)px/g)].map((m) => Number(m[1]));
-  assert.ok(sizes.every((s) => s >= 14 || s === 0), `small sizes: ${sizes.filter((s) => s < 14 && s !== 0)}`);
-  assert.match(html, /font-size:18px;line-height:1\.65/);
+  assert.ok(sizes.every((s) => s >= 16 || s === 0), `small sizes: ${sizes.filter((s) => s < 16 && s !== 0)}`);
+  assert.match(html, /font-size:20px;line-height:1\.65/);
 });
 
 test("six videos and six news items (owner, 2026-12-17: 6 videos, more news and events)", () => {
