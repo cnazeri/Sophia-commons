@@ -2154,7 +2154,9 @@
       "category": "study-group",
       "description": "Videos from Thalira on ancient wisdom for modern life: Rudolf Steiner, meditation, alternative education and community.",
       "verified": false,
-      "added_from": "owner request 2026-11-21"
+      "added_from": "owner request 2026-11-21",
+      "active": false,
+      "removed_note": "owner 2026-12-28: do not pull from this channel"
     },
     {
       "slug": "young-anthroposoph",
