@@ -1,5 +1,5 @@
-// The Ask plan (paywall, design 2026-12-09): shown when the 10 free questions are used. Yearly $69.99
-// (Save 27%) or monthly $7.99, up to 100 questions a month, auto-renewing. Store prices replace the
+// The Ask plan (paywall, design 2026-12-09): shown when the 10 free questions are used. Yearly $59.99
+// (Save 28%) or monthly $6.99, up to 100 questions a month, auto-renewing. Store prices replace the
 // US prices once they load. Restore purchases, Terms and Privacy as the stores require.
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
