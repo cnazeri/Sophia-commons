@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { AskCard } from '@/components/ask-card';
 import { CotsCard } from '@/components/cots-card';
 import { AdventBanner, CardRow, FestivalCard, NewPlacesSection, RememberCard, TakePartSection, TalksSection, TILE_WIDTH } from '@/components/home-cards';
 import { NewsletterSection } from '@/components/home-newsletter';
@@ -21,12 +22,14 @@ import { useTheme } from '@/hooks/use-theme';
 import { type EventRow, fetchUpcoming } from '@/lib/events';
 import { headingFont } from '@/lib/heading-font';
 import { comingFestival, comingMemorial, type Digest, fetchLatestDigest, fetchNewPlaces, latestPerChannel, type NewPlaces } from '@/lib/home';
+import { barRoute, useConversation } from '@/lib/ask-bar';
 import { useHomePrefs } from '@/lib/home-prefs';
 import { localDate, t } from '@/lib/i18n';
 import { fetchJobs, type Job } from '@/lib/jobs';
 import { fetchVideos, type Video } from '@/lib/media';
 import { type Article, fetchNewsList } from '@/lib/news';
 import { type CommunityPost, fetchCommunityPosts } from '@/lib/post';
+import { useChatPlan } from '@/lib/purchases';
 import { cotsWeek } from '@/lib/year';
 
 const WEEK_MS = 7 * 864e5;
@@ -51,6 +54,8 @@ export default function Home() {
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [q, setQ] = useState('');
   const prefs = useHomePrefs();
+  const paid = useChatPlan().active;
+  const talking = useConversation().length > 0;
   useEffect(() => {
     let alive = true;
     const keep = <T,>(set: (v: T) => void) => (v: T) => { if (alive) set(v); };
@@ -70,6 +75,14 @@ export default function Home() {
   const short = { month: 'short', day: 'numeric' } as const;
   const title = t('app.home_title', 'Anthroposophical and Christian Community Directory');
   const search = () => router.push({ pathname: '/directory', params: q.trim() ? { q: q.trim() } : {} });
+  // Paid members: one bar for searching and asking (owner, 2026-12-12). Short searches stay free.
+  const submit = () => {
+    if (!paid || barRoute(q) === 'search') { search(); return; }
+    if (!q.trim()) { router.push('/ask'); return; }
+    router.push({ pathname: '/ask', params: { q: q.trim(), k: String(Date.now()) } });
+    setQ('');
+  };
+  const barLabel = paid ? t('ask.bar_placeholder', 'Ask or search anything') : t('app.home_search', 'Search schools, farms, events, articles');
 
   return (
     <Screen post>
@@ -83,16 +96,35 @@ export default function Home() {
       </View>
       <Text style={[styles.title, { color: c.text, fontFamily: headingFont(title) }]} accessibilityRole="header">{title}</Text>
       <View style={[styles.search, { backgroundColor: c.elevated, borderColor: c.border }]}>
-        <Icon name="search" size={19} color={c.goldText} />
-        <TextInput value={q} onChangeText={setQ} onSubmitEditing={search} returnKeyType="search" autoCorrect={false}
-          placeholder={t('app.home_search', 'Search schools, farms, events, articles')} placeholderTextColor={c.textMuted}
-          accessibilityLabel={t('app.home_search', 'Search schools, farms, events, articles')} style={[styles.searchInput, { color: c.text }]} />
+        <Icon name={paid ? 'chat' : 'search'} size={19} color={c.goldText} />
+        <TextInput value={q} onChangeText={setQ} onSubmitEditing={submit} returnKeyType={paid ? 'go' : 'search'} autoCorrect={paid}
+          placeholder={barLabel} placeholderTextColor={c.textMuted} maxLength={2000}
+          accessibilityLabel={barLabel} style={[styles.searchInput, { color: c.text }]} />
+        {paid ? (
+          <Pressable onPress={submit} accessibilityRole="button" accessibilityLabel={t('ask.send', 'Send')} hitSlop={6}
+            style={({ pressed }) => [styles.go, { backgroundColor: c.gold, opacity: pressed ? 0.85 : 1 }]}>
+            <Icon name="arrow" size={18} color={c.onGold} />
+          </Pressable>
+        ) : null}
       </View>
+      {paid ? (
+        <View style={styles.barLinks}>
+          <Pressable onPress={search} accessibilityRole="button" hitSlop={6} style={styles.barLink}>
+            <Text style={[styles.barLinkText, { color: c.goldText }]}>{t('ask.search_only', 'Search the directory only')}</Text>
+          </Pressable>
+          {talking ? (
+            <Pressable onPress={() => router.push('/ask')} accessibilityRole="button" hitSlop={6} style={styles.barLink}>
+              <Text style={[styles.barLinkText, { color: c.goldText }]}>{t('ask.open_chat', 'Back to your conversation')}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
       <Pressable onPress={() => router.push({ pathname: '/directory', params: { near: String(Date.now()) } })} accessibilityRole="button"
         style={({ pressed }) => [styles.near, { backgroundColor: c.gold, opacity: pressed ? 0.88 : 1 }]}>
         <Icon name="pin" size={18} color={c.onGold} />
         <Text style={[styles.nearText, { color: c.onGold }]}>{t('app.near_me', 'Near me')}</Text>
       </Pressable>
+      {paid ? null : <AskCard />}
 
       <Section>
         <SectionHead title={t('app.explore', 'Explore the directory')} link={t('app.all_categories', 'All categories')} onPress={() => router.push('/directory')} />
@@ -162,6 +194,10 @@ const styles = StyleSheet.create({
   title: { fontSize: 29, lineHeight: 35 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 18, borderWidth: 1, borderRadius: Radius.pill },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 12 },
+  go: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
+  barLinks: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.md, marginTop: -6, paddingHorizontal: 6 },
+  barLink: { minHeight: 44, justifyContent: 'center' },
+  barLinkText: { fontFamily: Fonts.bodyBold, fontSize: 14.5 },
   near: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 50, borderRadius: Radius.pill },
   nearText: { fontFamily: Fonts.bodyBold, fontSize: 16 },
   side: { gap: Spacing.md, marginTop: Spacing.lg },

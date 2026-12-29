@@ -12,6 +12,7 @@ import AppTabs from '@/components/app-tabs';
 import { Intro } from '@/components/intro';
 import { Colors } from '@/constants/theme';
 import { posthog, useScreenTracking } from '@/lib/analytics';
+import { startPurchases } from '@/lib/purchases';
 import { noteAppOpened } from '@/lib/review';
 
 SplashScreen.preventAutoHideAsync();
@@ -20,7 +21,7 @@ export default function RootLayout() {
   const scheme = useColorScheme();
   const [intro, setIntro] = useState(true);   // the opening screen, once per launch
   useScreenTracking();
-  useEffect(() => { noteAppOpened(); }, []);
+  useEffect(() => { noteAppOpened(); startPurchases(); }, []);
   const [loaded, error] = useFonts({
     SophiaCommonsDisplay: require('@/assets/fonts/SophiaCommonsDisplay.ttf'),
     // Baar Zeitgeist for headings, as on the website (owner, 2026-11-25). Loaded here only, not in app.json, so it ships as an update

@@ -33,7 +33,7 @@ export function CotsCard() {
       {open ? (
         <>
           <Text style={[styles.verseBy, { color: c.textMuted }]}>
-            {enVerse.length ? 'Rudolf Steiner, Calendar of the Soul (1912). ' + t('app.cots_english_by', 'English rendering: Sophia Commons') : 'Rudolf Steiner, Anthroposophischer Seelenkalender (1912)'}
+            {enVerse.length ? 'Rudolf Steiner, Calendar of the Soul (1912). ' + t('app.cots_english_by', 'English rendering: Anthroposophy.world') : 'Rudolf Steiner, Anthroposophischer Seelenkalender (1912)'}
           </Text>
           {enVerse.length && deVerse.length ? (
             <Pressable onPress={() => setShowDe(!showDe)} accessibilityRole="button" accessibilityState={{ expanded: showDe }} hitSlop={8}>

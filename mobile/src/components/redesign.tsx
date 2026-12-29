@@ -189,7 +189,7 @@ export function FollowCard() {
   );
   return (
     <Card>
-      <Kicker>{t('home.social_heading', 'Follow Sophia Commons')}</Kicker>
+      <Kicker>{t('home.social_heading', 'Follow Anthroposophy.world')}</Kicker>
       {row('instagram', 'Instagram', '@anthroposophy.world', 'https://www.instagram.com/anthroposophy.world/')}
       {row('x', 'X', '@AnthroWLD', 'https://x.com/AnthroWLD')}
     </Card>

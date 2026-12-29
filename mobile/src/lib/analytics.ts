@@ -31,7 +31,12 @@ export type AppEvent =
   | 'event_signup'
   | 'review_prompt_shown'
   | 'feedback_sent'
-  | 'store_page_opened';
+  | 'store_page_opened'
+  | 'chat_asked'
+  | 'chat_paywall_shown'
+  | 'chat_subscribed'
+  | 'chat_reported'
+  | 'chat_consent_given';
 
 type Props = Record<string, string | number | boolean | null>;
 

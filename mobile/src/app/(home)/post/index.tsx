@@ -36,7 +36,7 @@ export default function PostScreen() {
   ];
 
   return (
-    <Screen title={t('app.post_title', 'Post to Sophia Commons')} underHeader>
+    <Screen title={t('app.post_title', 'Post to Anthroposophy.world')} underHeader>
       <Body muted>{t('app.post_intro', 'Everything you post is shared with the whole community on the app and sophiacommons.org.')}</Body>
       {choices.map((ch) => (
         <Pressable key={ch.title} onPress={() => router.push(ch.href)} accessibilityRole="button" accessibilityLabel={ch.title + '. ' + ch.desc}

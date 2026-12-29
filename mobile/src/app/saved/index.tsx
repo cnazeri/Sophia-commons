@@ -20,6 +20,9 @@ import { isAdmin } from '@/lib/admin';
 import { displayName, useAuth } from '@/lib/auth';
 import { t } from '@/lib/i18n';
 import { openStorePage, storePageUrl } from '@/lib/review';
+import { useQuestionsLeft } from '@/lib/ask-count';
+import { FREE_QUESTIONS } from '@/lib/chat-plans';
+import { useChatPlan } from '@/lib/purchases';
 import { useSaved } from '@/lib/saved';
 import { SITE } from '@/lib/supabase';
 
@@ -31,6 +34,8 @@ export default function SettingsScreen() {
   const c = useTheme();
   const { session } = useAuth();
   const saved = useSaved();
+  const plan = useChatPlan();
+  const left = useQuestionsLeft();
   const n = Object.keys(saved.events).length + Object.keys(saved.listings).length + Object.keys(saved.news || {}).length;
 
   const rows: Row[] = [
@@ -41,6 +46,10 @@ export default function SettingsScreen() {
       desc: t('app.settings_home_desc', 'Show or hide the festival card and the Calendar of the Soul') },
   ];
   if (session) {
+    rows.push({ href: plan.active ? undefined : '/ask/plans', onPress: plan.active && plan.manageUrl ? () => { WebBrowser.openBrowserAsync(plan.manageUrl!).catch(() => {}); } : undefined,
+      icon: 'chat', title: t('ask.settings_title', 'Ask plan'),
+      desc: plan.active ? t('ask.settings_paid', 'Up to 100 questions a month. Manage in your store account.')
+        : t('ask.settings_free', 'Free: {n} of {total} questions left', { n: left ?? FREE_QUESTIONS, total: FREE_QUESTIONS }) });
     rows.push(
       { href: '/saved/mine', icon: 'post', title: t('app.my_posts', 'My posts'),
         desc: t('app.settings_posts_desc', 'Your job posts, their status, and renewing them') },
@@ -62,7 +71,7 @@ export default function SettingsScreen() {
   );
   // Opens the store page (Google asks that a button never calls the in-app rating card). Hidden until the store page exists.
   if (storePageUrl()) {
-    rows.push({ onPress: () => { openStorePage().catch(() => {}); }, icon: 'star', title: t('app.rate_app', 'Rate Sophia Commons'),
+    rows.push({ onPress: () => { openStorePage().catch(() => {}); }, icon: 'star', title: t('app.rate_app', 'Rate Anthroposophy.world'),
       desc: t('app.settings_rate_desc', 'A review in the store helps others find the app') });
   }
 
@@ -103,7 +112,7 @@ export default function SettingsScreen() {
       </Card>
 
       <View style={styles.footer}>
-        <Text style={[styles.small, { color: c.textMuted }]}>Sophia Commons{APP_VERSION ? ' ' + APP_VERSION : ''}</Text>
+        <Text style={[styles.small, { color: c.textMuted }]}>Anthroposophy.world{APP_VERSION ? ' ' + APP_VERSION : ''}</Text>
         <Text style={[styles.small, { color: c.textMuted }]} accessible={false}>·</Text>
         <Pressable onPress={() => WebBrowser.openBrowserAsync(SITE + '/guidelines')} accessibilityRole="link" style={styles.footLink}>
           <Text style={[styles.small, { color: c.goldText }]}>{t('app.guidelines', 'Guidelines')}</Text>

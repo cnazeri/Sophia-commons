@@ -42,7 +42,7 @@ export default function AccountScreen() {
 
   const askDelete = () => {
     Alert.alert(t('app.delete_account_title', 'Delete your account?'),
-      t('app.delete_account_desc', 'This deletes your Sophia Commons account and your chat messages for good, on the app and the website. It cannot be undone.'), [
+      t('app.delete_account_desc', 'This deletes your Anthroposophy.world account and your chat messages for good, on the app and the website. It cannot be undone.'), [
         { text: t('app.cancel', 'Cancel'), style: 'cancel' },
         { text: t('app.delete_account', 'Delete account'), style: 'destructive', onPress: async () => {
           setBusy(true);
@@ -76,7 +76,7 @@ export default function AccountScreen() {
       <Button kind="secondary" label={t('app.guidelines', 'Guidelines')} onPress={() => WebBrowser.openBrowserAsync(SITE + '/guidelines')} />
 
       <H2>{t('app.delete_account', 'Delete account')}</H2>
-      <Body muted>{t('app.delete_account_desc', 'This deletes your Sophia Commons account and your chat messages for good, on the app and the website. It cannot be undone.')}</Body>
+      <Body muted>{t('app.delete_account_desc', 'This deletes your Anthroposophy.world account and your chat messages for good, on the app and the website. It cannot be undone.')}</Body>
       <Button kind="danger" label={busy ? '...' : t('app.delete_account', 'Delete account')} onPress={askDelete} disabled={busy} />
     </Screen>
   );

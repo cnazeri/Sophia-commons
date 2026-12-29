@@ -124,7 +124,7 @@ export function EventSignup({ e }: { e: EventRow }) {
               onPress={submit} disabled={busy} />
             {err ? <FormMessage text={err} error /> : null}
             <Text style={[styles.fine, { color: c.textMuted }]}>
-              {t('signup.privacy', 'Only the organizer and Sophia Commons see your details. A confirmation comes by email.')}
+              {t('signup.privacy', 'Only the organizer and Anthroposophy.world see your details. A confirmation comes by email.')}
             </Text>
           </>
         )}
