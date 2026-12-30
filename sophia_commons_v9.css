@@ -4906,6 +4906,11 @@ body::before { display: none; }
   .hh-l > .hh-date, .hh-l > .hh-title, .hh-l > .hh-status { flex: 0 0 100%; }
   .hh-l > .hh-search { flex: 1 1 320px; max-width: 560px; }
   .hh-l > .hh-near { margin-top: 0; min-height: 56px; }
+  /* the date starts level with the top of Steiner's portrait (owner, 2026-12-29) */
+  #home-hero { align-items: start; padding-bottom: 0; }
+  /* the heading already links to the directory, so no second link; the categories sit closer to the portrait (owner, 2026-12-29) */
+  .hx-head .hx-link { display: none; }
+  #home-explore { margin-top: 4px; }
 }
 .h2-aside #home-cc-block { margin: 0 !important; border-radius: 14px; border: 1px solid var(--h2-line); overflow: hidden; background: var(--h2-card); }
 .h2-aside #home-cc-block[hidden] { display: none; }

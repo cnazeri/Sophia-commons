@@ -331,7 +331,7 @@ async function h2DrawTalks() {
 
 // The title always on exactly two lines (owner, 2026-11-24), in any language and font: start at half its one-line
 // width, widen it a step at a time until it sits on two lines, and make the type smaller only if the column runs out
-var H2_TITLE_MAX = { en: 46, other: 34 }, H2_TITLE_MIN = 16, H2_TITLE_STEP = 1.04;
+var H2_TITLE_MAX = { en: 46, other: 34 }, H2_TITLE_MIN = 16, H2_TITLE_STEP = 1.04, H2_WIDE = '(min-width: 769px)';
 function h2Lines(el) {
   var r = document.createRange();
   r.selectNodeContents(el);
@@ -352,6 +352,9 @@ function h2FitTitle() {
     var full = h.getBoundingClientRect().width;
     h.style.display = '';
     h.style.whiteSpace = '';
+    // Computers: a title that fits on one line stays on one line, so search and Near me share the row below it
+    // (owner, 2026-12-29). Phones keep the two-line title.
+    if (full <= room && window.matchMedia(H2_WIDE).matches) { h.style.maxWidth = 'none'; return; }
     for (var w = full / 2; w <= room; w *= H2_TITLE_STEP) {
       h.style.maxWidth = Math.ceil(w) + 'px';
       if (h2Lines(h) <= 2) return;
