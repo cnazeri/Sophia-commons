@@ -10,7 +10,7 @@
     "backgroundColor": "#FDFBF7",
     "ios": {
       "bundleIdentifier": "org.sophiacommons.app",
-      "buildNumber": "8",
+      "buildNumber": "9",
       "supportsTablet": false,
       "icon": "./assets/images/icon.png",
       "config": {
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "org.sophiacommons.app",
-      "versionCode": 14,
+      "versionCode": 15,
       "adaptiveIcon": {
         "backgroundColor": "#FDFBF7",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
