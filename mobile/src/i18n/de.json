@@ -2054,7 +2054,6 @@
   "steiner_app.retry": "Erneut versuchen",
   "steiner_app.loading": "Vortragsverzeichnis wird geladen...",
   "steiner_app.any": "Alle",
-  "ask.card_body": "Schulen, Höfe, Veranstaltungen, Ärzte oder womit man zu lesen beginnt.",
   "ask.card_free": "{n} Fragen kostenlos.",
   "ask.card_left": "Noch {n} kostenlose Fragen.",
   "ask.card_title": "AnthroChat",
@@ -2130,6 +2129,8 @@
   "app.near_prompt_no": "Nicht jetzt",
   "app.near_prompt_yes": "Zeigen",
   "ask.card_sub": "Chatte mit KI über Anthroposophie",
-  "ask.card_start": "Chat beginnen",
-  "ask.card_example_hint": "Fragt das in AnthroChat"
+  "ask.example_1": "Mein Kind kommt nächstes Jahr in die Schule. Was ist an Waldorf anders, und welche Schulen gibt es in meiner Nähe?",
+  "ask.example_2": "Was sagte Steiner über die Heiligen Nächte? Nenne mir Vorträge zum Lesen oder Anhören.",
+  "ask.example_3": "Ich möchte biodynamische Landwirtschaft lernen. Welche Höfe in meiner Nähe empfangen Besucher, und gibt es bald Kurse?",
+  "ask.example_4": "Welche Vorträge und Steiner-Texte helfen mir, den Tod und das Leben danach zu verstehen?"
 }

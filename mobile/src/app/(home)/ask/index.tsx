@@ -101,11 +101,12 @@ export default function AskScreen() {
   const [note, setNote] = useState<string | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
+  // Fuller questions than a search, to show what a conversation can do (owner, 2026-12-29)
   const starters = [
-    t('ask.starter_school', 'Is there a Waldorf school near me?'),
-    t('ask.starter_weekend', 'What is on this weekend?'),
-    t('ask.starter_doctor', 'Find an anthroposophic doctor in Berlin'),
-    t('ask.starter_book', 'Which Rudolf Steiner book should I read first?'),
+    t('ask.example_1', 'My child starts school next year. How is Waldorf different, and which schools are near me?'),
+    t('ask.example_2', 'What did Steiner say about the Holy Nights? Point me to lectures I can read or listen to.'),
+    t('ask.example_3', 'I want to learn biodynamic farming. Which farms near me take visitors, and are there courses coming up?'),
+    t('ask.example_4', 'Which talks and Steiner lectures help me understand death and what comes after?'),
   ];
 
   const openPlans = () => { track('chat_paywall_shown'); router.push('/ask/plans'); };

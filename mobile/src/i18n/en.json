@@ -1993,7 +1993,6 @@
   "steiner_app.retry": "Try again",
   "steiner_app.loading": "Loading the lecture index...",
   "steiner_app.any": "Any",
-  "ask.card_body": "Schools, farms, events, doctors or where to start reading.",
   "ask.card_free": "{n} free questions.",
   "ask.card_left": "{n} free questions left.",
   "ask.card_title": "AnthroChat",
@@ -2069,6 +2068,8 @@
   "app.near_prompt_no": "Not now",
   "app.near_prompt_yes": "Show me",
   "ask.card_sub": "Chat with AI about anthroposophy",
-  "ask.card_start": "Start a chat",
-  "ask.card_example_hint": "Asks this in AnthroChat"
+  "ask.example_1": "My child starts school next year. How is Waldorf different, and which schools are near me?",
+  "ask.example_2": "What did Steiner say about the Holy Nights? Point me to lectures I can read or listen to.",
+  "ask.example_3": "I want to learn biodynamic farming. Which farms near me take visitors, and are there courses coming up?",
+  "ask.example_4": "Which talks and Steiner lectures help me understand death and what comes after?"
 }
