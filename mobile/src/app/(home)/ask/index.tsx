@@ -31,7 +31,7 @@ import { useChatPlan } from '@/lib/purchases';
 const errorText = (code: ChatErrorCode) =>
   code === 'offline' ? t('ask.err_offline', 'No connection. Your question was not sent.')
     : code === 'timeout' ? t('ask.err_timeout', 'That took too long. Your question was not counted. Try again.')
-      : t('ask.err_unavailable', 'Ask could not answer just now. Your question was not counted. Try again in a moment.');
+      : t('ask.err_unavailable', 'AnthroChat could not answer just now. Your question was not counted. Try again in a moment.');
 const KEEP = 24; // messages kept in the conversation
 
 // Ask is a modal over Home: a screen on another tab (sign-in, the directory) would open behind it and look stuck,
@@ -156,7 +156,7 @@ export default function AskScreen() {
   if (!session) {
     return (
       <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.signedOut}>
-        <H1>{t('ask.title_long', 'Ask a question')}</H1>
+        <H1>{t('ask.title_long', 'AnthroChat')}</H1>
         <Body>{t('ask.signin_body', 'Ask about schools, farms, events, doctors or books, and get an answer with links. Sign in or create a free account to start. Your first {n} questions are free.', { n: FREE_QUESTIONS })}</Body>
         <Button label={t('ask.signin_button', 'Sign in to ask')} onPress={() => leaveTo('/saved/sign-in')} />
       </ScrollView>

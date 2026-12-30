@@ -25,6 +25,7 @@ import { comingFestival, comingMemorial, type Digest, fetchLatestDigest, fetchNe
 import { barRoute, useConversation } from '@/lib/ask-bar';
 import { useHomePrefs } from '@/lib/home-prefs';
 import { localDate, t } from '@/lib/i18n';
+import { askNearOnFirstOpen } from '@/lib/near-prompt';
 import { fetchJobs, type Job } from '@/lib/jobs';
 import { fetchVideos, type Video } from '@/lib/media';
 import { type Article, fetchNewsList } from '@/lib/news';
@@ -56,6 +57,11 @@ export default function Home() {
   const prefs = useHomePrefs();
   const paid = useChatPlan().active;
   const talking = useConversation().length > 0;
+  // First open: ask once whether to find anthroposophy nearby (after Home is on screen)
+  useEffect(() => {
+    const timer = setTimeout(() => { void askNearOnFirstOpen(); }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
   useEffect(() => {
     let alive = true;
     const keep = <T,>(set: (v: T) => void) => (v: T) => { if (alive) set(v); };
@@ -73,7 +79,7 @@ export default function Home() {
   const memorial = comingMemorial();
   const w = cotsWeek();
   const short = { month: 'short', day: 'numeric' } as const;
-  const title = t('app.home_title', 'Anthroposophical and Christian Community Directory');
+  const title = t('app.home_title', 'Anthroposophy Worldwide');
   const search = () => router.push({ pathname: '/directory', params: q.trim() ? { q: q.trim() } : {} });
   // Paid members: one bar for searching and asking (owner, 2026-12-12). Short searches stay free.
   const submit = () => {

@@ -36,7 +36,7 @@ export default function StackLayout() {
       <Stack.Screen name="day/[key]" options={{ title: '', headerBackTitle: '' }} />
       {/* Ask slides up over Home (owner, 2026-12-12); swipe down or Done closes it, the conversation is kept */}
       <Stack.Screen name="ask/index" options={{
-        title: t('ask.title', 'Ask'), headerBackTitle: '', presentation: 'modal',
+        title: t('ask.title', 'AnthroChat'), headerBackTitle: '', presentation: 'modal',
         headerRight: () => (
           <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10} style={{ minHeight: 44, justifyContent: 'center' }}>
             <Text style={{ fontFamily: Fonts.bodyBold, fontSize: 16, color: c.goldText }}>{t('ask.done', 'Done')}</Text>

@@ -1,20 +1,9 @@
-// Who has already been asked "Find anthroposophy near you?" after signing in (owner, 2026-12-29: ask once per member).
-// Pure rules, no React Native, so they run under node --test. The list of member ids is kept on the phone.
+// "Find anthroposophy near you?" is asked once per phone, the first time the app opens (owner, 2026-12-29;
+// it was asked after sign-in before). Pure rules, no React Native, so they run under node --test.
 
-export function parseAsked(raw: string | null): string[] {
-  if (!raw) return [];
-  try {
-    const v: unknown = JSON.parse(raw);
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
+export const ASKED = '1';
 
-export function shouldAskNear(asked: readonly string[], uid: string | null | undefined): boolean {
-  return !!uid && !asked.includes(uid);
-}
-
-export function markAsked(asked: readonly string[], uid: string): string[] {
-  return asked.includes(uid) ? [...asked] : [...asked, uid];
+/** raw: what is stored on the phone. Anything stored, including the old after-sign-in list, means already asked. */
+export function shouldAskNear(raw: string | null): boolean {
+  return !raw;
 }

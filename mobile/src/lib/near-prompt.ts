@@ -1,23 +1,23 @@
-// After a member signs in, ask once: "Find anthroposophy near you?" (owner, 2026-12-29).
-// "Show me" opens the directory with Near me on; only then does the phone ask for location (it is never stored).
+// The first time the app opens, ask once: "Find anthroposophy near you?" (owner, 2026-12-29).
+// Our own question comes first, so the phone's location pop-up (which iOS shows only once) appears only for people
+// who want it. "Show me" opens the directory with Near me on, which asks for location; it is never stored.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
 import { Alert } from 'react-native';
 
 import { track } from '@/lib/analytics';
 import { t } from '@/lib/i18n';
-import { markAsked, parseAsked, shouldAskNear } from '@/lib/near-prompt-rule';
-import { supabase } from '@/lib/supabase';
+import { ASKED, shouldAskNear } from '@/lib/near-prompt-rule';
 
 const KEY = 'sc_near_asked_v1';
+let started = false;   // once per app run, even if Home mounts again
 
-export async function askNearAfterSignIn(): Promise<void> {
+export async function askNearOnFirstOpen(): Promise<void> {
+  if (started) return;
+  started = true;
   try {
-    const { data } = await supabase.auth.getSession();
-    const uid = data.session?.user?.id;
-    const asked = parseAsked(await AsyncStorage.getItem(KEY));
-    if (!uid || !shouldAskNear(asked, uid)) return;
-    await AsyncStorage.setItem(KEY, JSON.stringify(markAsked(asked, uid)));
+    if (!shouldAskNear(await AsyncStorage.getItem(KEY))) return;
+    await AsyncStorage.setItem(KEY, ASKED);
     Alert.alert(
       t('app.near_prompt_title', 'Find anthroposophy near you?'),
       t('app.near_prompt_text', 'See the Waldorf schools, farms and groups closest to you.'),
@@ -33,6 +33,6 @@ export async function askNearAfterSignIn(): Promise<void> {
       ],
     );
   } catch {
-    // The prompt is a nicety: if storage or the session read fails, sign-in still works and nothing is shown
+    // A nicety: if the phone's storage fails, nothing is shown and the app works as before
   }
 }

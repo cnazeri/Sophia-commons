@@ -47,7 +47,7 @@ export default function SettingsScreen() {
   ];
   if (session) {
     rows.push({ href: plan.active ? undefined : '/ask/plans', onPress: plan.active && plan.manageUrl ? () => { WebBrowser.openBrowserAsync(plan.manageUrl!).catch(() => {}); } : undefined,
-      icon: 'chat', title: t('ask.settings_title', 'Ask plan'),
+      icon: 'chat', title: t('ask.settings_title', 'AnthroChat plan'),
       desc: plan.active ? t('ask.settings_paid', 'Up to 100 questions a month. Manage in your store account.')
         : t('ask.settings_free', 'Free: {n} of {total} questions left', { n: left ?? FREE_QUESTIONS, total: FREE_QUESTIONS }) });
     rows.push(

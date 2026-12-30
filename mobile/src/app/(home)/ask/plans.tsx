@@ -69,7 +69,7 @@ export default function PlansScreen() {
     setBusy(true);
     const r = await restore();
     setBusy(false);
-    if (r === 'none') Alert.alert(t('ask.restore_none_title', 'Nothing to restore'), t('ask.restore_none', 'No Ask plan was found for this store account.'));
+    if (r === 'none') Alert.alert(t('ask.restore_none_title', 'Nothing to restore'), t('ask.restore_none', 'No AnthroChat plan was found for this store account.'));
     else if (r === 'signin') Alert.alert(t('ask.restore_failed', 'Restore did not work'), t('ask.plans_signin', 'Sign in again, then try once more. Nothing was charged.'));
     else if (r === 'failed' || r === 'unavailable') Alert.alert(t('ask.restore_failed', 'Restore did not work'), t('ask.plans_try_again', 'Please try again in a moment.'));
   };

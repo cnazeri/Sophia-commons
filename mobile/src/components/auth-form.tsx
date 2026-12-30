@@ -9,7 +9,6 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { resendConfirmation, resetPassword, signIn, signUp } from '@/lib/auth';
 import { t } from '@/lib/i18n';
-import { askNearAfterSignIn } from '@/lib/near-prompt';
 import { SITE } from '@/lib/supabase';
 
 // chatIntro: the line about chat rooms (shown on the Chat tab, not on the Post forms)
@@ -36,7 +35,6 @@ export function AuthForm({ chatIntro = true, initialMode = 'signin' }: { chatInt
     try {
       if (signup) {
         const r = await signUp(email, password, newsletter);
-        if (r === 'done') askNearAfterSignIn();
         if (r === 'confirm') { setSentTo(email.trim()); setResent(''); }
         if (r === 'exists') {
           setMode('signin');
@@ -44,7 +42,6 @@ export function AuthForm({ chatIntro = true, initialMode = 'signin' }: { chatInt
         }
       } else {
         await signIn(email, password);
-        askNearAfterSignIn();
       }
     } catch (e) {
       const m = (e as Error).message || '';
