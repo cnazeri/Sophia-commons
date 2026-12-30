@@ -590,7 +590,7 @@
   "footer.newsletter_btn": "подписаться",
   "footer.newsletter_success": "вы подписаны!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.148.0",
+  "footer.version": "v1.148.1",
   "footer.becoming": "Sophia Commons становится Anthroposophy.world",
   "footer.privacy": "конфиденциальность",
   "footer.terms": "условия",
@@ -1807,5 +1807,6 @@
   "place.cat_arts_eurythmy": "Эвритмия и искусство: {place}",
   "place.cat_societies_organizations": "Антропософские общества и отделения: {place}",
   "place.cat_science_technology": "Гётеанистская наука и технологии: {place}",
-  "place.cat_online_resources": "Антропософские ресурсы: {place}"
+  "place.cat_online_resources": "Антропософские ресурсы: {place}",
+  "footer.operator": "Sophia Commons управляется компанией Reform Industries LLC."
 }

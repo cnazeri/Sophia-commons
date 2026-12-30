@@ -594,7 +594,7 @@
   "footer.newsletter_btn": "subscribe",
   "footer.newsletter_success": "you're subscribed!",
   "footer.copyright": "2026 Sophia Commons",
-  "footer.version": "v1.148.0",
+  "footer.version": "v1.148.1",
   "footer.becoming": "Sophia Commons is becoming Anthroposophy.world",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
@@ -1747,5 +1747,6 @@
   "place.cat_arts_eurythmy": "Eurythmy & the Arts in {place}",
   "place.cat_societies_organizations": "Anthroposophical Societies & Branches in {place}",
   "place.cat_science_technology": "Goethean Science & Technology in {place}",
-  "place.cat_online_resources": "Anthroposophical Resources in {place}"
+  "place.cat_online_resources": "Anthroposophical Resources in {place}",
+  "footer.operator": "Sophia Commons is operated by Reform Industries LLC."
 }
