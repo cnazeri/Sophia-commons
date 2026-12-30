@@ -2124,5 +2124,9 @@
   "ask.open_chat": "Zurück zum Gespräch",
   "ask.search_instead": "Stattdessen im Verzeichnis suchen",
   "ask.ask_instead": "Stattdessen als Frage stellen",
-  "ask.done": "Fertig"
+  "ask.done": "Fertig",
+  "app.near_prompt_title": "Anthroposophie in deiner Nähe finden?",
+  "app.near_prompt_text": "Sieh dir die Waldorfschulen, Höfe und Gruppen in deiner Nähe an.",
+  "app.near_prompt_no": "Nicht jetzt",
+  "app.near_prompt_yes": "Zeigen"
 }

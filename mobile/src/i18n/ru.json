@@ -2124,5 +2124,9 @@
   "ask.open_chat": "Вернуться к разговору",
   "ask.search_instead": "Искать в каталоге",
   "ask.ask_instead": "Задать как вопрос",
-  "ask.done": "Готово"
+  "ask.done": "Готово",
+  "app.near_prompt_title": "Найти антропософию рядом с вами?",
+  "app.near_prompt_text": "Посмотрите ближайшие вальдорфские школы, фермы и группы.",
+  "app.near_prompt_no": "Не сейчас",
+  "app.near_prompt_yes": "Показать"
 }

@@ -2124,5 +2124,9 @@
   "ask.open_chat": "Volver a tu conversación",
   "ask.search_instead": "Buscar en el directorio",
   "ask.ask_instead": "Hacerlo como pregunta",
-  "ask.done": "Listo"
+  "ask.done": "Listo",
+  "app.near_prompt_title": "¿Buscar antroposofía cerca de ti?",
+  "app.near_prompt_text": "Mira las escuelas Waldorf, granjas y grupos más cercanos a ti.",
+  "app.near_prompt_no": "Ahora no",
+  "app.near_prompt_yes": "Mostrar"
 }

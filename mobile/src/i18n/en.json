@@ -2063,5 +2063,9 @@
   "ask.open_chat": "Back to your conversation",
   "ask.search_instead": "Search the directory instead",
   "ask.ask_instead": "Ask this as a question instead",
-  "ask.done": "Done"
+  "ask.done": "Done",
+  "app.near_prompt_title": "Find anthroposophy near you?",
+  "app.near_prompt_text": "See the Waldorf schools, farms and groups closest to you.",
+  "app.near_prompt_no": "Not now",
+  "app.near_prompt_yes": "Show me"
 }

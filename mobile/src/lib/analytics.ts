@@ -22,6 +22,8 @@ export const posthog = new PostHog(TOKEN, {
 export type AppEvent =
   | 'search'
   | 'near_me'
+  | 'near_prompt_yes'
+  | 'near_prompt_no'
   | 'item_saved'
   | 'calendar_added'
   | 'shared'
