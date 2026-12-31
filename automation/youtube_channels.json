@@ -2410,6 +2410,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "the-steiner-folio",
+      "name": "The Steiner Folio",
+      "url": "https://www.youtube.com/channel/UCeyo2QM-ixVcQKBWph-PoPA",
+      "channel_id": "UCeyo2QM-ixVcQKBWph-PoPA",
+      "language": null,
+      "category": "steiner-lectures",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
