@@ -257,7 +257,9 @@ function shareHtml(): string {
 function comingUpHtml(events: Digest["events"]): string {
   if (!events.length) return "";
   const by: Record<string, Digest["events"]> = {};
-  for (const e of events) {
+  // every list in Coming up is soonest first, whatever order the events arrive in (owner, 2026-12-31)
+  const sorted = [...events].sort((a, b) => a.start_date.localeCompare(b.start_date));
+  for (const e of sorted) {
     const r = e.is_online ? null : regionOfCountry(e.country);
     if (r) (by[r] = by[r] || []).push(e);
   }
@@ -266,9 +268,11 @@ function comingUpHtml(events: Digest["events"]): string {
   const regions = Object.keys(by).sort((a, b) => order.indexOf(a) - order.indexOf(b));
   const blocks = regions.map((r) => `<!--near:${r}--><p ${H4}>Near you: ${esc(REGION_LABEL[r])}</p>`
     + by[r].slice(0, nearCap(r)).map((e) => eventHtml(e)).join("") + `<!--/near:${r}-->`).join("");
-  const online = events.find((e) => e.is_online);
-  const world = regions.map((r) => `<!--away:${r}-->${eventHtml(by[r][0])}<!--/away:${r}-->`).join("")
-    + (online ? eventHtml(online) : "");
+  const online = sorted.find((e) => e.is_online);
+  // soonest first, whatever the region (owner, 2026-12-31: Jan 11 and Jan 13 were listed above Jan 2)
+  const picks = [...regions.map((r) => ({ e: by[r][0], r })), ...(online ? [{ e: online, r: "" }] : [])]
+    .sort((a, b) => a.e.start_date.localeCompare(b.e.start_date));
+  const world = picks.map(({ e, r }) => r ? `<!--away:${r}-->${eventHtml(e)}<!--/away:${r}-->` : eventHtml(e)).join("");
   return `<h3 ${H3}>Coming up</h3>` + blocks
     + (world ? `<p ${H4}>Around the world</p>` + world : "")
     + `<p style="margin:4px 0 0;font-size:19px"><a href="${SITE}/events" ${LINK}>See the full calendar &rarr;</a></p>`;

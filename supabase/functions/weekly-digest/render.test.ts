@@ -269,3 +269,29 @@ test("a weekly series doesn't come back with a new date", () => {
   const d = { ...digest(), events: [ev("new1", "Children's Storytime"), ev("new2", "Mani Webinar: Mani and the Grail"), ev("new3", "Advent Garden"), ev("new4", "Art")] };
   assert.deepEqual(withoutSent(d, sent).events.map((e) => e.id), ["new3", "new4"]);
 });
+
+test("Around the world lists its events soonest first, whatever their region (owner, 2026-12-31)", () => {
+  const d = digest();
+  // North America's next event is later than Europe's and the online one
+  d.events = [
+    { id: "na", title: "Book club", start_date: day(10), timezone: "UTC", city: "New York", country: "USA", is_online: false, created_at: day(-9), isNew: false },
+    { id: "uk", title: "Genesis", start_date: day(12), timezone: "UTC", city: "London", country: "UK", is_online: false, created_at: day(-9), isNew: false },
+    { id: "it", title: "Foundation Stone", start_date: day(1), timezone: "UTC", city: "Rovereto", country: "Italy", is_online: false, created_at: day(-9), isNew: false },
+    { id: "on", title: "Prayer circle", start_date: day(1), timezone: "UTC", is_online: true, created_at: day(-9), isNew: false },
+  ];
+  const html = buildHtml(d, "", null);
+  const world = html.slice(html.indexOf("Around the world"));
+  const at = (t: string) => world.indexOf(t);
+  assert.ok(at("Foundation Stone") < at("Book club") && at("Prayer circle") < at("Book club") && at("Book club") < at("Genesis"),
+    "expected soonest first");
+});
+
+test("Near you lists are soonest first even when the events arrive out of order (owner, 2026-12-31)", () => {
+  const d = digest();
+  d.events = [
+    { id: "a", title: "Later talk", start_date: day(9), timezone: "UTC", city: "Boston", country: "USA", is_online: false, created_at: day(-9), isNew: false },
+    { id: "b", title: "Sooner talk", start_date: day(1), timezone: "UTC", city: "Denver", country: "USA", is_online: false, created_at: day(-9), isNew: false },
+  ];
+  const near = buildHtml(d, "", null).match(/<!--near:na-->[\s\S]*?<!--\/near:na-->/)![0];
+  assert.ok(near.indexOf("Sooner talk") < near.indexOf("Later talk"));
+});
