@@ -810,6 +810,27 @@ function _paragraphs(text) {
 
 // Regional "Near you" blocks are for the email only; each reader gets their own (owner, 2026-11-13)
 function _dropNearBlocks(html) { return String(html || '').replace(/<!--near:([a-z]{2})-->[\s\S]*?<!--\/near:\1-->/g, ''); }
+// A story translated by news_review.py names its original language and links the original (owner, 2026-12-31).
+// Tag 'translated:<code>'; older stories have 'translated' plus the two-letter code.
+function _newsLang(n) {
+  var tags = n.tags || [], i, m;
+  for (i = 0; i < tags.length; i++) { m = /^translated:([a-z]{2})$/.exec(tags[i]); if (m) return m[1]; }
+  if (tags.indexOf('translated') === -1) return '';
+  for (i = 0; i < tags.length; i++) { if (/^[a-z]{2}$/.test(tags[i]) && tags[i] !== 'en') return tags[i]; }
+  return '';
+}
+function _newsTranslatedHtml(n) {
+  var code = _newsLang(n);
+  if (!code) return '';
+  var line = esc(t('news_detail.translated_from', 'Translated from {lang}.').replace('{lang}', _langName(code)));
+  if (n.source_url) line += ' <a href="' + escUrl(n.source_url) + '" target="_blank" rel="noopener" lang="' + esc(code) + '">' + esc(t('news_detail.original_article', 'Read the original article')) + ' &#8599;</a>';
+  return '<p class="ev-translated news-translated">' + line + '</p>';
+}
+// the old closing paragraph "Translated from German. Original story from Germany." is replaced by the line above
+function _dropTranslatedPara(text) {
+  return String(text || '').replace(/\n*\s*Translated from [^.\n]+\.( Original story from [^.\n]+\.)?\s*$/, '');
+}
+
 function renderNewsDetail(n) {
   var pubDate = n.published_at ? localDate(n.published_at, {month:'long', day:'numeric', year:'numeric'}) : '';
 
@@ -817,7 +838,7 @@ function renderNewsDetail(n) {
   if (n.featured) badges += '<span class="detail-badge category">' + t('news_detail.featured') + '</span>';
   if (n.tags && n.tags.length) {
     // Only subject tags: 'roundup', 'en' and 'review:...' are for the news robot and Admin
-    n.tags.forEach(function(t) { if (!/^(roundup|en|weekly-digest|review:.*)$/.test(t)) badges += '<span class="detail-badge type">' + esc(t) + '</span>'; });
+    n.tags.forEach(function(t) { if (!/^(roundup|en|weekly-digest|review:.*|translated(:[a-z]{2})?|[a-z]{2})$/.test(t)) badges += '<span class="detail-badge type">' + esc(t) + '</span>'; });
   }
 
   var meta = '';
@@ -831,7 +852,9 @@ function renderNewsDetail(n) {
     + badges
     + '<h1>' + esc(n.title) + '</h1>'
     + '<div class="detail-meta">' + meta + '</div>'
-    + '<div class="detail-body">' + ((n.tags || []).indexOf('weekly-digest') >= 0 && n.body ? _sanitizeHtml(_dropNearBlocks(n.body)) : _paragraphs(n.body || n.excerpt || '')) + '</div>'
+    + _newsTranslatedHtml(n)
+    + '<div class="detail-body">' + ((n.tags || []).indexOf('weekly-digest') >= 0 && n.body ? _sanitizeHtml(_dropNearBlocks(n.body))
+      : _paragraphs(_newsLang(n) ? _dropTranslatedPara(n.body || n.excerpt || '') : (n.body || n.excerpt || ''))) + '</div>'
     + (_notDigest(n) ? '' : _digestLinkHtml())
     + '<div class="detail-actions">' + actions + (signedIn ? '<button class="btn-report" onclick="openReportModal(\'news\',\'' + n.id + '\')">' + t('report.flag_btn') + '</button>' : '') + '</div>'
     + '</div>'
@@ -8866,10 +8889,11 @@ async function loadNewsQueue() {
   el.innerHTML = '<div class="newsq-bar"><b>' + items.length + '</b> waiting <button type="button" class="adm-btn" onclick="newsQueueAll(\'published\')">Publish all</button>'
     + '<button type="button" class="adm-btn adm-danger" onclick="newsQueueAll(\'rejected\')">Reject all</button></div>'
     + items.map(function (n) {
-      var lang = (n.tags || []).indexOf('de') !== -1 ? ' &middot; German' : '';
+      var lang = _newsLang(n) ? ' &middot; ' + esc(_langName(_newsLang(n))) : '';
       return '<div class="adm-post" id="nq-' + esc(n.id) + '"><div class="adm-post-head"><span class="adm-pill">' + esc(n.source_name || '') + '</span>'
         + '<b><a href="' + escUrl(n.source_url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a></b>'
         + '<span class="adm-post-meta">' + esc(localDate(n.published_at, { month: 'short', day: 'numeric', year: 'numeric' })) + lang + '</span></div>'
+        + _newsTranslatedHtml(n)
         + (n.excerpt ? '<p>' + esc(n.excerpt) + '</p>' : '')
         + '<div class="adm-post-acts"><button type="button" class="adm-btn" onclick="newsQueueSet(\'' + escJs(n.id) + '\',\'published\')">Publish</button> '
         + '<button type="button" class="adm-btn adm-danger" onclick="newsQueueSet(\'' + escJs(n.id) + '\',\'rejected\')">Reject</button></div></div>';

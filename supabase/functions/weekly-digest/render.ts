@@ -29,7 +29,7 @@ export interface Digest {
   listings: { id: string; organization_name: string; category: string; city?: string | null; country?: string | null; photo_url?: string | null;
     description?: string | null }[];
   news: { id: string; title: string; excerpt?: string | null; tags?: string[] | null; published_at?: string | null; featured?: boolean | null;
-    source_name?: string | null }[];
+    source_name?: string | null; source_url?: string | null }[];
   placeCount: number;
   countryCount: number;
 }
@@ -232,13 +232,31 @@ function listingHtml(l: Digest["listings"][number]): string {
     + (l.description ? `<div ${BODY}>${esc(shortDescription(l.description, 110))}</div>` : "") + `</div><div style="clear:both;font-size:0;line-height:0"></div></div>`;
 }
 
-// Each story names where it comes from and when, "Das Goetheanum · Dec 17" (owner, 2026-12-17)
+// A story news_review.py translated: its original language, from the tag 'translated:<code>' (older stories:
+// 'translated' plus the two-letter code). "" for stories written in English.
+export function translatedFrom(tags: string[] | null | undefined): string {
+  const t = tags ?? [];
+  const code = t.map((x) => /^translated:([a-z]{2})$/.exec(x)?.[1]).find(Boolean)
+    ?? (t.includes("translated") ? t.find((x) => /^[a-z]{2}$/.test(x) && x !== "en") : undefined);
+  if (!code) return "";
+  try { return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code.toUpperCase(); } catch { return code.toUpperCase(); }
+}
+
+// Each story names where it comes from and when, "Das Goetheanum · Dec 17" (owner, 2026-12-17), and a translated
+// one its original language with a link to the original article (owner, 2026-12-31)
 function newsHtml(n: Digest["news"][number]): string {
   const source = (n.source_name || "").replace(/\s*\(.*\)\s*$/, "").trim();
   const meta = [source, n.published_at ? shortDate(n.published_at) : ""].filter(Boolean).map(esc).join(" &middot; ");
   return `<div ${CARD}><a href="${SITE}/article/${esc(n.id)}" ${LINK}>${esc(n.title)}</a>`
     + (meta ? `<div ${MUTED}>${meta}</div>` : "")
-    + (n.excerpt ? `<div ${BODY}>${esc(shortDescription(n.excerpt, 160))}</div>` : "") + `</div>`;
+    + (n.excerpt ? `<div ${BODY}>${esc(shortDescription(n.excerpt, 160))}</div>` : "") + translatedHtml(n) + `</div>`;
+}
+
+function translatedHtml(n: Digest["news"][number]): string {
+  const lang = translatedFrom(n.tags);
+  if (!lang) return "";
+  const link = /^https?:\/\//.test(n.source_url ?? "") ? ` <a href="${esc(n.source_url!)}" ${LINK}>Read the original article</a>` : "";
+  return `<div ${MUTED}>Translated from ${esc(lang)}.${link}</div>`;
 }
 
 // One line asking readers to pass it on (owner, 2026-10-29; shortened 2026-12-10)

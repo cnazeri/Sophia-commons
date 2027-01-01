@@ -18,6 +18,7 @@ from xml.etree import ElementTree as ET
 import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from news_checks import same_story
+from news_pages import read_news_page
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # A plain browser name: some sites (IVAA, the medicine feed) refuse bot names with 403, so their news never came in (2026-12-03)
@@ -160,6 +161,24 @@ def safe_read(feed_url):
         return None
 
 
+NEWS_PAGES_FILE = os.path.join(ROOT, 'directory_news_pages.json')
+
+
+def news_pages_list():
+    """Listings' news pages without a feed (find_news_pages.py); [] when the file is missing."""
+    try:
+        return json.load(open(NEWS_PAGES_FILE, encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+
+
+def safe_read_page(url):
+    try:
+        return read_news_page(url)
+    except Exception:
+        return None
+
+
 def directory_feeds(rest, H):
     """Active listing feeds with the listing's name; [] before the table exists."""
     out = []
@@ -256,7 +275,8 @@ def main():
     # one per site, and at most DIR_MAX_PER_RUN a day so the review step (60 a run) keeps up.
     dir_new = len(new)
     feeds = directory_feeds(rest, H)
-    if feeds:
+    pages = news_pages_list()
+    if feeds or pages:
         recent = datetime.now(timezone.utc) - timedelta(days=DIR_MAX_AGE_DAYS)
         with ThreadPoolExecutor(16) as pool:
             results = list(pool.map(lambda f: (f, safe_read(f['feed_url'])), feeds))
@@ -267,6 +287,15 @@ def main():
             items = sorted([i for i in items if i.get('date') and i['date'] >= recent], key=lambda i: i['date'], reverse=True)
             if items:
                 picks.append((f, items[0]))
+        # listings with no feed but a News/Blog page (find_news_pages.py): read the page, same rules
+        with ThreadPoolExecutor(12) as pool:
+            page_results = list(pool.map(lambda p: (p, safe_read_page(p['page'])), pages))
+        page_picks = 0
+        for p, items in page_results:
+            items = sorted([i for i in (items or []) if i.get('date') and i['date'] >= recent], key=lambda i: i['date'], reverse=True)
+            if items:
+                picks.append(({'feed_url': p['page'], 'directory_entries': {'organization_name': p['name'], 'category': p.get('category')}}, items[0]))
+                page_picks += 1
         picks.sort(key=lambda p: p[1]['date'], reverse=True)
         filed = 0
         for f, item in picks:
@@ -275,8 +304,10 @@ def main():
             entry = f.get('directory_entries') or {}
             filed += file_items([item], {'name': entry.get('organization_name') or urlparse(f['feed_url']).netloc,
                                          'tags': ['directory', (entry.get('category') or 'directory').lower().replace(' ', '-')[:40]]})
-        mark_feeds(rest, H, dead, [f for f, _ in results if _ is not None and f.get('fail_count')])
-        report.append('Listings\' own websites: %d feeds read, %d failed, %d with recent posts, %d new' % (len(feeds) - len(dead), len(dead), len(picks), filed))
+        if not args.dry_run:   # a dry run changes nothing
+            mark_feeds(rest, H, dead, [f for f, _ in results if _ is not None and f.get('fail_count')])
+        report.append('Listings\' own websites: %d feeds read, %d failed, %d news pages read, %d with recent posts, %d new' % (
+            len(feeds) - len(dead), len(dead), sum(1 for _, i in page_results if i is not None), len(picks), filed))
         ok += len(feeds) - len(dead)
     dir_new = len(new) - dir_new
     print('\n'.join(report)); print('total new:', len(new), '| job ads for Jobs & Volunteering:', len(jobs))

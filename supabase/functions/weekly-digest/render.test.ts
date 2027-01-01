@@ -295,3 +295,17 @@ test("Near you lists are soonest first even when the events arrive out of order 
   const near = buildHtml(d, "", null).match(/<!--near:na-->[\s\S]*?<!--\/near:na-->/)![0];
   assert.ok(near.indexOf("Sooner talk") < near.indexOf("Later talk"));
 });
+
+test("a translated story names its original language and links the original article (owner, 2026-12-31)", () => {
+  const d = digest();
+  d.news = [
+    { id: "n0", title: "Goetheanum opens its new stage", excerpt: "The stage opened.", tags: ["roundup", "de", "translated", "translated:de"],
+      source_url: "https://dasgoetheanum.com/neue-buehne" },
+    { id: "n1", title: "Older translated story", excerpt: "x", tags: ["roundup", "nl", "translated"], source_url: "https://example.nl/a?b=1&c=2" },
+    { id: "n2", title: "English story", excerpt: "y", tags: ["roundup", "en"], source_url: "https://example.org/z" },
+  ];
+  const html = buildHtml(d, "", null);
+  assert.match(html, /Translated from German\. <a href="https:\/\/dasgoetheanum\.com\/neue-buehne"[^>]*>Read the original article<\/a>/);
+  assert.match(html, /Translated from Dutch\. <a href="https:\/\/example\.nl\/a\?b=1&amp;c=2"/);
+  assert.equal(count(html, /Translated from/g), 2);
+});

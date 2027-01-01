@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from news_checks import same_story, fix_missing_times
+from news_roundup import job_listing, clean
 
 MODEL = os.environ.get('NEWS_REVIEW_MODEL', 'claude-haiku-5-5')
 MAX_AGE_DAYS = 30            # same window as the home page News slider
@@ -201,6 +202,33 @@ def note_run(url, H, published, rejected):
         pass
 
 
+def job_from_story(n, verdict, owner):
+    """A story turned away as a job ad, as a Jobs & Volunteering listing; None for any other story
+    (owner, 2026-12-31: the Grace Garden School teacher post was rejected and shown nowhere)."""
+    if verdict.get('reason') != 'job-ad' or not owner or not (n.get('source_url') or '').startswith('http'):
+        return None
+    desc = clean(n.get('excerpt') or '', 600).replace(' [\u2026]', '...').replace('[\u2026]', '...').replace(' [...]', '...')
+    tags = [t for t in (n.get('tags') or []) if not re.fullmatch(r'roundup|[a-z]{2}|review:.*|translated(:[a-z]{2})?', t)]
+    return job_listing(clean(n.get('title') or '', 200), desc, n.get('source_name') or '', n['source_url'], tags, owner)
+
+
+def post_job(url, H, row):
+    """Adds the listing unless one with the same link is already there. True when added."""
+    rest = url.rstrip('/') + '/rest/v1/listings'
+    if requests.get(rest, headers=H, timeout=20, params={'select': 'id', 'website_url': 'eq.' + row['website_url']}).json():
+        return False
+    r = requests.post(rest, headers={**H, 'Prefer': 'return=minimal'}, data=json.dumps(row), timeout=20)
+    if r.status_code >= 300:
+        print('  job listing failed %s: %s' % (r.status_code, r.text[:200]))
+        return False
+    return True
+
+
+def admin_owner(url, H):
+    users = requests.get(url.rstrip('/') + '/auth/v1/admin/users', headers=H, params={'per_page': 200}, timeout=20).json().get('users', [])
+    return next((u['id'] for u in users if (u.get('app_metadata') or {}).get('role') == 'admin' and u.get('email_confirmed_at')), None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true', help='decide and print, change nothing')
@@ -213,13 +241,13 @@ def main():
     H = {'apikey': skey, 'Authorization': 'Bearer ' + skey, 'Content-Type': 'application/json'}
     rest = url.rstrip('/') + '/rest/v1/news'
     pending = requests.get(rest, headers=H, timeout=20, params={
-        'select': 'id,title,source_name,source_url,published_at,tags', 'status': 'eq.' + args.status,
+        'select': 'id,title,excerpt,source_name,source_url,published_at,tags', 'status': 'eq.' + args.status,
         'tags': 'cs.{roundup}', 'order': 'published_at.desc', 'limit': '60'}).json()
     since = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).isoformat()
     published = [n['title'] for n in requests.get(rest, headers=H, timeout=20, params={
         'select': 'title', 'status': 'eq.published', 'published_at': 'gte.' + since}).json()]
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
-    lines, counts = [], {}
+    lines, counts, owner, jobs = [], {}, None, 0
     for n in pending:
         real = resolve_gnews(n['source_url'])
         art = read_article(real)
@@ -266,10 +294,16 @@ def main():
                     patch['title'] = tidy(verdict['headline'], 200)
                     where = tidy(verdict.get('country') or '', 60)
                     paras.append('Translated from %s.%s' % (LANG_NAME.get(lang, lang.upper()), ' Original story from %s.' % where if where else ''))
-                    patch['tags'] = [t for t in patch['tags'] if not re.fullmatch(r'[a-z]{2}', t)] + [lang, 'translated']
+                    patch['tags'] = list(dict.fromkeys([t for t in patch['tags'] if not re.fullmatch(r'[a-z]{2}|translated:[a-z]{2}', t)] + [lang, 'translated', 'translated:' + lang]))   # translated:<code> is what the site, admin and newsletter read (owner, 2026-12-31)
                 patch['excerpt'] = tidy(paras[0], 280)
                 patch['body'] = '\n\n'.join(paras)
         counts[status] = counts.get(status, 0) + 1
+        if verdict.get('reason') == 'job-ad' and not args.dry_run and not args.keep_pending:
+            owner = owner or admin_owner(url, H)
+            row = job_from_story(n, verdict, owner)
+            if row and post_job(url, H, row):
+                jobs += 1
+                print('  added to Jobs & Volunteering')
         line = '%s  %s  %s | %s (%s)' % (status.upper()[:4], (when.date() if when else '????-??-??'), n['title'][:80], verdict['reason'], verdict.get('note', '')[:120])
         lines.append(line)
         print(line)
@@ -278,6 +312,8 @@ def main():
             if r.status_code >= 300:
                 print('  update failed %s: %s' % (r.status_code, r.text[:200]))
     print('reviewed %d: %s%s' % (len(pending), ', '.join('%s %d' % kv for kv in counts.items()) or 'nothing waiting', ' (dry run)' if args.dry_run else ''))
+    if jobs:
+        print('%d job ad(s) added to Jobs & Volunteering' % jobs)
     if not args.dry_run and not args.keep_pending and args.status == 'pending':
         note_run(url, H, counts.get('published', 0), counts.get('rejected', 0))
     summ = os.environ.get('GITHUB_STEP_SUMMARY')

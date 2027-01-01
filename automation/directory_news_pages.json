@@ -1,0 +1,352 @@
+[
+ {
+  "entry_id": "02aa9eb3-1455-4aea-893f-157217fd47cb",
+  "name": "Black Lamb Wine",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://blacklambwine.com/blogs/news"
+ },
+ {
+  "entry_id": "02f53c6d-148b-48db-9766-96ac3b86d4b5",
+  "name": "Bridgit's Hearth Kindergarten",
+  "category": "waldorf",
+  "country": "Ireland",
+  "page": "https://www.brigitshearth.org/news"
+ },
+ {
+  "entry_id": "04fa3a0b-183d-4005-9519-19407b2f5a3d",
+  "name": "Mountain Song Community School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://mountainsongschool.org/blog"
+ },
+ {
+  "entry_id": "06612aee-94e5-4a24-b7b0-85f962db6696",
+  "name": "Chicago Waldorf School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.chicagowaldorf.org/news"
+ },
+ {
+  "entry_id": "0bc2f81f-5ec6-47ba-b0ed-1197c42c4c87",
+  "name": "Portland Waldorf School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.portlandwaldorf.org/blog"
+ },
+ {
+  "entry_id": "11eb0357-19b6-4bd6-93a2-83270a652f5d",
+  "name": "Wynbrandt Farms Compost",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://www.wynbrandtfarms.com/compostthis"
+ },
+ {
+  "entry_id": "1499e76d-fb44-4c6e-b3b9-0e7c859a22a3",
+  "name": "High Mowing School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.highmowing.org/about/news-and-events-overview"
+ },
+ {
+  "entry_id": "1da34fa1-145c-45b5-890d-aaabdbf4db90",
+  "name": "Freshwater Creek Steiner School",
+  "category": "waldorf",
+  "country": "Australia",
+  "page": "https://fwcss.vic.edu.au/blog"
+ },
+ {
+  "entry_id": "202aa495-9a38-4b3b-866e-b34bd854f3b9",
+  "name": "Waldorf School of DuPage",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.waldorfdupage.org/blog"
+ },
+ {
+  "entry_id": "217557b2-d3a8-4747-98f3-a21a95669267",
+  "name": "Physicians' Association for Anthroposophic Medicine",
+  "category": "medicine",
+  "country": "USA",
+  "page": "https://anthroposophicmedicine.org/above-the-fold"
+ },
+ {
+  "entry_id": "228f1323-bcf3-49e7-9390-f0b4ac2a72e0",
+  "name": "Radio-Coteau Wine Cellars, LLC",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://radiocoteau.com/journal"
+ },
+ {
+  "entry_id": "2f1b7be1-3386-450a-b2a4-0c69564c9eed",
+  "name": "Camphill Nottawasaga",
+  "category": "camphill",
+  "country": "Canada",
+  "page": "https://www.camphill.on.ca/exciting-news"
+ },
+ {
+  "entry_id": "3801dc8b-8e50-4d22-8270-335fa2422f7c",
+  "name": "Frey Vineyards, Ltd.",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://www.freywine.com/blog"
+ },
+ {
+  "entry_id": "38c0f2b7-816c-4212-85af-4c017c6daed2",
+  "name": "The Four Seasons",
+  "category": "waldorf",
+  "country": "New Zealand",
+  "page": "https://www.fourseasonskindergarten.co.nz/blog"
+ },
+ {
+  "entry_id": "3bf64346-aef8-4c49-af71-3f73c7c6dd67",
+  "name": "Floris Books",
+  "category": "online",
+  "country": "UK",
+  "page": "https://www.florisbooks.co.uk/blog/"
+ },
+ {
+  "entry_id": "45fc1a9a-91a7-4715-a669-64a3441f1a43",
+  "name": "Lake Champlain Waldorf School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.lakechamplainwaldorfschool.org/blog"
+ },
+ {
+  "entry_id": "4c1154a5-1b3e-4874-a1d5-af1750b26e93",
+  "name": "Save our Soil",
+  "category": "biodynamic",
+  "country": "Australia",
+  "page": "https://www.saveoursoil.com.au/blog-3"
+ },
+ {
+  "entry_id": "4c4e065f-82e1-49a2-b8c8-05ba770e3705",
+  "name": "Hawthorn Press",
+  "category": "online",
+  "country": "UK",
+  "page": "https://www.hawthornpress.com/news/"
+ },
+ {
+  "entry_id": "4f64157b-1390-4e40-a846-242627601056",
+  "name": "Cowhorn Vineyard & Garden",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://cowhorn.wine/blog"
+ },
+ {
+  "entry_id": "51ad452c-8633-4782-906c-bb316985eeb6",
+  "name": "Fossil Bay School & Kindergarten",
+  "category": "waldorf",
+  "country": "New Zealand",
+  "page": "https://www.fossilbay.co.nz/fossilbayjournal"
+ },
+ {
+  "entry_id": "53bba4c0-8552-4deb-b18a-40f656115890",
+  "name": "Lantern Community",
+  "category": "camphill",
+  "country": "UK",
+  "page": "https://www.lanterncommunity.org.uk/blog-events"
+ },
+ {
+  "entry_id": "553ae5d2-6191-4daa-8273-3614a38f0de8",
+  "name": "Wine by Joe",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://dobbesfamilywinery.com/journal/"
+ },
+ {
+  "entry_id": "5c72c8d1-344a-4a22-8caa-4fd72a7bfaa4",
+  "name": "Golden Bridges School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.goldenbridgesschool.org/blog"
+ },
+ {
+  "entry_id": "5fc8bfa7-dbb8-4d32-9c86-2136038aaef0",
+  "name": "Waldorf Cambridge",
+  "category": "waldorf",
+  "country": "UK",
+  "page": "https://www.waldorfcambridge.uk/parents/news"
+ },
+ {
+  "entry_id": "66c80d84-8479-4dc9-a99f-f7036622c9e5",
+  "name": "Hedges Family Estate",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://hedgesfamilyestate.com/news"
+ },
+ {
+  "entry_id": "66ff5bb3-9a0d-4fad-a8a1-f4e2181d04cf",
+  "name": "Racine, Lise",
+  "category": "biodynamic",
+  "country": "Australia",
+  "page": "https://theherbalgardener.com.au/blogs/news"
+ },
+ {
+  "entry_id": "6eccaf93-3f1b-4a76-b680-2ee852a28cfe",
+  "name": "Otto Specht School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.ottospechtschool.org/blog"
+ },
+ {
+  "entry_id": "6f8bce05-c56c-4753-9d33-702401339cca",
+  "name": "Camphill Village Kimberton Hills",
+  "category": "camphill",
+  "country": "USA",
+  "page": "https://www.camphillkimberton.org/stories"
+ },
+ {
+  "entry_id": "7476197f-da4b-4cd4-a8bd-4b516729e70f",
+  "name": "Denver Center for Anthroposophic Therapies",
+  "category": "medicine",
+  "country": "USA",
+  "page": "https://www.denvertherapies.com/blog"
+ },
+ {
+  "entry_id": "77f0e173-bfa9-472c-8a0c-d12516cc8d1f",
+  "name": "Massiva, LLC",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://damya.com/blogs/news"
+ },
+ {
+  "entry_id": "7a3a5d62-e703-4164-a079-d8397cff0fd1",
+  "name": "Katallage Wellness Center",
+  "category": "medicine",
+  "country": "USA",
+  "page": "https://www.katallagewellness.com/blog"
+ },
+ {
+  "entry_id": "7c1d1f5d-127d-4b43-a91d-17551ebf6c03",
+  "name": "Seacoast Waldorf School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.seacoastwaldorfschool.org/blog"
+ },
+ {
+  "entry_id": "7dafc0a9-f457-4863-be3d-3997800a204f",
+  "name": "Teacher Training York Steiner School",
+  "category": "waldorf",
+  "country": "UK",
+  "page": "https://www.yorksteinerschool.org/stories"
+ },
+ {
+  "entry_id": "8276a3d5-6a23-4bc4-91a4-2ac4d0afd487",
+  "name": "Upper Valley Waldorf School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.uvws.org/news"
+ },
+ {
+  "entry_id": "871cea4d-af65-4604-9674-7e1438308499",
+  "name": "Emerson Waldorf School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.emersonwaldorf.org/news"
+ },
+ {
+  "entry_id": "99c3ee59-294f-4fe5-8bef-9ff07913a529",
+  "name": "Bath Spa University - PG Waldorf Education",
+  "category": "waldorf",
+  "country": "UK",
+  "page": "https://www.bathspa.ac.uk:443/news-and-events/"
+ },
+ {
+  "entry_id": "b0927d71-c1d0-4cff-b454-79917c2e6a00",
+  "name": "Beckmen Vineyards",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://beckmenvineyards.com/blog"
+ },
+ {
+  "entry_id": "bc50b55f-c932-444d-8d2b-3a2a17cc35a4",
+  "name": "Bio-Dynamic Agriculture Society of British Columbia",
+  "category": "biodynamic",
+  "country": "Canada",
+  "page": "https://bcbiodynamics.ca/Blog/"
+ },
+ {
+  "entry_id": "c3e219a2-1be7-4a70-bc37-6eb550ddb195",
+  "name": "Cambridge Steiner School",
+  "category": "waldorf",
+  "country": "UK",
+  "page": "https://www.waldorfcambridge.uk/parents/news"
+ },
+ {
+  "entry_id": "c6a85f70-0eb5-45ea-9ac3-2db676fd8a18",
+  "name": "Cullen Wines",
+  "category": "biodynamic",
+  "country": "Australia",
+  "page": "https://cullenwines.com.au/blogs/news"
+ },
+ {
+  "entry_id": "cadb4512-8c56-4743-b390-5e42d3ed1ae0",
+  "name": "Madrona School",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.madronaschool.org/blog"
+ },
+ {
+  "entry_id": "cb2ef5c2-a9bc-4e14-9ba9-148b93fbc8bd",
+  "name": "Waldorf School of Atlanta",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.waldorfatlanta.org/blog"
+ },
+ {
+  "entry_id": "d2c0de6a-2a5e-4001-a65e-05c3f7c7a7c4",
+  "name": "Holywood Rudolf Steiner School",
+  "category": "waldorf",
+  "country": "UK",
+  "page": "https://www.holywood-steiner.co.uk/latest-news-events"
+ },
+ {
+  "entry_id": "dee06ad5-d11a-405f-b62a-a51b7cb1b984",
+  "name": "Steiner Education Aotearoa New Zealand",
+  "category": "societies",
+  "country": "New Zealand",
+  "page": "https://www.seanz.org/blog"
+ },
+ {
+  "entry_id": "e62be104-8762-49b5-8f96-fa8c313ba7d1",
+  "name": "White Leaf Provisions, Inc.",
+  "category": "biodynamic",
+  "country": "USA",
+  "page": "https://whiteleafprovisions.com/blogs/leaflets"
+ },
+ {
+  "entry_id": "f3ff4bd0-581a-420d-9974-961c80b2c28c",
+  "name": "Waldorf School of St. Louis",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.waldorfstl.org/blog"
+ },
+ {
+  "entry_id": "f482700e-51d3-4d47-ae98-a9af0d70b340",
+  "name": "York Steiner School",
+  "category": "waldorf",
+  "country": "UK",
+  "page": "https://www.yorksteinerschool.org/stories"
+ },
+ {
+  "entry_id": "f6b871a1-9aa1-4016-83ab-dce1a46c0d9e",
+  "name": "Waldorf School of Saratoga Springs",
+  "category": "waldorf",
+  "country": "USA",
+  "page": "https://www.waldorfsaratoga.org/stories"
+ },
+ {
+  "entry_id": "f8a5847c-4171-49fd-96f1-976b106487bb",
+  "name": "The Seminary of the Christian Community of North America",
+  "category": "christian_community",
+  "country": "Canada",
+  "page": "https://www.christiancommunityseminary.ca/blog"
+ },
+ {
+  "entry_id": "f995804e-b751-4029-9fca-cbe16e280549",
+  "name": "Wild Cherry School",
+  "category": "waldorf",
+  "country": "Australia",
+  "page": "https://wildcherry.vic.edu.au/news"
+ }
+]
