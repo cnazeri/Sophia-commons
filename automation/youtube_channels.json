@@ -2421,6 +2421,17 @@
       "description": null,
       "verified": false,
       "added_from": "admin approval"
+    },
+    {
+      "slug": "steiner-archive",
+      "name": "Steiner Archive",
+      "url": "https://www.youtube.com/channel/UCF0-C4F0B7Y_bnEzrVwjlKQ",
+      "channel_id": "UCF0-C4F0B7Y_bnEzrVwjlKQ",
+      "language": null,
+      "category": "steiner-lectures",
+      "description": null,
+      "verified": false,
+      "added_from": "admin approval"
     }
   ]
 }
